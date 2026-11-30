@@ -233,7 +233,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               </button>
             )
           })}
-          <ExploreNavigation />
+          <ExploreNavigation activePath={activeScene} />
         </nav>
 
         <div className="gb-nav__actions">
@@ -368,7 +368,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               </button>
             ))}
             {EXPLORE_NAV_ITEMS.map(({ href, label }) => (
-              <a key={href} href={href} className="gb-mobile-menu__link" onClick={() => setMobileMenuOpen(false)}>
+              <a key={href} href={href} className="gb-mobile-menu__link" aria-current={href === activeScene ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
                 {label}
               </a>
             ))}

@@ -118,7 +118,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-06')}>Campus</button>
+                <a href="/campus">Campus &amp; Experiences</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -137,23 +137,19 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-10')}>News &amp; Events</button>
+                <a href="/news">News &amp; Events</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-14')}>Archives</button>
+                <a href="/news#news-archives">Archives</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-11')}>Little Circle</button>
+                <a href="/little-circle">Little Circle &amp; Partnerships</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-12')}>Community Partnerships</button>
-              </li>
-              <li>
-                <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-13')}>Careers</button>
+                <a href="/careers">Careers &amp; Growth</a>
               </li>
             </ul>
           </div>
@@ -164,7 +160,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
             <ul className="gb-ref-footer__list">
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-12')}>Weekend Club</button>
+                <a href="/weekend-club">Weekend Club</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -176,11 +172,11 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onOpenModal('bright-times')}>Bright Times</button>
+                <a href="/news#bright-times">Bright Times</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onOpenModal('admissions')}>Contact</button>
+                <a href="/contact">Contact &amp; Campus Visits</a>
               </li>
             </ul>
           </div>

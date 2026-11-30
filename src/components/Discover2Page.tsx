@@ -374,14 +374,20 @@ export function Discover2Page({
                 </nav>
               </div>
 
-              <button
-                type="button"
-                className="gb-d2-mobile-toggle"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label="Toggle menu"
-              >
-                {mobileMenuOpen ? '✕' : '☰'}
-              </button>
+              <div className="gb-d2-mobile-actions">
+                <button type="button" className="gb-d2-apply-btn" onClick={() => onOpenModal('admissions')}>
+                  Apply Now
+                </button>
+                <button
+                  type="button"
+                  className="gb-d2-mobile-toggle"
+                  onClick={() => setMobileMenuOpen((prev) => !prev)}
+                  aria-label="Toggle menu"
+                  aria-expanded={mobileMenuOpen}
+                >
+                  {mobileMenuOpen ? '✕' : '☰'}
+                </button>
+              </div>
             </div>
 
             {mobileMenuOpen && (

@@ -51,6 +51,6 @@
   text-decoration: none;
 }
 
-.gb-explore-nav a:is(:hover, :focus-visible) {
+.gb-explore-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
   background: #edf2e9;
 }

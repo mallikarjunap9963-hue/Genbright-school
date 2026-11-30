@@ -14,14 +14,18 @@ import { JourneyPage } from './components/JourneyPage'
 import { CommunityPage } from './components/CommunityPage'
 import { AdmissionsPage } from './components/AdmissionsPage'
 import { StoriesPage } from './components/StoriesPage'
-import { STORY_SCENES } from './data/storyScenes'
+import { ExplorePage } from './components/ExplorePage'
+import { EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 
-type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions' | 'stories'
+type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions' | 'stories' | ExplorePath
 
 function getInitialView(): ActiveView {
   if (typeof window === 'undefined') return 'home'
-  if (window.location.pathname.replace(/\/$/, '') === '/stories') return 'stories'
+  const pathname = window.location.pathname.replace(/\/$/, '')
+  const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === pathname)
+  if (explorePage) return explorePage.href
+  if (pathname === '/stories') return 'stories'
   if (
     window.location.pathname === '/admissions' ||
     window.location.pathname === '/admissions-at-genbright' ||
@@ -94,6 +98,7 @@ function getInitialView(): ActiveView {
 
 export function App() {
   const [activeView, setActiveView] = useState<ActiveView>(getInitialView)
+  const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === activeView)
   const [activeScene, setActiveScene] = useState<string>('scene-01')
   const [activeModal, setActiveModal] = useState<string | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
@@ -283,8 +288,8 @@ export function App() {
     let frame: number
     const scrollToLinkedSection = () => {
       const id = window.location.hash.slice(1)
-      const targets = ['scene-06', 'scene-10', 'scene-13', 'section-03', 'section-04', 'campus-visits']
-      if (!targets.includes(id)) return
+      const targets = ['scene-06', 'scene-10', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres']
+      if (!id || (!explorePage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         if (document.getElementById(id)) scrollToScene(id)
@@ -297,7 +302,7 @@ export function App() {
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange', scrollToLinkedSection)
     }
-  }, [activeView, scrollToScene])
+  }, [activeView, explorePage, scrollToScene])
 
   const handleOpenDiscover = useCallback(() => {
     setActiveView('discover')
@@ -410,10 +415,10 @@ export function App() {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'stories' ? (
+      {activeView === 'stories' || explorePage ? (
         <>
           <Header
-            activeScene="stories"
+            activeScene={activeView}
             onScrollTo={handleBackHome}
             onOpenModal={handleOpenModal}
             onOpenDiscover2={handleOpenDiscover2}
@@ -425,7 +430,7 @@ export function App() {
             onOpenCommunity={handleOpenCommunity}
             onOpenAdmissions={handleOpenAdmissions}
           />
-          <StoriesPage />
+          {explorePage ? <ExplorePage path={explorePage.href} /> : <StoriesPage />}
           <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
         </>
       ) : activeView === 'discover' ? (
