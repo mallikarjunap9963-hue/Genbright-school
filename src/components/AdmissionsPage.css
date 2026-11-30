@@ -1,0 +1,852 @@
+/* ==========================================================================
+   ADMISSIONS PAGE STYLES (ADMISSIONS AT GENBRIGHT)
+   Exact match with Mockup Design & Signature GenBright Theme
+   European Editorial Elegance, organic curves, two-tone typography, NO borders
+   ========================================================================== */
+
+.gb-admissions-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #faf9f5;
+  color: #132c20;
+  overflow-x: hidden;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-admissions-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   HERO SECTION (MATCHING LEARNING & JOURNEY HERO THEME)
+   ========================================================================== */
+
+.gb-admissions-hero {
+  position: relative;
+  width: 100%;
+  background-color: #102b32;
+  overflow: hidden;
+}
+
+.gb-admissions-hero__banner {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  padding: clamp(3.25rem, 5vw, 4.5rem) 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(19, 44, 32, 0.1);
+}
+
+.gb-admissions-hero__container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: clamp(1.25rem, 4vw, 2.5rem);
+  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+.gb-admissions-hero__content {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Atmospheric soft blue shade behind complete hero text (NO boxes, NO borders) */
+.gb-admissions-hero__content::before {
+  content: '';
+  position: absolute;
+  top: -12%;
+  bottom: -10%;
+  left: -15%;
+  right: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 82% 75% at 50% 50%,
+      rgba(10, 42, 85, 0.88) 0%,
+      rgba(10, 42, 85, 0.72) 45%,
+      rgba(10, 42, 85, 0.38) 75%,
+      transparent 100%);
+  filter: blur(25px);
+}
+
+/* Kicker Pill */
+.gb-admissions-hero__kicker-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.gb-admissions-hero__kicker-pill {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(0.72rem, 0.82vw, 0.82rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFB800;
+  background: rgba(10, 42, 85, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 0.45rem 1.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Main Hero Title */
+.gb-admissions-hero__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.98);
+}
+
+.gb-admissions-hero__title-line1 {
+  display: block;
+  color: #ffffff;
+}
+
+.gb-admissions-hero__title-accent {
+  display: block;
+  color: #FFB800;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-weight: 800;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+/* Subtitle Lead */
+.gb-admissions-hero__lead-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.gb-admissions-hero__lead {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  line-height: 1.4;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  text-align: center;
+}
+
+/* Academic Year Badge */
+.gb-admissions-hero__badge-wrap {
+  display: inline-flex;
+  margin-bottom: 1rem;
+}
+
+.gb-admissions-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #123C27;
+  background: #FDF1D6;
+  padding: 0.4rem 1.25rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Narrative Story Paragraphs */
+.gb-admissions-hero__story {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 780px;
+  text-align: center;
+}
+
+.gb-admissions-hero__text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #e2ede7;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   GLOBAL SECTION & CARD UTILITIES
+   ========================================================================== */
+
+.gb-adm-section {
+  padding: clamp(2rem, 3.5vw, 3.25rem) 0;
+  position: relative;
+}
+
+.gb-adm-pill {
+  display: inline-block;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(0.78rem, 0.88vw, 0.86rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.25rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+  border: none !important;
+}
+
+.gb-adm-pill--gold {
+  background: #FDF1D6;
+  color: #925c0e;
+}
+
+.gb-adm-pill--green {
+  background: #E6F4EA;
+  color: #1b5e39;
+}
+
+.gb-adm-body-text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.92rem, 1vw, 1rem);
+  line-height: 1.68;
+  color: #3b5245;
+  margin: 0 0 0.85rem;
+}
+
+.gb-adm-body-text--emphasis {
+  font-weight: 600;
+  color: #132c20;
+}
+
+.gb-adm-motto-tag {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #123C27;
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(18, 60, 39, 0.15);
+}
+
+/* ==========================================================================
+   SECTION 01: THE FIRST STEP
+   ========================================================================== */
+
+.gb-adm-first-step-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(2rem, 3.5vw, 3rem);
+  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.gb-adm-first-step-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.05fr 300px;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+
+.gb-adm-first-step__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #132c20;
+  margin: 0 0 1.5rem;
+}
+
+.gb-adm-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.gb-adm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+}
+
+.gb-adm-btn--primary {
+  background: #FFB800;
+  color: #123C27;
+  box-shadow: 0 4px 14px rgba(255, 184, 0, 0.3);
+}
+
+.gb-adm-btn--primary:hover {
+  background: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.4);
+}
+
+.gb-adm-btn--outline {
+  background: #f6f7f5;
+  color: #132c20;
+}
+
+.gb-adm-btn--outline:hover {
+  background: #eef2ed;
+  transform: translateY(-2px);
+}
+
+.gb-adm-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(19, 44, 32, 0.1);
+}
+
+.gb-adm-sun-doodle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gb-adm-arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 02: FIND YOUR CHILD'S LEARNING COMMUNITY
+   ========================================================================== */
+
+.gb-adm-community-card {
+  background: #eaf3ed;
+  border-radius: 28px;
+  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(19, 44, 32, 0.04);
+}
+
+.gb-adm-community-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.gb-adm-community-media {
+  width: 100%;
+  height: 140px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.gb-adm-community-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gb-adm-community-text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.65;
+  color: #163d32;
+  font-weight: 500;
+  margin: 0;
+  max-width: 760px;
+}
+
+.gb-adm-tree-watermark {
+  position: absolute;
+  right: 2%;
+  bottom: -15px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 03: YOUR ADMISSIONS JOURNEY (PROCESS FLOW)
+   ========================================================================== */
+
+.gb-adm-journey-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(2rem, 3.5vw, 3rem);
+  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.gb-adm-journey-header {
+  margin-bottom: 2rem;
+}
+
+.gb-adm-steps-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gb-adm-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  flex: 1;
+  position: relative;
+}
+
+.gb-adm-step-badge {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.gb-adm-step-badge--yellow { background: #FDF1D6; color: #925c0e; }
+.gb-adm-step-badge--teal { background: #E6F4EA; color: #1B5E39; }
+.gb-adm-step-badge--gold { background: #fff5d0; color: #B47B16; }
+.gb-adm-step-badge--blue { background: #EBF3FC; color: #003469; }
+
+.gb-adm-step-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fbfbf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #123C27;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-adm-step-item:hover .gb-adm-step-icon {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.gb-adm-step-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #123C27;
+  max-width: 120px;
+}
+
+.gb-adm-step-arrow {
+  color: #B47B16;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-top: -1.5rem;
+}
+
+/* ==========================================================================
+   SECTIONS 04 & 06: COME EXPERIENCE & PREPARING FOR THE FIRST DAY
+   ========================================================================== */
+
+.gb-adm-duo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.gb-adm-duo-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(1.75rem, 2.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
+}
+
+.gb-adm-photo-container {
+  width: 100%;
+  height: 180px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+
+.gb-adm-duo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gb-adm-checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.gb-adm-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #3b5245;
+}
+
+.gb-adm-check-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FDF1D6;
+  color: #B47B16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTIONS 07, 08, 09: A SCHOOL THAT LISTENS, PARENT QUESTIONS, INVITATION
+   ========================================================================== */
+
+.gb-adm-trio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.gb-adm-trio-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(1.5rem, 2vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
+  position: relative;
+}
+
+.gb-adm-child-photo {
+  width: 100%;
+  height: 180px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+
+.gb-adm-child-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* FAQ Accordion */
+.gb-adm-faqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.gb-adm-faq-item {
+  border-radius: 12px;
+  background: #fbfbf9;
+  overflow: hidden;
+  transition: background 0.2s ease;
+}
+
+.gb-adm-faq-item.is-open {
+  background: #f4f7f5;
+}
+
+.gb-adm-faq-trigger {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gb-adm-faq-q {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #123C27;
+}
+
+.gb-adm-faq-toggle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1b5e39;
+  flex-shrink: 0;
+}
+
+.gb-adm-faq-body {
+  padding: 0 0.85rem 0.75rem;
+}
+
+.gb-adm-faq-body p {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #4a6355;
+  margin: 0;
+}
+
+.gb-adm-plane-doodle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  opacity: 0.7;
+}
+
+.gb-adm-brand-statement {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  color: #123C27;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(18, 60, 39, 0.15);
+}
+
+/* ==========================================================================
+   SECTION 10: BOTTOM BANNER & APPLICATION FORM DOWNLOAD
+   ========================================================================== */
+
+.gb-adm-footer-banner-section {
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.gb-adm-bottom-banner {
+  background: #0d3d30;
+  border-radius: 32px;
+  padding: clamp(2rem, 3.5vw, 3rem);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  max-width: 1140px;
+  margin: 0 auto;
+  box-shadow: 0 16px 48px rgba(13, 61, 48, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.gb-adm-bottom-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gb-adm-bottom-campus-thumb {
+  width: 100%;
+  max-width: 360px;
+  height: 120px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.gb-adm-bottom-campus-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gb-adm-bottom-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #FFB800;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.gb-adm-bottom-dot {
+  opacity: 0.5;
+}
+
+.gb-adm-bottom-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.gb-adm-bottom-contact-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.gb-adm-bottom-contact-link:hover {
+  color: #FFB800;
+}
+
+/* Download Application Card */
+.gb-adm-download-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: clamp(1.75rem, 2.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gb-adm-download-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #123C27;
+  margin: 0 0 0.45rem;
+}
+
+.gb-adm-download-subtitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  color: #5a6e63;
+  margin: 0 0 1.25rem;
+}
+
+.gb-adm-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #123C27;
+  background: #FFB800;
+  padding: 0.8rem 1.85rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-adm-download-btn:hover {
+  background: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 184, 0, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .gb-adm-first-step-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .gb-adm-steps-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .gb-adm-step-arrow {
+    display: none;
+  }
+
+  .gb-adm-duo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-adm-trio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-adm-bottom-banner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .gb-adm-bottom-info {
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .gb-adm-community-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-adm-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-adm-bottom-tags,
+  .gb-adm-bottom-contact {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .gb-adm-bottom-dot {
+    display: none;
+  }
+}

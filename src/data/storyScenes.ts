@@ -73,7 +73,9 @@ export const BRAND_FILM_VOICEOVER = [
 ]
 
 export const NAV_ITEMS = [
-  { label: 'Discover', target: 'scene-01', scenes: ['01', '04', '07'] },
+  { label: 'Home', target: 'scene-01', scenes: ['01', '04', '07'] },
+  { label: 'Discover', target: 'discover', scenes: [] },
+  { label: 'Journey', target: 'journey', scenes: [] },
   { label: 'Learning', target: 'scene-03', scenes: ['03', '05', '08'] },
   { label: 'Life', target: 'scene-02', scenes: ['02', '06', '09'] },
   { label: 'Community', target: 'scene-11', scenes: ['11', '12', '13'] },

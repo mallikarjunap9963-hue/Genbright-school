@@ -7,9 +7,15 @@ interface HeaderProps {
   onOpenModal: (modalId: string) => void
   onOpenDiscover2: () => void
   onOpenDiscover3: () => void
+  onOpenLearning?: () => void
+  onOpenLife?: () => void
+  onOpenDiscover?: () => void
+  onOpenJourney?: () => void
+  onOpenCommunity?: () => void
+  onOpenAdmissions?: () => void
 }
 
-export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, onOpenDiscover3 }: HeaderProps) {
+export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, onOpenDiscover3, onOpenLearning, onOpenLife, onOpenDiscover, onOpenJourney, onOpenCommunity, onOpenAdmissions }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [discoverMenuOpen, setDiscoverMenuOpen] = useState(false)
@@ -76,8 +82,17 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
 
         <nav className="gb-nav__links" aria-label="Story Navigation">
           {NAV_ITEMS.map((item) => {
-            const isActive = item.scenes.includes(currentSceneObj.number)
-            if (item.label === 'Discover') {
+            const isActive =
+              item.label === 'Discover'
+                ? activeScene === 'discover'
+                : item.label === 'Journey'
+                ? activeScene === 'journey'
+                : item.label === 'Community'
+                ? activeScene === 'community'
+                : item.label === 'Admissions'
+                ? activeScene === 'admissions'
+                : item.scenes.includes(currentSceneObj.number)
+            if (item.label === 'Home') {
               return (
                 <div
                   key={item.label}
@@ -103,7 +118,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                     <button
                       type="button"
                       className={`gb-nav__discover-toggle ${discoverMenuOpen ? 'is-open' : ''}`}
-                      aria-label="Toggle Discover menu"
+                      aria-label="Toggle Home menu"
                       aria-expanded={discoverMenuOpen}
                       aria-haspopup="true"
                       onFocus={() => {
@@ -139,7 +154,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                           onScrollTo(item.target)
                         }}
                       >
-                        <strong>Discover 1</strong>
+                        <strong>Home</strong>
                         <span>Explore the main school story</span>
                       </button>
                       <button
@@ -166,6 +181,18 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                         <strong>Discover 3</strong>
                         <span>Violet campus hero showcase</span>
                       </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="gb-d2-dropdown__item"
+                        onClick={() => {
+                          setDiscoverMenuOpen(false)
+                          if (onOpenJourney) onOpenJourney()
+                        }}
+                      >
+                        <strong>Your Child's Journey</strong>
+                        <span>Seed to Flourish · 5 Learning Communities</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -176,7 +203,23 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                 key={item.label}
                 type="button"
                 className={`gb-nav__link ${isActive ? 'active' : ''}`}
-                onClick={() => onScrollTo(item.target)}
+                onClick={() => {
+                  if (item.label === 'Discover' && onOpenDiscover) {
+                    onOpenDiscover()
+                  } else if (item.label === 'Learning' && onOpenLearning) {
+                    onOpenLearning()
+                  } else if (item.label === 'Life' && onOpenLife) {
+                    onOpenLife()
+                  } else if (item.label === 'Journey' && onOpenJourney) {
+                    onOpenJourney()
+                  } else if (item.label === 'Community' && onOpenCommunity) {
+                    onOpenCommunity()
+                  } else if (item.label === 'Admissions' && onOpenAdmissions) {
+                    onOpenAdmissions()
+                  } else {
+                    onScrollTo(item.target)
+                  }
+                }}
               >
                 {item.label}
               </button>
@@ -261,7 +304,17 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                 setMobileMenuOpen(false)
               }}
             >
-              <span>Discover 1</span>
+              <span>Home</span>
+            </button>
+            <button
+              type="button"
+              className="gb-mobile-menu__link"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                if (onOpenDiscover) onOpenDiscover()
+              }}
+            >
+              <span>Discover</span>
             </button>
             <button
               type="button"
@@ -274,14 +327,26 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               <span>Discover 2</span>
             </button>
             {NAV_ITEMS.map((item) => (
-              item.label === 'Discover' ? null :
+              (item.label === 'Home' || item.label === 'Discover') ? null :
               <button
                 key={item.label}
                 type="button"
                 className="gb-mobile-menu__link"
                 onClick={() => {
-                  onScrollTo(item.target)
                   setMobileMenuOpen(false)
+                  if (item.label === 'Learning' && onOpenLearning) {
+                    onOpenLearning()
+                  } else if (item.label === 'Life' && onOpenLife) {
+                    onOpenLife()
+                  } else if (item.label === 'Journey' && onOpenJourney) {
+                    onOpenJourney()
+                  } else if (item.label === 'Community' && onOpenCommunity) {
+                    onOpenCommunity()
+                  } else if (item.label === 'Admissions' && onOpenAdmissions) {
+                    onOpenAdmissions()
+                  } else {
+                    onScrollTo(item.target)
+                  }
                 }}
               >
                 <span>{item.label}</span>

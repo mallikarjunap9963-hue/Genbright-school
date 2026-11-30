@@ -21,6 +21,7 @@ interface Discover2PageProps {
   onOpenDiscover2: () => void
   onOpenDiscover3: () => void
   variant?: 'discover2' | 'discover3'
+  onOpenDiscover?: () => void
 }
 
 function clamp01(value: number): number {
@@ -33,6 +34,7 @@ export function Discover2Page({
   onOpenDiscover2,
   onOpenDiscover3,
   variant = 'discover2',
+  onOpenDiscover,
 }: Discover2PageProps) {
   const stageTrackRef = useRef<HTMLDivElement | null>(null)
   const quickAccessRef = useRef<HTMLElement | null>(null)
@@ -268,7 +270,7 @@ export function Discover2Page({
 
                 <nav className="gb-d2-ref-main-row" aria-label="Discover 2 main navigation">
                   {NAV_ITEMS.map((item) => {
-                    if (item.label === 'Discover') {
+                    if (item.label === 'Home') {
                       return (
                         <div
                           key={item.label}
@@ -294,7 +296,7 @@ export function Discover2Page({
                             <button
                               type="button"
                               className="gb-d2-ref-discover-toggle"
-                              aria-label="Toggle Discover menu"
+                              aria-label="Toggle Home menu"
                               aria-expanded={dropdownOpen}
                               aria-haspopup="true"
                               onClick={() => setDropdownOpen((open) => !open)}
@@ -367,7 +369,13 @@ export function Discover2Page({
                       <button
                         key={item.label}
                         type="button"
-                        onClick={() => scrollToDiscover2Section(item.target)}
+                        onClick={() => {
+                          if (item.label === 'Discover' && onOpenDiscover) {
+                            onOpenDiscover()
+                          } else {
+                            scrollToDiscover2Section(item.target)
+                          }
+                        }}
                       >
                         {item.label}
                       </button>
@@ -420,13 +428,17 @@ export function Discover2Page({
                   Discover 1
                 </button>
                 {NAV_ITEMS.map((item) => (
-                  item.label === 'Discover' ? null :
+                  item.label === 'Home' ? null :
                   <button
                     key={item.label}
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false)
-                      scrollToDiscover2Section(item.target)
+                      if (item.label === 'Discover' && onOpenDiscover) {
+                        onOpenDiscover()
+                      } else {
+                        scrollToDiscover2Section(item.target)
+                      }
                     }}
                   >
                     {item.label}

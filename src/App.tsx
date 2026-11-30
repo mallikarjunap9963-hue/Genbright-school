@@ -7,13 +7,67 @@ import { Footer } from './components/Footer'
 import { InteractiveModal } from './components/InteractiveModal'
 import { BrandLoader } from './components/BrandLoader'
 import { Discover2Page } from './components/Discover2Page'
+import { LearningPage } from './components/LearningPage'
+import { LifePage } from './components/LifePage'
+import { DiscoverPage } from './components/DiscoverPage'
+import { JourneyPage } from './components/JourneyPage'
+import { CommunityPage } from './components/CommunityPage'
+import { AdmissionsPage } from './components/AdmissionsPage'
 import { STORY_SCENES } from './data/storyScenes'
 import './App.css'
 
-type ActiveView = 'home' | 'discover2' | 'discover3'
+type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions'
 
 function getInitialView(): ActiveView {
   if (typeof window === 'undefined') return 'home'
+  if (
+    window.location.pathname === '/admissions' ||
+    window.location.pathname === '/admissions-at-genbright' ||
+    window.location.hash === '#admissions' ||
+    window.location.hash === '#admissions-at-genbright' ||
+    window.location.hash.startsWith('#admissions')
+  ) {
+    return 'admissions'
+  }
+  if (
+    window.location.pathname === '/community' ||
+    window.location.pathname === '/the-genbright-community' ||
+    window.location.hash === '#community' ||
+    window.location.hash === '#the-genbright-community' ||
+    window.location.hash.startsWith('#community')
+  ) {
+    return 'community'
+  }
+  if (
+    window.location.pathname === '/journey' ||
+    window.location.pathname === '/your-childs-journey' ||
+    window.location.hash === '#journey' ||
+    window.location.hash === '#your-childs-journey' ||
+    window.location.hash.startsWith('#journey')
+  ) {
+    return 'journey'
+  }
+  if (
+    window.location.pathname === '/discover' ||
+    window.location.hash === '#discover' ||
+    window.location.hash.startsWith('#discover?')
+  ) {
+    return 'discover'
+  }
+  if (
+    window.location.pathname === '/life-at-genbright' ||
+    window.location.hash.startsWith('#life-at-genbright') ||
+    window.location.pathname === '/life' ||
+    window.location.hash.startsWith('#life')
+  ) {
+    return 'life'
+  }
+  if (
+    window.location.pathname === '/learning' ||
+    window.location.hash.startsWith('#learning')
+  ) {
+    return 'learning'
+  }
   if (
     window.location.pathname === '/discover-2' ||
     window.location.hash.startsWith('#discover-2')
@@ -84,6 +138,11 @@ export function App() {
         '.gb-d2 h2',
         '.gb-d2 h3',
         '.gb-d2 p',
+        '.gb-life-page h1',
+        '.gb-life-page h2',
+        '.gb-life-page h3',
+        '.gb-life-page p',
+        '.gb-life-page span[class*="kicker"]',
         '.gb-ref-footer h1',
         '.gb-ref-footer h2',
         '.gb-ref-footer h3',
@@ -227,6 +286,15 @@ export function App() {
     }
   }, [])
 
+  const handleOpenDiscover = useCallback(() => {
+    setActiveView('discover')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#discover') {
+      window.history.pushState(null, '', '/#discover')
+    }
+  }, [])
+
   const handleOpenDiscover2 = useCallback(() => {
     setActiveView('discover2')
     setChatOpen(false)
@@ -242,6 +310,51 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'auto' })
     if (window.location.hash !== '#discover-3') {
       window.history.pushState(null, '', '/#discover-3')
+    }
+  }, [])
+
+  const handleOpenLearning = useCallback(() => {
+    setActiveView('learning')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#learning') {
+      window.history.pushState(null, '', '/#learning')
+    }
+  }, [])
+
+  const handleOpenLife = useCallback(() => {
+    setActiveView('life')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#life-at-genbright') {
+      window.history.pushState(null, '', '/#life-at-genbright')
+    }
+  }, [])
+
+  const handleOpenJourney = useCallback(() => {
+    setActiveView('journey')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#journey') {
+      window.history.pushState(null, '', '/#journey')
+    }
+  }, [])
+
+  const handleOpenCommunity = useCallback(() => {
+    setActiveView('community')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#community') {
+      window.history.pushState(null, '', '/#community')
+    }
+  }, [])
+
+  const handleOpenAdmissions = useCallback(() => {
+    setActiveView('admissions')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.hash !== '#admissions') {
+      window.history.pushState(null, '', '/#admissions')
     }
   }, [])
 
@@ -284,12 +397,26 @@ export function App() {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'discover2' ? (
+      {activeView === 'discover' ? (
+        <DiscoverPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeView === 'discover2' ? (
         <Discover2Page
           onBackHome={handleBackHome}
           onOpenModal={handleOpenModal}
           onOpenDiscover2={handleOpenDiscover2}
           onOpenDiscover3={handleOpenDiscover3}
+          onOpenDiscover={handleOpenDiscover}
         />
       ) : activeView === 'discover3' ? (
         <Discover2Page
@@ -298,6 +425,72 @@ export function App() {
           onOpenModal={handleOpenModal}
           onOpenDiscover2={handleOpenDiscover2}
           onOpenDiscover3={handleOpenDiscover3}
+          onOpenDiscover={handleOpenDiscover}
+        />
+      ) : activeView === 'learning' ? (
+        <LearningPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeView === 'life' ? (
+        <LifePage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeView === 'journey' ? (
+        <JourneyPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeView === 'community' ? (
+        <CommunityPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeView === 'admissions' ? (
+        <AdmissionsPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
         />
       ) : (
         <>
@@ -307,6 +500,12 @@ export function App() {
             onOpenModal={handleOpenModal}
             onOpenDiscover2={handleOpenDiscover2}
             onOpenDiscover3={handleOpenDiscover3}
+            onOpenLearning={handleOpenLearning}
+            onOpenLife={handleOpenLife}
+            onOpenDiscover={handleOpenDiscover}
+            onOpenJourney={handleOpenJourney}
+            onOpenCommunity={handleOpenCommunity}
+            onOpenAdmissions={handleOpenAdmissions}
           />
 
           <StoryScenesList

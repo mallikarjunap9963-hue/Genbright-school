@@ -805,13 +805,13 @@ img {
   inset: 0;
   background:
     linear-gradient(180deg,
-      rgba(0, 0, 0, 0.52) 0%,
-      rgba(10, 32, 20, 0.38) 28%,
-      rgba(14, 44, 28, 0.36) 65%,
-      rgba(0, 0, 0, 0.62) 100%),
-    radial-gradient(ellipse at 50% 45%,
-      rgba(19, 48, 32, 0.35) 0%,
-      rgba(0, 0, 0, 0.48) 100%);
+      rgba(0, 0, 0, 0.32) 0%,
+      rgba(0, 0, 0, 0.12) 35%,
+      rgba(0, 0, 0, 0.16) 65%,
+      rgba(0, 0, 0, 0.45) 100%),
+    radial-gradient(ellipse at 50% 48%,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(0, 0, 0, 0.42) 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -847,24 +847,26 @@ img {
   line-height: 0.98;
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
-  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 .gb-hero-overlay__title-light {
   display: block;
   color: var(--gb-gold-light);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 .gb-hero-overlay__title-gold {
   display: block;
   color: #f8d86b;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 .gb-hero-overlay__copy {
   font-size: clamp(1.15rem, 1.35vw, 1.28rem) !important;
   line-height: 1.74 !important;
   color: #ffffff !important;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6) !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
   max-width: 860px !important;
   margin: 1.4rem auto 0 !important;
 }
@@ -1309,8 +1311,6 @@ img {
   .gb-hero-overlay__ctas,
   .gb-scene02-ctas,
   .gb-learning-profiles__ctas,
-  .gb-scene04-ctas,
-  .gb-scene05-dark-split__ctas,
   .gb-scene06-ctas,
   .gb-scene07-clean-ctas,
   .gb-scene08-centered__ctas,
@@ -1331,8 +1331,6 @@ img {
   .gb-hero-overlay__ctas .gb-btn,
   .gb-scene02-ctas .gb-btn,
   .gb-learning-profiles__ctas .gb-btn,
-  .gb-scene04-ctas .gb-btn,
-  .gb-scene05-dark-split__ctas .gb-btn,
   .gb-scene06-ctas .gb-btn,
   .gb-scene07-clean-ctas .gb-btn,
   .gb-scene08-centered__ctas .gb-btn,
@@ -1932,47 +1930,58 @@ img {
 }
 
 .gb-scene04-ctas {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-  justify-content: flex-start;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(0.5rem, 1vw, 0.85rem) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
   margin-top: 1.5rem;
   width: 100%;
+  max-width: 100%;
 }
 
 .gb-scene04-ctas .gb-btn {
-  height: 52px;
-  padding: 0 8px 0 1.35rem;
-  font-size: 0.92rem;
-  flex-shrink: 0;
+  height: clamp(46px, 3.8vw, 52px) !important;
+  padding: 0 8px 0 clamp(0.95rem, 1.2vw, 1.35rem) !important;
+  font-size: clamp(0.82rem, 0.92vw, 0.92rem) !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  max-width: fit-content !important;
 }
 
 .gb-scene04-ctas .gb-btn::after {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
+  width: clamp(34px, 2.8vw, 38px) !important;
+  height: clamp(34px, 2.8vw, 38px) !important;
+  flex-shrink: 0 !important;
 }
 
 @media (max-width: 768px) {
   .gb-scene04-ctas {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    gap: 0.75rem !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    max-width: 100% !important;
+    gap: 0.65rem !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
   }
 
   .gb-scene04-ctas .gb-btn {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    justify-content: space-between !important;
+    width: auto !important;
+    max-width: fit-content !important;
+    display: inline-flex !important;
+    justify-content: center !important;
     align-items: center !important;
     white-space: nowrap !important;
-    flex-shrink: 1 !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
     box-sizing: border-box !important;
-    padding: 0 8px 0 1.25rem !important;
+    padding: 0 8px 0 1.15rem !important;
   }
 }
 
@@ -2453,11 +2462,30 @@ img {
 }
 
 .gb-scene05-dark-split__ctas {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: clamp(0.5rem, 1vw, 0.85rem) !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+.gb-scene05-dark-split__ctas .gb-btn {
+  height: clamp(46px, 3.8vw, 52px) !important;
+  padding: 0 8px 0 clamp(0.95rem, 1.2vw, 1.35rem) !important;
+  font-size: clamp(0.82rem, 0.92vw, 0.92rem) !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  max-width: fit-content !important;
+}
+
+.gb-scene05-dark-split__ctas .gb-btn::after {
+  width: clamp(34px, 2.8vw, 38px) !important;
+  height: clamp(34px, 2.8vw, 38px) !important;
+  flex-shrink: 0 !important;
 }
 
 /* Scene 05 Primary Button ("Explore Academics"): Solid White with dark text & dark arrow badge */
@@ -2549,17 +2577,28 @@ img {
 
 @media (max-width: 768px) {
   .gb-scene05-dark-split__ctas {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    max-width: 100% !important;
+    gap: 0.65rem !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
   }
 
   .gb-scene05-dark-split__ctas .gb-btn {
-    width: 100% !important;
-    max-width: 100% !important;
-    justify-content: space-between !important;
+    width: auto !important;
+    max-width: fit-content !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
     white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
     box-sizing: border-box !important;
+    padding: 0 8px 0 1.15rem !important;
   }
 }
 
@@ -2574,7 +2613,7 @@ img {
   }
 
   .gb-scene05-dark-split__ctas {
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
   }
 }
 
@@ -10216,4 +10255,34 @@ img {
 #scene-11, #scene-12, #scene-13, #scene-14, #scene-15 {
   border-bottom: none !important;
   border-top: none !important;
+}
+
+/* ==========================================================================
+   ENSURE SCENE 04 AND SCENE 05 CTA BUTTON PAIRS ALWAYS STAY ON THE SAME LINE
+   Matching user requests for "Explore Our Philosophy / Discover Life Skills"
+   and "Explore Academics / Find Your Child's Programme"
+   ========================================================================== */
+.gb-scene04-ctas,
+.gb-scene05-dark-split__ctas {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(0.5rem, 1vw, 0.85rem) !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+.gb-scene04-ctas .gb-btn,
+.gb-scene05-dark-split__ctas .gb-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  max-width: fit-content !important;
+  white-space: nowrap !important;
 }
