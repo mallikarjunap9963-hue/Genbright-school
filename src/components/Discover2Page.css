@@ -120,6 +120,7 @@
    REFERENCE TWO-TIER TOP HEADER (TRANSPARENT OVER VIDEO, ALWAYS VISIBLE)
    -------------------------------------------------------------------------- */
 .gb-d2-ref-header {
+  container: gb-showcase-header / inline-size;
   position: relative;
   z-index: 6;
   width: 100%;
@@ -240,6 +241,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(255, 197, 72, 0.28);
   transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
@@ -251,6 +253,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
+  flex: none;
   border-radius: 50%;
   background: #ffffff !important;
   color: #132c20 !important;
@@ -398,8 +401,13 @@
   transform: translateX(2px);
 }
 
-.gb-d2-mobile-toggle {
+.gb-d2-mobile-actions {
   display: none;
+}
+
+.gb-d2-mobile-toggle {
+  display: inline-grid;
+  place-items: center;
   width: 38px;
   height: 38px;
   border-radius: 8px;
@@ -415,7 +423,7 @@
   background: rgba(255, 250, 240, 0.98);
   border-radius: 14px;
   padding: 0.75rem;
-  display: grid;
+  display: none;
   gap: 0.4rem;
   max-height: calc(100dvh - 6rem);
   overflow-y: auto;
@@ -808,20 +816,40 @@
 /* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
-@media (max-width: 1080px) {
+@container gb-showcase-header (max-width: 1080px) {
+  .gb-d2-ref-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0.65rem;
+  }
+
   .gb-d2-crest-lockup {
     margin-top: 0.9rem;
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gb-d2-crest-badge {
+    max-width: 100%;
   }
 
   .gb-d2-ref-nav-stack {
     display: none;
   }
 
-  .gb-d2-mobile-toggle {
-    display: inline-grid;
-    place-items: center;
+  .gb-d2-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
+  .gb-d2-mobile-panel {
+    display: grid;
+  }
+}
+
+@media (max-width: 1080px) {
   .gb-d2-video-frame {
     top: calc(36% * (1 - var(--d2-expand-p)));
     left: 0;
@@ -842,9 +870,14 @@
   }
 }
 
-@media (max-width: 640px) {
+@container gb-showcase-header (max-width: 640px) {
   .gb-d2-ref-header__inner {
-    padding: 0.85rem 1.1rem;
+    padding: 0.85rem clamp(0.65rem, 3vw, 1.1rem);
+    align-items: center;
+  }
+
+  .gb-d2-crest-lockup {
+    margin-top: 0;
   }
 
   .gb-d2-crest-badge {
@@ -853,9 +886,11 @@
   }
 
   .gb-d2-crest-badge img {
-    height: 48px;
+    height: clamp(32px, 8vw, 48px);
   }
+}
 
+@media (max-width: 640px) {
   .gb-d2-hero-type {
     top: 24%;
   }

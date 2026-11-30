@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { BRAND_INFO, HERO_VIDEO_REELS } from '../data/storyScenes'
+import { BRAND_INFO, HERO_VIDEO_REELS, STORY_SCENES } from '../data/storyScenes'
 import './StoriesPage.css'
 
 const stories = [
@@ -12,6 +12,7 @@ const stories = [
 ]
 
 const filters = ['All experiences', ...stories.map(({ category }) => category)]
+const homeGallery = STORY_SCENES.find(({ id }) => id === 'scene-09')!
 
 export function StoriesPage() {
   const [filter, setFilter] = useState(filters[0])
@@ -22,14 +23,16 @@ export function StoriesPage() {
   return (
     <main className="gb-stories">
       <section className="gb-stories__hero" aria-labelledby="stories-title">
-        <div className="gb-stories__shell gb-stories__hero-inner">
+        <div className="gb-container gb-stories__hero-inner">
           <div>
             <p className="gb-stories__eyebrow">Gallery &amp; Stories</p>
-            <h1 id="stories-title">See childhood <em>in motion.</em></h1>
-            <p>A smile after solving a problem. Muddy hands after planting a seed. A new friendship. A moment of courage.</p>
-            <p>Explore photographs, film and student work from our learning community.</p>
+            <h1 id="stories-title" className="gb-scene09-mosaic-headline">
+              <span className="gb-scene09-headline__dark">{homeGallery.titleDark}</span>{' '}
+              <span className="gb-scene09-headline__gold">{homeGallery.titleGrey}</span>
+            </h1>
+            <p className="gb-scene09-mosaic-copy">{homeGallery.copy}</p>
             <div className="gb-stories__actions">
-              <a className="gb-stories__button" href="#stories-gallery">Browse Gallery <span aria-hidden="true">↓</span></a>
+              <a className="gb-stories__button" href="#stories-gallery">{homeGallery.primaryCta.label} <span aria-hidden="true">↓</span></a>
               <a className="gb-stories__text-link" href="#stories-film"><span aria-hidden="true">▶</span> Watch School Films</a>
             </div>
           </div>
@@ -40,35 +43,37 @@ export function StoriesPage() {
         </div>
       </section>
 
-      <section className="gb-stories__shell gb-stories__gallery" id="stories-gallery" aria-labelledby="stories-gallery-title">
-        <h2 id="stories-gallery-title">Explore by experience</h2>
-        <div className="gb-stories__filters" role="group" aria-label="Filter the gallery">
-          {filters.map((category) => (
-            <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>
-              {category}
-            </button>
-          ))}
-        </div>
-        <div className="gb-stories__grid">
-          {visibleStories.map((story) => (
-            <button className="gb-stories__card" key={story.category} type="button" aria-haspopup="dialog" onClick={() => {
-              setSelected(story)
-              dialog.current?.showModal()
-            }}>
-              <img src={`/images/${story.image}`} alt="" loading="lazy" />
-              <span className="gb-stories__card-body">
-                <span className="gb-stories__eyebrow">{story.category}</span>
-                <span className="gb-stories__card-title">{story.title}</span>
-                <span>{story.copy}</span>
-                <span className="gb-stories__card-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-          ))}
+      <section id="stories-gallery" aria-labelledby="stories-gallery-title">
+        <div className="gb-container">
+          <h2 id="stories-gallery-title">Explore by experience</h2>
+          <div className="gb-stories__filters" role="group" aria-label="Filter the gallery">
+            {filters.map((category) => (
+              <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className="gb-stories__grid">
+            {visibleStories.map((story) => (
+              <button className="gb-stories__card" key={story.category} type="button" aria-haspopup="dialog" onClick={() => {
+                setSelected(story)
+                dialog.current?.showModal()
+              }}>
+                <img src={`/images/${story.image}`} alt="" loading="lazy" />
+                <span className="gb-stories__card-body">
+                  <span className="gb-stories__eyebrow">{story.category}</span>
+                  <span className="gb-stories__card-title">{story.title}</span>
+                  <span>{story.copy}</span>
+                  <span className="gb-stories__card-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="gb-stories__film" id="stories-film" aria-labelledby="stories-film-title">
-        <div className="gb-stories__shell gb-stories__film-inner">
+        <div className="gb-container gb-stories__film-inner">
           <div>
             <p className="gb-stories__eyebrow">School film</p>
             <h2 id="stories-film-title">Wonder in nature</h2>
@@ -78,7 +83,7 @@ export function StoriesPage() {
       </section>
 
       <section className="gb-stories__visit" aria-labelledby="stories-visit-title">
-        <div className="gb-stories__shell gb-stories__visit-inner">
+        <div className="gb-container gb-stories__visit-inner">
           <div>
             <h2 id="stories-visit-title">Come see for yourself.</h2>
             <p>Explore the campus and meet the people who help children learn and grow.</p>

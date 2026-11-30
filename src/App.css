@@ -30,6 +30,7 @@ img {
    HEADER — NORMAL SOLID NAVBAR
    -------------------------------------------------------------------------- */
 .gb-header {
+  container: gb-header / inline-size;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -220,6 +221,10 @@ img {
   white-space: nowrap;
 }
 
+.gb-nav__actions > :is(.gb-apply-btn, .gb-mobile-toggle) {
+  flex: none;
+}
+
 .gb-portal-btn {
   display: inline-flex;
   align-items: center;
@@ -353,8 +358,8 @@ img {
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
-  .gb-nav {
+@container gb-header (max-width: 480px) {
+  .gb-header .gb-nav {
     padding: 0 0.85rem !important;
     height: 56px !important;
     gap: 0.5rem !important;
@@ -4398,7 +4403,18 @@ img {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 1180px) {
+@container gb-header (max-width: 1260px) {
+
+  .gb-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .gb-brand {
+    min-width: 0;
+    justify-self: start;
+    max-width: 100%;
+  }
 
   .gb-nav__links,
   .gb-nav__actions .gb-portal-btn {

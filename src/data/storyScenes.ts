@@ -95,13 +95,15 @@ export const NAV_DESTINATIONS = {
 } as const
 
 export const EXPLORE_NAV_ITEMS = [
-  { label: 'Campus & Experiences', href: '/#scene-06' },
-  { label: 'Weekend Club', href: '/community#section-04' },
-  { label: 'News & Events', href: '/#scene-10' },
-  { label: 'Little Circle & Partnerships', href: '/community#section-03' },
-  { label: 'Careers & Growth', href: '/#scene-13' },
-  { label: 'Contact & Campus Visits', href: '/admissions#campus-visits' },
+  { label: 'Campus & Experiences', href: '/campus' },
+  { label: 'Weekend Club', href: '/weekend-club' },
+  { label: 'News & Events', href: '/news' },
+  { label: 'Little Circle & Partnerships', href: '/little-circle' },
+  { label: 'Careers & Growth', href: '/careers' },
+  { label: 'Contact & Campus Visits', href: '/contact' },
 ] as const
+
+export type ExplorePath = (typeof EXPLORE_NAV_ITEMS)[number]['href']
 
 export const STORY_SCENES: StorySceneData[] = [
   {
