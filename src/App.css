@@ -51,19 +51,20 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  height: 60px;
-  padding: 0 1.75rem;
+  min-height: 64px;
+  padding: 0 clamp(1rem, 2vw, 2rem);
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
-  gap: 1rem;
+  gap: clamp(0.65rem, 1.2vw, 1.25rem);
 }
 
 .gb-brand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.75rem;
   background: transparent;
@@ -183,16 +184,18 @@ img {
 .gb-nav__links {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: clamp(0.1rem, 0.35vw, 0.35rem);
 }
 
 .gb-nav__link {
   text-decoration: none;
   background: transparent;
   border: none;
-  padding: 0.35rem 0.55rem;
-  font-size: 0.92rem;
+  padding: 0.45rem clamp(0.26rem, 0.45vw, 0.55rem);
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   color: #132c20;
   border-radius: 9999px;
   cursor: pointer;
@@ -202,19 +205,19 @@ img {
 .gb-nav__link:hover {
   background: transparent;
   color: #617b4e;
-  font-weight: 700;
 }
 
 .gb-nav__link.active {
-  background: transparent;
-  color: #617b4e;
-  font-weight: 700;
+  background: #edf2e9;
+  color: var(--gb-forest);
 }
 
 .gb-nav__actions {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.55rem;
+  gap: clamp(0.35rem, 0.7vw, 0.65rem);
+  white-space: nowrap;
 }
 
 .gb-portal-btn {
@@ -226,7 +229,7 @@ img {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  padding: 0 0.65rem;
+  padding: 0 0.35rem;
   height: 38px;
   border-radius: 0;
   font-size: 0.88rem;
@@ -300,6 +303,7 @@ img {
   font-size: 0.85rem;
   font-weight: 500 !important;
   line-height: 1;
+  white-space: nowrap;
   text-align: center;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(255, 197, 72, 0.28);
@@ -380,9 +384,12 @@ img {
 }
 
 .gb-mobile-menu {
+  display: none;
   background: #ffffff;
   border-top: 1px solid rgba(19, 44, 32, 0.12);
   padding: 1rem 2rem 1.5rem;
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
 }
 
 .gb-mobile-menu__links {
@@ -392,6 +399,7 @@ img {
 }
 
 .gb-mobile-menu__link {
+  text-decoration: none;
   text-decoration: none;
   display: flex;
   justify-content: space-between;
@@ -4390,10 +4398,10 @@ img {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
 
   .gb-nav__links,
-  .gb-portal-btn {
+  .gb-nav__actions .gb-portal-btn {
     display: none;
   }
 
@@ -4401,6 +4409,13 @@ img {
     display: inline-grid;
     place-items: center;
   }
+
+  .gb-mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 1080px) {
 
   .gb-fixa-scene02__top,
   .gb-split-scene,

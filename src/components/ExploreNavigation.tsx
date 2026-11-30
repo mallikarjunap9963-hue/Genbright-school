@@ -1,4 +1,5 @@
 import { EXPLORE_NAV_ITEMS } from '../data/storyScenes'
+import './ExploreNavigation.css'
 
 export function ExploreNavigation() {
   return (

@@ -1,0 +1,56 @@
+.gb-explore-nav {
+  position: relative;
+}
+
+.gb-explore-nav > summary.gb-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.gb-explore-nav > summary::marker {
+  content: '';
+}
+
+.gb-explore-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gb-explore-nav > summary svg {
+  display: block;
+  flex: none;
+}
+
+.gb-explore-nav[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.gb-explore-nav > ul {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid var(--gb-border-dark);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(19, 44, 32, 0.13);
+}
+
+.gb-explore-nav a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.4rem;
+  color: var(--gb-forest);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gb-explore-nav a:is(:hover, :focus-visible) {
+  background: #edf2e9;
+}
