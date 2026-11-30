@@ -87,9 +87,6 @@ function getInitialView(): ActiveView {
   ) {
     return 'home'
   }
-  if (window.location.pathname === '/' && !window.location.hash) {
-    return 'discover3'
-  }
   return 'home'
 }
 
@@ -101,12 +98,6 @@ export function App() {
   const [showLoader, setShowLoader] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
-
-  useEffect(() => {
-    if (window.location.pathname === '/' && !window.location.hash) {
-      window.history.replaceState(null, '', '/#discover-3')
-    }
-  }, [])
 
   useEffect(() => {
     AOS.init({
