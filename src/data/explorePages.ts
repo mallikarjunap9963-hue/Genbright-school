@@ -36,7 +36,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
       { title: 'Creative spaces', copy: 'Flow gives children ways to express ideas through colour, movement, rhythm and materials.', photo: { src: 'scene-08-centre-art-hd.jpg', alt: 'A student building a flower scene from craft materials' } },
       { title: 'Technology and AI', copy: 'Form AI in Learning introduces age-appropriate digital experiences and encourages children to question what tools produce and use them thoughtfully.', photo: { src: 'scene-08-centre-ai-hd.jpg', alt: 'Students seated at computers in a sunlit learning space' } },
       { title: 'Places to pause', copy: 'Quiet reading, reflection and time to notice their feelings help children regain calm. Pause sits alongside Think, Feel and Move.', photo: { src: 'scene-14-archives-nature-pavilion-hd.jpg', alt: 'A garden path leading to a shaded pavilion' } },
-      { title: 'Beyond the campus gates', copy: 'Field experiences connect classroom learning with the wider world through observation, questions and reflection.' },
+      { title: 'Beyond the campus gates', copy: 'Field experiences connect classroom learning with the wider world through observation, questions and reflection.', photo: { src: 'gbws-campus-building.jpg', alt: 'GenBright World School building viewed from the courtyard' } },
     ],
   },
   '/weekend-club': {
@@ -71,7 +71,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     topics: [
       { title: 'Preschools and early educators', copy: 'Share practices, learn alongside other early-years educators and help families navigate transitions with care.', photo: { src: 'scene-12-community-educators-hd.jpg', alt: 'An educator guiding young learners at an outdoor activity table' } },
       { title: 'Community partnerships', copy: 'We welcome conversations with artists, scientists, farmers, entrepreneurs, higher education institutions, NGOs and industry partners.', photo: { src: 'community-mentors-collaboration.jpg', alt: 'Adults and children working together around a table in a pavilion' }, link: { label: 'Propose a partnership', href: schoolEmail('GenBright partnership proposal') } },
-      { title: 'Volunteer', copy: 'Share a skill or perspective that helps children connect what they learn to the world around them.', link: { label: 'Ask about volunteering', href: schoolEmail('Volunteering with GenBright') } },
+      { title: 'Volunteer', copy: 'Share a skill or perspective that helps children connect what they learn to the world around them.', photo: { src: 'scene-13-educator-guidance-hd.jpg', alt: 'An adult and student working together on a hands-on activity outdoors' }, link: { label: 'Ask about volunteering', href: schoolEmail('Volunteering with GenBright') } },
     ],
   },
   '/careers': {
@@ -85,7 +85,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     topics: [
       { title: 'Open roles', copy: 'Speak with the school team about current teaching and professional opportunities.', photo: { src: 'community-mentors-collaboration.jpg', alt: 'Mentors and learners working on a shared activity' }, link: { label: 'Ask about current roles', href: schoolEmail('Current roles at GenBright') } },
       { title: 'Professional growth', copy: 'Work alongside people who share ideas, reflect on what works and learn through everyday practice.', photo: { src: 'scene-13-educator-mentorship-hd.jpg', alt: 'An educator mentoring a learner' } },
-      { title: 'Internships', copy: 'Tell us what you are studying, the experience you are looking for and when you are available.', link: { label: 'Enquire about internships', href: schoolEmail('GenBright internship enquiry') } },
+      { title: 'Internships', copy: 'Tell us what you are studying, the experience you are looking for and when you are available.', photo: { src: 'educator-journey-collab.jpg', alt: 'Two educators collaborating at a table' }, link: { label: 'Enquire about internships', href: schoolEmail('GenBright internship enquiry') } },
     ],
   },
   '/contact': {
