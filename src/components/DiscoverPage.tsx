@@ -177,8 +177,8 @@ export function DiscoverPage({
               <div className="gb-disc-story__media-wrap">
                 <div className="gb-disc-story-art-card">
                   <img
-                    src="/images/our-story-design-hd.jpg?v=3"
-                    alt="Welcome to GenBright - Our Story"
+                    src="/images/discover-our-story-classroom.png"
+                    alt="GenBright students learning together in a classroom"
                     className="gb-disc-story-art-img"
                     loading="lazy"
                     decoding="async"
@@ -188,8 +188,9 @@ export function DiscoverPage({
 
               {/* Right Column: User Content Matching Reference Design */}
               <div className="gb-disc-story__content">
-                <span className="gb-disc-story__kicker">Welcome To GenBright</span>
-                <h2 className="gb-disc-story__title">OUR STORY</h2>
+                <h2 className="gb-disc-story__title">
+                  OUR <span className="gb-disc-story__title-accent">STORY</span>
+                </h2>
                 <p className="gb-disc-story__text">
                   GenBright draws on 35 years of educational experience across five schools in Chennai. We bring this educational legacy into a school that respects childhood while preparing children for a changing world.
                 </p>
@@ -205,13 +206,9 @@ export function DiscoverPage({
           <div className="gb-container">
             {/* Centered Section Header */}
             <div className="gb-disc-promise__header">
-              <span className="gb-disc-promise__kicker-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                <span>Our Promise</span>
-              </span>
-              <h2 className="gb-disc-promise__title">Our promise to your child</h2>
+              <h2 className="gb-disc-promise__title">
+                Our promise to <span className="gb-disc-promise__title-accent">your child</span>
+              </h2>
             </div>
 
             {/* 3-Column Card Grid: Card 1 has the full promise text, Cards 2 & 3 are covered full images */}

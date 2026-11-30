@@ -372,16 +372,6 @@
   justify-content: center;
 }
 
-.gb-disc-story__kicker {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #c48800;
-  margin: 0 0 0.6rem;
-  display: inline-block;
-}
-
 .gb-disc-story__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(2.5rem, 4.5vw, 3.8rem);
@@ -391,6 +381,10 @@
   margin: 0 0 1.25rem;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+}
+
+.gb-disc-story__title-accent {
+  color: #FFC548;
 }
 
 .gb-disc-story__text {
@@ -508,37 +502,18 @@
   align-items: center;
 }
 
-.gb-disc-promise__kicker-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.gb-disc-promise__kicker-pill svg {
-  stroke: #FFC548;
-  color: #FFC548;
-}
-
 .gb-disc-promise__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
   font-weight: 800;
   color: #ffffff;
   margin: 0;
   letter-spacing: -0.02em;
   line-height: 1.15;
+}
+
+.gb-disc-promise__title-accent {
+  color: #FFC548;
 }
 
 .gb-disc-promise__grid {

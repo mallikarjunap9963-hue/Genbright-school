@@ -172,11 +172,16 @@
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #123C27;
-  background: #FDF1D6;
+  color: #000000;
+  background: #FFC548;
   padding: 0.4rem 1.25rem;
   border-radius: 9999px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.gb-admissions-hero__badge-icon {
+  font-size: 1.35rem;
+  line-height: 1;
 }
 
 /* Narrative Story Paragraphs */
@@ -200,35 +205,54 @@
 }
 
 /* ==========================================================================
-   GLOBAL SECTION & CARD UTILITIES
+   GLOBAL SECTION & THEME TYPOGRAPHY (CLEAN EDITORIAL SECTIONS - NO CLUNKY CARDS)
    ========================================================================== */
 
 .gb-adm-section {
-  padding: clamp(2rem, 3.5vw, 3.25rem) 0;
+  padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
   position: relative;
 }
 
-.gb-adm-pill {
-  display: inline-block;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.78rem, 0.88vw, 0.86rem);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.4rem 1.25rem;
-  border-radius: 9999px;
-  margin-bottom: 0.85rem;
-  border: none !important;
+/* Two-Tone Title Utility matching theme */
+.gb-adm-title-dark {
+  color: #132C20 !important;
+  display: inline;
 }
 
+.gb-adm-title-accent {
+  color: #FFC548 !important;
+  display: inline;
+}
+
+/* Signature Pill Badge */
+.gb-adm-pill,
 .gb-adm-pill--gold {
-  background: #FDF1D6;
-  color: #925c0e;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: fit-content !important;
+  padding: 0.28rem 0.95rem !important;
+  border-radius: 9999px !important;
+  background-color: #FFC548 !important;
+  border: 1px solid #FFC548 !important;
+  color: #132c20 !important;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(0.72rem, 0.8vw, 0.78rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 0.95rem !important;
+  box-shadow: 0 2px 8px rgba(255, 197, 72, 0.35) !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
 }
 
 .gb-adm-pill--green {
-  background: #E6F4EA;
-  color: #1b5e39;
+  background: #E6F4EA !important;
+  border-color: #E6F4EA !important;
+  color: #1b5e39 !important;
+  box-shadow: none !important;
 }
 
 .gb-adm-body-text {
@@ -256,332 +280,847 @@
   border-top: 1px dashed rgba(18, 60, 39, 0.15);
 }
 
-/* ==========================================================================
-   SECTION 01: THE FIRST STEP
-   ========================================================================== */
-
-.gb-adm-first-step-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2rem, 3.5vw, 3rem);
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
-  max-width: 1140px;
-  margin: 0 auto;
+/* Button Utilities matching Image 1 Reference Design */
+.gb-adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  height: 52px;
+  padding: 0 7px 0 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.24s ease, background-color 0.24s ease;
+  white-space: nowrap;
+  border: none;
 }
 
-.gb-adm-first-step-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1.05fr 300px;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
+.gb-adm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.gb-adm-btn__arrow {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.gb-adm-btn:hover .gb-adm-btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* 1st Button (Gold Pill with White Circle Arrow - matching Image 1) */
+.gb-adm-btn--primary,
+.gb-adm-btn--gold {
+  background-color: #FFC548;
+  color: #132c20;
+  border: 2px solid #FFC548;
+  box-shadow: 0 4px 18px rgba(255, 197, 72, 0.35);
+}
+
+.gb-adm-btn--primary .gb-adm-btn__arrow,
+.gb-adm-btn--gold .gb-adm-btn__arrow {
+  background-color: #ffffff;
+  color: #132c20;
+}
+
+.gb-adm-btn--primary:hover,
+.gb-adm-btn--gold:hover {
+  background-color: #ffcf66;
+  border-color: #ffcf66;
+  box-shadow: 0 8px 22px rgba(255, 197, 72, 0.45);
+}
+
+/* 2nd & 3rd Buttons (White Pill with Gold Border and Gold Circle Arrow - matching Image 1) */
+.gb-adm-btn--outline,
+.gb-adm-btn--white {
+  background-color: #ffffff;
+  color: #132c20;
+  border: 1.5px solid #FFC548;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.gb-adm-btn--outline .gb-adm-btn__arrow,
+.gb-adm-btn--white .gb-adm-btn__arrow {
+  background-color: #FFC548;
+  color: #132c20;
+}
+
+.gb-adm-btn--outline:hover,
+.gb-adm-btn--white:hover {
+  background-color: #fffdf8;
+  border-color: #ffcf66;
+  box-shadow: 0 6px 18px rgba(255, 197, 72, 0.2);
+}
+
+/* ==========================================================================
+   SECTION 01: THE FIRST STEP (MATCHING 2ND IMAGE 2x2 GRID DESIGN)
+   ========================================================================== */
+
+.gb-adm-first-step-section {
+  padding-top: clamp(3.5rem, 5.5vw, 5rem) !important;
+  padding-bottom: clamp(3.5rem, 5.5vw, 5rem) !important;
+  background-color: #ffffff;
+}
+
+.gb-adm-first-step-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.25fr);
+  gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+.gb-adm-first-step__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .gb-adm-first-step__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.55rem);
   font-weight: 800;
-  line-height: 1.25;
-  color: #132c20;
-  margin: 0 0 1.5rem;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.gb-adm-first-step__divider {
+  width: 52px;
+  height: 3px;
+  background-color: #FFC548;
+  border-radius: 2px;
+  margin: 1.15rem 0;
+}
+
+.gb-adm-first-step__lead {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.96rem, 1.06vw, 1.04rem);
+  line-height: 1.72;
+  color: #2b3e34;
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.gb-adm-first-step__text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.9rem, 0.98vw, 0.96rem);
+  line-height: 1.68;
+  color: #4a6355;
+  margin: 0 0 1.75rem;
 }
 
 .gb-adm-cta-group {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  align-items: flex-start;
-}
-
-.gb-adm-btn {
-  display: inline-flex;
+  gap: 0.85rem;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.88rem;
-  font-weight: 800;
-  padding: 0.65rem 1.35rem;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border: none;
+  flex-wrap: wrap;
 }
 
-.gb-adm-btn--primary {
-  background: #FFB800;
-  color: #123C27;
-  box-shadow: 0 4px 14px rgba(255, 184, 0, 0.3);
+/* 2x2 Photo Grid matching the Reference Design */
+.gb-adm-first-step__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.85rem, 1.4vw, 1.25rem);
+  width: 100%;
 }
 
-.gb-adm-btn--primary:hover {
-  background: #f59e0b;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.4);
+.gb-adm-gallery-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.25;
+  background: #132C20;
+  box-shadow: 0 10px 28px rgba(19, 44, 32, 0.08);
 }
 
-.gb-adm-btn--outline {
-  background: #f6f7f5;
-  color: #132c20;
-}
-
-.gb-adm-btn--outline:hover {
-  background: #eef2ed;
-  transform: translateY(-2px);
-}
-
-.gb-adm-photo-frame {
+.gb-adm-gallery-card__media {
   position: relative;
   width: 100%;
-  height: 280px;
-  border-radius: 28px;
+  height: 100%;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(19, 44, 32, 0.1);
 }
 
-.gb-adm-sun-doodle {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.gb-adm-arch-img {
+.gb-adm-gallery-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ==========================================================================
-   SECTION 02: FIND YOUR CHILD'S LEARNING COMMUNITY
-   ========================================================================== */
-
-.gb-adm-community-card {
-  background: #eaf3ed;
-  border-radius: 28px;
-  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
-  max-width: 1140px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 6px 24px rgba(19, 44, 32, 0.04);
+.gb-adm-gallery-card:hover .gb-adm-gallery-card__img {
+  transform: scale(1.06);
 }
 
-.gb-adm-community-grid {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
-  position: relative;
+.gb-adm-gallery-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 30, 20, 0.45) 0%,
+    rgba(10, 30, 20, 0.08) 45%,
+    rgba(10, 30, 20, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.gb-adm-gallery-card__num {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: rgba(19, 44, 32, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   z-index: 2;
 }
 
-.gb-adm-community-media {
+.gb-adm-gallery-card__info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.25rem 1.15rem;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.gb-adm-gallery-card__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.gb-adm-gallery-card__sub {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.74rem, 0.82vw, 0.8rem);
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   SECTION 02: FIND YOUR CHILD'S LEARNING COMMUNITY (HERO BANNER STAGE)
+   ========================================================================== */
+
+.gb-adm-community-section {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  background-color: #132C20;
+  border: none !important;
+}
+
+.gb-adm-community-stage {
+  position: relative;
   width: 100%;
-  height: 140px;
-  border-radius: 20px;
+  min-height: clamp(340px, 32vw, 420px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
 }
 
-.gb-adm-community-img {
+.gb-adm-community__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.gb-adm-community__bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.gb-adm-community__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    92deg,
+    rgba(10, 36, 24, 0.96) 0%,
+    rgba(10, 36, 24, 0.90) 42%,
+    rgba(10, 36, 24, 0.65) 68%,
+    rgba(10, 36, 24, 0.35) 90%,
+    rgba(10, 36, 24, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+.gb-adm-community__inner {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(2.75rem, 4.5vw, 4.25rem);
+  padding-bottom: clamp(2.75rem, 4.5vw, 4.25rem);
+  width: 100%;
+}
+
+.gb-adm-community-content {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gb-adm-community-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.gb-adm-title-white {
+  color: #ffffff !important;
+  display: inline;
 }
 
 .gb-adm-community-text {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.65;
-  color: #163d32;
-  font-weight: 500;
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 400;
   margin: 0;
-  max-width: 760px;
 }
 
 .gb-adm-tree-watermark {
   position: absolute;
-  right: 2%;
-  bottom: -15px;
-  opacity: 0.15;
+  right: 0%;
+  bottom: -20px;
+  opacity: 0.12;
   pointer-events: none;
 }
 
 /* ==========================================================================
-   SECTION 03: YOUR ADMISSIONS JOURNEY (PROCESS FLOW)
+   SECTION 03: YOUR ADMISSIONS JOURNEY (OFFSET LAYERED CARDS - MATCHING REFERENCE IMAGE)
    ========================================================================== */
 
-.gb-adm-journey-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2rem, 3.5vw, 3rem);
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
-  max-width: 1140px;
-  margin: 0 auto;
+.gb-adm-journey-section {
+  background-color: #faf9f6;
+  padding: clamp(3.5rem, 5.5vw, 5rem) 0;
+  position: relative;
+  border-top: 1px solid rgba(19, 44, 32, 0.06);
 }
 
 .gb-adm-journey-header {
-  margin-bottom: 2rem;
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  text-align: left;
 }
 
-.gb-adm-steps-track {
+.gb-adm-journey-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0.35rem 0 0;
+}
+
+.gb-adm-journey-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2.25rem, 3.5vw, 3.25rem) clamp(1.75rem, 2.8vw, 2.5rem);
+  padding: 1.25rem 0.75rem 2rem;
+}
+
+/* Offset Layered Card */
+.gb-adm-step-card {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
 }
 
-.gb-adm-step-item {
+/* Top-Left Solid Color Backdrop Block (Matching Reference Image) */
+.gb-adm-step-card__backdrop {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  z-index: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Bottom-Right Wireframe / Outline Frame (Matching Reference Image) */
+.gb-adm-step-card__outline {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  border-width: 2.5px;
+  border-style: solid;
+  background: transparent;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+/* Main Elevated White Card */
+.gb-adm-step-card__body {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: clamp(2rem, 3vw, 2.5rem) clamp(1.5rem, 2vw, 1.85rem);
+  box-shadow: 0 14px 34px rgba(19, 44, 32, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.65rem;
-  flex: 1;
-  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
-.gb-adm-step-badge {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.2rem 0.6rem;
-  border-radius: 9999px;
+.gb-adm-step-card:hover .gb-adm-step-card__body {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(19, 44, 32, 0.13);
 }
 
-.gb-adm-step-badge--yellow { background: #FDF1D6; color: #925c0e; }
-.gb-adm-step-badge--teal { background: #E6F4EA; color: #1B5E39; }
-.gb-adm-step-badge--gold { background: #fff5d0; color: #B47B16; }
-.gb-adm-step-badge--blue { background: #EBF3FC; color: #003469; }
+.gb-adm-step-card:hover .gb-adm-step-card__backdrop {
+  transform: translate(-3px, -3px);
+}
 
-.gb-adm-step-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #fbfbf9;
+.gb-adm-step-card:hover .gb-adm-step-card__outline {
+  transform: translate(3px, 3px);
+}
+
+.gb-adm-step-card__icon {
+  margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #123C27;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease;
 }
 
-.gb-adm-step-item:hover .gb-adm-step-icon {
-  transform: translateY(-3px) scale(1.05);
+.gb-adm-step-card:hover .gb-adm-step-card__icon {
+  transform: scale(1.08);
 }
 
-.gb-adm-step-title {
+.gb-adm-step-card__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  font-weight: 800;
   line-height: 1.25;
-  color: #123C27;
-  max-width: 120px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
 }
 
-.gb-adm-step-arrow {
-  color: #B47B16;
-  font-size: 1.1rem;
-  font-weight: 800;
-  margin-top: -1.5rem;
+.gb-adm-step-card__desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.88rem, 0.95vw, 0.94rem);
+  line-height: 1.65;
+  color: #4a6355;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Color Themes for each Card matching Reference Image Palette */
+/* 01: Warm Gold */
+.gb-adm-step-card--gold .gb-adm-step-card__backdrop {
+  background-color: #FFC548;
+}
+.gb-adm-step-card--gold .gb-adm-step-card__outline {
+  border-color: #FFC548;
+}
+.gb-adm-step-card--gold .gb-adm-step-card__icon,
+.gb-adm-step-card--gold .gb-adm-step-card__title {
+  color: #D97706;
+}
+
+/* 02: Emerald Green */
+.gb-adm-step-card--emerald .gb-adm-step-card__backdrop {
+  background-color: #00B273;
+}
+.gb-adm-step-card--emerald .gb-adm-step-card__outline {
+  border-color: #00B273;
+}
+.gb-adm-step-card--emerald .gb-adm-step-card__icon,
+.gb-adm-step-card--emerald .gb-adm-step-card__title {
+  color: #00B273;
+}
+
+/* 03: Deep Cambridge Blue */
+.gb-adm-step-card--navy .gb-adm-step-card__backdrop {
+  background-color: #003469;
+}
+.gb-adm-step-card--navy .gb-adm-step-card__outline {
+  border-color: #003469;
+}
+.gb-adm-step-card--navy .gb-adm-step-card__icon,
+.gb-adm-step-card--navy .gb-adm-step-card__title {
+  color: #003469;
+}
+
+/* 04: Teal */
+.gb-adm-step-card--teal .gb-adm-step-card__backdrop {
+  background-color: #00A896;
+}
+.gb-adm-step-card--teal .gb-adm-step-card__outline {
+  border-color: #00A896;
+}
+.gb-adm-step-card--teal .gb-adm-step-card__icon,
+.gb-adm-step-card--teal .gb-adm-step-card__title {
+  color: #00A896;
+}
+
+/* 05: Warm Amber / Ochre */
+.gb-adm-step-card--amber .gb-adm-step-card__backdrop {
+  background-color: #E28743;
+}
+.gb-adm-step-card--amber .gb-adm-step-card__outline {
+  border-color: #E28743;
+}
+.gb-adm-step-card--amber .gb-adm-step-card__icon,
+.gb-adm-step-card--amber .gb-adm-step-card__title {
+  color: #D97706;
+}
+
+/* 06: Forest Green */
+.gb-adm-step-card--forest .gb-adm-step-card__backdrop {
+  background-color: #132C20;
+}
+.gb-adm-step-card--forest .gb-adm-step-card__outline {
+  border-color: #132C20;
+}
+.gb-adm-step-card--forest .gb-adm-step-card__icon,
+.gb-adm-step-card--forest .gb-adm-step-card__title {
+  color: #132C20;
 }
 
 /* ==========================================================================
-   SECTIONS 04 & 06: COME EXPERIENCE & PREPARING FOR THE FIRST DAY
+   SECTION 04: COME EXPERIENCE THE CAMPUS (ARCHITECTURAL PURPLE STAGE)
    ========================================================================== */
 
-.gb-adm-duo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.5rem, 2.5vw, 2.25rem);
-  max-width: 1140px;
-  margin: 0 auto;
+.gb-adm-experience-section {
+  background-color: #faf9f6;
+  padding: clamp(3.25rem, 5.5vw, 4.75rem) 0;
+  position: relative;
+  border-top: 1px solid rgba(19, 44, 32, 0.06);
 }
 
-.gb-adm-duo-card {
-  background: #ffffff;
+.gb-adm-experience-card {
+  position: relative;
   border-radius: 28px;
-  padding: clamp(1.75rem, 2.5vw, 2.25rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
+  overflow: hidden;
+  background-color: #721bc7;
+  background: linear-gradient(135deg, #721bc7 0%, #5a149c 50%, #3e0b73 100%);
+  box-shadow: 0 24px 60px rgba(114, 27, 199, 0.28), 0 8px 24px rgba(19, 44, 32, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: clamp(2.5rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3.5rem);
 }
 
-.gb-adm-photo-container {
+.gb-adm-exp__bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 85% 25%, rgba(200, 130, 255, 0.32) 0%, transparent 55%),
+              radial-gradient(circle at 15% 85%, rgba(114, 27, 199, 0.45) 0%, transparent 60%);
+}
+
+.gb-adm-exp__spiral {
+  position: absolute;
+  right: -5%;
+  top: -10%;
+  width: 65%;
+  height: 120%;
+  pointer-events: none;
+  opacity: 0.16;
+}
+
+.gb-adm-experience-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(2.25rem, 4.5vw, 3.75rem);
+  align-items: center;
+}
+
+/* Media Wrap on the Left */
+.gb-adm-exp__media-wrap {
+  position: relative;
   width: 100%;
-  height: 180px;
+}
+
+.gb-adm-exp__photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
   border-radius: 18px;
   overflow: hidden;
-  margin: 0.75rem 0;
+  clip-path: polygon(52px 0, 100% 0, 100% 100%, 0 100%, 0 52px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  background: #132C20;
 }
 
-.gb-adm-duo-img {
+.gb-adm-exp__photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gb-adm-experience-card:hover .gb-adm-exp__photo-img {
+  transform: scale(1.05);
+}
+
+.gb-adm-exp__photo-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(114, 27, 199, 0.1) 0%, rgba(19, 44, 32, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* Overlapping Clock / Campus Tour Badge */
+.gb-adm-exp__clock-badge {
+  position: absolute;
+  top: 12%;
+  right: -24px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.2);
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.gb-adm-experience-card:hover .gb-adm-exp__clock-badge {
+  transform: rotate(12deg) scale(1.06);
+}
+
+/* Content Column on the Right */
+.gb-adm-exp__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.gb-adm-exp__eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.gb-adm-exp__pill {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  backdrop-filter: blur(8px);
+}
+
+.gb-adm-exp__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.16;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+}
+
+.gb-adm-exp__desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 1.65rem;
+  max-width: 620px;
+  font-weight: 400;
+}
+
+/* Motto Tag */
+.gb-adm-exp__motto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 197, 72, 0.45);
+  border-radius: 12px;
+  padding: 0.65rem 1.15rem;
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(0.78rem, 0.85vw, 0.86rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  backdrop-filter: blur(8px);
+}
+
+.gb-adm-exp__motto-icon {
+  color: #FFC548;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   SECTION 06: PREPARING FOR THE FIRST DAY
+   ========================================================================== */
+
+.gb-adm-prep-section {
+  background-color: #ffffff;
+  padding: clamp(3.25rem, 5vw, 4.5rem) 0;
+  border-top: 1px solid rgba(19, 44, 32, 0.06);
+}
+
+.gb-adm-prep-header {
+  margin-bottom: 2rem;
+  max-width: 760px;
+}
+
+.gb-adm-prep-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0.4rem 0 0.85rem;
+}
+
+.gb-adm-prep-lead {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.7;
+  color: #4a6355;
+  margin: 0;
 }
 
 .gb-adm-checklist-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem 1rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.75rem;
 }
 
 .gb-adm-check-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.84rem;
-  line-height: 1.4;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: #3b5245;
+  font-weight: 500;
 }
 
 .gb-adm-check-icon {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: #FDF1D6;
-  color: #B47B16;
+  background: #FFC548;
+  color: #132c20;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 1px;
+}
+
+/* Responsive Breakpoints for Section 04 */
+@media (max-width: 960px) {
+  .gb-adm-experience-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .gb-adm-exp__clock-badge {
+    right: 16px;
+    top: 16px;
+  }
+
+  .gb-adm-checklist-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================
-   SECTIONS 07, 08, 09: A SCHOOL THAT LISTENS, PARENT QUESTIONS, INVITATION
+   SECTIONS 07, 08, 09: A SCHOOL THAT LISTENS, PARENT QUESTIONS, INVITATION (NO CARD BOXES)
    ========================================================================== */
+
+.gb-adm-trio-section {
+  background-color: #ffffff;
+  padding: clamp(3.25rem, 5.5vw, 4.75rem) 0;
+}
 
 .gb-adm-trio-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr 1fr;
-  gap: clamp(1.25rem, 2vw, 2rem);
-  max-width: 1140px;
-  margin: 0 auto;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-.gb-adm-trio-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(1.5rem, 2vw, 2rem);
+.gb-adm-trio-col {
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
-  position: relative;
+}
+
+.gb-adm-trio-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0.35rem 0 0.75rem;
 }
 
 .gb-adm-child-photo {
   width: 100%;
-  height: 180px;
+  height: 200px;
   border-radius: 18px;
   overflow: hidden;
-  margin: 0.75rem 0;
+  margin: 1rem 0;
+  box-shadow: 0 10px 24px rgba(19, 44, 32, 0.08);
 }
 
 .gb-adm-child-img {
@@ -591,28 +1130,34 @@
   object-position: center 20%;
 }
 
+.gb-adm-invitation-actions {
+  margin: 1.25rem 0;
+}
+
 /* FAQ Accordion */
 .gb-adm-faqs-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-top: 0.5rem;
 }
 
 .gb-adm-faq-item {
   border-radius: 12px;
   background: #fbfbf9;
+  border: 1px solid rgba(19, 44, 32, 0.08);
   overflow: hidden;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .gb-adm-faq-item.is-open {
   background: #f4f7f5;
+  border-color: rgba(19, 44, 32, 0.18);
 }
 
 .gb-adm-faq-trigger {
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  padding: 0.75rem 0.95rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -625,35 +1170,28 @@
 
 .gb-adm-faq-q {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #123C27;
 }
 
 .gb-adm-faq-toggle {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #1b5e39;
+  color: #FFC548;
   flex-shrink: 0;
 }
 
 .gb-adm-faq-body {
-  padding: 0 0.85rem 0.75rem;
+  padding: 0 0.95rem 0.85rem;
 }
 
 .gb-adm-faq-body p {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.55;
   color: #4a6355;
   margin: 0;
-}
-
-.gb-adm-plane-doodle {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  opacity: 0.7;
 }
 
 .gb-adm-brand-statement {
@@ -670,20 +1208,18 @@
    ========================================================================== */
 
 .gb-adm-footer-banner-section {
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.5rem, 5vw, 5rem);
 }
 
 .gb-adm-bottom-banner {
-  background: #0d3d30;
+  background: #003469;
   border-radius: 32px;
-  padding: clamp(2rem, 3.5vw, 3rem);
+  padding: clamp(2.25rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
-  max-width: 1140px;
-  margin: 0 auto;
-  box-shadow: 0 16px 48px rgba(13, 61, 48, 0.25);
+  box-shadow: 0 16px 48px rgba(0, 52, 105, 0.25);
   position: relative;
   overflow: hidden;
 }
@@ -697,10 +1233,10 @@
 .gb-adm-bottom-campus-thumb {
   width: 100%;
   max-width: 360px;
-  height: 120px;
+  height: 130px;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .gb-adm-bottom-campus-img {
@@ -713,9 +1249,9 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  color: #FFB800;
+  color: #FFC548;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
@@ -728,7 +1264,7 @@
   align-items: center;
   gap: 0.65rem;
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 .gb-adm-bottom-contact-link {
@@ -739,7 +1275,7 @@
 }
 
 .gb-adm-bottom-contact-link:hover {
-  color: #FFB800;
+  color: #FFC548;
 }
 
 /* Download Application Card */
@@ -751,7 +1287,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
 }
 
 .gb-adm-download-title {
@@ -778,19 +1314,19 @@
   font-size: 0.95rem;
   font-weight: 800;
   color: #123C27;
-  background: #FFB800;
+  background: #FFC548;
   padding: 0.8rem 1.85rem;
   border-radius: 9999px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(255, 184, 0, 0.3);
+  box-shadow: 0 6px 18px rgba(255, 197, 72, 0.3);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gb-adm-download-btn:hover {
-  background: #f59e0b;
+  background: #ffcf66;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(255, 184, 0, 0.4);
+  box-shadow: 0 8px 22px rgba(255, 197, 72, 0.4);
 }
 
 /* ==========================================================================
@@ -798,27 +1334,42 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  .gb-adm-first-step-grid {
+  .gb-adm-first-step-layout {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
   }
 
-  .gb-adm-steps-track {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.25rem;
+  .gb-adm-community__inner {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
   }
 
-  .gb-adm-step-arrow {
-    display: none;
+  .gb-adm-community__gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 36, 24, 0.96) 0%,
+      rgba(10, 36, 24, 0.92) 65%,
+      rgba(10, 36, 24, 0.75) 100%
+    );
+  }
+
+  .gb-adm-community-content {
+    max-width: 100%;
+  }
+
+  .gb-adm-journey-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem 1.75rem;
   }
 
   .gb-adm-duo-grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 
   .gb-adm-trio-grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 
   .gb-adm-bottom-banner {
@@ -832,8 +1383,28 @@
 }
 
 @media (max-width: 640px) {
-  .gb-adm-community-grid {
+  .gb-adm-journey-cards-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .gb-adm-first-step__gallery {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gb-adm-first-step__title {
+    font-size: 1.65rem !important;
+  }
+
+  .gb-adm-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gb-adm-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .gb-adm-checklist-grid {

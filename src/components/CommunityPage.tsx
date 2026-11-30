@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import './CommunityPage.css'
@@ -30,15 +30,6 @@ export function CommunityPage({
 }: CommunityPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
 
-  // Enquiry Form State
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    enquiryType: 'Parent Enquiry',
-    message: '',
-  })
-  const [formSubmitted, setFormSubmitted] = useState(false)
-
   // Section 05: Celebrations Gallery State
   const celebrationPhotos = [
     {
@@ -65,16 +56,6 @@ export function CommunityPage({
 
   const handleNextCelebration = () => {
     setActiveCelebrationIdx((prev) => (prev === celebrationPhotos.length - 1 ? 0 : prev + 1))
-  }
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    if (!formData.name || !formData.email) return
-    setFormSubmitted(true)
-    setTimeout(() => {
-      setFormData({ name: '', email: '', enquiryType: 'Parent Enquiry', message: '' })
-      setFormSubmitted(false)
-    }, 5000)
   }
 
   useEffect(() => {
@@ -215,10 +196,11 @@ export function CommunityPage({
                   {/* Top Editorial Block */}
                   <div className="gb-comm-collage-intro">
                     <div className="gb-comm-pill-header">
-                      <span className="gb-comm-pill gb-comm-pill--green">01 / Parents are partners, not spectators</span>
+                      <span className="gb-comm-pill gb-comm-pill--green">Parents are partners, not spectators</span>
                     </div>
                     <h2 className="gb-comm-collage-title">
-                      Nobody knows your child quite like you do.
+                      <span className="gb-comm-title-dark">Nobody knows your child </span>
+                      <span className="gb-comm-title-accent">quite like you do.</span>
                     </h2>
                     <p className="gb-comm-text gb-comm-collage-lead">
                       You know the stories behind their smiles, the questions they ask at bedtime, their small victories, worries and emerging dreams.
@@ -231,7 +213,8 @@ export function CommunityPage({
                   {/* Four Pillars Flow with Website Theme Colors (No Card Box, Distinct Colors) */}
                   <div className="gb-comm-pillars-wrapper">
                     <h3 className="gb-comm-pillars-title">
-                      Four pillars of parent partnership
+                      <span className="gb-comm-title-dark">Four pillars of </span>
+                      <span className="gb-comm-title-accent">parent partnership</span>
                     </h3>
 
                     <div className="gb-comm-collage-pillars">
@@ -246,7 +229,11 @@ export function CommunityPage({
                         <span className="gb-comm-pillar-name">Connect</span>
                       </div>
 
-                      <div className="gb-comm-pillar-arrow" aria-hidden="true">→</div>
+                      <div className="gb-comm-pillar-arrow" aria-hidden="true">
+                        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                        </svg>
+                      </div>
 
                       {/* 2. Collaborate - Yellow / Gold */}
                       <div className="gb-comm-collage-pillar-step">
@@ -259,7 +246,11 @@ export function CommunityPage({
                         <span className="gb-comm-pillar-name">Collaborate</span>
                       </div>
 
-                      <div className="gb-comm-pillar-arrow" aria-hidden="true">→</div>
+                      <div className="gb-comm-pillar-arrow" aria-hidden="true">
+                        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                        </svg>
+                      </div>
 
                       {/* 3. Celebrate - Blue */}
                       <div className="gb-comm-collage-pillar-step">
@@ -271,7 +262,11 @@ export function CommunityPage({
                         <span className="gb-comm-pillar-name">Celebrate</span>
                       </div>
 
-                      <div className="gb-comm-pillar-arrow" aria-hidden="true">→</div>
+                      <div className="gb-comm-pillar-arrow" aria-hidden="true">
+                        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                        </svg>
+                      </div>
 
                       {/* 4. Support - Amber / Coral */}
                       <div className="gb-comm-collage-pillar-step">
@@ -293,16 +288,17 @@ export function CommunityPage({
         {/* ===================================================================
             SECTION 02: THE PARENT CIRCLE (REF IMAGE DEEP OLIVE GALLERY DESIGN)
             =================================================================== */}
-        <section id="section-02" className="gb-comm-section gb-comm-section--cream gb-comm-row-section gb-comm-parent-circle-section" aria-label="The Parent Circle">
+        <section id="section-02" className="gb-comm-section gb-comm-row-section gb-comm-parent-circle-section" aria-label="The Parent Circle">
           <div className="gb-container">
             <div className="gb-comm-row-card gb-comm-row-card--02">
               {/* Centered Editorial Header (Services We Offer style) */}
               <div className="gb-comm-circle-header">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">02 / The Parent Circle</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">The Parent Circle</span>
                 </div>
                 <h2 className="gb-comm-circle-title">
-                  What if a parent meeting felt more like a discovery?
+                  <span className="gb-comm-title-dark">What if a parent meeting </span>
+                  <span className="gb-comm-title-accent">felt more like a discovery?</span>
                 </h2>
                 <p className="gb-comm-circle-subtitle">
                   Imagine entering your child’s learning world through experiences rather than a report card: a science activity, a mathematical challenge, a creative task, or a moment of movement and reflection.
@@ -326,12 +322,6 @@ export function CommunityPage({
                       className="gb-comm-circle-photo"
                       loading="lazy"
                     />
-                    <div className="gb-comm-circle-badge gb-comm-circle-badge--teal" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M10 2v7.31L4.1 19.1A2 2 0 0 0 5.8 22h12.4a2 2 0 0 0 1.7-2.9L14 9.31V2" />
-                        <line x1="8.5" y1="2" x2="15.5" y2="2" />
-                      </svg>
-                    </div>
                   </div>
                   <div className="gb-comm-circle-card-meta">
                     <span className="gb-comm-circle-station-name">Science</span>
@@ -350,20 +340,6 @@ export function CommunityPage({
                       className="gb-comm-circle-photo"
                       loading="lazy"
                     />
-                    <div className="gb-comm-circle-badge gb-comm-circle-badge--blue" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="4" y="2" width="16" height="20" rx="2" />
-                        <line x1="8" y1="6" x2="16" y2="6" />
-                        <line x1="16" y1="14" x2="16" y2="18" />
-                        <path d="M16 10h.01" />
-                        <path d="M12 10h.01" />
-                        <path d="M8 10h.01" />
-                        <path d="M12 14h.01" />
-                        <path d="M8 14h.01" />
-                        <path d="M12 18h.01" />
-                        <path d="M8 18h.01" />
-                      </svg>
-                    </div>
                   </div>
                   <div className="gb-comm-circle-card-meta">
                     <span className="gb-comm-circle-station-name">Math</span>
@@ -382,15 +358,6 @@ export function CommunityPage({
                       className="gb-comm-circle-photo"
                       loading="lazy"
                     />
-                    <div className="gb-comm-circle-badge gb-comm-circle-badge--gold" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C21.996 6.5 17.5 2 12 2Z" />
-                      </svg>
-                    </div>
                   </div>
                   <div className="gb-comm-circle-card-meta">
                     <span className="gb-comm-circle-station-name">Creative</span>
@@ -409,12 +376,6 @@ export function CommunityPage({
                       className="gb-comm-circle-photo"
                       loading="lazy"
                     />
-                    <div className="gb-comm-circle-badge gb-comm-circle-badge--green" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m13 4 3 6-3 6" />
-                        <path d="M18 12H4" />
-                      </svg>
-                    </div>
                   </div>
                   <div className="gb-comm-circle-card-meta">
                     <span className="gb-comm-circle-station-name">Movement</span>
@@ -437,10 +398,11 @@ export function CommunityPage({
               {/* Centered Top Header */}
               <div className="gb-comm-center-header">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">03 / GenBright Little Circle</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">GenBright Little Circle</span>
                 </div>
                 <h2 className="gb-comm-center-title">
-                  Little beginnings deserve big possibilities.
+                  <span className="gb-comm-title-dark">Little beginnings </span>
+                  <span className="gb-comm-title-accent">deserve big possibilities.</span>
                 </h2>
                 <p className="gb-comm-center-lead">
                   Every child’s journey begins with curiosity, language, movement, relationships and the confidence to try something independently.
@@ -460,110 +422,15 @@ export function CommunityPage({
                   </p>
                 </div>
 
-                {/* Center Column: Aesthetic Botanical Art Frame (Ref Image media_1796014859577_6a221b5c) */}
+                {/* Center Column: School Photograph Box */}
                 <div className="gb-comm-triptych-media">
-                  <div className="gb-comm-botanical-card">
-                    {/* Sage Green Offset Backdrop Block */}
-                    <div className="gb-comm-botanical-accent-block" aria-hidden="true" />
-
-                    {/* School Photograph Box */}
-                    <div className="gb-comm-botanical-photo-box">
-                      <img
-                        src="/images/scene-02-happy-blocks-hd.jpg"
-                        alt="Early childhood learner building with colorful blocks in GenBright Little Circle"
-                        className="gb-comm-botanical-img"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* White Botanical Line Art Leaf Overlay */}
-                    <svg
-                      className="gb-comm-botanical-leaves"
-                      viewBox="0 0 140 180"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      {/* Main Stem */}
-                      <path
-                        d="M125 175 C105 135, 88 85, 52 18"
-                        stroke="#ffffff"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                      {/* Top Tip Leaf */}
-                      <path
-                        d="M52 18 C48 10, 53 3, 56 0 C61 5, 60 13, 52 18 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M52 18 L55 5" stroke="#ffffff" strokeWidth="1" />
-                      {/* Left Leaf 1 */}
-                      <path
-                        d="M56 34 C44 26, 32 30, 28 38 C35 44, 48 42, 56 34 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M56 34 C46 32, 36 34, 30 37" stroke="#ffffff" strokeWidth="1" />
-                      {/* Right Leaf 1 */}
-                      <path
-                        d="M60 26 C72 17, 85 20, 89 26 C83 33, 70 34, 60 26 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M60 26 C70 23, 80 23, 86 26" stroke="#ffffff" strokeWidth="1" />
-                      {/* Left Leaf 2 */}
-                      <path
-                        d="M65 62 C50 51, 36 58, 31 67 C41 74, 57 72, 65 62 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M65 62 C52 59, 41 62, 34 66" stroke="#ffffff" strokeWidth="1" />
-                      {/* Right Leaf 2 */}
-                      <path
-                        d="M70 54 C86 44, 100 49, 105 57 C98 65, 82 64, 70 54 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M70 54 C82 51, 94 52, 102 56" stroke="#ffffff" strokeWidth="1" />
-                      {/* Left Leaf 3 */}
-                      <path
-                        d="M78 94 C60 80, 43 89, 38 100 C50 109, 68 106, 78 94 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M78 94 C63 90, 50 94, 42 99" stroke="#ffffff" strokeWidth="1" />
-                      {/* Right Leaf 3 */}
-                      <path
-                        d="M84 84 C102 73, 118 79, 124 88 C115 98, 97 96, 84 84 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M84 84 C98 81, 112 82, 120 87" stroke="#ffffff" strokeWidth="1" />
-                      {/* Left Leaf 4 */}
-                      <path
-                        d="M92 128 C72 112, 53 123, 47 135 C61 145, 81 142, 92 128 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M92 128 C75 123, 60 128, 51 134" stroke="#ffffff" strokeWidth="1" />
-                      {/* Right Leaf 4 */}
-                      <path
-                        d="M98 116 C118 104, 134 111, 140 121 C130 132, 112 130, 98 116 Z"
-                        stroke="#ffffff"
-                        strokeWidth="1.6"
-                        fill="none"
-                      />
-                      <path d="M98 116 C114 113, 128 115, 137 120" stroke="#ffffff" strokeWidth="1" />
-                    </svg>
+                  <div className="gb-comm-triptych-photo-frame">
+                    <img
+                      src="/images/scene-02-happy-blocks-hd.jpg"
+                      alt="Early childhood learner building with colorful blocks in GenBright Little Circle"
+                      className="gb-comm-triptych-img"
+                      loading="lazy"
+                    />
                   </div>
                 </div>
 
@@ -587,7 +454,11 @@ export function CommunityPage({
                       <span className="gb-comm-step-label">Preschools</span>
                     </div>
 
-                    <div className="gb-comm-flow-arrow" aria-hidden="true">→</div>
+                    <div className="gb-comm-flow-arrow" aria-hidden="true">
+                      <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                      </svg>
+                    </div>
 
                     <div className="gb-comm-flow-step">
                       <div className="gb-comm-step-icon gb-comm-step-icon--yellow" aria-hidden="true">
@@ -600,7 +471,11 @@ export function CommunityPage({
                       <span className="gb-comm-step-label">Early Learning</span>
                     </div>
 
-                    <div className="gb-comm-flow-arrow" aria-hidden="true">→</div>
+                    <div className="gb-comm-flow-arrow" aria-hidden="true">
+                      <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                      </svg>
+                    </div>
 
                     <div className="gb-comm-flow-step">
                       <div className="gb-comm-step-icon gb-comm-step-icon--blue" aria-hidden="true">
@@ -623,7 +498,7 @@ export function CommunityPage({
         {/* ===================================================================
             SECTION 04: THE WEEKEND CLUB
             =================================================================== */}
-        <section id="section-04" className="gb-comm-section gb-comm-section--cream gb-comm-weekend-section" aria-label="The Weekend Club">
+        <section id="section-04" className="gb-comm-section gb-comm-weekend-section" aria-label="The Weekend Club">
           <div className="gb-container">
             <div className="gb-comm-weekend-card">
               <div className="gb-comm-weekend-grid">
@@ -677,13 +552,12 @@ export function CommunityPage({
                 {/* Right: Content Column */}
                 <div className="gb-comm-weekend-content">
                   <div className="gb-comm-weekend-pill">
-                    04 / The Weekend Club
+                    The Weekend Club
                   </div>
 
                   <h2 className="gb-comm-weekend-display-title">
-                    SOME LESSONS ARE TOO<br />
-                    IMPORTANT<br />
-                    <span className="gb-comm-weekend-title-highlight">TO REMAIN ON A PAGE.</span>
+                    <span className="gb-comm-title-dark">SOME LESSONS ARE TOO<br />IMPORTANT<br /></span>
+                    <span className="gb-comm-title-accent gb-comm-weekend-title-highlight">TO REMAIN ON A PAGE.</span>
                   </h2>
 
                   <p className="gb-comm-weekend-lead">
@@ -762,14 +636,15 @@ export function CommunityPage({
           <div className="gb-container">
             <div className="gb-comm-portfolio-card">
               <div className="gb-comm-portfolio-grid">
-                {/* Left Column: Header, Copy, Thumbnails, Action */}
+                {/* Left Column: Header, Copy, Thumbnails */}
                 <div className="gb-comm-portfolio-content">
                   <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--gold">05 / A community that celebrates together</span>
+                    <span className="gb-comm-pill gb-comm-pill--gold">A community that celebrates together</span>
                   </div>
 
                   <h2 className="gb-comm-portfolio-title">
-                    A community that celebrates together
+                    <span className="gb-comm-title-dark">A community that </span>
+                    <span className="gb-comm-title-accent">celebrates together</span>
                   </h2>
 
                   <p className="gb-comm-text">
@@ -800,17 +675,6 @@ export function CommunityPage({
                     ))}
                   </div>
 
-                  {/* Action Button */}
-                  <div className="gb-comm-portfolio-action">
-                    <button
-                      type="button"
-                      className="gb-comm-action-btn gb-comm-action-btn--portfolio"
-                      onClick={() => onOpenModal('admissions')}
-                    >
-                      <span>A living community gallery</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
                 </div>
 
                 {/* Right Column: Featured Image with Gallery Navigation Arrows */}
@@ -852,18 +716,19 @@ export function CommunityPage({
         {/* ===================================================================
             SECTION 06: LEARNING TO CARE FOR THE WIDER WORLD
             =================================================================== */}
-        <section id="section-06" className="gb-comm-section gb-comm-section--cream gb-comm-wider-world-section" aria-label="Learning to care for the wider world">
+        <section id="section-06" className="gb-comm-section gb-comm-wider-world-section" aria-label="Learning to care for the wider world">
           <div className="gb-container">
             <div className="gb-comm-wider-world-card">
               <div className="gb-comm-wider-world-grid">
                 {/* Left: Content Column */}
                 <div className="gb-comm-wider-world-content">
                   <div className="gb-comm-wider-world-pill">
-                    06 / Learning to care for the wider world
+                    Learning to care for the wider world
                   </div>
 
                   <h2 className="gb-comm-wider-world-title">
-                    Learning to care for the wider world
+                    <span className="gb-comm-title-dark">Learning to care for </span>
+                    <span className="gb-comm-title-accent">the wider world</span>
                   </h2>
 
                   <p className="gb-comm-wider-world-text">
@@ -873,17 +738,6 @@ export function CommunityPage({
                   <p className="gb-comm-wider-world-text">
                     Through our Feed Community Initiative Centre, we seek to encourage empathy, participation and social responsibility. Meaningful service begins with awareness and respect, not grand gestures, but small, thoughtful actions children can understand and own.
                   </p>
-
-                  <div className="gb-comm-wider-world-action">
-                    <button
-                      type="button"
-                      className="gb-comm-wider-world-btn"
-                      onClick={() => onOpenModal('admissions')}
-                    >
-                      <span>Feed Community Initiative</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
                 </div>
 
                 {/* Right: Portrait Image Frame */}
@@ -930,11 +784,12 @@ export function CommunityPage({
                 <div className="gb-comm-stagger-col gb-comm-stagger-col--right">
                   <div className="gb-comm-stagger-copy gb-comm-stagger-copy--top">
                     <div className="gb-comm-pill-header">
-                      <span className="gb-comm-pill gb-comm-pill--green">07 / Learning across ages and generations</span>
+                      <span className="gb-comm-pill gb-comm-pill--green">Learning across ages and generations</span>
                     </div>
 
                     <h2 className="gb-comm-stagger-quote">
-                      “The world becomes more interesting when children are encouraged to explore it together.”
+                      <span className="gb-comm-title-dark">“The world becomes more interesting </span>
+                      <span className="gb-comm-title-accent">when children are encouraged to explore it together.”</span>
                     </h2>
 
                     <p className="gb-comm-stagger-lead">
@@ -959,18 +814,19 @@ export function CommunityPage({
         {/* ===================================================================
             SECTION 08: THE WIDER LEARNING COMMUNITY (ARCHITECTURAL ARCH)
             =================================================================== */}
-        <section id="section-08" className="gb-comm-section gb-comm-section--cream gb-comm-wider-comm-section" aria-label="The wider learning community">
+        <section id="section-08" className="gb-comm-section gb-comm-wider-comm-section" aria-label="The wider learning community">
           <div className="gb-container">
             <div className="gb-comm-wider-comm-card">
               <div className="gb-comm-wider-comm-grid">
-                {/* Left Column: Content, Info Block, Action */}
+                {/* Left Column: Content and Info Block */}
                 <div className="gb-comm-wider-comm-content">
                   <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--gold">08 / The wider learning community</span>
+                    <span className="gb-comm-pill gb-comm-pill--gold">The wider learning community</span>
                   </div>
 
                   <h2 className="gb-comm-wider-comm-title">
-                    Connecting learning with the wider world
+                    <span className="gb-comm-title-dark">Connecting learning with </span>
+                    <span className="gb-comm-title-accent">the wider world</span>
                   </h2>
 
                   <p className="gb-comm-wider-comm-text">
@@ -981,32 +837,6 @@ export function CommunityPage({
                     We want children to discover how ideas become products, how disciplines work together and how interests today may open possibilities tomorrow.
                   </p>
 
-                  {/* Connect Highlights Block */}
-                  <div className="gb-comm-wider-comm-contact">
-                    <div className="gb-comm-wider-comm-icon-box" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                        <path d="M2 12h20" />
-                      </svg>
-                    </div>
-                    <div className="gb-comm-wider-comm-contact-meta">
-                      <span className="gb-comm-wider-comm-contact-title">Forge & Fly Connect Centres</span>
-                      <span className="gb-comm-wider-comm-contact-subtitle">Industry & College Pathways</span>
-                    </div>
-                  </div>
-
-                  {/* Action Button */}
-                  <div className="gb-comm-wider-comm-action">
-                    <button
-                      type="button"
-                      className="gb-comm-wider-comm-btn"
-                      onClick={() => onOpenModal('admissions')}
-                    >
-                      <span>From curiosity to possibility</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
                 </div>
 
                 {/* Right Column: Signature Architectural Arch Frame */}
@@ -1037,16 +867,18 @@ export function CommunityPage({
               <div className="gb-comm-people-card">
                 <div className="gb-comm-people-card__content">
                   <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--green">09 / The people who make the community</span>
+                    <span className="gb-comm-pill gb-comm-pill--green">The people who make the community</span>
                   </div>
-                  <h3 className="gb-comm-portfolio-subheading">The people who make the community</h3>
+                  <h3 className="gb-comm-portfolio-subheading">
+                    <span className="gb-comm-title-dark">The people who make </span>
+                    <span className="gb-comm-title-accent">the community</span>
+                  </h3>
                   <p className="gb-comm-text">
                     A school’s culture lives in its people: a mentor who remembers a favourite story, an administrator who helps a family, a coach who encourages a child, a support team member who prepares a space, or a parent who volunteers an idea.
                   </p>
                   <p className="gb-comm-text">
                     At GenBright, we value the contributions of educators, families, staff and partners who shape our learning environment. Respect, kindness and collaboration should be visible in everyday interactions.
                   </p>
-                  <div className="gb-comm-badge-motto">Find your place at GenBright</div>
                 </div>
                 <div className="gb-comm-people-card__media">
                   <img
@@ -1080,11 +912,12 @@ export function CommunityPage({
               {/* Center Editorial Card */}
               <div className="gb-comm-family-center-card">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">10 / The community grows with every family</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">The community grows with every family</span>
                 </div>
 
                 <h2 className="gb-comm-family-title">
-                  A place that once felt new begins to feel like part of your family’s story.
+                  <span className="gb-comm-title-dark">A place that once felt new begins to feel like </span>
+                  <span className="gb-comm-title-accent">part of your family’s story.</span>
                 </h2>
 
                 <div className="gb-comm-family-divider" aria-hidden="true" />
@@ -1102,7 +935,12 @@ export function CommunityPage({
                 </p>
 
                 <div className="gb-comm-family-brand-motto">
-                  <strong>GENBRIGHT WORLD SCHOOL</strong> — Growing brighter, together.
+                  <strong>
+                    <span>GENBRIGHT</span>
+                    <span>WORLD</span>
+                    <span>SCHOOL</span>
+                  </strong>
+                  {" "}— Growing brighter, together.
                 </div>
               </div>
 
@@ -1120,128 +958,78 @@ export function CommunityPage({
         </section>
 
         {/* ===================================================================
-            SECTION: COMMUNITY CONNECTION / GET IN TOUCH (ENQUIRY FORM)
+            SECTION 11: GET IN TOUCH (SIGNATURE CLOSING BANNER & ENQUIRY)
             =================================================================== */}
-        <section className="gb-comm-section gb-comm-section--white gb-comm-touch-section" aria-label="Community Connection and Enquiry">
-          <div className="gb-container">
-            <div className="gb-comm-touch-wrap">
-              {/* Left Column: Campus View & Contact Details */}
-              <div className="gb-comm-touch-info">
-                <div className="gb-comm-touch-pill">Community Connection</div>
-                <h2 className="gb-comm-touch-title">Get in Touch</h2>
-                <p className="gb-comm-touch-subtitle">
+        <section className="gb-comm-closing-section" id="get-in-touch" aria-label="Get in Touch">
+          {/* Signature Closing Stage: School Buses with Blue/Navy Gradient */}
+          <div className="gb-comm-closing-stage">
+            <div className="gb-comm-closing__bg" aria-hidden="true">
+              <img
+                src="/images/scene-15-next-chapter-buses-hd.jpg"
+                alt="GenBright World School buses and campus grounds beneath open sky"
+                className="gb-comm-closing__bg-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="gb-comm-closing__gradient" />
+            </div>
+
+            <div className="gb-comm-closing__inner">
+              <div className="gb-comm-closing__content">
+                <h2 className="gb-comm-closing__title">
+                  <span className="gb-comm-closing__line1">GET IN</span>
+                  <span className="gb-comm-closing__line2">TOUCH.</span>
+                </h2>
+
+                <p className="gb-comm-closing__copy">
                   For partnerships, enquiries or to learn more about the GenBright community.
                 </p>
 
-                <div className="gb-comm-touch-links">
-                  <a href="mailto:admissions@genbright.in" className="gb-comm-touch-link">
-                    <span className="gb-comm-touch-link__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect width="20" height="16" x="2" y="4" rx="2" />
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                      </svg>
-                    </span>
-                    <span>admissions@genbright.in</span>
-                  </a>
-
-                  <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-comm-touch-link">
-                    <span className="gb-comm-touch-link__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="2" y1="12" x2="22" y2="12" />
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                      </svg>
-                    </span>
-                    <span>www.genbright.in</span>
-                  </a>
+                {/* Explore Bar */}
+                <div className="gb-comm-closing__explore-bar">
+                  <span className="gb-comm-closing__explore-kicker">EXPLORE</span>
+                  <span className="gb-comm-closing__explore-divider">/</span>
+                  <span>Parent Enquiry</span>
+                  <span className="gb-comm-closing__dot">•</span>
+                  <span>Partnership Alliance</span>
+                  <span className="gb-comm-closing__dot">•</span>
+                  <span>Visit Campus</span>
                 </div>
 
-                <div className="gb-comm-touch-campus-photo">
-                  <img
-                    src="/images/gbws-campus-building.jpg"
-                    alt="GenBright World School Campus main building"
-                    className="gb-comm-campus-img"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-
-              {/* Right Column: Enquiry Form Card */}
-              <div className="gb-comm-touch-form-card">
-                <form className="gb-comm-enquiry-form" onSubmit={handleSubmit}>
-                  {formSubmitted ? (
-                    <div className="gb-comm-form-success">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#286043" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                        <polyline points="22 4 12 14.01 9 11.01" />
+                {/* Interactive Action Buttons matching the reference design */}
+                <div className="gb-comm-closing__ctas">
+                  <button
+                    type="button"
+                    className="gb-comm-closing-btn gb-comm-closing-btn--white"
+                    onClick={() => onOpenModal('admissions')}
+                  >
+                    <span>Admissions Enquiry</span>
+                    <span className="gb-comm-closing-btn__arrow" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
                       </svg>
-                      <h3>Thank you for reaching out!</h3>
-                      <p>Our team has received your enquiry and will connect with you shortly.</p>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="gb-comm-form-row">
-                        <div className="gb-comm-form-group">
-                          <label htmlFor="comm-name">Your Name *</label>
-                          <input
-                            type="text"
-                            id="comm-name"
-                            required
-                            placeholder="Enter your name"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          />
-                        </div>
+                    </span>
+                  </button>
 
-                        <div className="gb-comm-form-group">
-                          <label htmlFor="comm-email">Your Email *</label>
-                          <input
-                            type="email"
-                            id="comm-email"
-                            required
-                            placeholder="Enter your email"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="gb-comm-form-group">
-                        <label htmlFor="comm-type">Select Enquiry Type *</label>
-                        <select
-                          id="comm-type"
-                          value={formData.enquiryType}
-                          onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                        >
-                          <option value="Parent Enquiry">Parent Enquiry</option>
-                          <option value="The Parent Circle">The Parent Circle Enquiry</option>
-                          <option value="Little Circle Preschool Partner">GenBright Little Circle (Preschools)</option>
-                          <option value="Weekend Club Registration">The Weekend Club Enquiry</option>
-                          <option value="Community Partnership">General Community Partnership</option>
-                        </select>
-                      </div>
-
-                      <div className="gb-comm-form-group">
-                        <label htmlFor="comm-msg">Message</label>
-                        <textarea
-                          id="comm-msg"
-                          rows={3}
-                          placeholder="Tell us about your child or partnership interest..."
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        />
-                      </div>
-
-                      <button type="submit" className="gb-comm-form-submit">
-                        <span>Submit Enquiry</span>
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    </>
-                  )}
-                </form>
+                  <button
+                    type="button"
+                    className="gb-comm-closing-btn gb-comm-closing-btn--white"
+                    onClick={() => onOpenModal('admissions')}
+                  >
+                    <span>Visit GenBright</span>
+                    <span className="gb-comm-closing-btn__arrow" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+
         </section>
       </main>
 

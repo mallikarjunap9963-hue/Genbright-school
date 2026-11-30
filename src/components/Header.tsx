@@ -93,12 +93,12 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               item.label === 'Discover'
                 ? activeScene === 'discover'
                 : item.label === 'Journey'
-                ? activeScene === 'journey'
-                : item.label === 'Community'
-                ? activeScene === 'community'
-                : item.label === 'Admissions'
-                ? activeScene === 'admissions'
-                : item.scenes.some((scene) => scene === currentSceneNumber)
+                  ? activeScene === 'journey'
+                  : item.label === 'Community'
+                    ? activeScene === 'community'
+                    : item.label === 'Admissions'
+                      ? activeScene === 'admissions'
+                      : item.scenes.some((scene) => scene === currentSceneNumber)
             if (item.label === 'Home') {
               return (
                 <div
@@ -338,34 +338,34 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
             </button>
             {NAV_ITEMS.map((item) => (
               (item.label === 'Home' || item.label === 'Discover') ? null :
-              item.label === 'Stories' ? (
-                <a key={item.label} href="/stories" className="gb-mobile-menu__link" aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                item.label === 'Stories' ? (
+                  <a key={item.label} href="/stories" className="gb-mobile-menu__link" aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                    <span>{NAV_DESTINATIONS[item.label].label}</span>
+                  </a>
+                ) :
+                <button
+                  key={item.label}
+                  type="button"
+                  className="gb-mobile-menu__link"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    if (item.label === 'Learning' && onOpenLearning) {
+                      onOpenLearning()
+                    } else if (item.label === 'Life' && onOpenLife) {
+                      onOpenLife()
+                    } else if (item.label === 'Journey' && onOpenJourney) {
+                      onOpenJourney()
+                    } else if (item.label === 'Community' && onOpenCommunity) {
+                      onOpenCommunity()
+                    } else if (item.label === 'Admissions' && onOpenAdmissions) {
+                      onOpenAdmissions()
+                    } else {
+                      onScrollTo(item.target)
+                    }
+                  }}
+                >
                   <span>{NAV_DESTINATIONS[item.label].label}</span>
-                </a>
-              ) :
-              <button
-                key={item.label}
-                type="button"
-                className="gb-mobile-menu__link"
-                onClick={() => {
-                  setMobileMenuOpen(false)
-                  if (item.label === 'Learning' && onOpenLearning) {
-                    onOpenLearning()
-                  } else if (item.label === 'Life' && onOpenLife) {
-                    onOpenLife()
-                  } else if (item.label === 'Journey' && onOpenJourney) {
-                    onOpenJourney()
-                  } else if (item.label === 'Community' && onOpenCommunity) {
-                    onOpenCommunity()
-                  } else if (item.label === 'Admissions' && onOpenAdmissions) {
-                    onOpenAdmissions()
-                  } else {
-                    onScrollTo(item.target)
-                  }
-                }}
-              >
-                <span>{NAV_DESTINATIONS[item.label].label}</span>
-              </button>
+                </button>
             ))}
             {EXPLORE_NAV_ITEMS.map(({ href, label }) => (
               <a key={href} href={href} className="gb-mobile-menu__link" onClick={() => setMobileMenuOpen(false)}>
