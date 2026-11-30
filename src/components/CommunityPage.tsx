@@ -460,15 +460,110 @@ export function CommunityPage({
                   </p>
                 </div>
 
-                {/* Center Column: Prominent Portrait Image Frame */}
+                {/* Center Column: Aesthetic Botanical Art Frame (Ref Image media_1796014859577_6a221b5c) */}
                 <div className="gb-comm-triptych-media">
-                  <div className="gb-comm-triptych-photo-frame">
-                    <img
-                      src="/images/scene-02-happy-blocks-hd.jpg"
-                      alt="Early childhood learner building with colorful blocks in GenBright Little Circle"
-                      className="gb-comm-triptych-photo"
-                      loading="lazy"
-                    />
+                  <div className="gb-comm-botanical-card">
+                    {/* Sage Green Offset Backdrop Block */}
+                    <div className="gb-comm-botanical-accent-block" aria-hidden="true" />
+
+                    {/* School Photograph Box */}
+                    <div className="gb-comm-botanical-photo-box">
+                      <img
+                        src="/images/scene-02-happy-blocks-hd.jpg"
+                        alt="Early childhood learner building with colorful blocks in GenBright Little Circle"
+                        className="gb-comm-botanical-img"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {/* White Botanical Line Art Leaf Overlay */}
+                    <svg
+                      className="gb-comm-botanical-leaves"
+                      viewBox="0 0 140 180"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      {/* Main Stem */}
+                      <path
+                        d="M125 175 C105 135, 88 85, 52 18"
+                        stroke="#ffffff"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      {/* Top Tip Leaf */}
+                      <path
+                        d="M52 18 C48 10, 53 3, 56 0 C61 5, 60 13, 52 18 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M52 18 L55 5" stroke="#ffffff" strokeWidth="1" />
+                      {/* Left Leaf 1 */}
+                      <path
+                        d="M56 34 C44 26, 32 30, 28 38 C35 44, 48 42, 56 34 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M56 34 C46 32, 36 34, 30 37" stroke="#ffffff" strokeWidth="1" />
+                      {/* Right Leaf 1 */}
+                      <path
+                        d="M60 26 C72 17, 85 20, 89 26 C83 33, 70 34, 60 26 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M60 26 C70 23, 80 23, 86 26" stroke="#ffffff" strokeWidth="1" />
+                      {/* Left Leaf 2 */}
+                      <path
+                        d="M65 62 C50 51, 36 58, 31 67 C41 74, 57 72, 65 62 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M65 62 C52 59, 41 62, 34 66" stroke="#ffffff" strokeWidth="1" />
+                      {/* Right Leaf 2 */}
+                      <path
+                        d="M70 54 C86 44, 100 49, 105 57 C98 65, 82 64, 70 54 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M70 54 C82 51, 94 52, 102 56" stroke="#ffffff" strokeWidth="1" />
+                      {/* Left Leaf 3 */}
+                      <path
+                        d="M78 94 C60 80, 43 89, 38 100 C50 109, 68 106, 78 94 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M78 94 C63 90, 50 94, 42 99" stroke="#ffffff" strokeWidth="1" />
+                      {/* Right Leaf 3 */}
+                      <path
+                        d="M84 84 C102 73, 118 79, 124 88 C115 98, 97 96, 84 84 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M84 84 C98 81, 112 82, 120 87" stroke="#ffffff" strokeWidth="1" />
+                      {/* Left Leaf 4 */}
+                      <path
+                        d="M92 128 C72 112, 53 123, 47 135 C61 145, 81 142, 92 128 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M92 128 C75 123, 60 128, 51 134" stroke="#ffffff" strokeWidth="1" />
+                      {/* Right Leaf 4 */}
+                      <path
+                        d="M98 116 C118 104, 134 111, 140 121 C130 132, 112 130, 98 116 Z"
+                        stroke="#ffffff"
+                        strokeWidth="1.6"
+                        fill="none"
+                      />
+                      <path d="M98 116 C114 113, 128 115, 137 120" stroke="#ffffff" strokeWidth="1" />
+                    </svg>
                   </div>
                 </div>
 

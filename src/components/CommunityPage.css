@@ -198,15 +198,56 @@
 
 /* ==========================================================================
    GLOBAL SECTION & CARD UTILITIES
+   Alternating #FFFFFF & #FAF7F2 (Warm Alabaster) background bands
+   Equal vertical rhythm matching Life & Learning pages
+   Card backgrounds/boxes removed across all 10 sections
+   Theme title color #123C27 and body copy #435b4d
    ========================================================================== */
 
 .gb-comm-section {
-  padding: clamp(2.5rem, 4vw, 3.75rem) 0;
+  padding: clamp(3.75rem, 5.5vw, 5.25rem) 0;
   position: relative;
+  width: 100%;
+}
+
+.gb-comm-section--white {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+.gb-comm-section--cream {
+  background-color: #faf7f2 !important;
+  background: #faf7f2 !important;
+}
+
+/* Remove card container backgrounds, borders, and shadows across all sections */
+.gb-comm-row-card,
+.gb-comm-row-card--01,
+.gb-comm-row-card--02,
+.gb-comm-row-card--03,
+.gb-comm-row-card--08,
+.gb-comm-row-card--09,
+.gb-comm-weekend-card,
+.gb-comm-portfolio-card,
+.gb-comm-wider-world-card,
+.gb-comm-mixed-age-card,
+.gb-comm-wider-comm-card,
+.gb-comm-family-center-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gb-comm-weekend-card::before,
+.gb-comm-wider-world-card::after {
+  display: none !important;
 }
 
 .gb-comm-pill-header {
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .gb-comm-pill {
@@ -233,9 +274,9 @@
 
 .gb-comm-text {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
-  line-height: 1.68;
-  color: #384e42;
+  font-size: clamp(0.94rem, 1.05vw, 1.04rem);
+  line-height: 1.72;
+  color: #435b4d;
   margin: 0 0 1rem;
 }
 
@@ -252,41 +293,9 @@
   text-align: center;
 }
 
-/* Arched Photo Frame */
-.gb-comm-photo-arch {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(19, 44, 32, 0.1);
-}
-
-.gb-comm-arch-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.gb-comm-photo-arch:hover .gb-comm-arch-img {
-  transform: scale(1.04);
-}
-
 /* ==========================================================================
-   ROWS: SECTIONS 01, 02, 03, 04
+   SECTION 01: PARENTS ARE PARTNERS, NOT SPECTATORS
    ========================================================================== */
-
-/* Section 01: Editorial Collage Layout (Reference Image Design) */
-.gb-comm-row-card--01 {
-  background: #FAF7F2;
-  border-radius: 28px;
-  padding: clamp(2rem, 3.5vw, 3.5rem);
-  box-shadow: 0 14px 38px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-}
 
 .gb-comm-collage-layout {
   display: grid;
@@ -295,7 +304,6 @@
   align-items: center;
 }
 
-/* Left Column: Overlapping Collage */
 .gb-comm-collage-media-wrap {
   width: 100%;
 }
@@ -303,7 +311,7 @@
 .gb-comm-collage-media {
   position: relative;
   width: 100%;
-  min-height: 490px;
+  min-height: 480px;
 }
 
 .gb-comm-collage-circle-doodle {
@@ -355,7 +363,6 @@
   transform: scale(1.05);
 }
 
-/* Right Column: Editorial Intro + 4 Pillars (No Dark Brown Card, Theme Colors) */
 .gb-comm-collage-content {
   display: flex;
   flex-direction: column;
@@ -369,23 +376,22 @@
 
 .gb-comm-collage-title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.35rem, 1.9vw, 1.85rem);
+  font-size: clamp(1.6rem, 2.3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.25;
   color: #123C27;
-  margin: 0.65rem 0 0.75rem;
+  margin: 0.65rem 0 0.85rem;
   letter-spacing: -0.015em;
 }
 
 .gb-comm-collage-lead {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.92rem, 1.02vw, 1.02rem);
-  line-height: 1.68;
-  color: #384e42;
+  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
+  line-height: 1.7;
+  color: #435b4d;
   margin: 0 0 0.85rem;
 }
 
-/* Four Pillars Flow (Theme Colors, No Dark Card) */
 .gb-comm-pillars-wrapper {
   margin-top: 0.5rem;
   display: flex;
@@ -406,10 +412,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  background: #ffffff;
+  background: #FAF7F2;
   border-radius: 20px;
   padding: 1.15rem 1.45rem;
-  box-shadow: 0 6px 20px rgba(19, 44, 32, 0.05);
+  box-shadow: 0 4px 16px rgba(19, 44, 32, 0.04);
   border: none !important;
 }
 
@@ -436,7 +442,6 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Distinct Website Theme Colors for Each Icon */
 .gb-comm-pillar-badge--teal {
   background: #E6F4EA;
   color: #1B5E39;
@@ -471,24 +476,14 @@
 }
 
 .gb-comm-pillar-arrow {
-  color: #c9d6ce;
+  color: #B47B16;
   font-size: 1.2rem;
   font-weight: 700;
 }
 
 /* ==========================================================================
-   SECTION 02: THE PARENT CIRCLE (DEEP OLIVE SERVICES GALLERY DESIGN)
+   SECTION 02: THE PARENT CIRCLE
    ========================================================================== */
-
-.gb-comm-row-card--02 {
-  background: linear-gradient(155deg, #273729 0%, #1D2A1F 100%);
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4.5vw, 4.25rem) clamp(1.75rem, 3.5vw, 3.5rem);
-  box-shadow: 0 20px 48px rgba(10, 25, 15, 0.22);
-  border: none !important;
-  max-width: 1200px;
-  color: #FFF8F3;
-}
 
 .gb-comm-circle-header {
   text-align: center;
@@ -501,27 +496,27 @@
 
 .gb-comm-circle-title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.45rem);
   font-weight: 700;
   line-height: 1.25;
-  color: #FFFFFF;
+  color: #123C27;
   letter-spacing: -0.015em;
   margin: 0.85rem 0 1rem;
 }
 
 .gb-comm-circle-subtitle {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  font-size: clamp(0.96rem, 1.1vw, 1.1rem);
   line-height: 1.7;
-  color: #E2ECE3;
+  color: #435b4d;
   margin: 0 0 1rem;
 }
 
 .gb-comm-circle-lead {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.9rem, 1vw, 0.98rem);
+  font-size: clamp(0.92rem, 1vw, 1.02rem);
   line-height: 1.68;
-  color: #B8CBB9;
+  color: #435b4d;
   margin: 0 0 1.5rem;
 }
 
@@ -531,8 +526,8 @@
   justify-content: center;
   padding: 0.4rem 1.25rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #FFD9A8;
+  background: #E8ECE6;
+  color: #123C27;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.78rem;
   font-weight: 700;
@@ -540,7 +535,6 @@
   text-transform: uppercase;
 }
 
-/* 4-Card Gallery */
 .gb-comm-circle-gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -551,16 +545,17 @@
 .gb-comm-circle-card {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.04);
+  background: #ffffff;
   border-radius: 18px;
   padding: 0.85rem;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  box-shadow: 0 8px 24px rgba(19, 44, 32, 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   border: none !important;
 }
 
 .gb-comm-circle-card:hover {
   transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 32px rgba(19, 44, 32, 0.12);
 }
 
 .gb-comm-circle-photo-wrap {
@@ -570,7 +565,7 @@
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 0.85rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 18px rgba(19, 44, 32, 0.08);
 }
 
 .gb-comm-circle-photo {
@@ -592,18 +587,18 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(18, 30, 20, 0.75);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.gb-comm-circle-badge--teal { color: #86efac; }
-.gb-comm-circle-badge--blue { color: #93c5fd; }
-.gb-comm-circle-badge--gold { color: #fde047; }
-.gb-comm-circle-badge--green { color: #a7f3d0; }
+.gb-comm-circle-badge--teal { color: #1B5E39; }
+.gb-comm-circle-badge--blue { color: #003469; }
+.gb-comm-circle-badge--gold { color: #B47B16; }
+.gb-comm-circle-badge--green { color: #0D5C3A; }
 
 .gb-comm-circle-card-meta {
   display: flex;
@@ -618,15 +613,15 @@
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #FFFFFF;
+  color: #123C27;
 }
 
 .gb-comm-circle-outline-btn {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #F0F7F1;
+  border: 1px solid rgba(18, 60, 39, 0.2);
+  color: #123C27;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.76rem;
   font-weight: 600;
@@ -644,24 +639,9 @@
   font-weight: 700;
 }
 
-.gb-comm-row-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2rem, 3.5vw, 3rem);
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
-  max-width: 1140px;
-  margin: 0 auto;
-}
-
-/* Section 03 - Triptych Layout (Pure White Background) */
-.gb-comm-row-card--03 {
-  background: #ffffff !important;
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3.5rem);
-  box-shadow: 0 10px 36px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-}
+/* ==========================================================================
+   SECTION 03: GENBRIGHT LITTLE CIRCLE (BOTANICAL ART FRAME REF DESIGN)
+   ========================================================================== */
 
 .gb-comm-center-header {
   text-align: center;
@@ -693,7 +673,7 @@
 
 .gb-comm-triptych-grid {
   display: grid;
-  grid-template-columns: 1fr 340px 1fr;
+  grid-template-columns: 1fr 360px 1fr;
   gap: clamp(2rem, 3.5vw, 3.5rem);
   align-items: center;
   width: 100%;
@@ -720,26 +700,72 @@
   width: 100%;
 }
 
-.gb-comm-triptych-photo-frame {
+/* Center Column: Aesthetic Botanical Art Card (Exact Match with Reference Image media_1796014859577_6a221b5c) */
+.gb-comm-botanical-card {
+  position: relative;
   width: 100%;
-  max-width: 340px;
-  aspect-ratio: 4 / 5;
-  border-radius: 22px;
+  max-width: 350px;
+  aspect-ratio: 3 / 4.3;
+  background: #EAE3D6;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(19, 44, 32, 0.12);
-  border: none !important;
+  box-shadow: 0 16px 40px rgba(19, 44, 32, 0.09);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 }
 
-.gb-comm-triptych-photo {
+.gb-comm-botanical-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(19, 44, 32, 0.14);
+}
+
+/* Sage Green Offset Block behind photo */
+.gb-comm-botanical-accent-block {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  width: 53%;
+  height: 72%;
+  background: #738A72;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* School Photo Box in Foreground */
+.gb-comm-botanical-photo-box {
+  position: relative;
+  z-index: 2;
+  width: 75%;
+  aspect-ratio: 4 / 5.2;
+  margin-top: 20%;
+  margin-left: 10%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(19, 44, 32, 0.16);
+  background: #FAF7F2;
+}
+
+.gb-comm-botanical-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s ease;
 }
 
-.gb-comm-triptych-photo-frame:hover .gb-comm-triptych-photo {
+.gb-comm-botanical-card:hover .gb-comm-botanical-img {
   transform: scale(1.05);
+}
+
+/* Delicate White Botanical Leaf Overlay */
+.gb-comm-botanical-leaves {
+  position: absolute;
+  bottom: 4%;
+  right: 4%;
+  width: 135px;
+  height: 175px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
 }
 
 .gb-comm-framework-flow--triptych {
@@ -755,37 +781,43 @@
   border: none !important;
 }
 
-/* ==========================================================================
-   SECTION 04: THE WEEKEND CLUB (RICH PURPLE DISPLAY BANNER)
-   ========================================================================== */
-
-.gb-comm-weekend-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
+.gb-comm-flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.gb-comm-weekend-card {
-  background: linear-gradient(135deg, #741DC8 0%, #5D15A5 100%);
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4vw, 3.75rem);
-  box-shadow: 0 16px 48px rgba(93, 21, 165, 0.28);
-  border: none !important;
-  max-width: 1240px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.gb-comm-weekend-card::before {
-  content: '';
-  position: absolute;
-  top: -25%;
-  right: -10%;
-  width: 480px;
-  height: 480px;
+.gb-comm-step-icon {
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(19, 44, 32, 0.08);
 }
+
+.gb-comm-step-icon--teal { background: #E6F4EA; color: #1B5E39; }
+.gb-comm-step-icon--yellow { background: #FDF1D6; color: #B47B16; }
+.gb-comm-step-icon--blue { background: #EBF3FC; color: #003469; }
+
+.gb-comm-step-label {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #123C27;
+}
+
+.gb-comm-flow-arrow {
+  color: #B47B16;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   SECTION 04: THE WEEKEND CLUB
+   ========================================================================== */
 
 .gb-comm-weekend-grid {
   display: grid;
@@ -796,7 +828,6 @@
   z-index: 1;
 }
 
-/* Left: 2x2 Photo Collage with Center Logo Badge */
 .gb-comm-weekend-collage {
   position: relative;
   width: 100%;
@@ -816,8 +847,8 @@
   aspect-ratio: 1 / 1.05;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(19, 44, 32, 0.1);
+  background: #ffffff;
 }
 
 .gb-comm-weekend-photo {
@@ -832,7 +863,6 @@
   transform: scale(1.06);
 }
 
-/* Center Emblem Badge */
 .gb-comm-weekend-center-badge {
   position: absolute;
   top: 50%;
@@ -845,7 +875,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 7px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 30px rgba(19, 44, 32, 0.18), 0 0 0 6px rgba(255, 255, 255, 0.85);
   z-index: 2;
   padding: 14px;
 }
@@ -857,7 +887,6 @@
   display: block;
 }
 
-/* Right: Content Column */
 .gb-comm-weekend-content {
   display: flex;
   flex-direction: column;
@@ -869,15 +898,14 @@
   width: fit-content;
   padding: 0.45rem 1.25rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFD9A8;
+  background: #E6F4EA;
+  color: #1B5E39;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
-  backdrop-filter: blur(8px);
 }
 
 .gb-comm-weekend-display-title {
@@ -885,14 +913,14 @@
   font-size: clamp(1.85rem, 2.9vw, 2.85rem);
   font-weight: 800;
   line-height: 1.15;
-  color: #FFFFFF;
+  color: #123C27;
   letter-spacing: -0.015em;
   text-transform: uppercase;
   margin: 0 0 1.35rem;
 }
 
 .gb-comm-weekend-title-highlight {
-  color: #FFC548;
+  color: #D97706;
   display: inline;
 }
 
@@ -900,7 +928,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.98rem, 1.15vw, 1.12rem);
   line-height: 1.72;
-  color: #F5EDFF;
+  color: #435b4d;
   margin: 0 0 1rem;
 }
 
@@ -908,11 +936,10 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.9rem, 1vw, 1rem);
   line-height: 1.7;
-  color: #E2D0FA;
+  color: #435b4d;
   margin: 0 0 1.85rem;
 }
 
-/* Activities across four worlds */
 .gb-comm-weekend-worlds {
   display: flex;
   flex-direction: column;
@@ -923,7 +950,7 @@
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #FFD9A8;
+  color: #123C27;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0;
@@ -940,17 +967,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.12);
+  background: #ffffff;
   border-radius: 999px;
   padding: 0.45rem 1.1rem 0.45rem 0.5rem;
-  backdrop-filter: blur(8px);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   border: none !important;
 }
 
 .gb-comm-weekend-world-item:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(19, 44, 32, 0.12);
 }
 
 .gb-comm-weekend-world-icon {
@@ -960,7 +987,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .gb-comm-weekend-world-icon--sports { background: #EBF3FC; color: #003469; }
@@ -972,158 +999,83 @@
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #123C27;
   letter-spacing: 0.02em;
 }
 
-.gb-comm-row-grid--3cols {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 300px;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: center;
-}
-
-.gb-comm-row-grid--left-media {
-  display: grid;
-  grid-template-columns: 300px 1.15fr 0.95fr;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: center;
-}
-
-/* Four Pillars & Flows */
-.gb-comm-pillars-flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.gb-comm-flow-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.gb-comm-step-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.gb-comm-step-icon--teal { background: #E6F4EA; color: #1B5E39; }
-.gb-comm-step-icon--yellow { background: #FDF1D6; color: #B47B16; }
-.gb-comm-step-icon--green { background: #EBF3FC; color: #003469; }
-.gb-comm-step-icon--blue { background: #EBF3FC; color: #003469; }
-.gb-comm-step-icon--amber { background: #fff5d0; color: #925c0e; }
-
-.gb-comm-step-label {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #123C27;
-}
-
-/* Experience Stations & Activities Grid */
-.gb-comm-stations-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-}
-
-.gb-comm-station-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.5rem;
-}
-
-.gb-comm-station-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.gb-comm-station-icon--teal { background: #E6F4EA; color: #1B5E39; }
-.gb-comm-station-icon--blue { background: #EBF3FC; color: #003469; }
-.gb-comm-station-icon--gold { background: #FDF1D6; color: #B47B16; }
-.gb-comm-station-icon--green { background: #E6F4EA; color: #0D5C3A; }
-
-.gb-comm-station-label {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #123C27;
-}
-
-/* Partnership Framework Flow */
-.gb-comm-framework-flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-}
-
-.gb-comm-flow-arrow {
-  color: #B47B16;
-  font-weight: 800;
-  font-size: 1.2rem;
-}
-
 /* ==========================================================================
-   SECTIONS 05, 06, 07, 08, 09, 10 (DUO CARDS)
+   SECTION 05: A COMMUNITY THAT CELEBRATES TOGETHER
    ========================================================================== */
 
-.gb-comm-duo-grid {
+.gb-comm-portfolio-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.5rem, 2.5vw, 2.25rem);
-  max-width: 1140px;
-  margin: 0 auto;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.25rem, 4vw, 4.5rem);
+  align-items: center;
 }
 
-.gb-comm-duo-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(1.75rem, 2.5vw, 2.25rem);
+.gb-comm-portfolio-content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
 }
 
-.gb-comm-duo-card__content {
+.gb-comm-portfolio-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  font-weight: 700;
+  color: #123C27;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0.85rem 0 1.2rem;
+}
+
+.gb-comm-portfolio-thumbs {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: clamp(10px, 1.2vw, 16px);
+  margin: 1.35rem 0 1.65rem;
+  align-items: center;
 }
 
-.gb-comm-duo-card__media {
-  width: 100%;
-  height: 200px;
-  border-radius: 20px;
+.gb-comm-portfolio-thumb {
+  width: clamp(75px, 9vw, 95px);
+  height: clamp(75px, 9vw, 95px);
+  border-radius: 14px;
   overflow: hidden;
+  border: 2px solid transparent;
+  background: #FAF7F2;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(19, 44, 32, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.gb-comm-duo-img {
+.gb-comm-portfolio-thumb:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(19, 44, 32, 0.12);
+}
+
+.gb-comm-portfolio-thumb.is-active {
+  border-color: #FFC548;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 197, 72, 0.35);
+}
+
+.gb-comm-portfolio-thumb-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.gb-comm-action-btn {
+.gb-comm-portfolio-action {
+  margin-top: 0.25rem;
+}
+
+.gb-comm-action-btn--portfolio {
+  background: #FAF7F2;
+  border: 1.5px solid rgba(18, 60, 39, 0.15);
+  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.05);
+  color: #123C27;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1131,121 +1083,12 @@
   font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: 0.05em;
-  color: #123C27;
-  background: #FDF1D6;
   padding: 0.55rem 1.25rem;
   border-radius: 9999px;
-  border: none;
   cursor: pointer;
-  margin-top: 1rem;
   transition: all 0.3s ease;
 }
 
-.gb-comm-action-btn:hover {
-  background: #FFB800;
-  transform: translateX(3px);
-}
-
-.gb-comm-badge-motto {
-  display: inline-block;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #003469;
-  background: #EBF3FC;
-  padding: 0.45rem 1.15rem;
-  border-radius: 9999px;
-  margin-top: 1rem;
-}
-
-/* ==========================================================================
-   SECTION 05: A COMMUNITY THAT CELEBRATES TOGETHER (PORTFOLIO GALLERY)
-   ========================================================================== */
-
-.gb-comm-portfolio-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-portfolio-card {
-  background: #FAF7F2;
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4vw, 4rem);
-  box-shadow: 0 10px 36px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gb-comm-portfolio-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(2.25rem, 4vw, 4.5rem);
-  align-items: center;
-}
-
-.gb-comm-portfolio-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.gb-comm-portfolio-title {
-  font-family: var(--font-display, 'Outfit', serif);
-  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
-  font-weight: 700;
-  color: #123C27;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 0.85rem 0 1.2rem;
-}
-
-.gb-comm-portfolio-thumbs {
-  display: flex;
-  gap: clamp(10px, 1.2vw, 16px);
-  margin: 1.35rem 0 1.65rem;
-  align-items: center;
-}
-
-.gb-comm-portfolio-thumb {
-  width: clamp(75px, 9vw, 95px);
-  height: clamp(75px, 9vw, 95px);
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  background: #E8ECE6;
-  padding: 0;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(19, 44, 32, 0.06);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.gb-comm-portfolio-thumb:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(19, 44, 32, 0.12);
-}
-
-.gb-comm-portfolio-thumb.is-active {
-  border-color: #FFC548;
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 20px rgba(255, 197, 72, 0.35);
-}
-
-.gb-comm-portfolio-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.gb-comm-portfolio-action {
-  margin-top: 0.25rem;
-}
-
-.gb-comm-action-btn--portfolio {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(18, 60, 39, 0.15);
-  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.05);
-}
-
 .gb-comm-action-btn--portfolio:hover {
   background: #FFC548;
   border-color: #FFC548;
@@ -1253,7 +1096,6 @@
   transform: translateY(-2px);
 }
 
-/* Right Column: Featured Image with Navigation Arrows */
 .gb-comm-portfolio-media-col {
   width: 100%;
   display: flex;
@@ -1318,36 +1160,8 @@
 }
 
 /* ==========================================================================
-   SECTION 06: LEARNING TO CARE FOR THE WIDER WORLD (EMERALD GREEN #00B273)
+   SECTION 06: LEARNING TO CARE FOR THE WIDER WORLD
    ========================================================================== */
-
-.gb-comm-wider-world-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-wider-world-card {
-  background: linear-gradient(135deg, #00B273 0%, #009961 100%);
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4.5vw, 4rem);
-  box-shadow: 0 16px 44px rgba(0, 178, 115, 0.22);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.gb-comm-wider-world-card::after {
-  content: '';
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
 
 .gb-comm-wider-world-grid {
   display: grid;
@@ -1369,23 +1183,21 @@
   width: fit-content;
   padding: 0.4rem 1.25rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+  background: #E6F4EA;
+  color: #1B5E39;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
-  backdrop-filter: blur(8px);
 }
 
 .gb-comm-wider-world-title {
-  font-family: var(--font-display, 'Outfit', serif);
+  font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(1.95rem, 3.2vw, 2.85rem);
-  font-weight: 600;
-  font-style: italic;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: #123C27;
   line-height: 1.2;
   letter-spacing: -0.015em;
   margin: 0 0 1.25rem;
@@ -1395,7 +1207,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.96rem, 1.1vw, 1.08rem);
   line-height: 1.76;
-  color: #E6F8F0;
+  color: #435b4d;
   margin: 0 0 1.25rem;
 }
 
@@ -1409,8 +1221,8 @@
   gap: 0.65rem;
   padding: 0.85rem 2rem;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: #007A4E;
+  background: #123C27;
+  color: #FFFFFF;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.86rem;
   font-weight: 800;
@@ -1418,7 +1230,7 @@
   text-transform: uppercase;
   border: none !important;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 18px rgba(18, 60, 39, 0.18);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1426,10 +1238,9 @@
   background: #FFC548;
   color: #123C27;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 24px rgba(255, 197, 72, 0.35);
 }
 
-/* Right: Portrait Image Frame */
 .gb-comm-wider-world-media {
   width: 100%;
   display: flex;
@@ -1442,9 +1253,9 @@
   aspect-ratio: 4 / 4.8;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 16px 40px rgba(19, 44, 32, 0.12);
   border: none !important;
-  background: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
 }
 
 .gb-comm-wider-world-img {
@@ -1460,332 +1271,8 @@
 }
 
 /* ==========================================================================
-   SECTION 05: A COMMUNITY THAT CELEBRATES TOGETHER (PORTFOLIO GALLERY)
+   SECTION 07: LEARNING ACROSS AGES AND GENERATIONS
    ========================================================================== */
-
-.gb-comm-portfolio-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-portfolio-card {
-  background: #FAF7F2;
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4vw, 4rem);
-  box-shadow: 0 10px 36px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gb-comm-portfolio-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(2.25rem, 4vw, 4.5rem);
-  align-items: center;
-}
-
-.gb-comm-portfolio-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.gb-comm-portfolio-title {
-  font-family: var(--font-display, 'Outfit', serif);
-  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
-  font-weight: 700;
-  color: #123C27;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 0.85rem 0 1.2rem;
-}
-
-.gb-comm-portfolio-thumbs {
-  display: flex;
-  gap: clamp(10px, 1.2vw, 16px);
-  margin: 1.35rem 0 1.65rem;
-  align-items: center;
-}
-
-.gb-comm-portfolio-thumb {
-  width: clamp(75px, 9vw, 95px);
-  height: clamp(75px, 9vw, 95px);
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  background: #E8ECE6;
-  padding: 0;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(19, 44, 32, 0.06);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.gb-comm-portfolio-thumb:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(19, 44, 32, 0.12);
-}
-
-.gb-comm-portfolio-thumb.is-active {
-  border-color: #FFC548;
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 20px rgba(255, 197, 72, 0.35);
-}
-
-.gb-comm-portfolio-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.gb-comm-portfolio-action {
-  margin-top: 0.25rem;
-}
-
-.gb-comm-action-btn--portfolio {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(18, 60, 39, 0.15);
-  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.05);
-}
-
-.gb-comm-action-btn--portfolio:hover {
-  background: #FFC548;
-  border-color: #FFC548;
-  color: #123C27;
-  transform: translateY(-2px);
-}
-
-/* Right Column: Featured Image with Navigation Arrows */
-.gb-comm-portfolio-media-col {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.gb-comm-portfolio-main-frame {
-  width: 100%;
-  max-width: 440px;
-  aspect-ratio: 4 / 4.9;
-  border-radius: 22px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 18px 44px rgba(19, 44, 32, 0.14);
-  border: none !important;
-}
-
-.gb-comm-portfolio-main-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.gb-comm-portfolio-main-frame:hover .gb-comm-portfolio-main-img {
-  transform: scale(1.04);
-}
-
-.gb-comm-portfolio-nav-arrows {
-  position: absolute;
-  bottom: 18px;
-  left: 18px;
-  display: flex;
-  gap: 8px;
-  z-index: 2;
-}
-
-.gb-comm-portfolio-nav-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  font-weight: bold;
-  color: #123C27;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  transition: all 0.25s ease;
-  line-height: 1;
-}
-
-.gb-comm-portfolio-nav-btn:hover {
-  background: #FFC548;
-  color: #123C27;
-  transform: scale(1.08);
-}
-
-/* ==========================================================================
-   SECTION 06: LEARNING TO CARE FOR THE WIDER WORLD (EMERALD GREEN #00B273)
-   ========================================================================== */
-
-.gb-comm-wider-world-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-wider-world-card {
-  background: linear-gradient(135deg, #00B273 0%, #009961 100%);
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4.5vw, 4rem);
-  box-shadow: 0 16px 44px rgba(0, 178, 115, 0.22);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.gb-comm-wider-world-card::after {
-  content: '';
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
-
-.gb-comm-wider-world-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 400px;
-  gap: clamp(2rem, 4vw, 4.5rem);
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.gb-comm-wider-world-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.gb-comm-wider-world-pill {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 0.4rem 1.25rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
-  backdrop-filter: blur(8px);
-}
-
-.gb-comm-wider-world-title {
-  font-family: var(--font-display, 'Outfit', serif);
-  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
-  font-weight: 600;
-  font-style: italic;
-  color: #FFFFFF;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  margin: 0 0 1.25rem;
-}
-
-.gb-comm-wider-world-text {
-  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
-  line-height: 1.76;
-  color: #E6F8F0;
-  margin: 0 0 1.25rem;
-}
-
-.gb-comm-wider-world-action {
-  margin-top: 0.5rem;
-}
-
-.gb-comm-wider-world-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.85rem 2rem;
-  border-radius: 999px;
-  background: #FFFFFF;
-  color: #007A4E;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.86rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: none !important;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.gb-comm-wider-world-btn:hover {
-  background: #FFC548;
-  color: #123C27;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-}
-
-/* Right: Portrait Image Frame */
-.gb-comm-wider-world-media {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.gb-comm-wider-world-frame {
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 4 / 4.8;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-  border: none !important;
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.gb-comm-wider-world-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.gb-comm-wider-world-frame:hover .gb-comm-wider-world-img {
-  transform: scale(1.05);
-}
-
-.gb-comm-brand-motto {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.88rem;
-  color: #123C27;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed rgba(18, 60, 39, 0.15);
-}
-
-/* ==========================================================================
-   SECTION 07: LEARNING ACROSS AGES AND GENERATIONS (STAGGERED DIAGONAL)
-   ========================================================================== */
-
-.gb-comm-mixed-age-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-mixed-age-card {
-  background: #ffffff !important;
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4vw, 4rem);
-  box-shadow: 0 10px 36px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
 .gb-comm-stagger-grid {
   display: grid;
@@ -1799,7 +1286,6 @@
   flex-direction: column;
 }
 
-/* Staggered Photo Frame */
 .gb-comm-stagger-frame {
   width: 100%;
   aspect-ratio: 4 / 3.2;
@@ -1807,7 +1293,7 @@
   overflow: hidden;
   box-shadow: 0 14px 34px rgba(19, 44, 32, 0.1);
   border: none !important;
-  background: #F4F6F4;
+  background: #FAF7F2;
 }
 
 .gb-comm-stagger-img {
@@ -1822,7 +1308,6 @@
   transform: scale(1.05);
 }
 
-/* Left Column Bottom Copy */
 .gb-comm-stagger-copy--bottom {
   margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
 }
@@ -1835,7 +1320,6 @@
   margin: 0;
 }
 
-/* Right Column Top Content */
 .gb-comm-stagger-copy--top {
   margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
 }
@@ -1860,22 +1344,8 @@
 }
 
 /* ==========================================================================
-   SECTION 08: THE WIDER LEARNING COMMUNITY (ARCHITECTURAL ARCH)
+   SECTION 08: THE WIDER LEARNING COMMUNITY
    ========================================================================== */
-
-.gb-comm-wider-comm-section {
-  padding: clamp(2rem, 3.5vw, 3.5rem) 0;
-}
-
-.gb-comm-wider-comm-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2.5rem, 4vw, 4rem);
-  box-shadow: 0 10px 36px rgba(19, 44, 32, 0.05);
-  border: none !important;
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
 .gb-comm-wider-comm-grid {
   display: grid;
@@ -1890,7 +1360,7 @@
 }
 
 .gb-comm-wider-comm-title {
-  font-family: var(--font-display, 'Outfit', serif);
+  font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(1.95rem, 2.8vw, 2.65rem);
   font-weight: 700;
   color: #123C27;
@@ -1907,16 +1377,16 @@
   margin: 0 0 1.25rem;
 }
 
-/* Connect Highlights Block */
 .gb-comm-wider-comm-contact {
   display: flex;
   align-items: center;
   gap: 1.15rem;
   padding: 0.85rem 1.25rem;
-  background: #FAF7F2;
+  background: #ffffff;
   border-radius: 16px;
   width: fit-content;
   margin: 0.5rem 0 1.5rem;
+  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.05);
   border: none !important;
 }
 
@@ -1924,7 +1394,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #E8ECE6;
+  background: #E6F4EA;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1951,7 +1421,6 @@
   color: #637a6c;
 }
 
-/* Action Button */
 .gb-comm-wider-comm-action {
   margin-top: 0.25rem;
 }
@@ -1980,7 +1449,6 @@
   box-shadow: 0 10px 24px rgba(255, 197, 72, 0.35);
 }
 
-/* Right: Signature Architectural Arch Frame */
 .gb-comm-wider-comm-media {
   width: 100%;
   display: flex;
@@ -2017,16 +1485,6 @@
    SECTION 09: THE PEOPLE WHO MAKE THE COMMUNITY
    ========================================================================== */
 
-.gb-comm-row-card--09 {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2rem, 3.5vw, 3rem);
-  box-shadow: 0 8px 30px rgba(19, 44, 32, 0.04);
-  max-width: 1200px;
-  margin: 0 auto;
-  border: none !important;
-}
-
 .gb-comm-people-card {
   display: grid;
   grid-template-columns: 1.2fr 360px;
@@ -2039,21 +1497,47 @@
   flex-direction: column;
 }
 
+.gb-comm-portfolio-subheading {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+  font-weight: 700;
+  color: #123C27;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0.85rem 0 1rem;
+}
+
+.gb-comm-badge-motto {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #003469;
+  background: #EBF3FC;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  margin-top: 1rem;
+}
+
 .gb-comm-people-card__media {
   width: 100%;
   height: 250px;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(19, 44, 32, 0.08);
+  box-shadow: 0 12px 30px rgba(19, 44, 32, 0.08);
+}
+
+.gb-comm-duo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* ==========================================================================
-   SECTION 10: THE COMMUNITY GROWS WITH EVERY FAMILY (FLANKED TRIPTYCH)
+   SECTION 10: THE COMMUNITY GROWS WITH EVERY FAMILY
    ========================================================================== */
-
-.gb-comm-family-section {
-  padding: clamp(2.5rem, 4vw, 4rem) 0;
-}
 
 .gb-comm-family-wrap {
   display: grid;
@@ -2064,7 +1548,6 @@
   margin: 0 auto;
 }
 
-/* Flanking Portrait Frames */
 .gb-comm-family-flank {
   width: 100%;
   aspect-ratio: 3 / 4.4;
@@ -2072,7 +1555,7 @@
   overflow: hidden;
   box-shadow: 0 16px 38px rgba(19, 44, 32, 0.1);
   border: none !important;
-  background: #FAF7F2;
+  background: #ffffff;
 }
 
 .gb-comm-family-flank-img {
@@ -2087,13 +1570,7 @@
   transform: scale(1.05);
 }
 
-/* Center Editorial Card */
 .gb-comm-family-center-card {
-  background: #ffffff;
-  border-radius: 28px;
-  padding: clamp(2.25rem, 3.5vw, 3.75rem) clamp(2rem, 3vw, 3.25rem);
-  box-shadow: 0 14px 44px rgba(19, 44, 32, 0.06);
-  border: none !important;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -2146,9 +1623,10 @@
   margin-top: 0.75rem;
   padding: 0.65rem 1.35rem;
   border-radius: 999px;
-  background: #FAF7F2;
+  background: #ffffff;
   display: inline-block;
   letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.05);
 }
 
 .gb-comm-family-brand-motto strong {
@@ -2160,7 +1638,7 @@
    ========================================================================== */
 
 .gb-comm-touch-section {
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.75rem, 5.5vw, 5.25rem);
 }
 
 .gb-comm-touch-wrap {
@@ -2410,7 +1888,7 @@
 
   .gb-comm-triptych-media {
     order: 1;
-    max-width: 320px;
+    max-width: 330px;
     margin: 0 auto;
   }
 
@@ -2425,27 +1903,6 @@
 
   .gb-comm-weekend-collage {
     max-width: 440px;
-  }
-
-  .gb-comm-portfolio-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .gb-comm-portfolio-media-col {
-    order: -1;
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  .gb-comm-wider-world-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .gb-comm-wider-world-media {
-    max-width: 380px;
-    margin: 0 auto;
   }
 
   .gb-comm-portfolio-grid {
@@ -2522,12 +1979,6 @@
     gap: 2rem;
   }
 
-  .gb-comm-row-grid--3cols,
-  .gb-comm-row-grid--left-media {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
   .gb-comm-touch-wrap {
     grid-template-columns: 1fr;
   }
@@ -2543,20 +1994,16 @@
     gap: 1.15rem;
   }
 
-  .gb-comm-duo-grid {
-    grid-template-columns: 1fr;
-  }
-
   .gb-comm-form-row {
     grid-template-columns: 1fr;
-  }
-
-  .gb-comm-stations-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 580px) {
+  .gb-comm-section {
+    padding: clamp(2.75rem, 5vw, 3.5rem) 0;
+  }
+
   .gb-comm-collage-media {
     min-height: 290px;
   }
@@ -2576,10 +2023,6 @@
     transform: rotate(90deg);
   }
 
-  .gb-comm-portfolio-card {
-    padding: 2rem 1.35rem;
-  }
-
   .gb-comm-portfolio-thumbs {
     gap: 8px;
   }
@@ -2588,10 +2031,6 @@
     width: 68px;
     height: 68px;
     border-radius: 10px;
-  }
-
-  .gb-comm-wider-world-card {
-    padding: 2rem 1.35rem;
   }
 
   .gb-comm-wider-world-title {
@@ -2603,16 +2042,8 @@
     justify-content: center;
   }
 
-  .gb-comm-mixed-age-card {
-    padding: 2rem 1.35rem;
-  }
-
   .gb-comm-stagger-quote {
     font-size: 1.35rem;
-  }
-
-  .gb-comm-wider-comm-card {
-    padding: 2rem 1.35rem;
   }
 
   .gb-comm-wider-comm-title {
@@ -2633,20 +2064,8 @@
     border-bottom-left-radius: 90px;
   }
 
-  .gb-comm-family-center-card {
-    padding: 2rem 1.35rem;
-  }
-
   .gb-comm-family-title {
     font-size: 1.45rem;
-  }
-
-  .gb-comm-row-card--09 {
-    padding: 1.75rem 1.25rem;
-  }
-
-  .gb-comm-weekend-card {
-    padding: 2rem 1.35rem;
   }
 
   .gb-comm-weekend-photo-grid {
