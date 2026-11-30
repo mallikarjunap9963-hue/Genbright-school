@@ -51,20 +51,19 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  min-height: 64px;
-  padding: 0 clamp(1rem, 2vw, 2rem);
+  height: 60px;
+  padding: 0 1.75rem;
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
-  gap: clamp(0.65rem, 1.2vw, 1.25rem);
+  gap: 1rem;
 }
 
 .gb-brand {
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
   gap: 0.75rem;
   background: transparent;
@@ -184,18 +183,16 @@ img {
 .gb-nav__links {
   display: flex;
   align-items: center;
-  gap: clamp(0.1rem, 0.35vw, 0.35rem);
+  gap: 0.15rem;
 }
 
 .gb-nav__link {
   text-decoration: none;
   background: transparent;
   border: none;
-  padding: 0.45rem clamp(0.26rem, 0.45vw, 0.55rem);
-  font-size: 0.875rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
   color: #132c20;
   border-radius: 9999px;
   cursor: pointer;
@@ -205,92 +202,31 @@ img {
 .gb-nav__link:hover {
   background: transparent;
   color: #617b4e;
+  font-weight: 700;
 }
 
 .gb-nav__link.active {
-  background: #edf2e9;
-  color: var(--gb-forest);
-}
-
-.gb-explore-nav {
-  position: relative;
-}
-
-.gb-explore-nav summary {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  list-style: none;
-}
-
-.gb-explore-nav summary::-webkit-details-marker {
-  display: none;
-}
-
-.gb-explore-nav summary svg {
-  flex-shrink: 0;
-}
-
-.gb-explore-nav[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.gb-explore-nav ul {
-  position: absolute;
-  z-index: 5;
-  top: 100%;
-  right: 0;
-  width: max-content;
-  padding: 0.4rem;
-  list-style: none;
-  border: 1px solid var(--gb-border-dark);
-  border-radius: 0.75rem;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(19, 44, 32, 0.13);
-}
-
-.gb-explore-nav a {
-  display: block;
-  padding: 0.5rem 0.7rem;
-  border-radius: 0.4rem;
-  color: var(--gb-forest);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.gb-explore-nav a:is(:hover, :focus-visible) {
-  background: #edf2e9;
+  background: transparent;
+  color: #617b4e;
+  font-weight: 700;
 }
 
 .gb-nav__actions {
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: clamp(0.35rem, 0.7vw, 0.65rem);
-  white-space: nowrap;
-}
-
-.gb-header :is(.gb-brand, .gb-nav__link, .gb-nav__discover-toggle, .gb-apply-btn, .gb-mobile-toggle, .gb-mobile-menu__link):focus-visible {
-  outline: 2px solid var(--gb-forest);
-  outline-offset: 3px;
-}
-
-.gb-header .gb-portal-btn:focus-visible {
-  outline: 2px solid var(--gb-forest) !important;
-  outline-offset: 3px;
+  gap: 0.55rem;
 }
 
 .gb-portal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   background: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  padding: 0 0.35rem;
+  padding: 0 0.65rem;
   height: 38px;
   border-radius: 0;
   font-size: 0.88rem;
@@ -407,7 +343,7 @@ img {
   border: 1px solid rgba(19, 44, 32, 0.2);
   width: 38px;
   height: 38px;
-  border-radius: 0.45rem;
+  border-radius: 0;
   font-size: 1.1rem;
   color: #132c20;
   cursor: pointer;
@@ -416,7 +352,7 @@ img {
 @media (max-width: 480px) {
   .gb-nav {
     padding: 0 0.85rem !important;
-    min-height: 56px;
+    height: 56px !important;
     gap: 0.5rem !important;
   }
 
@@ -444,12 +380,9 @@ img {
 }
 
 .gb-mobile-menu {
-  display: none;
   background: #ffffff;
   border-top: 1px solid rgba(19, 44, 32, 0.12);
   padding: 1rem 2rem 1.5rem;
-  max-height: calc(100dvh - 64px);
-  overflow-y: auto;
 }
 
 .gb-mobile-menu__links {
@@ -2157,14 +2090,12 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 42%,
-    rgba(26, 49, 71, 0.35) 65%,
-    rgba(26, 49, 71, 0.78) 84%,
-    rgba(26, 49, 71, 0.96) 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 42%,
+      rgba(26, 49, 71, 0.35) 65%,
+      rgba(26, 49, 71, 0.78) 84%,
+      rgba(26, 49, 71, 0.96) 100%);
   pointer-events: none;
   z-index: 2;
   border-radius: inherit;
@@ -4459,10 +4390,10 @@ img {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 1180px) {
+@media (max-width: 1080px) {
 
   .gb-nav__links,
-  .gb-nav__actions .gb-portal-btn {
+  .gb-portal-btn {
     display: none;
   }
 
@@ -4470,13 +4401,6 @@ img {
     display: inline-grid;
     place-items: center;
   }
-
-  .gb-mobile-menu {
-    display: block;
-  }
-}
-
-@media (max-width: 1080px) {
 
   .gb-fixa-scene02__top,
   .gb-split-scene,
@@ -5979,13 +5903,11 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 52%,
-    rgba(26, 49, 71, 0.32) 75%,
-    rgba(26, 49, 71, 0.84) 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 52%,
+      rgba(26, 49, 71, 0.32) 75%,
+      rgba(26, 49, 71, 0.84) 100%);
   pointer-events: none;
   z-index: 2;
   border-radius: inherit;
@@ -7513,13 +7435,11 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 50%,
-    rgba(26, 49, 71, 0.35) 72%,
-    rgba(26, 49, 71, 0.85) 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 50%,
+      rgba(26, 49, 71, 0.35) 72%,
+      rgba(26, 49, 71, 0.85) 100%);
   pointer-events: none;
   z-index: 4;
   border-radius: inherit;
@@ -7753,13 +7673,11 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 50%,
-    rgba(26, 49, 71, 0.35) 72%,
-    rgba(26, 49, 71, 0.85) 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 50%,
+      rgba(26, 49, 71, 0.35) 72%,
+      rgba(26, 49, 71, 0.85) 100%);
   pointer-events: none;
   z-index: 3;
   border-radius: inherit;
@@ -9266,239 +9184,240 @@ img {
 #scene-07 .gb-scene07-clean-ctas .gb-btn:first-child:hover::after,
 #scene-12 .gb-scene12-ref__ctas .gb-btn:first-child:hover::after,
 .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:first-child:hover::after,
-  .gb-scene .gb-cta-group>.gb-btn:first-child:hover::after,
-  .gb-ref-footer__cta-btn:hover::after {
-    content: '' !important;
-    width: 42px !important;
-    height: 42px !important;
-    border-radius: 50% !important;
-    background-color: #FFC548 !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: 16px 16px !important;
-    transform: translate(2px, -2px) !important;
-  }
+.gb-scene .gb-cta-group>.gb-btn:first-child:hover::after,
+.gb-ref-footer__cta-btn:hover::after {
+  content: '' !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background-color: #FFC548 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 16px 16px !important;
+  transform: translate(2px, -2px) !important;
+}
 
-  /* Header apply button: preserve original dimensions (28px) and unicode arrow */
-  .gb-apply-btn::after {
-    content: '↗' !important;
-    display: inline-grid !important;
-    place-items: center !important;
-    width: 28px !important;
-    height: 28px !important;
-    border-radius: 50% !important;
-    background-color: #ffffff !important;
-    color: #132c20 !important;
-    font-size: 1rem !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    background-image: none !important;
-  }
+/* Header apply button: preserve original dimensions (28px) and unicode arrow */
+.gb-apply-btn::after {
+  content: '↗' !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  color: #132c20 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  background-image: none !important;
+}
 
-  .gb-apply-btn:hover::after {
-    background-color: #FFC548 !important;
-    color: #132c20 !important;
-    transform: translate(2px, -2px) !important;
-  }
+.gb-apply-btn:hover::after {
+  background-color: #FFC548 !important;
+  color: #132c20 !important;
+  transform: translate(2px, -2px) !important;
+}
 
-  /* ==========================================================================
+/* ==========================================================================
    INDEX PAGE: SECTION TITLES YELLOW COLOR (#FFC548)
    All green accent lines in titles across every section (Scenes 01 to 15) replaced with #ffc548
    ========================================================================== */
-  .gb-ref-title__grey,
-  .gb-scene04-title__green,
-  .gb-scene04-title__grey,
-  .gb-scene05-dark-split__title-silver,
-  .gb-scene06-title__grey,
-  .gb-scene06-arch-title__grey,
-  .gb-scene07-clean-heading .gb-ref-title__grey,
-  .gb-scene07-kicker-sub,
-  .gb-scene08-ref-title .gb-ref-title__grey,
-  .gb-scene09-headline__gold,
-  .gb-scene10-title--gold,
-  .gb-scene11-center-card__title .gb-ref-title__grey,
-  .gb-scene12-ref__title-gold,
-  .gb-scene12-voices__headline-gold,
-  .gb-scene12-voices__headline span,
-  .gb-scene12-center-card__title span,
-  .gb-scene13-ref-title .gb-ref-title__grey,
-  .gb-scene14-banner__title span,
-  .gb-scene15-stage__title .gb-scene15-line2,
-  .gb-hero-overlay__title-gold,
-  .gb-d2-expanded-title-gold,
-  .gb-ref-footer__heading,
-  #scene-01 .gb-hero-overlay__title-gold,
-  #scene-02 .gb-ref-title__grey,
-  #scene-03 .gb-ref-title__grey,
-  #scene-04 .gb-scene04-title__grey,
-  #scene-04 .gb-scene04-title__green,
-  #scene-05 .gb-scene05-dark-split__title-silver,
-  #scene-06 .gb-scene06-title__grey,
-  #scene-07 .gb-ref-title__grey,
-  #scene-08 .gb-ref-title__grey,
-  #scene-09 .gb-scene09-headline__gold,
-  #scene-10 .gb-scene10-title--gold,
-  #scene-11 .gb-ref-title__grey,
-  #scene-12 .gb-scene12-ref__title-gold,
-  #scene-13 .gb-ref-title__grey,
-  #scene-14 .gb-scene14-banner__title span,
-  #scene-15 .gb-scene15-stage__title .gb-scene15-line2 {
-    color: #ffc548 !important;
-  }
+.gb-ref-title__grey,
+.gb-scene04-title__green,
+.gb-scene04-title__grey,
+.gb-scene05-dark-split__title-silver,
+.gb-scene06-title__grey,
+.gb-scene06-arch-title__grey,
+.gb-scene07-clean-heading .gb-ref-title__grey,
+.gb-scene07-kicker-sub,
+.gb-scene08-ref-title .gb-ref-title__grey,
+.gb-scene09-headline__gold,
+.gb-scene10-title--gold,
+.gb-scene11-center-card__title .gb-ref-title__grey,
+.gb-scene12-ref__title-gold,
+.gb-scene12-voices__headline-gold,
+.gb-scene12-voices__headline span,
+.gb-scene12-center-card__title span,
+.gb-scene13-ref-title .gb-ref-title__grey,
+.gb-scene14-banner__title span,
+.gb-scene15-stage__title .gb-scene15-line2,
+.gb-hero-overlay__title-gold,
+.gb-d2-expanded-title-gold,
+.gb-ref-footer__heading,
+#scene-01 .gb-hero-overlay__title-gold,
+#scene-02 .gb-ref-title__grey,
+#scene-03 .gb-ref-title__grey,
+#scene-04 .gb-scene04-title__grey,
+#scene-04 .gb-scene04-title__green,
+#scene-05 .gb-scene05-dark-split__title-silver,
+#scene-06 .gb-scene06-title__grey,
+#scene-07 .gb-ref-title__grey,
+#scene-08 .gb-ref-title__grey,
+#scene-09 .gb-scene09-headline__gold,
+#scene-10 .gb-scene10-title--gold,
+#scene-11 .gb-ref-title__grey,
+#scene-12 .gb-scene12-ref__title-gold,
+#scene-13 .gb-ref-title__grey,
+#scene-14 .gb-scene14-banner__title span,
+#scene-15 .gb-scene15-stage__title .gb-scene15-line2 {
+  color: #ffc548 !important;
+}
 
-  /* ==========================================================================
+/* ==========================================================================
    BLUE BACKGROUND (#003469) & WHITE PARAGRAPHS FOR ALABASTER / #EEECE0 SECTIONS
    Applied to sections where the warm alabaster / #eeece0 background was used.
    BLUE BACKGROUND (#003469) & WHITE PARAGRAPHS FOR SCENE 03, 07, 13
    Applied strictly to sections where the warm alabaster / #eeece0 background was used.
    All existing layout, spacing, and designs preserved unchanged.
    ========================================================================== */
-  .gb-scene--alabaster,
-  #scene-13.gb-scene {
-    background-color: #0064EC !important;
+.gb-scene--alabaster,
+#scene-13.gb-scene {
+  background-color: #0064EC !important;
+}
+
+#scene-03.gb-scene,
+#scene-03.gb-scene.gb-scene--green {
+  background-color: #00b273 !important;
+}
+
+/* Scene 13: Royal Blue (#0064EC) Background with 100% visible white title & white copy */
+#scene-13.gb-scene {
+  background-color: #0064EC !important;
+}
+
+#scene-13 .gb-ref-title__dark,
+#scene-13 .gb-scene13-title-line.gb-ref-title__dark {
+  color: #ffffff !important;
+}
+
+#scene-13 .gb-ref-title__grey,
+#scene-13 .gb-scene13-title-line.gb-ref-title__grey {
+  color: #ffc548 !important;
+}
+
+#scene-13 p,
+#scene-13 .gb-scene13-copy,
+#scene-13 .gb-scene13-text p,
+#scene-13 .gb-body-copy,
+#scene-13 .gb-lead-copy {
+  color: #ffffff !important;
+}
+
+/* Scene 07: Purple background (#711AC6) requested by user */
+#scene-07.gb-scene {
+  background-color: #711AC6 !important;
+  color: #ffffff !important;
+}
+
+#scene-07 .gb-ref-title__dark,
+#scene-07 .gb-scene07-clean-heading {
+  color: #ffffff !important;
+}
+
+#scene-07 .gb-ref-title__grey {
+  color: #FFC548 !important;
+}
+
+#scene-07 p,
+#scene-07 .gb-scene07-clean-copy,
+#scene-07 .gb-scene07-clean-content p,
+#scene-07 .gb-body-copy,
+#scene-07 .gb-lead-copy {
+  color: #ffffff !important;
+}
+
+#scene-07 .gb-scene07-clean-metric strong {
+  color: #ffffff !important;
+}
+
+#scene-07 .gb-scene07-clean-metric span {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+#scene-07 .gb-scene07-clean-metrics {
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* White paragraph copy in these blue sections */
+.gb-scene--alabaster p,
+.gb-scene--alabaster .gb-lead-copy,
+.gb-scene--alabaster .gb-body-copy,
+.gb-scene--alabaster .gb-scene-copy,
+/* White paragraph copy strictly in these blue sections (Scene 13 excluded as it is #F5F5F5) */
+#scene-03 p,
+#scene-03 .gb-body-copy,
+#scene-03 .gb-lead-copy,
+#scene-03 .gb-scene-copy,
+#scene-03 .gb-learning-profiles__intro p,
+#scene-03 .gb-learning-profiles__intro .gb-body-copy,
+#scene-07 p,
+#scene-07 .gb-scene07-clean-copy,
+#scene-07 .gb-scene07-clean-content p,
+#scene-07 .gb-body-copy,
+#scene-07 .gb-lead-copy {
+  color: #ffffff !important;
+}
+
+/* White title primary line in blue sections for clear readability against #003469 */
+.gb-scene--alabaster .gb-ref-title__dark,
+#scene-03 .gb-ref-title__dark,
+#scene-07 .gb-ref-title__dark {
+  color: #ffffff !important;
+}
+
+/* Scene 07 Metric adjustments for dark blue surface */
+#scene-07 .gb-scene07-clean-metric strong {
+  color: #ffffff !important;
+}
+
+#scene-07 .gb-scene07-clean-metric span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+#scene-07 .gb-scene07-clean-metrics {
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Scene 09: Childhood in Motion copy strictly black (previous text preserved) */
+#scene-09.gb-scene {
+  background-color: #ffffff !important;
+}
+
+#scene-09 p,
+#scene-09 .gb-scene09-mosaic-copy,
+#scene-09 .gb-scene09-mosaic-header p,
+.gb-scene09-mosaic-copy {
+  color: #000000 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Scene 13: Side by side buttons on desktop */
+@media (min-width: 901px) {
+
+  #scene-13 .gb-scene13-ctas,
+  .gb-scene13-ctas {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 1rem !important;
   }
 
-  #scene-03.gb-scene,
-  #scene-03.gb-scene.gb-scene--green {
-    background-color: #00b273 !important;
+  #scene-13 .gb-scene13-ctas .gb-btn,
+  .gb-scene13-ctas .gb-btn {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
   }
+}
 
-  /* Scene 13: Royal Blue (#0064EC) Background with 100% visible white title & white copy */
-  #scene-13.gb-scene {
-    background-color: #0064EC !important;
-  }
-
-  #scene-13 .gb-ref-title__dark,
-  #scene-13 .gb-scene13-title-line.gb-ref-title__dark {
-    color: #ffffff !important;
-  }
-
-  #scene-13 .gb-ref-title__grey,
-  #scene-13 .gb-scene13-title-line.gb-ref-title__grey {
-    color: #ffc548 !important;
-  }
-
-  #scene-13 p,
-  #scene-13 .gb-scene13-copy,
-  #scene-13 .gb-scene13-text p,
-  #scene-13 .gb-body-copy,
-  #scene-13 .gb-lead-copy {
-    color: #ffffff !important;
-  }
-
-  /* Scene 07: Purple background (#711AC6) requested by user */
-  #scene-07.gb-scene {
-    background-color: #711AC6 !important;
-    color: #ffffff !important;
-  }
-
-  #scene-07 .gb-ref-title__dark,
-  #scene-07 .gb-scene07-clean-heading {
-    color: #ffffff !important;
-  }
-
-  #scene-07 .gb-ref-title__grey {
-    color: #FFC548 !important;
-  }
-
-  #scene-07 p,
-  #scene-07 .gb-scene07-clean-copy,
-  #scene-07 .gb-scene07-clean-content p,
-  #scene-07 .gb-body-copy,
-  #scene-07 .gb-lead-copy {
-    color: #ffffff !important;
-  }
-
-  #scene-07 .gb-scene07-clean-metric strong {
-    color: #ffffff !important;
-  }
-
-  #scene-07 .gb-scene07-clean-metric span {
-    color: rgba(255, 255, 255, 0.9) !important;
-  }
-
-  #scene-07 .gb-scene07-clean-metrics {
-    border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
-  }
-
-  /* White paragraph copy in these blue sections */
-  .gb-scene--alabaster p,
-  .gb-scene--alabaster .gb-lead-copy,
-  .gb-scene--alabaster .gb-body-copy,
-  .gb-scene--alabaster .gb-scene-copy,
-  /* White paragraph copy strictly in these blue sections (Scene 13 excluded as it is #F5F5F5) */
-  #scene-03 p,
-  #scene-03 .gb-body-copy,
-  #scene-03 .gb-lead-copy,
-  #scene-03 .gb-scene-copy,
-  #scene-03 .gb-learning-profiles__intro p,
-  #scene-03 .gb-learning-profiles__intro .gb-body-copy,
-  #scene-07 p,
-  #scene-07 .gb-scene07-clean-copy,
-  #scene-07 .gb-scene07-clean-content p,
-  #scene-07 .gb-body-copy,
-  #scene-07 .gb-lead-copy {
-    color: #ffffff !important;
-  }
-
-  /* White title primary line in blue sections for clear readability against #003469 */
-  .gb-scene--alabaster .gb-ref-title__dark,
-  #scene-03 .gb-ref-title__dark,
-  #scene-07 .gb-ref-title__dark {
-    color: #ffffff !important;
-  }
-
-  /* Scene 07 Metric adjustments for dark blue surface */
-  #scene-07 .gb-scene07-clean-metric strong {
-    color: #ffffff !important;
-  }
-
-  #scene-07 .gb-scene07-clean-metric span {
-    color: rgba(255, 255, 255, 0.85) !important;
-  }
-
-  #scene-07 .gb-scene07-clean-metrics {
-    border-top-color: rgba(255, 255, 255, 0.2) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.2) !important;
-  }
-
-  /* Scene 09: Childhood in Motion copy strictly black (previous text preserved) */
-  #scene-09.gb-scene {
-    background-color: #ffffff !important;
-  }
-
-  #scene-09 p,
-  #scene-09 .gb-scene09-mosaic-copy,
-  #scene-09 .gb-scene09-mosaic-header p,
-  .gb-scene09-mosaic-copy {
-    color: #000000 !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-
-  /* Scene 13: Side by side buttons on desktop */
-  @media (min-width: 901px) {
-    #scene-13 .gb-scene13-ctas,
-    .gb-scene13-ctas {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      gap: 1rem !important;
-    }
-
-    #scene-13 .gb-scene13-ctas .gb-btn,
-    .gb-scene13-ctas .gb-btn {
-      flex-shrink: 0 !important;
-      white-space: nowrap !important;
-    }
-  }
-
-  /* ==========================================================================
+/* ==========================================================================
    SCENE 04: 4 PILLAR CARDS - 4 DISTINCT LOGO BRAND COLORS INSIDE & OUT
    Card 1 (THINK): Coral Orange (#EA5930)
    Card 2 (FEEL): Vibrant Green (#00B273)
@@ -9506,707 +9425,736 @@ img {
    Card 4 (PAUSE): Teal Blue (#358DA2)
    ========================================================================== */
 
-  .gb-glass-pillar-card {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.28s ease,
-      border-color 0.28s ease !important;
-  }
+.gb-glass-pillar-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease !important;
+}
 
-  /* Scene 04: Four Pillars — White / Neutral Cards with Colored Icon Backgrounds & Matching Title Colors */
-  /* Card 1: THINK - Coral Red Icon (#EA5930) & Title */
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1),
-  .gb-glass-pillar-card--1,
-  .gb-glass-pillar-card--white {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    border: 2px solid #003469 !important;
-    box-shadow: none !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1):hover,
-  .gb-glass-pillar-card--1:hover,
-  .gb-glass-pillar-card--white:hover {
-    border-color: #003469 !important;
-    transform: translateY(-8px) !important;
-    box-shadow: 0 18px 40px rgba(19, 44, 32, 0.12) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1) .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--1 .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--white .gb-glass-pillar-card__kicker {
-    color: #5d7568 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1) .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--1 .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--white .gb-glass-pillar-card__title {
-    color: #EA5930 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1) .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--1 .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--white .gb-glass-pillar-card__desc {
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1) .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--1 .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--white .gb-glass-pillar-card__concept-icon {
-    background: #EA5930 !important;
-    background-color: #EA5930 !important;
-    border: none !important;
-    color: #000000 !important;
-    box-shadow: 0 4px 12px rgba(234, 89, 48, 0.3) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1) .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--1 .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--white .gb-glass-pillar-card__concept-icon svg {
-    stroke: #000000 !important;
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(1):hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--1:hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--white:hover .gb-glass-pillar-card__concept-icon {
-    background: #EA5930 !important;
-    background-color: #EA5930 !important;
-    border: none !important;
-  }
+/* Scene 04: Four Pillars — White / Neutral Cards with Colored Icon Backgrounds & Matching Title Colors */
+/* Card 1: THINK - Coral Red Icon (#EA5930) & Title */
+#scene-04 .gb-scene04-glass-grid> :nth-child(1),
+.gb-glass-pillar-card--1,
+.gb-glass-pillar-card--white {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 2px solid #003469 !important;
+  box-shadow: none !important;
+}
 
-  /* Card 2: FEEL - Vibrant Green Icon (#00B273) & Title */
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2),
-  .gb-glass-pillar-card--2,
-  .gb-glass-pillar-card--alabaster {
-    background: #edede6 !important;
-    background-color: #edede6 !important;
-    border: 2px solid #003469 !important;
-    box-shadow: none !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2):hover,
-  .gb-glass-pillar-card--2:hover,
-  .gb-glass-pillar-card--alabaster:hover {
-    border-color: #003469 !important;
-    transform: translateY(-8px) !important;
-    box-shadow: 0 18px 40px rgba(19, 44, 32, 0.12) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2) .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--2 .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--alabaster .gb-glass-pillar-card__kicker {
-    color: #5d7568 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2) .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--2 .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--alabaster .gb-glass-pillar-card__title {
-    color: #00B273 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2) .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--2 .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--alabaster .gb-glass-pillar-card__desc {
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2) .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--2 .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--alabaster .gb-glass-pillar-card__concept-icon {
-    background: #00B273 !important;
-    background-color: #00B273 !important;
-    border: none !important;
-    color: #000000 !important;
-    box-shadow: 0 4px 12px rgba(0, 178, 115, 0.3) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2) .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--2 .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--alabaster .gb-glass-pillar-card__concept-icon svg {
-    stroke: #000000 !important;
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(2):hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--2:hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--alabaster:hover .gb-glass-pillar-card__concept-icon {
-    background: #00B273 !important;
-    background-color: #00B273 !important;
-    border: none !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1):hover,
+.gb-glass-pillar-card--1:hover,
+.gb-glass-pillar-card--white:hover {
+  border-color: #003469 !important;
+  transform: translateY(-8px) !important;
+  box-shadow: 0 18px 40px rgba(19, 44, 32, 0.12) !important;
+}
 
-  /* Card 3: MOVE - Golden Yellow Icon (#FFC548) & Title */
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3),
-  .gb-glass-pillar-card--3,
-  .gb-glass-pillar-card--glass-white {
-    background: linear-gradient(145deg,
-        rgba(255, 255, 255, 0.65) 0%,
-        rgba(255, 255, 255, 0.45) 100%) !important;
-    background-color: transparent !important;
-    backdrop-filter: blur(18px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-    border: 2px solid #003469 !important;
-    box-shadow: 0 14px 34px rgba(19, 44, 32, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3):hover,
-  .gb-glass-pillar-card--3:hover,
-  .gb-glass-pillar-card--glass-white:hover {
-    background: linear-gradient(145deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(255, 255, 255, 0.58) 100%) !important;
-    border-color: #003469 !important;
-    transform: translateY(-8px) !important;
-    box-shadow: 0 18px 40px rgba(19, 44, 32, 0.15), inset 0 1px 1px #ffffff !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3) .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--3 .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--glass-white .gb-glass-pillar-card__kicker {
-    color: #5d7568 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3) .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--3 .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--glass-white .gb-glass-pillar-card__title {
-    color: #FFC548 !important;
-    text-shadow: 0 1px 2px rgba(19, 44, 32, 0.15);
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3) .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--3 .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--glass-white .gb-glass-pillar-card__desc {
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3) .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--3 .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--glass-white .gb-glass-pillar-card__concept-icon {
-    background: #FFC548 !important;
-    background-color: #FFC548 !important;
-    border: none !important;
-    color: #000000 !important;
-    box-shadow: 0 4px 12px rgba(255, 197, 72, 0.35) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3) .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--3 .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--glass-white .gb-glass-pillar-card__concept-icon svg {
-    stroke: #000000 !important;
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(3):hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--3:hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--glass-white:hover .gb-glass-pillar-card__concept-icon {
-    background: #FFC548 !important;
-    background-color: #FFC548 !important;
-    border: none !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1) .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--1 .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--white .gb-glass-pillar-card__kicker {
+  color: #5d7568 !important;
+}
 
-  /* Card 4: PAUSE - Teal Blue Icon (#358DA2) & Title */
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4),
-  .gb-glass-pillar-card--4,
-  .gb-glass-pillar-card--glass-alabaster {
-    background: linear-gradient(145deg,
-        rgba(240, 242, 235, 0.68) 0%,
-        rgba(235, 238, 230, 0.48) 100%) !important;
-    background-color: transparent !important;
-    backdrop-filter: blur(18px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-    border: 2px solid #003469 !important;
-    box-shadow: 0 14px 34px rgba(19, 44, 32, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4):hover,
-  .gb-glass-pillar-card--4:hover,
-  .gb-glass-pillar-card--glass-alabaster:hover {
-    background: linear-gradient(145deg,
-        rgba(240, 242, 235, 0.82) 0%,
-        rgba(235, 238, 230, 0.62) 100%) !important;
-    border-color: #003469 !important;
-    transform: translateY(-8px) !important;
-    box-shadow: 0 18px 40px rgba(19, 44, 32, 0.15), inset 0 1px 1px #ffffff !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4) .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--4 .gb-glass-pillar-card__kicker,
-  .gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__kicker {
-    color: #5d7568 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4) .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--4 .gb-glass-pillar-card__title,
-  .gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__title {
-    color: #358DA2 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4) .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--4 .gb-glass-pillar-card__desc,
-  .gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__desc {
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4) .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--4 .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__concept-icon {
-    background: #358DA2 !important;
-    background-color: #358DA2 !important;
-    border: none !important;
-    color: #000000 !important;
-    box-shadow: 0 4px 12px rgba(53, 141, 162, 0.3) !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4) .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--4 .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__concept-icon svg {
-    stroke: #000000 !important;
-    color: #000000 !important;
-  }
-  #scene-04 .gb-scene04-glass-grid > :nth-child(4):hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--4:hover .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card--glass-alabaster:hover .gb-glass-pillar-card__concept-icon {
-    background: #358DA2 !important;
-    background-color: #358DA2 !important;
-    border: none !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1) .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--1 .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--white .gb-glass-pillar-card__title {
+  color: #EA5930 !important;
+}
 
-  /* Keep all icons black on THINK, FEEL, MOVE, and PAUSE cards */
-  #scene-04 .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card .gb-glass-pillar-card__concept-icon svg,
-  .gb-glass-pillar-card:hover .gb-glass-pillar-card__concept-icon svg {
-    stroke: #000000 !important;
-    color: #000000 !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1) .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--1 .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--white .gb-glass-pillar-card__desc {
+  color: #000000 !important;
+}
 
-  /* Restore card icon to previous place (top-left) */
-  #scene-04 .gb-glass-pillar-card__head,
-  .gb-glass-pillar-card__head {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    margin-bottom: 1.15rem !important;
-    width: 100% !important;
-  }
-  #scene-04 .gb-glass-pillar-card__concept-icon,
-  .gb-glass-pillar-card__concept-icon {
-    margin: 0 !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1) .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--1 .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--white .gb-glass-pillar-card__concept-icon {
+  background: #EA5930 !important;
+  background-color: #EA5930 !important;
+  border: none !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 12px rgba(234, 89, 48, 0.3) !important;
+}
 
-  /* Hero Section: Second button ("Book a Campus Visit") yellow border and white text */
-  #scene-01 .gb-hero-second-btn,
-  #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light,
-  .gb-hero-overlay__ctas .gb-btn--outline-light,
-  .gb-hero-second-btn {
-    border: 2px solid #FFC548 !important;
-    color: #ffffff !important;
-  }
+#scene-04 .gb-scene04-glass-grid> :nth-child(1) .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--1 .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--white .gb-glass-pillar-card__concept-icon svg {
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
 
-  /* ==========================================================================
+#scene-04 .gb-scene04-glass-grid> :nth-child(1):hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--1:hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--white:hover .gb-glass-pillar-card__concept-icon {
+  background: #EA5930 !important;
+  background-color: #EA5930 !important;
+  border: none !important;
+}
+
+/* Card 2: FEEL - Vibrant Green Icon (#00B273) & Title */
+#scene-04 .gb-scene04-glass-grid> :nth-child(2),
+.gb-glass-pillar-card--2,
+.gb-glass-pillar-card--alabaster {
+  background: #edede6 !important;
+  background-color: #edede6 !important;
+  border: 2px solid #003469 !important;
+  box-shadow: none !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2):hover,
+.gb-glass-pillar-card--2:hover,
+.gb-glass-pillar-card--alabaster:hover {
+  border-color: #003469 !important;
+  transform: translateY(-8px) !important;
+  box-shadow: 0 18px 40px rgba(19, 44, 32, 0.12) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2) .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--2 .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--alabaster .gb-glass-pillar-card__kicker {
+  color: #5d7568 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2) .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--2 .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--alabaster .gb-glass-pillar-card__title {
+  color: #00B273 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2) .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--2 .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--alabaster .gb-glass-pillar-card__desc {
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2) .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--2 .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--alabaster .gb-glass-pillar-card__concept-icon {
+  background: #00B273 !important;
+  background-color: #00B273 !important;
+  border: none !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 12px rgba(0, 178, 115, 0.3) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2) .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--2 .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--alabaster .gb-glass-pillar-card__concept-icon svg {
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(2):hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--2:hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--alabaster:hover .gb-glass-pillar-card__concept-icon {
+  background: #00B273 !important;
+  background-color: #00B273 !important;
+  border: none !important;
+}
+
+/* Card 3: MOVE - Golden Yellow Icon (#FFC548) & Title */
+#scene-04 .gb-scene04-glass-grid> :nth-child(3),
+.gb-glass-pillar-card--3,
+.gb-glass-pillar-card--glass-white {
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.45) 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 2px solid #003469 !important;
+  box-shadow: 0 14px 34px rgba(19, 44, 32, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3):hover,
+.gb-glass-pillar-card--3:hover,
+.gb-glass-pillar-card--glass-white:hover {
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.58) 100%) !important;
+  border-color: #003469 !important;
+  transform: translateY(-8px) !important;
+  box-shadow: 0 18px 40px rgba(19, 44, 32, 0.15), inset 0 1px 1px #ffffff !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3) .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--3 .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--glass-white .gb-glass-pillar-card__kicker {
+  color: #5d7568 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3) .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--3 .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--glass-white .gb-glass-pillar-card__title {
+  color: #FFC548 !important;
+  text-shadow: 0 1px 2px rgba(19, 44, 32, 0.15);
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3) .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--3 .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--glass-white .gb-glass-pillar-card__desc {
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3) .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--3 .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--glass-white .gb-glass-pillar-card__concept-icon {
+  background: #FFC548 !important;
+  background-color: #FFC548 !important;
+  border: none !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 12px rgba(255, 197, 72, 0.35) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3) .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--3 .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--glass-white .gb-glass-pillar-card__concept-icon svg {
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(3):hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--3:hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--glass-white:hover .gb-glass-pillar-card__concept-icon {
+  background: #FFC548 !important;
+  background-color: #FFC548 !important;
+  border: none !important;
+}
+
+/* Card 4: PAUSE - Teal Blue Icon (#358DA2) & Title */
+#scene-04 .gb-scene04-glass-grid> :nth-child(4),
+.gb-glass-pillar-card--4,
+.gb-glass-pillar-card--glass-alabaster {
+  background: linear-gradient(145deg,
+      rgba(240, 242, 235, 0.68) 0%,
+      rgba(235, 238, 230, 0.48) 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 2px solid #003469 !important;
+  box-shadow: 0 14px 34px rgba(19, 44, 32, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4):hover,
+.gb-glass-pillar-card--4:hover,
+.gb-glass-pillar-card--glass-alabaster:hover {
+  background: linear-gradient(145deg,
+      rgba(240, 242, 235, 0.82) 0%,
+      rgba(235, 238, 230, 0.62) 100%) !important;
+  border-color: #003469 !important;
+  transform: translateY(-8px) !important;
+  box-shadow: 0 18px 40px rgba(19, 44, 32, 0.15), inset 0 1px 1px #ffffff !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4) .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--4 .gb-glass-pillar-card__kicker,
+.gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__kicker {
+  color: #5d7568 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4) .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--4 .gb-glass-pillar-card__title,
+.gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__title {
+  color: #358DA2 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4) .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--4 .gb-glass-pillar-card__desc,
+.gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__desc {
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4) .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--4 .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__concept-icon {
+  background: #358DA2 !important;
+  background-color: #358DA2 !important;
+  border: none !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 12px rgba(53, 141, 162, 0.3) !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4) .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--4 .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card--glass-alabaster .gb-glass-pillar-card__concept-icon svg {
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+#scene-04 .gb-scene04-glass-grid> :nth-child(4):hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--4:hover .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card--glass-alabaster:hover .gb-glass-pillar-card__concept-icon {
+  background: #358DA2 !important;
+  background-color: #358DA2 !important;
+  border: none !important;
+}
+
+/* Keep all icons black on THINK, FEEL, MOVE, and PAUSE cards */
+#scene-04 .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card .gb-glass-pillar-card__concept-icon svg,
+.gb-glass-pillar-card:hover .gb-glass-pillar-card__concept-icon svg {
+  stroke: #000000 !important;
+  color: #000000 !important;
+}
+
+/* Restore card icon to previous place (top-left) */
+#scene-04 .gb-glass-pillar-card__head,
+.gb-glass-pillar-card__head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin-bottom: 1.15rem !important;
+  width: 100% !important;
+}
+
+#scene-04 .gb-glass-pillar-card__concept-icon,
+.gb-glass-pillar-card__concept-icon {
+  margin: 0 !important;
+}
+
+/* Hero Section: Second button ("Book a Campus Visit") yellow border and white text */
+#scene-01 .gb-hero-second-btn,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light,
+.gb-hero-overlay__ctas .gb-btn--outline-light,
+.gb-hero-second-btn {
+  border: 2px solid #FFC548 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
    SCENE 01 TO SCENE 15: SECOND BUTTON HOVER EFFECT
    Normal appearance unchanged. On hover: solid yellow (#FFC548) background,
    dark (#132c20) text, #FFC548 border, and white (#ffffff) circular badge.
    ========================================================================== */
-  #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
-  #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
-  #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
-  #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-  .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
-  .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
-  .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
-  .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-  #scene-01 .gb-hero-second-btn:hover,
-  #scene-01 .gb-hero-second-btn:active,
-  #scene-01 .gb-hero-second-btn:focus,
-  #scene-01 .gb-hero-second-btn:focus-visible,
-  #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
-  .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
-  .gb-hero-second-btn:hover,
-    #scene-01 .gb-hero-second-btn:hover,
-    #scene-01 .gb-hero-second-btn:active,
-    #scene-01 .gb-hero-second-btn:focus,
-    #scene-01 .gb-hero-second-btn:focus-visible,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus-visible,
-    .gb-hero-second-btn:hover,
-    .gb-hero-second-btn:active,
-    .gb-hero-second-btn:focus,
-    .gb-hero-second-btn:focus-visible,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:active,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:focus,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):active,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus-visible,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):active,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus-visible,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):active,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus-visible,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):active,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus-visible,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):active,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus-visible,
-    .gb-scene13-ctas .gb-btn:nth-child(2):hover,
-    .gb-scene13-ctas .gb-btn:nth-child(2):active,
-    .gb-scene13-ctas .gb-btn:nth-child(2):focus,
-    .gb-scene13-ctas .gb-btn:nth-child(2):focus-visible,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):active,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
-    .gb-scene .gb-btn--outline-dark:hover,
-    .gb-scene .gb-btn--outline-white:hover {
-      background: #FFC548 !important;
-      border: 2px solid #FFC548 !important;
-      border-color: #FFC548 !important;
-      color: #132c20 !important;
-      transform: translateY(-2px) !important;
-      box-shadow: 0 10px 24px rgba(255, 197, 72, 0.32) !important;
-    }
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-01 .gb-hero-second-btn:hover,
+#scene-01 .gb-hero-second-btn:active,
+#scene-01 .gb-hero-second-btn:focus,
+#scene-01 .gb-hero-second-btn:focus-visible,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
+.gb-hero-overlay__ctas .gb-btn--outline-light:hover,
+.gb-hero-second-btn:hover,
+#scene-01 .gb-hero-second-btn:hover,
+#scene-01 .gb-hero-second-btn:active,
+#scene-01 .gb-hero-second-btn:focus,
+#scene-01 .gb-hero-second-btn:focus-visible,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus-visible,
+.gb-hero-second-btn:hover,
+.gb-hero-second-btn:active,
+.gb-hero-second-btn:focus,
+.gb-hero-second-btn:focus-visible,
+.gb-hero-overlay__ctas .gb-btn--outline-light:hover,
+.gb-hero-overlay__ctas .gb-btn--outline-light:active,
+.gb-hero-overlay__ctas .gb-btn--outline-light:focus,
+.gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):active,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus-visible,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):active,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus-visible,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):active,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus-visible,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):active,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus-visible,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):active,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus-visible,
+.gb-scene13-ctas .gb-btn:nth-child(2):hover,
+.gb-scene13-ctas .gb-btn:nth-child(2):active,
+.gb-scene13-ctas .gb-btn:nth-child(2):focus,
+.gb-scene13-ctas .gb-btn:nth-child(2):focus-visible,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):active,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):active,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus-visible,
+.gb-scene .gb-btn--outline-dark:hover,
+.gb-scene .gb-btn--outline-white:hover {
+  background: #FFC548 !important;
+  border: 2px solid #FFC548 !important;
+  border-color: #FFC548 !important;
+  color: #132c20 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(255, 197, 72, 0.32) !important;
+}
 
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus-visible,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover,
-    .gb-scene13-ctas .gb-btn:nth-child(2):hover,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover,
-    .gb-scene .gb-btn--outline-dark:hover,
-    .gb-scene .gb-btn--outline-white:hover {
-      background: #FFC548 !important;
-      border: 2px solid #FFC548 !important;
-      color: #ffffff !important;
-      border-color: #FFC548 !important;
-      color: #132c20 !important;
-      transform: translateY(-2px) !important;
-      box-shadow: 0 10px 24px rgba(255, 197, 72, 0.32) !important;
-    }
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus-visible,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus-visible,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover,
+.gb-scene13-ctas .gb-btn:nth-child(2):hover,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover,
+.gb-scene .gb-btn--outline-dark:hover,
+.gb-scene .gb-btn--outline-white:hover {
+  background: #FFC548 !important;
+  border: 2px solid #FFC548 !important;
+  color: #ffffff !important;
+  border-color: #FFC548 !important;
+  color: #132c20 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(255, 197, 72, 0.32) !important;
+}
 
-    #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-01 .gb-hero-second-btn:hover::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover::after,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover::after,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover::after,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
-    .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    .gb-scene .gb-btn--outline-dark:hover::after,
-    .gb-scene .gb-btn--outline-white:hover::after {
-      content: '' !important;
-      width: 40px !important;
-      height: 40px !important;
-      border-radius: 50% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: center !important;
-      background-size: 16px 16px !important;
-      transform: translate(2px, -2px) !important;
-    }
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#root body .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-01 .gb-hero-second-btn:hover::after,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover::after,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover::after,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover::after,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
+.gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+.gb-scene .gb-btn--outline-dark:hover::after,
+.gb-scene .gb-btn--outline-white:hover::after {
+  content: '' !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 16px 16px !important;
+  transform: translate(2px, -2px) !important;
+}
 
-    #scene-01 .gb-hero-second-btn:hover::after,
-    #scene-01 .gb-hero-second-btn:active::after,
-    #scene-01 .gb-hero-second-btn:focus::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active::after,
-    #scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus::after,
-    .gb-hero-second-btn:hover::after,
-    .gb-hero-second-btn:active::after,
-    .gb-hero-second-btn:focus::after,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:active::after,
-    .gb-hero-overlay__ctas .gb-btn--outline-light:focus::after,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover::after,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):active::after,
-    #scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus::after,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover::after,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):active::after,
-    #scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus::after,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):active::after,
-    #scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus::after,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):active::after,
-    .gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus::after,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):active::after,
-    #scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus::after,
-    .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
-    .gb-scene13-ctas .gb-btn:nth-child(2):active::after,
-    .gb-scene13-ctas .gb-btn:nth-child(2):focus::after,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    #scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
-    .gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
-    .gb-scene .gb-btn--outline-dark:hover::after,
-    .gb-scene .gb-btn--outline-white:hover::after {
-      content: '' !important;
-      width: 40px !important;
-      height: 40px !important;
-      border-radius: 50% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: center !important;
-      background-size: 16px 16px !important;
-      transform: translate(2px, -2px) !important;
-    }
+#scene-01 .gb-hero-second-btn:hover::after,
+#scene-01 .gb-hero-second-btn:active::after,
+#scene-01 .gb-hero-second-btn:focus::after,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:active::after,
+#scene-01 .gb-hero-overlay__ctas .gb-btn--outline-light:focus::after,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:hover::after,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:active::after,
+#scene-01 .gb-hero-overlay__ctas .gb-hero-second-btn:focus::after,
+.gb-hero-second-btn:hover::after,
+.gb-hero-second-btn:active::after,
+.gb-hero-second-btn:focus::after,
+.gb-hero-overlay__ctas .gb-btn--outline-light:hover::after,
+.gb-hero-overlay__ctas .gb-btn--outline-light:active::after,
+.gb-hero-overlay__ctas .gb-btn--outline-light:focus::after,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-01 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-02 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-03 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-04 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-05 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):hover::after,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):active::after,
+#scene-05 .gb-scene05-dark-split__ctas .gb-btn:nth-child(2):focus::after,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-06 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-07 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):hover::after,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):active::after,
+#scene-07 .gb-scene07-clean-ctas .gb-btn:nth-child(2):focus::after,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-08 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-09 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-10 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-11 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-12 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):active::after,
+#scene-12 .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus::after,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):hover::after,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):active::after,
+.gb-scene12-ref__card .gb-scene12-ref__ctas .gb-btn:nth-child(2):focus::after,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-13 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):active::after,
+#scene-13 .gb-scene13-ctas .gb-btn:nth-child(2):focus::after,
+.gb-scene13-ctas .gb-btn:nth-child(2):hover::after,
+.gb-scene13-ctas .gb-btn:nth-child(2):active::after,
+.gb-scene13-ctas .gb-btn:nth-child(2):focus::after,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-14 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):active::after,
+#scene-15 .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):hover::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):active::after,
+.gb-scene .gb-cta-group>.gb-btn:nth-child(2):focus::after,
+.gb-scene .gb-btn--outline-dark:hover::after,
+.gb-scene .gb-btn--outline-white:hover::after {
+  content: '' !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 16px 16px !important;
+  transform: translate(2px, -2px) !important;
+}
 
-  /* ==========================================================================
+/* ==========================================================================
      SCENE 03: 4 LEARNER CARDS — 2 OVERLAY COLORS & VISIBLE TEXT UNDER IMAGE
      Card 1 & 3: Overlay Color 1 - Coral Orange (#EA5930)
      Card 2 & 4: Overlay Color 2 - Teal Blue (#358DA2)
      Captions under image: 100% visible, centered, bold uppercase typography
      ========================================================================== */
-  .gb-learner-card {
-    overflow: hidden !important;
-    background: #ffffff !important;
-    border: 1px solid rgba(19, 44, 32, 0.12) !important;
-    border-radius: 20px !important;
-    box-shadow: 0 10px 26px rgba(19, 44, 32, 0.08) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
-  }
+.gb-learner-card {
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(19, 44, 32, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 26px rgba(19, 44, 32, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+}
 
-  .gb-learner-card:hover {
-    transform: translateY(-4px) !important;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18) !important;
-  }
+.gb-learner-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18) !important;
+}
 
-  .gb-learner-card article,
-  .gb-learner-card__article {
-    height: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1 1 auto !important;
-  }
+.gb-learner-card article,
+.gb-learner-card__article {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
 
-  .gb-learner-card__image-wrap {
-    position: relative !important;
-    overflow: hidden !important;
-    width: 100% !important;
-    aspect-ratio: 4 / 3.4 !important;
-    background: #ebece6 !important;
-  }
+.gb-learner-card__image-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3.4 !important;
+  background: #ebece6 !important;
+}
 
-  .gb-learner-card__image {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    transition: transform 0.4s ease !important;
-  }
+.gb-learner-card__image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.4s ease !important;
+}
 
-  .gb-learner-card:hover .gb-learner-card__image {
-    transform: scale(1.05) !important;
-  }
+.gb-learner-card:hover .gb-learner-card__image {
+  transform: scale(1.05) !important;
+}
 
-  
-  /* Subtle dark gradient overlay ONLY at the bottom of each image behind the text */
-  .gb-learner-card__overlay,
-  .gb-learner-card:hover .gb-learner-card__overlay,
-  .gb-learner-card--1 .gb-learner-card__overlay,
-  .gb-learner-card--2 .gb-learner-card__overlay,
-  .gb-learner-card--3 .gb-learner-card__overlay,
-  .gb-learner-card--4 .gb-learner-card__overlay {
-    display: block !important;
-    position: absolute !important;
-    inset: auto 0 0 0 !important;
-    height: 48% !important;
-    width: 100% !important;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0) 100%) !important;
-    pointer-events: none !important;
-    z-index: 3 !important;
-    opacity: 1 !important;
-    transform: none !important;
-    border-radius: 0 0 20px 20px !important;
-    transition: opacity 0.3s ease !important;
-  }
 
-  /* Dedicated caption bar strictly UNDER the image (hidden) */
-  .gb-learner-card__caption {
-    display: none !important;
-  }
+/* Subtle dark gradient overlay ONLY at the bottom of each image behind the text */
+.gb-learner-card__overlay,
+.gb-learner-card:hover .gb-learner-card__overlay,
+.gb-learner-card--1 .gb-learner-card__overlay,
+.gb-learner-card--2 .gb-learner-card__overlay,
+.gb-learner-card--3 .gb-learner-card__overlay,
+.gb-learner-card--4 .gb-learner-card__overlay {
+  display: block !important;
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  height: 48% !important;
+  width: 100% !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0) 100%) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  border-radius: 0 0 20px 20px !important;
+  transition: opacity 0.3s ease !important;
+}
 
-  /* Text positioned at the bottom center of each image */
-  .gb-learner-card__word-wrap,
-  .gb-learner-card:hover .gb-learner-card__word-wrap {
-    position: absolute !important;
-    inset: auto 0 1.25rem 0 !important;
-    z-index: 4 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 1rem !important;
-    pointer-events: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    text-align: center !important;
-    transition: none !important;
-  }
+/* Dedicated caption bar strictly UNDER the image (hidden) */
+.gb-learner-card__caption {
+  display: none !important;
+}
 
-  .gb-learner-card__word {
-    color: #ffffff !important;
-    font-family: var(--font-display, 'Outfit', sans-serif) !important;
-    font-size: clamp(1.25rem, 1.65vw, 1.85rem) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    text-align: center !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
-  }
+/* Text positioned at the bottom center of each image */
+.gb-learner-card__word-wrap,
+.gb-learner-card:hover .gb-learner-card__word-wrap {
+  position: absolute !important;
+  inset: auto 0 1.25rem 0 !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 1rem !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  text-align: center !important;
+  transition: none !important;
+}
 
-  .gb-learner-card:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16) !important;
-  }
+.gb-learner-card__word {
+  color: #ffffff !important;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(1.25rem, 1.65vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
 
-  .gb-learner-card:hover .gb-learner-card__image {
-    transform: scale(1.05) !important;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  }
+.gb-learner-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16) !important;
+}
+
+.gb-learner-card:hover .gb-learner-card__image {
+  transform: scale(1.05) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
 
 
 /* ==========================================================================
@@ -10272,6 +10220,7 @@ img {
 }
 
 @media (max-width: 900px) {
+
   #scene-13 .gb-cta-group,
   #scene-13 .gb-scene13-ctas,
   .gb-scene13-ctas {
@@ -10349,9 +10298,21 @@ img {
 .gb-story-main,
 .gb-story-main .gb-scene,
 .gb-scene,
-#scene-01, #scene-02, #scene-03, #scene-04, #scene-05,
-#scene-06, #scene-07, #scene-08, #scene-09, #scene-10,
-#scene-11, #scene-12, #scene-13, #scene-14, #scene-15 {
+#scene-01,
+#scene-02,
+#scene-03,
+#scene-04,
+#scene-05,
+#scene-06,
+#scene-07,
+#scene-08,
+#scene-09,
+#scene-10,
+#scene-11,
+#scene-12,
+#scene-13,
+#scene-14,
+#scene-15 {
   border-bottom: none !important;
   border-top: none !important;
 }
