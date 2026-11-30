@@ -3,6 +3,9 @@ import { EXPLORE_PAGES, schoolEmail } from '../data/explorePages'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
 import './ExplorePage.css'
 
+const primaryButton = 'gb-btn gb-btn--primary-gold gb-hero-first-btn'
+const secondaryButton = 'gb-btn gb-btn--outline-light gb-hero-second-btn'
+
 const weekendPackages = [
   ['Move – Sports Club', '8', '2 sports', '₹3,499'],
   ['Create Club', '8', '2 creative activities', '₹3,999'],
@@ -38,7 +41,7 @@ function WeekendTimetable() {
             <div className="gb-explore-page__card"><dt>Sunday morning</dt><dd>8:00 AM–11:00 AM</dd></div>
           </dl>
           <p>Confirm activity availability and timings when enrolling.</p>
-          <a className="gb-explore-page__button" href={schoolEmail('Weekend Club schedule and availability')}>Contact Weekend Club</a>
+          <a className={primaryButton} href={schoolEmail('Weekend Club schedule and availability')}>Contact Weekend Club</a>
         </div>
       </section>
     </>
@@ -72,7 +75,7 @@ function NewsSections() {
           <div>
             <h2 id="bright-times">Bright Times</h2>
             <p>Explore school stories, student work, events and achievements through GenBright’s school publication.</p>
-            <a className="gb-explore-page__button" href={schoolEmail('Request a Bright Times edition')}>Request an edition</a>
+            <a className={primaryButton} href={schoolEmail('Request a Bright Times edition')}>Request an edition</a>
           </div>
           <div id="news-archives">
             <h3>Archives</h3>
@@ -87,18 +90,24 @@ function NewsSections() {
 
 function CampusHighlights() {
   return (
-    <section className="gb-explore-page__blue" aria-labelledby="through-their-eyes">
-      <div className="gb-container gb-explore-page__split">
-        <div>
-          <h2 id="through-their-eyes">The campus through a child’s eyes</h2>
-          <p>Younger children may begin with sensory play and outdoor discovery. As they grow, they can take on independent inquiry, practical projects and team activities.</p>
-          <a href="/journey">Explore your child’s journey</a>
-        </div>
-        <div>
-          <h3>13 Learning Centres</h3>
-          <p>The centres form one learning framework. Some are physical environments, while others are programmes, partnerships and experiences.</p>
-          <a className="gb-explore-page__button" href="/learning#learning-centres">Discover the Learning Centres</a>
-        </div>
+    <section className="gb-explore-page__blue" aria-label="Learning on campus">
+      <div className="gb-container gb-explore-page__highlights-grid">
+        <article className="gb-explore-page__highlight">
+          <img src="/images/scene-09-motion-montessori-map-hd.jpg" alt="Children exploring a hands-on map activity" loading="lazy" />
+          <div className="gb-explore-page__highlight-body">
+            <h2 id="through-their-eyes">The campus through a child’s eyes</h2>
+            <p>Younger children may begin with sensory play and outdoor discovery. As they grow, they can take on independent inquiry, practical projects and team activities.</p>
+            <a className={secondaryButton} href="/journey">Explore your child’s journey</a>
+          </div>
+        </article>
+        <article className="gb-explore-page__highlight">
+          <img src="/images/scene-09-motion-science-inquiry-hd.jpg" alt="Students and a mentor gathered around a science activity" loading="lazy" />
+          <div className="gb-explore-page__highlight-body">
+            <h2>13 Learning Centres</h2>
+            <p>The centres form one learning framework. Some are physical environments, while others are programmes, partnerships and experiences.</p>
+            <a className={primaryButton} href="/learning#learning-centres">Discover the Learning Centres</a>
+          </div>
+        </article>
       </div>
     </section>
   )
@@ -132,7 +141,7 @@ function VisitEnquiry() {
             <label>Preferred email or phone<input name="contact" required /></label>
             <label>Child’s age or grade of interest<input name="grade" required /></label>
             <label>Preferred visit date (optional)<input name="date" type="date" /></label>
-            <button type="submit" className="gb-explore-page__button">Open visit email</button>
+            <button type="submit" className={primaryButton}>Open visit email</button>
           </form>
         </div>
         <address className="gb-explore-page__card">
@@ -140,7 +149,7 @@ function VisitEnquiry() {
           <h3>Find us in Mokila</h3>
           <p><strong>{BRAND_INFO.schoolName}</strong><br />{BRAND_INFO.address}</p>
           <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
-          <a className="gb-explore-page__button" href={directions}>Get directions</a>
+          <a className={primaryButton} href={directions}>Get directions</a>
         </address>
       </div>
     </section>
@@ -157,28 +166,31 @@ const topicSections = {
 export function ExplorePage({ path }: { path: ExplorePath }) {
   const page = EXPLORE_PAGES[path]
   const label = EXPLORE_NAV_ITEMS.find(({ href }) => href === path)?.label
+  const isCampus = path === '/campus'
   return (
     <main className="gb-explore-page">
-      <section aria-labelledby="explore-page-title">
-        <div className="gb-container gb-explore-page__hero">
-          <div>
-            <p className="gb-explore-page__eyebrow">{label}</p>
-            <h1 className="gb-scene09-mosaic-headline" id="explore-page-title">
-              <span className="gb-scene09-headline__dark">{page.title}</span>{' '}
-              <span className="gb-scene09-headline__gold">{page.accent}</span>
+      <section className={`gb-disc-hero__banner gb-explore-page__hero${isCampus ? ' gb-explore-page__hero--campus' : ''}`} aria-labelledby="explore-page-title">
+        <div className="gb-container gb-disc-hero__container">
+          <div className="gb-disc-hero__content">
+            <p className="gb-explore-page__eyebrow">
+              <span className="gb-disc-hero__kicker-pill">{label}</span>
+            </p>
+            <h1 className="gb-disc-hero__title" id="explore-page-title">
+              <span className="gb-disc-hero__title-line1">{page.title}</span>{' '}
+              <span className="gb-disc-hero__title-accent">{page.accent}</span>
             </h1>
-            <p className="gb-scene09-mosaic-copy">{page.intro}</p>
-            <div className="gb-explore-page__actions">
-              <a className="gb-explore-page__button" href={page.primary.href}>{page.primary.label}<span aria-hidden="true">↗</span></a>
-              <a href={page.secondary.href}>{page.secondary.label}</a>
+            <p className="gb-disc-hero__text">{page.intro}</p>
+            <div className="gb-explore-page__actions gb-cta-group gb-feature-ctas gb-hero-overlay__ctas">
+              <a className={primaryButton} href={page.primary.href}>{page.primary.label}</a>
+              <a className={secondaryButton} href={page.secondary.href}>{page.secondary.label}</a>
             </div>
           </div>
-          <img src={`/images/${page.photo.src}`} alt={page.photo.alt} fetchPriority="high" />
         </div>
+        <img className="gb-explore-page__hero-photo" src={`/images/${page.photo.src}`} alt={page.photo.alt} fetchPriority="high" />
       </section>
 
       {path !== '/news' && path !== '/contact' && (
-        <section aria-labelledby={topicSections[path]}>
+        <section className={isCampus ? 'gb-explore-page__campus-topics' : undefined} aria-labelledby={topicSections[path]}>
           <div className="gb-container">
             <h2 id={topicSections[path]}>{page.sectionTitle}</h2>
             <div className={`gb-explore-page__grid ${path === '/weekend-club' ? 'gb-explore-page__grid--two' : ''}`}>
