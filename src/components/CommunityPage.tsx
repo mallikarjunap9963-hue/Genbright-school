@@ -1026,6 +1026,36 @@ export function CommunityPage({
                     </span>
                   </button>
                 </div>
+
+                {/* Form Submission Guidance & Official Enquiry Contacts */}
+                <div className="gb-comm-closing__guidance">
+                  <div className="gb-comm-closing__guidance-header">
+                    <span className="gb-comm-closing__guidance-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                    </span>
+                    <h3 className="gb-comm-closing__guidance-title">Form submission guidance</h3>
+                  </div>
+                  <p className="gb-comm-closing__guidance-text">
+                    On the live website, provide validation, accessible labels, a privacy notice, spam protection and an acknowledgement without implying acceptance or registration. Route enquiries to the appropriate authorised school team.
+                  </p>
+                  <div className="gb-comm-closing__guidance-contact">
+                    <span className="gb-comm-closing__contact-item">
+                      <strong>Admissions:</strong>{' '}
+                      <a href="mailto:admissions@genbright.in" className="gb-comm-closing__contact-link">
+                        admissions@genbright.in
+                      </a>
+                    </span>
+                    <span className="gb-comm-closing__guidance-dot" aria-hidden="true">•</span>
+                    <span className="gb-comm-closing__contact-item">
+                      <strong>Website:</strong>{' '}
+                      <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-comm-closing__contact-link">
+                        www.genbright.in
+                      </a>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
