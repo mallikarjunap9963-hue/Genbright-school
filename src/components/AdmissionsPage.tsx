@@ -523,7 +523,7 @@ export function AdmissionsPage({
               </div>
 
               {/* Column 09: The invitation */}
-              <div className="gb-adm-trio-card gb-adm-trio-card--invitation">
+              <div id="campus-visits" className="gb-adm-trio-card gb-adm-trio-card--invitation">
                 <div className="gb-adm-plane-doodle" aria-hidden="true">
                   <svg width="48" height="34" viewBox="0 0 24 24" fill="none" stroke="#286043" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13" />

@@ -51,19 +51,20 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  height: 60px;
-  padding: 0 1.75rem;
+  min-height: 64px;
+  padding: 0 clamp(1rem, 2vw, 2rem);
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
-  gap: 1rem;
+  gap: clamp(0.65rem, 1.2vw, 1.25rem);
 }
 
 .gb-brand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.75rem;
   background: transparent;
@@ -183,15 +184,18 @@ img {
 .gb-nav__links {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: clamp(0.1rem, 0.35vw, 0.35rem);
 }
 
 .gb-nav__link {
+  text-decoration: none;
   background: transparent;
   border: none;
-  padding: 0.35rem 0.55rem;
-  font-size: 0.92rem;
+  padding: 0.45rem clamp(0.26rem, 0.45vw, 0.55rem);
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   color: #132c20;
   border-radius: 9999px;
   cursor: pointer;
@@ -201,31 +205,92 @@ img {
 .gb-nav__link:hover {
   background: transparent;
   color: #617b4e;
-  font-weight: 700;
 }
 
 .gb-nav__link.active {
-  background: transparent;
-  color: #617b4e;
-  font-weight: 700;
+  background: #edf2e9;
+  color: var(--gb-forest);
+}
+
+.gb-explore-nav {
+  position: relative;
+}
+
+.gb-explore-nav summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.gb-explore-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.gb-explore-nav summary svg {
+  flex-shrink: 0;
+}
+
+.gb-explore-nav[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.gb-explore-nav ul {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid var(--gb-border-dark);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(19, 44, 32, 0.13);
+}
+
+.gb-explore-nav a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.4rem;
+  color: var(--gb-forest);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gb-explore-nav a:is(:hover, :focus-visible) {
+  background: #edf2e9;
 }
 
 .gb-nav__actions {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.55rem;
+  gap: clamp(0.35rem, 0.7vw, 0.65rem);
+  white-space: nowrap;
+}
+
+.gb-header :is(.gb-brand, .gb-nav__link, .gb-nav__discover-toggle, .gb-apply-btn, .gb-mobile-toggle, .gb-mobile-menu__link):focus-visible {
+  outline: 2px solid var(--gb-forest);
+  outline-offset: 3px;
+}
+
+.gb-header .gb-portal-btn:focus-visible {
+  outline: 2px solid var(--gb-forest) !important;
+  outline-offset: 3px;
 }
 
 .gb-portal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   background: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  padding: 0 0.65rem;
+  padding: 0 0.35rem;
   height: 38px;
   border-radius: 0;
   font-size: 0.88rem;
@@ -342,7 +407,7 @@ img {
   border: 1px solid rgba(19, 44, 32, 0.2);
   width: 38px;
   height: 38px;
-  border-radius: 0;
+  border-radius: 0.45rem;
   font-size: 1.1rem;
   color: #132c20;
   cursor: pointer;
@@ -351,7 +416,7 @@ img {
 @media (max-width: 480px) {
   .gb-nav {
     padding: 0 0.85rem !important;
-    height: 56px !important;
+    min-height: 56px;
     gap: 0.5rem !important;
   }
 
@@ -379,9 +444,12 @@ img {
 }
 
 .gb-mobile-menu {
+  display: none;
   background: #ffffff;
   border-top: 1px solid rgba(19, 44, 32, 0.12);
   padding: 1rem 2rem 1.5rem;
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
 }
 
 .gb-mobile-menu__links {
@@ -391,6 +459,7 @@ img {
 }
 
 .gb-mobile-menu__link {
+  text-decoration: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4103,20 +4172,23 @@ img {
   flex-shrink: 0;
 }
 
-.gb-ref-footer__list button {
+.gb-ref-footer__list button,
+.gb-ref-footer__list a {
   background: none;
   border: none;
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   padding: 0;
   line-height: 1.45;
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.gb-ref-footer__list button:hover {
+.gb-ref-footer__list button:hover,
+.gb-ref-footer__list a:hover {
   color: #829b70;
   color: #FFC548;
   transform: translateX(2px);
@@ -4387,10 +4459,10 @@ img {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
 
   .gb-nav__links,
-  .gb-portal-btn {
+  .gb-nav__actions .gb-portal-btn {
     display: none;
   }
 
@@ -4398,6 +4470,13 @@ img {
     display: inline-grid;
     place-items: center;
   }
+
+  .gb-mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 1080px) {
 
   .gb-fixa-scene02__top,
   .gb-split-scene,

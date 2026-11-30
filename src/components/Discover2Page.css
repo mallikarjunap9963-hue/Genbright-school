@@ -275,10 +275,11 @@
 .gb-d2-ref-main-row {
   display: flex;
   align-items: center;
-  gap: 1.55rem;
+  gap: clamp(0.5rem, 1vw, 1rem);
 }
 
-.gb-d2-ref-main-row>button,
+.gb-d2-ref-main-row>a,
+.gb-d2-ref-main-row .gb-explore-nav summary,
 .gb-d2-ref-discover-btn {
   background: transparent;
   border: none;
@@ -287,6 +288,8 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
   padding: 0.28rem 0;
   display: inline-flex;
   align-items: center;
@@ -294,7 +297,8 @@
   transition: color 180ms ease, opacity 180ms ease;
 }
 
-.gb-d2-ref-main-row>button:hover,
+.gb-d2-ref-main-row>a:hover,
+.gb-d2-ref-main-row .gb-explore-nav summary:hover,
 .gb-d2-ref-discover-btn:hover,
 .gb-d2-ref-discover-toggle:hover {
   color: #F5A93F !important;
@@ -413,11 +417,15 @@
   padding: 0.75rem;
   display: grid;
   gap: 0.4rem;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
   box-shadow: 0 20px 44px rgba(19, 44, 32, 0.22);
 }
 
-.gb-d2-mobile-panel button {
+.gb-d2-mobile-panel button,
+.gb-d2-mobile-panel a {
   text-align: left;
+  text-decoration: none;
   background: var(--gb-ivory);
   border: none;
   border-radius: 8px;

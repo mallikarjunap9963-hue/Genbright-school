@@ -81,7 +81,27 @@ export const NAV_ITEMS = [
   { label: 'Community', target: 'scene-11', scenes: ['11', '12', '13'] },
   { label: 'Stories', target: 'scene-10', scenes: ['10', '14'] },
   { label: 'Admissions', target: 'scene-15', scenes: ['15'] },
-]
+] as const
+
+export const NAV_DESTINATIONS = {
+  Home: { label: 'Home', href: '/' },
+  Discover: { label: 'Discover GenBright', href: '/discover' },
+  Journey: { label: 'Your Child’s Journey', href: '/journey' },
+  Learning: { label: 'Learning at GenBright', href: '/learning' },
+  Life: { label: 'Life at GenBright', href: '/life-at-genbright' },
+  Community: { label: 'The GenBright Community', href: '/community' },
+  Stories: { label: 'Gallery & Stories', href: '/stories' },
+  Admissions: { label: 'Admissions 2027–28', href: '/admissions' },
+} as const
+
+export const EXPLORE_NAV_ITEMS = [
+  { label: 'Campus & Experiences', href: '/#scene-06' },
+  { label: 'Weekend Club', href: '/community#section-04' },
+  { label: 'News & Events', href: '/#scene-10' },
+  { label: 'Little Circle & Partnerships', href: '/community#section-03' },
+  { label: 'Careers & Growth', href: '/#scene-13' },
+  { label: 'Contact & Campus Visits', href: '/admissions#campus-visits' },
+] as const
 
 export const STORY_SCENES: StorySceneData[] = [
   {

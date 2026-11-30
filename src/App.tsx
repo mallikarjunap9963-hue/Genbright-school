@@ -13,13 +13,15 @@ import { DiscoverPage } from './components/DiscoverPage'
 import { JourneyPage } from './components/JourneyPage'
 import { CommunityPage } from './components/CommunityPage'
 import { AdmissionsPage } from './components/AdmissionsPage'
+import { StoriesPage } from './components/StoriesPage'
 import { STORY_SCENES } from './data/storyScenes'
 import './App.css'
 
-type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions'
+type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions' | 'stories'
 
 function getInitialView(): ActiveView {
   if (typeof window === 'undefined') return 'home'
+  if (window.location.pathname.replace(/\/$/, '') === '/stories') return 'stories'
   if (
     window.location.pathname === '/admissions' ||
     window.location.pathname === '/admissions-at-genbright' ||
@@ -277,6 +279,26 @@ export function App() {
     }
   }, [])
 
+  useEffect(() => {
+    let frame: number
+    const scrollToLinkedSection = () => {
+      const id = window.location.hash.slice(1)
+      const targets = ['scene-06', 'scene-10', 'scene-13', 'section-03', 'section-04', 'campus-visits']
+      if (!targets.includes(id)) return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (document.getElementById(id)) scrollToScene(id)
+      })
+    }
+
+    scrollToLinkedSection()
+    window.addEventListener('hashchange', scrollToLinkedSection)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', scrollToLinkedSection)
+    }
+  }, [activeView, scrollToScene])
+
   const handleOpenDiscover = useCallback(() => {
     setActiveView('discover')
     setChatOpen(false)
@@ -388,7 +410,25 @@ export function App() {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'discover' ? (
+      {activeView === 'stories' ? (
+        <>
+          <Header
+            activeScene="stories"
+            onScrollTo={handleBackHome}
+            onOpenModal={handleOpenModal}
+            onOpenDiscover2={handleOpenDiscover2}
+            onOpenDiscover3={handleOpenDiscover3}
+            onOpenLearning={handleOpenLearning}
+            onOpenLife={handleOpenLife}
+            onOpenDiscover={handleOpenDiscover}
+            onOpenJourney={handleOpenJourney}
+            onOpenCommunity={handleOpenCommunity}
+            onOpenAdmissions={handleOpenAdmissions}
+          />
+          <StoriesPage />
+          <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
+        </>
+      ) : activeView === 'discover' ? (
         <DiscoverPage
           onBackHome={handleBackHome}
           onOpenModal={handleOpenModal}
@@ -407,7 +447,6 @@ export function App() {
           onOpenModal={handleOpenModal}
           onOpenDiscover2={handleOpenDiscover2}
           onOpenDiscover3={handleOpenDiscover3}
-          onOpenDiscover={handleOpenDiscover}
         />
       ) : activeView === 'discover3' ? (
         <Discover2Page
@@ -416,7 +455,6 @@ export function App() {
           onOpenModal={handleOpenModal}
           onOpenDiscover2={handleOpenDiscover2}
           onOpenDiscover3={handleOpenDiscover3}
-          onOpenDiscover={handleOpenDiscover}
         />
       ) : activeView === 'learning' ? (
         <LearningPage

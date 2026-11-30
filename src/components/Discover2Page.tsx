@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { HERO_VIDEO_REELS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import { EXPLORE_NAV_ITEMS, HERO_VIDEO_REELS, NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import { ExploreNavigation } from './ExploreNavigation'
 import { StoryScenesList } from './StoryScenesList'
 import { Footer } from './Footer'
 import { HeroQuickLinkIcon } from './HeroQuickAccessBar'
@@ -21,7 +22,6 @@ interface Discover2PageProps {
   onOpenDiscover2: () => void
   onOpenDiscover3: () => void
   variant?: 'discover2' | 'discover3'
-  onOpenDiscover?: () => void
 }
 
 function clamp01(value: number): number {
@@ -34,7 +34,6 @@ export function Discover2Page({
   onOpenDiscover2,
   onOpenDiscover3,
   variant = 'discover2',
-  onOpenDiscover,
 }: Discover2PageProps) {
   const stageTrackRef = useRef<HTMLDivElement | null>(null)
   const quickAccessRef = useRef<HTMLElement | null>(null)
@@ -366,21 +365,12 @@ export function Discover2Page({
                       )
                     }
                     return (
-                      <button
-                        key={item.label}
-                        type="button"
-                        onClick={() => {
-                          if (item.label === 'Discover' && onOpenDiscover) {
-                            onOpenDiscover()
-                          } else {
-                            scrollToDiscover2Section(item.target)
-                          }
-                        }}
-                      >
-                        {item.label}
-                      </button>
+                      <a key={item.label} href={NAV_DESTINATIONS[item.label].href} aria-label={NAV_DESTINATIONS[item.label].label}>
+                        {item.label === 'Stories' ? NAV_DESTINATIONS.Stories.label : item.label}
+                      </a>
                     )
                   })}
+                  <ExploreNavigation />
                 </nav>
               </div>
 
@@ -425,25 +415,21 @@ export function Discover2Page({
                     onBackHome('scene-01')
                   }}
                 >
-                  Discover 1
+                    Home
                 </button>
                 {NAV_ITEMS.map((item) => (
                   item.label === 'Home' ? null :
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false)
-                      if (item.label === 'Discover' && onOpenDiscover) {
-                        onOpenDiscover()
-                      } else {
-                        scrollToDiscover2Section(item.target)
-                      }
-                    }}
-                  >
-                    {item.label}
-                  </button>
+                  <a key={item.label} href={NAV_DESTINATIONS[item.label].href}>{NAV_DESTINATIONS[item.label].label}</a>
                 ))}
+                {EXPLORE_NAV_ITEMS.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+                <button type="button" onClick={() => {
+                  setMobileMenuOpen(false)
+                  onOpenModal('parent-portal')
+                }}>Parent Login</button>
+                <button type="button" onClick={() => {
+                  setMobileMenuOpen(false)
+                  onOpenModal('student-portal')
+                }}>Student Login</button>
               </div>
             )}
           </div>

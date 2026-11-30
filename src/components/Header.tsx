@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import { EXPLORE_NAV_ITEMS, NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import { ExploreNavigation } from './ExploreNavigation'
 
 interface HeaderProps {
   activeScene: string
@@ -60,8 +61,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
     closeTimerRef.current = window.setTimeout(() => setDiscoverMenuOpen(false), 160)
   }
 
-  const currentSceneObj =
-    STORY_SCENES.find((s) => s.id === activeScene) || STORY_SCENES[0]
+  const currentSceneNumber = STORY_SCENES.find((scene) => scene.id === activeScene)?.number
 
   return (
     <header className={`gb-header ${scrolled ? 'gb-header--scrolled' : ''}`}>
@@ -80,8 +80,15 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
           />
         </button>
 
-        <nav className="gb-nav__links" aria-label="Story Navigation">
+        <nav className="gb-nav__links" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => {
+            if (item.label === 'Stories') {
+              return (
+                <a key={item.label} href="/stories" className={`gb-nav__link ${activeScene === 'stories' ? 'active' : ''}`} aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                  {NAV_DESTINATIONS.Stories.label}
+                </a>
+              )
+            }
             const isActive =
               item.label === 'Discover'
                 ? activeScene === 'discover'
@@ -91,7 +98,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                 ? activeScene === 'community'
                 : item.label === 'Admissions'
                 ? activeScene === 'admissions'
-                : item.scenes.includes(currentSceneObj.number)
+                : item.scenes.some((scene) => scene === currentSceneNumber)
             if (item.label === 'Home') {
               return (
                 <div
@@ -203,6 +210,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                 key={item.label}
                 type="button"
                 className={`gb-nav__link ${isActive ? 'active' : ''}`}
+                aria-label={NAV_DESTINATIONS[item.label].label}
                 onClick={() => {
                   if (item.label === 'Discover' && onOpenDiscover) {
                     onOpenDiscover()
@@ -225,6 +233,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               </button>
             )
           })}
+          <ExploreNavigation />
         </nav>
 
         <div className="gb-nav__actions">
@@ -284,8 +293,9 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
           <button
             type="button"
             className="gb-mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? '✕' : '☰'}
           </button>
@@ -294,7 +304,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
 
       {/* Mobile Compact Menu */}
       {mobileMenuOpen && (
-        <div className="gb-mobile-menu">
+        <nav className="gb-mobile-menu" aria-label="Main navigation">
           <div className="gb-mobile-menu__links">
             <button
               type="button"
@@ -314,7 +324,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                 if (onOpenDiscover) onOpenDiscover()
               }}
             >
-              <span>Discover</span>
+              <span>{NAV_DESTINATIONS.Discover.label}</span>
             </button>
             <button
               type="button"
@@ -328,6 +338,11 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
             </button>
             {NAV_ITEMS.map((item) => (
               (item.label === 'Home' || item.label === 'Discover') ? null :
+              item.label === 'Stories' ? (
+                <a key={item.label} href="/stories" className="gb-mobile-menu__link" aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                  <span>{NAV_DESTINATIONS[item.label].label}</span>
+                </a>
+              ) :
               <button
                 key={item.label}
                 type="button"
@@ -349,11 +364,16 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
                   }
                 }}
               >
-                <span>{item.label}</span>
+                <span>{NAV_DESTINATIONS[item.label].label}</span>
               </button>
             ))}
+            {EXPLORE_NAV_ITEMS.map(({ href, label }) => (
+              <a key={href} href={href} className="gb-mobile-menu__link" onClick={() => setMobileMenuOpen(false)}>
+                {label}
+              </a>
+            ))}
           </div>
-          <div className="gb-mobile-menu__portals">
+          <div className="gb-mobile-menu__portals" role="group" aria-label="Parent & Student Portals">
             <button
               type="button"
               className="gb-portal-btn"
@@ -405,7 +425,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
               <span className="gb-portal-btn__text">Student Login</span>
             </button>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   )
