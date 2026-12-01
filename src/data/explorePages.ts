@@ -58,7 +58,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     intro: 'Every celebration, field experience, project and milestone adds a chapter to our story. Follow the questions children are asking, the things they are making and the ways our community is growing together.',
     photo: { src: 'scene-06-circle-assembly-hd.jpg', alt: 'Children and educators gathered in a circle outdoors' },
     primary: { label: 'See the latest stories', href: '#latest-news' },
-    secondary: { label: 'Events calendar', href: '#events-calendar' },
+    secondary: { label: 'Bright Times', href: '#bright-times' },
   },
   '/little-circle': {
     title: 'A community',

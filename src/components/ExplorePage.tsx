@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { EXPLORE_PAGES, schoolEmail } from '../data/explorePages'
+import { featuredNewsStory, newsGroups, newsStories } from '../data/newsStories'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
 import './ExplorePage.css'
 
@@ -183,9 +184,81 @@ function WeekendTimetable() {
   )
 }
 
+const newsAlbumPhotos = [
+  { file: 'school-community', alt: 'Children and adults posing together on campus' },
+  { file: 'outdoor-activity', alt: 'Children working together at outdoor activity tables' },
+  { file: 'garden-learning', alt: 'A student tending plants in the campus garden' },
+  { file: 'track-activity', alt: 'Children and an educator on the school running track' },
+  { file: 'creative-movement', alt: 'Children taking part in a movement activity indoors' },
+  { file: 'classroom-gathering', alt: 'Families and educators gathered in a classroom' },
+  { file: 'music-practice', alt: 'A learner sitting with traditional musical instruments' },
+  { file: 'field-group', alt: 'Students and educators posing together outdoors' },
+  { file: 'table-activity', alt: 'Children and adults working on activities around tables' },
+  { file: 'sports-practice', alt: 'Children taking part in sports practice on the track' },
+  { file: 'stage-gathering', alt: 'A group posing onstage at a school gathering' },
+  { file: 'school-gathering', alt: 'Students and adults gathered outside the school on a red carpet' },
+]
+
 function NewsSections() {
   return (
     <>
+      <section className="gb-news-stories" id="latest-news" aria-labelledby="news-stories-title">
+        <div className="gb-container">
+          <header className="gb-news-stories__header">
+            <h2 id="news-stories-title">News &amp; <span>Events</span></h2>
+            <nav className="gb-news-stories__topics" aria-label="News topics">
+              {newsGroups.map(({ id, title }) => <a href={`#${id}`} key={id}>{title}</a>)}
+              <a href="#event-photos">Photos</a>
+            </nav>
+          </header>
+
+          <article className="gb-news-feature" id={featuredNewsStory.id}>
+            <img src="/images/scene-08-centre-making-hd.jpg" alt="GenBright students working together in the Makers Space" loading="lazy" decoding="async" />
+            <div className="gb-news-feature__body">
+              <time dateTime={featuredNewsStory.date.value}>{featuredNewsStory.date.label}</time>
+              <h3>{featuredNewsStory.title}</h3>
+              <p className="gb-news-story__subtitle">{featuredNewsStory.subtitle}</p>
+              <p>{featuredNewsStory.summary}</p>
+            </div>
+          </article>
+
+          {newsGroups.map(({ id, title }) => (
+            <section className="gb-news-topic" id={id} key={id} aria-labelledby={`${id}-title`}>
+              <h3 id={`${id}-title`}>{title}</h3>
+              <div className="gb-news-topic__grid">
+                {newsStories.filter((story) => story.group === id).map((story) => (
+                  <article className={`gb-news-story${story.photo ? ' gb-news-story--with-photo' : ''}`} id={story.id} key={story.id}>
+                    {story.photo && (
+                      <img className="gb-news-story__photo" src={`/images/news-events/${story.photo.file}.webp`} alt={story.photo.alt} loading="lazy" decoding="async" />
+                    )}
+                    <div className="gb-news-story__body">
+                      {story.date && <time dateTime={story.date.value}>{story.date.label}</time>}
+                      <h4>{story.title}</h4>
+                      <p className="gb-news-story__subtitle">{story.subtitle}</p>
+                      <p>{story.summary}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section className="gb-news-photos" id="event-photos" aria-labelledby="event-photos-title">
+        <div className="gb-container">
+          <header className="gb-news-stories__header">
+            <h2 id="event-photos-title">School Life <span>in Photos</span></h2>
+            <a className="gb-news-photos__album-link" href="https://photos.app.goo.gl/BjcHh1VzLw3yX9j4A">View full album</a>
+          </header>
+          <div className="gb-news-photos__grid">
+            {newsAlbumPhotos.map(({ file, alt }) => (
+              <img key={file} src={`/images/news-events/${file}.webp`} alt={alt} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ===================================================================
           NEWS PAGE: BRIGHT TIMES SHOWCASE SECTION
           =================================================================== */}
@@ -208,7 +281,7 @@ function NewsSections() {
               EXPLORE <span className="gb-bt-explore-slash">/</span>
             </span>
 
-            <a className="gb-bt-btn gb-bt-btn--gold" href="/stories">
+            <a className="gb-bt-btn gb-bt-btn--gold" href="#latest-news">
               <span className="gb-bt-btn-text">Latest News</span>
               <span className="gb-bt-btn-circle gb-bt-btn-circle--white" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#132C20" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -251,7 +324,7 @@ function NewsSections() {
 
           {/* 4 Photo Cards Grid */}
           <div className="gb-bt-cards-grid">
-            <a className="gb-bt-card" href="/stories" aria-label="Latest News">
+            <a className="gb-bt-card" href="#latest-news" aria-label="Latest News">
               <img
                 src="/images/scene-03-learner-guitar-hd.jpg"
                 alt="Latest News from GenBright World School"
@@ -662,7 +735,7 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
               <span className="gb-disc-hero__title-accent">{page.accent}</span>
             </h1>
             <p className="gb-disc-hero__text">{page.intro}</p>
-            {!isCampus && !isWeekend && path !== '/news' && !isLittleCircle && !isCareers && path !== '/contact' && (
+            {!isCampus && !isWeekend && !isLittleCircle && !isCareers && path !== '/contact' && (
               <div className="gb-explore-page__actions gb-cta-group gb-feature-ctas gb-hero-overlay__ctas">
                 <a className={primaryButton} href={page.primary.href}>{page.primary.label}</a>
                 <a className={secondaryButton} href={page.secondary.href}>{page.secondary.label}</a>
