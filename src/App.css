@@ -3424,7 +3424,7 @@ img {
   display: none !important;
 }
 
-/* Glassmorphism Badge Capsule at exact center of each Learning Centre slide */
+/* Frosted glass panel centered on each Learning Centre photo */
 .gb-centre-slide__glass-card {
   position: absolute !important;
   top: 50% !important;
@@ -3437,26 +3437,24 @@ img {
   align-items: center !important;
   justify-content: center !important;
   gap: 0.65rem !important;
-  padding: 0.55rem 1.4rem !important;
-  width: max-content !important;
+  padding: 0.85rem 1rem !important;
+  width: 74% !important;
+  min-height: 23% !important;
   max-width: calc(100% - 1.5rem) !important;
   min-width: 0 !important;
-  background: rgba(255, 255, 255, 0.22) !important;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.16) 100%) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
-  border-radius: 9999px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.26), rgba(16, 35, 29, 0.36)) !important;
+  backdrop-filter: blur(0px) saturate(125%) brightness(0.82) !important;
+  -webkit-backdrop-filter: blur(0px) saturate(125%) brightness(0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
   pointer-events: none !important;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, border-color 0.24s ease, box-shadow 0.28s ease !important;
 }
 
 .gb-centre-slide:hover .gb-centre-slide__glass-card {
   transform: translate(-50%, -50%) scale(1.05) !important;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.24) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
 }
 
 .gb-centre-slide__icon {
@@ -3468,8 +3466,8 @@ img {
 }
 
 .gb-centre-slide__icon svg {
-  width: 19px !important;
-  height: 19px !important;
+  width: 24px !important;
+  height: 24px !important;
   stroke: #ffffff !important;
   stroke-width: 2.2 !important;
   display: block !important;
@@ -3479,12 +3477,12 @@ img {
 .gb-centre-slide__title {
   color: #ffffff !important;
   font-family: var(--font-sans) !important;
-  font-size: clamp(0.82rem, 0.95vw, 0.94rem) !important;
+  font-size: clamp(1rem, 1.25vw, 1.18rem) !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  line-height: 1 !important;
-  white-space: nowrap !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere;
   text-align: center !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
 }
@@ -3583,12 +3581,12 @@ img {
   }
 
   .gb-centre-slide__title {
-    font-size: 0.78rem !important;
+    font-size: 0.94rem !important;
   }
 
   .gb-centre-slide__icon svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 }
 
