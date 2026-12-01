@@ -770,7 +770,7 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
   const isLittleCircle = path === '/little-circle'
   const isCareers = path === '/careers'
   return (
-    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}`}>
+    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}`}>
       <section className={`gb-disc-hero__banner gb-explore-page__hero${isCampus ? ' gb-explore-page__hero--campus' : ''}`} aria-labelledby="explore-page-title">
         <div className="gb-container gb-disc-hero__container">
           <div className="gb-disc-hero__content">
@@ -871,16 +871,6 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
             ) : isLittleCircle ? (
               <article className="gb-lc-partner-card gb-lc-partner-card--featured">
                 <div className="gb-lc-partner-card__content">
-                  <div className="gb-lc-partner-card__icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC548" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M11 15h2a2 2 0 0 0 1.4-.6l4.6-4.6a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L12 8.8" />
-                      <path d="m7 15-1.8-1.8a2 2 0 0 1 0-2.8l2.6-2.6a1 1 0 0 1 1.4 0L12 10.6" />
-                      <path d="m11 15 2 2a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4l-2-2" />
-                      <path d="M2 13l4-4" />
-                      <path d="M22 13l-4-4" />
-                    </svg>
-                  </div>
-
                   <h2 id={topicSections[path]} className="gb-lc-partners-title gb-lc-partners-title--left">
                     <span className="gb-lc-partners-title-base">Partnerships</span>{' '}
                     <span className="gb-lc-partners-title-accent">beyond school</span>
@@ -895,16 +885,13 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                       EXPLORE <span className="gb-lc-partner-actions__slash">/</span>
                     </span>
                     <a className="gb-lc-partner-card__link" href={schoolEmail('Join GenBright Little Circle')}>
-                      <span>Join Little Circle</span>
-                      <span className="gb-lc-partner-card__arrow" aria-hidden="true">↗</span>
+                      Join Little Circle
                     </a>
                     <a className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" href={schoolEmail('GenBright partnership proposal')}>
-                      <span>Propose a Partnership</span>
-                      <span className="gb-lc-partner-card__arrow" aria-hidden="true">↗</span>
+                      Propose a Partnership
                     </a>
                     <a className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" href={schoolEmail('Volunteering with GenBright')}>
-                      <span>Volunteer</span>
-                      <span className="gb-lc-partner-card__arrow" aria-hidden="true">↗</span>
+                      Volunteer
                     </a>
                   </nav>
                 </div>

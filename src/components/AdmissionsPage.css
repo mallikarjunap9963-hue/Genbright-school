@@ -117,22 +117,18 @@
 /* Main Hero Title */
 .gb-admissions-hero__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: var(--gb-adm-section-title-size);
+  font-size: min(5.5vw, var(--gb-adm-section-title-size));
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffffff;
   margin: 0 0 0.85rem;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.98);
 }
 
-.gb-admissions-hero__title-line1 {
-  display: block;
-  color: #ffffff;
-}
-
 .gb-admissions-hero__title-accent {
-  display: block;
   color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-weight: 800;
@@ -376,8 +372,8 @@
 
 .gb-adm-first-step-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.25fr);
-  gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem);
   align-items: center;
 }
 
@@ -389,12 +385,13 @@
 
 .gb-adm-first-step__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: var(--gb-adm-section-title-size);
+  font-size: clamp(1.65rem, 2.7vw, 2.5rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   margin: 0 0 0.5rem;
+  text-wrap: balance;
 }
 
 .gb-adm-first-step__lead {
@@ -411,20 +408,26 @@
   font-size: clamp(0.9rem, 0.98vw, 0.96rem);
   line-height: 1.68;
   color: #4a6355;
-  margin: 0 0 1.75rem;
+  margin: 0;
 }
 
 .gb-adm-cta-group {
+  grid-column: 1 / -1;
   display: flex;
   gap: 0.85rem;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
+}
+
+.gb-adm-cta-group .gb-adm-btn {
+  width: min(100%, 14.5rem);
 }
 
 /* 2x2 Photo Grid matching the Reference Design */
 .gb-adm-first-step__gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.85rem, 1.4vw, 1.25rem);
   width: 100%;
 }
@@ -1060,8 +1063,8 @@
 
 .gb-adm-prep-layout {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
   align-items: center;
 }
 
@@ -1079,6 +1082,11 @@
   letter-spacing: -0.025em;
   text-transform: uppercase;
   margin: 0.4rem 0 0.95rem;
+  text-wrap: balance;
+}
+
+.gb-adm-prep-title .gb-adm-title-accent {
+  color: #176548 !important;
 }
 
 .gb-adm-prep-lead {
@@ -1093,7 +1101,7 @@
 /* 2-Column Transition Checklist */
 .gb-adm-prep-checklist {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem 1.35rem;
   margin-bottom: 1.75rem;
   width: 100%;
@@ -1113,8 +1121,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #FFC548;
-  color: #132c20;
+  background: #e6f4ea;
+  color: #176548;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1128,30 +1136,20 @@
 .gb-adm-prep-contact-row {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
-  margin-bottom: 1.5rem;
-  padding: 0.65rem 1rem 0.65rem 0.5rem;
-  border-radius: 12px;
-  background: rgba(255, 197, 72, 0.08);
+  gap: 0.65rem;
+  min-height: 52px;
 }
 
 .gb-adm-prep-phone-badge {
-  width: 52px;
-  height: 52px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid rgba(255, 197, 72, 0.5);
-  box-shadow: 0 6px 16px rgba(19, 44, 32, 0.06);
-  color: #D97706;
+  background: #e6f4ea;
+  color: #176548;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.gb-adm-prep-phone-info {
-  display: flex;
-  flex-direction: column;
 }
 
 .gb-adm-prep-phone-sub {
@@ -1160,13 +1158,25 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #6b8275;
-  margin-top: 2px;
+  color: #3b5245;
 }
 
 .gb-adm-prep-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.gb-adm-prep-actions .gb-adm-btn {
+  justify-content: center;
+  padding-inline: 1.4rem;
+  background: #132c20;
+  color: #ffffff;
+}
+
+.gb-adm-prep-actions .gb-adm-btn:hover {
+  background: #176548;
 }
 
 /* Right Column: Architectural Asymmetrical Arched Photo Frame (Matching Reference Design) */
@@ -1214,6 +1224,7 @@
   position: absolute;
   bottom: 20px;
   left: 24px;
+  max-width: calc(100% - 48px);
   color: #ffffff;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.82rem;
@@ -1228,18 +1239,20 @@
 }
 
 /* Responsive adjustment for Section 06 */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .gb-adm-prep-layout {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
+}
 
+@media (max-width: 640px) {
   .gb-adm-prep-checklist {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .gb-adm-prep-photo-frame {
-    max-width: 100%;
+  .gb-adm-prep-actions {
+    width: 100%;
   }
 }
 
@@ -1386,26 +1399,18 @@
 
 .gb-adm-faqs-header {
   margin: 0 auto clamp(2rem, 3.5vw, 3rem);
-  text-align: left;
+  text-align: center;
   max-width: 920px;
 }
 
 .gb-adm-faqs-title {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: var(--gb-adm-section-title-size);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
   margin: 0.4rem 0 0.85rem;
+  text-wrap: balance;
 }
 
-.gb-adm-faqs-lead {
-  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.96rem, 1.08vw, 1.05rem);
-  line-height: 1.72;
-  color: #4a6355;
-  margin: 0;
+.gb-adm-faqs-header .gb-adm-faqs-lead {
+  max-width: 70ch;
+  margin: 0 auto;
 }
 
 /* Accordion List */
@@ -1418,6 +1423,9 @@
 }
 
 .gb-adm-faq-card {
+  --faq-inline-padding: clamp(0.75rem, 2vw, 1.35rem);
+  --faq-icon-size: 44px;
+  --faq-trigger-gap: clamp(0.65rem, 1.5vw, 1rem);
   background: #ffffff;
   border: 1.5px solid rgba(19, 44, 32, 0.08);
   border-radius: 16px;
@@ -1473,10 +1481,10 @@
 
 .gb-adm-faq-card__trigger {
   width: 100%;
-  padding: 1.15rem 1.35rem;
+  padding: 1.15rem var(--faq-inline-padding);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--faq-trigger-gap);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -1485,8 +1493,8 @@
 }
 
 .gb-adm-faq-card__icon-box {
-  width: 44px;
-  height: 44px;
+  width: var(--faq-icon-size);
+  height: var(--faq-icon-size);
   border-radius: 10px;
   background: var(--gb-adm-faq-icon-background, rgba(0, 178, 115, 0.08));
   color: var(--gb-adm-faq-icon-color, #00B273);
@@ -1543,14 +1551,11 @@
 }
 
 .gb-adm-faq-card__body {
-  padding: 0 1.45rem 1.45rem 4.5rem;
+  padding: 0 var(--faq-inline-padding) 1.45rem;
+  padding-inline-start: calc(var(--faq-inline-padding) + var(--faq-icon-size) + var(--faq-trigger-gap));
 }
 
-.gb-adm-faq-card__answer {
-  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.9rem, 0.98vw, 0.96rem);
-  line-height: 1.72;
-  color: #3b5245;
+.gb-adm-faq-card__body .gb-adm-faq-card__answer {
   margin: 0;
 }
 
@@ -1662,13 +1667,6 @@
 
 .gb-adm-brand-statement strong {
   color: #FFC548;
-}
-
-/* Responsive adjustments for Section 08 & 09 */
-@media (max-width: 960px) {
-  .gb-adm-faq-card__body {
-    padding-left: 1.35rem;
-  }
 }
 
 /* ==========================================================================
@@ -1951,6 +1949,10 @@
 
   .gb-adm-cta-group {
     flex-direction: column;
+    width: 100%;
+  }
+
+  .gb-adm-cta-group .gb-adm-btn {
     width: 100%;
   }
 

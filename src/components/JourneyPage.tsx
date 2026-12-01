@@ -429,7 +429,7 @@ export function JourneyPage({
 
                 {/* Main Headline */}
                 <h1 className="gb-journey-hero__title">
-                  <span className="gb-journey-hero__title-line1">YOUR CHILD’S</span>
+                  YOUR CHILD’S{' '}
                   <span className="gb-journey-hero__title-accent">JOURNEY.</span>
                 </h1>
 

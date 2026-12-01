@@ -131,7 +131,7 @@ export function CommunityPage({
 
                 {/* Main Headline */}
                 <h1 className="gb-community-hero__title">
-                  <span className="gb-community-hero__title-line1">THE GENBRIGHT</span>
+                  THE GENBRIGHT{' '}
                   <span className="gb-community-hero__title-accent">COMMUNITY.</span>
                 </h1>
 

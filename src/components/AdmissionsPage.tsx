@@ -297,7 +297,7 @@ export function AdmissionsPage({
 
                 {/* Main Headline */}
                 <h1 className="gb-admissions-hero__title">
-                  <span className="gb-admissions-hero__title-line1">ADMISSIONS AT</span>
+                  ADMISSIONS AT{' '}
                   <span className="gb-admissions-hero__title-accent">GENBRIGHT.</span>
                 </h1>
 
@@ -347,50 +347,6 @@ export function AdmissionsPage({
                 <p className="gb-adm-first-step__text">
                   Whatever brings you here, we know choosing a school is a significant decision. At GenBright, we want your admissions journey to be thoughtful, welcoming and personal. Ask questions. Explore our learning spaces. Meet the people behind our philosophy. Tell us about your child.
                 </p>
-
-                <div className="gb-adm-cta-group">
-                  <button
-                    type="button"
-                    className="gb-adm-btn gb-adm-btn--primary"
-                    onClick={() => onOpenModal('admissions')}
-                  >
-                    <span>Begin Your Enquiry</span>
-                    <span className="gb-adm-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="gb-adm-btn gb-adm-btn--outline"
-                    onClick={() => onOpenModal('admissions')}
-                  >
-                    <span>Book a Campus Visit</span>
-                    <span className="gb-adm-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                  </button>
-                  {onOpenLearning && (
-                    <button
-                      type="button"
-                      className="gb-adm-btn gb-adm-btn--outline"
-                      onClick={onOpenLearning}
-                    >
-                      <span>Explore Our Philosophy</span>
-                      <span className="gb-adm-btn__arrow" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7" />
-                          <polyline points="7 7 17 7 17 17" />
-                        </svg>
-                      </span>
-                    </button>
-                  )}
-                </div>
               </div>
 
               {/* Right Column: 2x2 Photo Grid matching the Reference Design */}
@@ -466,6 +422,50 @@ export function AdmissionsPage({
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div className="gb-adm-cta-group">
+                <button
+                  type="button"
+                  className="gb-adm-btn gb-adm-btn--primary"
+                  onClick={() => onOpenModal('admissions')}
+                >
+                  <span>Begin Your Enquiry</span>
+                  <span className="gb-adm-btn__arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="gb-adm-btn gb-adm-btn--outline"
+                  onClick={() => onOpenModal('admissions')}
+                >
+                  <span>Book a Campus Visit</span>
+                  <span className="gb-adm-btn__arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                </button>
+                {onOpenLearning && (
+                  <button
+                    type="button"
+                    className="gb-adm-btn gb-adm-btn--outline"
+                    onClick={onOpenLearning}
+                  >
+                    <span>Explore Our Philosophy</span>
+                    <span className="gb-adm-btn__arrow" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -627,7 +627,7 @@ export function AdmissionsPage({
             <div className="gb-adm-prep-layout">
               {/* Left Column: Heading, Checklist, Contact & Action */}
               <div className="gb-adm-prep-content">
-                <span className="gb-adm-pill gb-adm-pill--gold">Preparing for the first day</span>
+                <span className="gb-adm-pill gb-adm-pill--green">Preparing for the first day</span>
                 <h2 className="gb-adm-prep-title">
                   <span className="gb-adm-title-dark">A SMOOTH START </span>
                   <span className="gb-adm-title-accent">FOR EVERY CHILD.</span>
@@ -672,32 +672,21 @@ export function AdmissionsPage({
                   </div>
                 </div>
 
-                {/* Direct Transitions Helpline (Matching Reference Image) */}
-                <div className="gb-adm-prep-contact-row">
-                  <div className="gb-adm-prep-phone-badge" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </div>
-                  <div className="gb-adm-prep-phone-info">
+                <div className="gb-adm-prep-actions">
+                  <div className="gb-adm-prep-contact-row">
+                    <div className="gb-adm-prep-phone-badge" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </div>
                     <span className="gb-adm-prep-phone-sub">Admissions & Transition Support</span>
                   </div>
-                </div>
-
-                {/* Action CTA Button */}
-                <div className="gb-adm-prep-actions">
                   <button
                     type="button"
-                    className="gb-adm-btn gb-adm-btn--primary"
+                    className="gb-adm-btn"
                     onClick={() => onOpenModal('admissions')}
                   >
-                    <span>Admissions Guidance</span>
-                    <span className="gb-adm-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
+                    Admissions Guidance
                   </button>
                 </div>
               </div>
@@ -769,11 +758,11 @@ export function AdmissionsPage({
             {/* Header */}
             <div className="gb-adm-faqs-header">
               <span className="gb-adm-pill gb-adm-pill--gold">Parent questions</span>
-              <h2 className="gb-adm-faqs-title">
+              <h2 className="gb-ref-title gb-adm-faqs-title">
                 <span className="gb-adm-title-dark">FREQUENTLY </span>
                 <span className="gb-adm-title-accent">ASKED QUESTIONS.</span>
               </h2>
-              <p className="gb-adm-faqs-lead">
+              <p className="gb-lead-copy gb-adm-faqs-lead">
                 Practical, transparent answers to help you navigate your child’s admissions, curriculum pathways, and everyday campus routines at GenBright World School.
               </p>
             </div>
@@ -815,7 +804,7 @@ export function AdmissionsPage({
                     </button>
                     {isOpen && (
                       <div className="gb-adm-faq-card__body">
-                        <p className="gb-adm-faq-card__answer">{faq.answer}</p>
+                        <p className="gb-body-copy gb-adm-faq-card__answer">{faq.answer}</p>
                       </div>
                     )}
                   </div>

@@ -175,8 +175,9 @@
   max-width: 100%;
 }
 
-.gb-explore-page__hero--campus .gb-disc-hero__title-accent {
-  font-size: min(1em, 5.1cqi);
+.gb-explore-page__hero--campus .gb-disc-hero__title > span {
+  max-width: 100%;
+  font-size: min(1em, 4.8cqi);
   white-space: nowrap;
 }
 
@@ -1979,18 +1980,6 @@ p.gb-weekend-outcome-prose,
   gap: 1rem;
 }
 
-.gb-lc-partner-card__icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background-color: #132C20;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(19, 44, 32, 0.18);
-  margin-bottom: 0.25rem;
-}
-
 .gb-explore-page .gb-lc-partner-card__title,
 .gb-lc-partner-card__title {
   font-family: var(--font-display, 'Outfit', sans-serif) !important;
@@ -2014,15 +2003,18 @@ p.gb-weekend-outcome-prose,
 .gb-lc-partner-card__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-top: auto;
+  justify-content: center;
+  min-height: 3rem;
   padding: 0.65rem 1.35rem;
+  border: 1.5px solid transparent;
   border-radius: 9999px;
   background-color: #FFC548;
   color: #132C20 !important;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.94rem;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 0 3px 12px rgba(255, 197, 72, 0.28);
@@ -2032,16 +2024,6 @@ p.gb-weekend-outcome-prose,
   background-color: #ffd269;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(255, 197, 72, 0.42);
-}
-
-.gb-lc-partner-card__arrow {
-  display: inline-flex;
-  font-size: 1rem;
-  transition: transform 0.25s ease;
-}
-
-.gb-lc-partner-card__link:hover .gb-lc-partner-card__arrow {
-  transform: translate(2px, -2px);
 }
 
 .gb-lc-partner-card__media {
@@ -2103,13 +2085,13 @@ p.gb-weekend-outcome-prose,
 }
 
 .gb-lc-partner-actions__label {
+  flex-basis: 100%;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: #132C20;
   text-transform: uppercase;
-  margin-right: 0.15rem;
 }
 
 .gb-lc-partner-actions__slash {
@@ -2120,7 +2102,7 @@ p.gb-weekend-outcome-prose,
 .gb-lc-partner-card__link--outline {
   background-color: #ffffff;
   color: #132C20 !important;
-  border: 1.5px solid rgba(19, 44, 32, 0.2);
+  border-color: rgba(19, 44, 32, 0.2);
   box-shadow: 0 3px 10px rgba(19, 44, 32, 0.05);
 }
 
@@ -2157,6 +2139,14 @@ p.gb-weekend-outcome-prose,
     min-height: 220px;
     aspect-ratio: 16 / 10;
     order: -1;
+  }
+
+  .gb-lc-partner-actions {
+    width: 100%;
+  }
+
+  .gb-lc-partner-actions .gb-lc-partner-card__link {
+    width: 100%;
   }
 }
 
@@ -2361,6 +2351,25 @@ p.gb-weekend-outcome-prose,
    CONTACT PAGE: CAMPUS ADDRESS CARD
    MATCHING REFERENCE DESIGN media_1796091505053_5aedb624.jpg WITH THEME COLORS
    ========================================================================== */
+:is(.gb-explore-page--contact, .gb-explore-page__hero--campus) .gb-disc-hero__kicker-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+:is(.gb-explore-page--contact, .gb-explore-page__hero--campus) .gb-disc-hero__title {
+  font-size: clamp(2.15rem, 6.5vw, 5.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+:is(.gb-explore-page--contact, .gb-explore-page__hero--campus) .gb-disc-hero__title-accent {
+  font-weight: inherit;
+}
+
+:is(.gb-explore-page--contact, .gb-explore-page__hero--campus) .gb-disc-hero__text {
+  font-size: clamp(1.15rem, 1.35vw, 1.28rem);
+}
+
 .gb-explore-page .gb-contact-campus-card {
   display: flex;
   flex-direction: column;
@@ -2417,21 +2426,21 @@ p.gb-weekend-outcome-prose,
 .gb-contact-campus-card__name {
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 1.18rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #132C20;
   line-height: 1.25;
 }
 
 .gb-contact-campus-card__address {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   color: #2d4536;
   line-height: 1.45;
 }
 
 .gb-explore-page .gb-contact-campus-card__info-link {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: #132C20;
   text-decoration: none;
@@ -2465,8 +2474,8 @@ p.gb-weekend-outcome-prose,
   padding: 0.78rem 1.15rem;
   border-radius: 9999px;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2552,8 +2561,8 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-contact-form-card__title {
   font-family: var(--font-display, 'Outfit', sans-serif) !important;
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem) !important;
-  font-weight: 800 !important;
+  font-size: clamp(2.1rem, 3.35vw, 3rem);
+  font-weight: 700;
   line-height: 1.15 !important;
   letter-spacing: -0.02em !important;
   margin: 0 !important;
@@ -2570,7 +2579,7 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-contact-form-card__subtitle {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.96rem !important;
+  font-size: 1.05rem;
   color: #2d4536 !important;
   margin: 0 !important;
   line-height: 1.5 !important;
@@ -2609,8 +2618,8 @@ p.gb-weekend-outcome-prose,
   gap: 0.4rem;
   flex: 1;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: #132C20;
 }
 
@@ -2627,8 +2636,8 @@ p.gb-weekend-outcome-prose,
   background-color: #ffffff;
   color: #132C20;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 400;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -2659,8 +2668,8 @@ p.gb-weekend-outcome-prose,
   background-color: #FFC548;
   color: #132C20;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 1.02rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 500;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(255, 197, 72, 0.36);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2756,8 +2765,8 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-campus-featured-card__title {
   font-family: var(--font-display, 'Outfit', sans-serif) !important;
-  font-size: clamp(1.75rem, 2.8vw, 2.45rem) !important;
-  font-weight: 800 !important;
+  font-size: clamp(2.1rem, 3.35vw, 3rem);
+  font-weight: 700;
   line-height: 1.15 !important;
   letter-spacing: -0.02em !important;
   text-transform: uppercase !important;
@@ -2806,8 +2815,8 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-campus-item-card__title {
   font-family: var(--font-display, 'Outfit', sans-serif) !important;
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem) !important;
-  font-weight: 800 !important;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 700;
   line-height: 1.22 !important;
   letter-spacing: -0.015em !important;
   color: #132C20 !important;
@@ -2816,7 +2825,7 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-campus-card__lead {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.98rem !important;
+  font-size: 1.05rem;
   font-weight: 700 !important;
   color: #1f8a1a !important;
   line-height: 1.4 !important;
@@ -2825,7 +2834,7 @@ p.gb-weekend-outcome-prose,
 
 .gb-explore-page .gb-campus-card__copy {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.94rem !important;
+  font-size: 1.02rem;
   line-height: 1.65 !important;
   color: #2d4536 !important;
   margin: 0 !important;
