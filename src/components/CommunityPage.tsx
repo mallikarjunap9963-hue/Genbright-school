@@ -147,10 +147,9 @@ export function CommunityPage({
                   </span>
                 </div>
 
-                {/* Main Headline */}
                 <h1 className="gb-community-hero__title">
-                  THE GENBRIGHT{' '}
-                  <span className="gb-community-hero__title-accent">COMMUNITY.</span>
+                  THE STORY OF{' '}
+                  <span className="gb-community-hero__title-accent">BELONGING</span>
                 </h1>
 
                 {/* Subtitle Lead */}
@@ -158,11 +157,6 @@ export function CommunityPage({
                   <p className="gb-community-hero__lead">
                     More than a school. A world we build together.
                   </p>
-                </div>
-
-                {/* Chapter Eyebrow Tag */}
-                <div className="gb-community-hero__chapter">
-                  <span className="gb-community-hero__chapter-tag">The Story of Belonging</span>
                 </div>
 
                 {/* Narrative Story Paragraphs */}
@@ -342,7 +336,6 @@ export function CommunityPage({
                     />
                   </div>
                   <div className="gb-comm-circle-card-meta">
-                    <span className="gb-comm-circle-station-name">Science</span>
                     <div className="gb-comm-circle-outline-btn">
                       Science Activity
                     </div>
@@ -360,7 +353,6 @@ export function CommunityPage({
                     />
                   </div>
                   <div className="gb-comm-circle-card-meta">
-                    <span className="gb-comm-circle-station-name">Math</span>
                     <div className="gb-comm-circle-outline-btn">
                       Mathematical Challenge
                     </div>
@@ -378,7 +370,6 @@ export function CommunityPage({
                     />
                   </div>
                   <div className="gb-comm-circle-card-meta">
-                    <span className="gb-comm-circle-station-name">Creative</span>
                     <div className="gb-comm-circle-outline-btn">
                       Creative Task
                     </div>
@@ -396,7 +387,6 @@ export function CommunityPage({
                     />
                   </div>
                   <div className="gb-comm-circle-card-meta">
-                    <span className="gb-comm-circle-station-name">Movement</span>
                     <div className="gb-comm-circle-outline-btn">
                       Movement & Reflection
                     </div>

@@ -257,7 +257,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #FFFFFF;
   color: #132c20;
   display: flex;
   align-items: center;
@@ -323,7 +323,7 @@
 
 .gb-disc-story-section {
   padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   position: relative;
   overflow: hidden;
 }
@@ -531,7 +531,7 @@
   display: flex;
   flex-direction: column;
   transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.35s ease;
-  background: #ffffff;
+  background: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
   max-height: 290px;
@@ -664,7 +664,7 @@
 
 .gb-disc-pillars-section {
   padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   position: relative;
   border-top: 1px solid rgba(19, 44, 32, 0.06);
 }
@@ -1007,7 +1007,7 @@
 }
 
 .gb-disc-closing-btn--gold .gb-disc-closing-btn__arrow {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   color: #132c20;
 }
 
@@ -1018,7 +1018,7 @@
 
 /* White Pill CTA */
 .gb-disc-closing-btn--white {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   color: #132c20;
   border: 2px solid #ffffff;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
@@ -1057,5 +1057,41 @@
 
   .gb-disc-closing-btn {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   ALL-VIEWPORT RESPONSIVE POLISH (DISCOVER PAGE)
+   ========================================================================== */
+.gb-discover-page {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .gb-disc-hero {
+    padding: 0;
+  }
+
+  .gb-disc-hero__banner {
+    padding: 3rem 0;
+  }
+
+  .gb-disc-hero__title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+  }
+
+  .gb-disc-closing__explore-bar {
+    border-radius: 14px;
+    padding: 0.65rem 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-disc-closing__inner {
+    padding: 2.25rem 1rem;
+  }
+
+  .gb-disc-closing__title {
+    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
   }
 }

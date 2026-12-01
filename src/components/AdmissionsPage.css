@@ -327,7 +327,7 @@
 
 .gb-adm-btn--primary .gb-adm-btn__arrow,
 .gb-adm-btn--gold .gb-adm-btn__arrow {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   color: #132c20;
 }
 
@@ -341,7 +341,7 @@
 /* 2nd & 3rd Buttons (White Pill with Gold Border and Gold Circle Arrow - matching Image 1) */
 .gb-adm-btn--outline,
 .gb-adm-btn--white {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   color: #132c20;
   border: 1.5px solid #FFC548;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
@@ -367,7 +367,7 @@
 .gb-adm-first-step-section {
   padding-top: clamp(3.5rem, 5.5vw, 5rem) !important;
   padding-bottom: clamp(3.5rem, 5.5vw, 5rem) !important;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 .gb-adm-first-step-layout {
@@ -531,7 +531,7 @@
   padding: 0 !important;
   margin: 0 !important;
   overflow: hidden;
-  background-color: #132C20;
+  background-color: transparent;
   border: none !important;
 }
 
@@ -541,6 +541,7 @@
   min-height: clamp(340px, 32vw, 420px);
   display: flex;
   align-items: center;
+  padding: clamp(2.75rem, 4.5vw, 4rem) 0;
   overflow: hidden;
 }
 
@@ -563,11 +564,11 @@
   inset: 0;
   background: linear-gradient(
     92deg,
-    rgba(10, 36, 24, 0.96) 0%,
-    rgba(10, 36, 24, 0.90) 42%,
-    rgba(10, 36, 24, 0.65) 68%,
-    rgba(10, 36, 24, 0.35) 90%,
-    rgba(10, 36, 24, 0.15) 100%
+    rgba(0, 52, 105, 0.96) 0%,
+    rgba(0, 52, 105, 0.90) 42%,
+    rgba(0, 52, 105, 0.65) 68%,
+    rgba(0, 52, 105, 0.35) 90%,
+    rgba(0, 52, 105, 0.15) 100%
   );
   pointer-events: none;
 }
@@ -575,8 +576,8 @@
 .gb-adm-community__inner {
   position: relative;
   z-index: 1;
-  padding-top: clamp(2.75rem, 4.5vw, 4.25rem);
-  padding-bottom: clamp(2.75rem, 4.5vw, 4.25rem);
+  padding-top: 0;
+  padding-bottom: 0;
   width: 100%;
 }
 
@@ -691,7 +692,7 @@
 .gb-adm-step-card__body {
   position: relative;
   z-index: 1;
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 12px;
   padding: clamp(2rem, 3vw, 2.5rem) clamp(1.5rem, 2vw, 1.85rem);
   box-shadow: 0 14px 34px rgba(19, 44, 32, 0.08);
@@ -826,8 +827,8 @@
    ========================================================================== */
 
 .gb-adm-experience-section {
-  background-color: #721bc7;
-  padding: 0;
+  background-color: #671bb4;
+  padding: 0 !important;
   position: relative;
 }
 
@@ -836,18 +837,13 @@
   width: 100%;
   border-radius: 0;
   overflow: hidden;
-  background-color: #721bc7;
-  background: linear-gradient(135deg, #721bc7 0%, #5a149c 50%, #3e0b73 100%);
+  background: #671bb4;
   border: none;
-  padding: clamp(3.25rem, 5.5vw, 4.75rem) 0;
+  padding: clamp(3.25rem, 5vw, 4.75rem) 0;
 }
 
 .gb-adm-exp__bg-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 85% 25%, rgba(200, 130, 255, 0.32) 0%, transparent 55%),
-              radial-gradient(circle at 15% 85%, rgba(114, 27, 199, 0.45) 0%, transparent 60%);
+  display: none;
 }
 
 .gb-adm-exp__spiral {
@@ -912,7 +908,7 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1025,7 +1021,7 @@
    ========================================================================== */
 
 .gb-adm-prep-section {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   padding: clamp(3.75rem, 6vw, 5.5rem) 0;
   border-top: 1px solid rgba(19, 44, 32, 0.06);
   position: relative;
@@ -1086,7 +1082,7 @@
 }
 
 .gb-adm-prep-title .gb-adm-title-accent {
-  color: #176548 !important;
+  color: #FFC548 !important;
 }
 
 .gb-adm-prep-lead {
@@ -1113,16 +1109,16 @@
   gap: 0.65rem;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: #3b5245;
+  color: #132c20;
   font-weight: 500;
 }
 
 .gb-adm-check-icon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: #e6f4ea;
-  color: #176548;
+  background: #FFC548;
+  color: #132c20;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1141,24 +1137,25 @@
 }
 
 .gb-adm-prep-phone-badge {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: #e6f4ea;
-  color: #176548;
+  background: #FFC548;
+  color: #132c20;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 197, 72, 0.3);
 }
 
 .gb-adm-prep-phone-sub {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #3b5245;
+  color: #132c20;
 }
 
 .gb-adm-prep-actions {
@@ -1170,13 +1167,16 @@
 
 .gb-adm-prep-actions .gb-adm-btn {
   justify-content: center;
-  padding-inline: 1.4rem;
-  background: #132c20;
-  color: #ffffff;
+  padding-inline: 1.65rem;
+  background: #FFC548;
+  color: #132c20;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(255, 197, 72, 0.35);
 }
 
 .gb-adm-prep-actions .gb-adm-btn:hover {
-  background: #176548;
+  background: #ffcf66;
+  box-shadow: 0 8px 22px rgba(255, 197, 72, 0.45);
 }
 
 /* Right Column: Architectural Asymmetrical Arched Photo Frame (Matching Reference Design) */
@@ -1229,12 +1229,12 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.82rem;
   font-weight: 600;
-  background: rgba(19, 44, 32, 0.78);
+  background: rgba(19, 44, 32, 0.86);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0.4rem 0.95rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 197, 72, 0.45);
   z-index: 2;
 }
 
@@ -1262,7 +1262,7 @@
    ========================================================================== */
 
 .gb-adm-learner-section {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   padding: clamp(2.75rem, 4.5vw, 4.5rem) 0;
   border-top: 0;
   position: relative;
@@ -1391,7 +1391,7 @@
    ========================================================================== */
 
 .gb-adm-faqs-section {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   padding: clamp(3.75rem, 6vw, 5.5rem) 0 clamp(2rem, 3vw, 2.75rem);
   border-top: 1px solid rgba(19, 44, 32, 0.06);
   position: relative;
@@ -1415,10 +1415,10 @@
 
 /* Accordion List */
 .gb-adm-faqs-accordion {
-  max-width: 920px;
+  max-width: 1280px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
@@ -1426,7 +1426,7 @@
   --faq-inline-padding: clamp(0.75rem, 2vw, 1.35rem);
   --faq-icon-size: 44px;
   --faq-trigger-gap: clamp(0.65rem, 1.5vw, 1rem);
-  background: #ffffff;
+  background: #FFFFFF;
   border: 1.5px solid rgba(19, 44, 32, 0.08);
   border-radius: 16px;
   overflow: hidden;
@@ -1568,7 +1568,7 @@
   width: 100%;
   padding-top: clamp(1.25rem, 2vw, 1.75rem);
   padding-bottom: clamp(4rem, 6.5vw, 6.5rem);
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 .gb-adm-invitation-stage {
@@ -1687,13 +1687,13 @@
 .gb-adm-bottom-banner {
   position: relative;
   width: 100%;
-  min-height: clamp(340px, 32vw, 420px);
+  min-height: 0;
   display: flex;
   align-items: center;
   overflow: hidden;
   border-radius: 0 !important;
   margin: 0 !important;
-  padding: 0;
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
   box-shadow: none;
   background: #003469;
 }
@@ -1716,13 +1716,7 @@
 .gb-adm-bottom-banner__gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    92deg,
-    rgba(0, 36, 75, 0.97) 0%,
-    rgba(0, 52, 105, 0.93) 42%,
-    rgba(0, 52, 105, 0.80) 70%,
-    rgba(0, 52, 105, 0.68) 100%
-  );
+  background: rgba(0, 44, 92, 0.84);
   pointer-events: none;
 }
 
@@ -1734,8 +1728,8 @@
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
   width: 100%;
-  padding-top: clamp(2.75rem, 4.5vw, 4.25rem);
-  padding-bottom: clamp(2.75rem, 4.5vw, 4.25rem);
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .gb-adm-bottom-info {
@@ -1812,7 +1806,7 @@
 
 /* Download Application Card */
 .gb-adm-download-card {
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 24px;
   padding: clamp(2rem, 3vw, 2.75rem) clamp(1.75rem, 2.5vw, 2.5rem);
   display: flex;
@@ -1869,6 +1863,35 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  .gb-adm-learner-stage {
+    min-height: 440px;
+  }
+
+  .gb-adm-learner-floating-card {
+    width: 50%;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .gb-adm-learner-media-wrap {
+    width: 66%;
+    margin-right: 0;
+  }
+
+  .gb-adm-learner-card-title {
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    word-break: break-word;
+  }
+
+  .gb-adm-experience-inner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .gb-adm-exp__clock-badge {
+    right: 12px;
+    top: 12px;
+  }
+
   .gb-adm-first-step-layout {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -1927,12 +1950,7 @@
   }
 
   .gb-adm-bottom-banner__gradient {
-    background: linear-gradient(
-      180deg,
-      rgba(0, 36, 75, 0.97) 0%,
-      rgba(0, 52, 105, 0.94) 50%,
-      rgba(0, 52, 105, 0.88) 100%
-    );
+    background: rgba(0, 44, 92, 0.86);
   }
 }
 
@@ -1982,5 +2000,141 @@
 
   .gb-adm-bottom-dot {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .gb-adm-faqs-accordion {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-admissions-page {
+    overflow-x: clip;
+  }
+
+  .gb-admissions-hero {
+    padding: 0;
+  }
+
+  .gb-adm-exp__motto {
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .gb-adm-download-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .gb-adm-bottom-banner {
+    padding: 2.5rem 0;
+  }
+
+  .gb-adm-community-stage {
+    min-height: auto;
+    padding: 2.75rem 0;
+  }
+
+  .gb-adm-community-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .gb-adm-community-content .gb-adm-pill {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.09em !important;
+    padding: 0.3rem 0.85rem !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  .gb-adm-community-title {
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+    line-height: 1.18;
+    margin-bottom: 0.85rem;
+  }
+
+  .gb-adm-community-text {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  /* Keep the signature overlapping laptop design on mobile without splitting */
+  .gb-adm-learner-stage {
+    flex-direction: column;
+    min-height: auto;
+    align-items: center;
+    gap: 0;
+  }
+
+  .gb-adm-learner-media-wrap {
+    width: 100%;
+    margin: 0;
+    order: 1;
+  }
+
+  .gb-adm-learner-wireframe {
+    display: none;
+  }
+
+  .gb-adm-learner-photo-container {
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+
+  .gb-adm-learner-caption-tag {
+    top: 12px;
+    bottom: auto;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    font-size: 0.75rem;
+  }
+
+  .gb-adm-learner-floating-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    order: 2;
+    width: calc(100% - 1.5rem);
+    max-width: 100%;
+    margin: -2.5rem auto 0;
+    padding: 1.5rem 1.35rem;
+    border-radius: 18px;
+    z-index: 3;
+    box-shadow: 0 18px 40px rgba(30, 45, 55, 0.28);
+  }
+
+  .gb-adm-learner-card-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    margin: 0.65rem 0 0.85rem;
+  }
+
+  .gb-adm-learner-card-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-adm-pill,
+  .gb-adm-pill--gold {
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  .gb-adm-exp__photo-frame {
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+  }
+
+  .gb-adm-prep-photo-frame {
+    border-top-right-radius: 72px;
+    border-bottom-left-radius: 32px;
+  }
+
+  .gb-adm-download-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

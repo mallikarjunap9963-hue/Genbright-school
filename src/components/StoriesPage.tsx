@@ -152,20 +152,6 @@ export function StoriesPage() {
             <span className="gb-stories-explore__heading-gold">EXPERIENCE</span>
           </h2>
 
-          {/* Categories Bar */}
-          <div className="gb-stories__categories-bar">
-            <span>Classrooms and inquiry</span>
-            <span className="gb-stories__dot" aria-hidden="true">•</span>
-            <span>Farm and nature</span>
-            <span className="gb-stories__dot" aria-hidden="true">•</span>
-            <span>Sports and movement</span>
-            <span className="gb-stories__dot" aria-hidden="true">•</span>
-            <span>Arts and making</span>
-            <span className="gb-stories__dot" aria-hidden="true">•</span>
-            <span>Field experiences</span>
-            <span className="gb-stories__dot" aria-hidden="true">•</span>
-            <span>Celebrations and student projects</span>
-          </div>
         </div>
       </section>
 

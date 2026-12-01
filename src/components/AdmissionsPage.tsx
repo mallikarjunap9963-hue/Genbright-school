@@ -627,7 +627,7 @@ export function AdmissionsPage({
             <div className="gb-adm-prep-layout">
               {/* Left Column: Heading, Checklist, Contact & Action */}
               <div className="gb-adm-prep-content">
-                <span className="gb-adm-pill gb-adm-pill--green">Preparing for the first day</span>
+                <span className="gb-adm-pill">Preparing for the first day</span>
                 <h2 className="gb-adm-prep-title">
                   <span className="gb-adm-title-dark">A SMOOTH START </span>
                   <span className="gb-adm-title-accent">FOR EVERY CHILD.</span>

@@ -66,6 +66,58 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
 
   return (
     <header className={`gb-header ${scrolled ? 'gb-header--scrolled' : ''}`}>
+      {/* Top-Right Portal Login Row */}
+      <div className="gb-header__utility">
+        <div className="gb-container gb-header__utility-inner">
+          <button
+            type="button"
+            className="gb-portal-btn"
+            onClick={() => onOpenModal('parent-portal')}
+            aria-label="Parent Login"
+          >
+            <svg
+              className="gb-portal-btn__icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span className="gb-portal-btn__text">Parent Login</span>
+          </button>
+          <button
+            type="button"
+            className="gb-portal-btn"
+            onClick={() => onOpenModal('student-portal')}
+            aria-label="Student Login"
+          >
+            <svg
+              className="gb-portal-btn__icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span className="gb-portal-btn__text">Student Login</span>
+          </button>
+        </div>
+      </div>
+
       {/* Main Navigation Bar */}
       <div className="gb-container gb-nav">
         <button
@@ -249,52 +301,6 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
         </nav>
 
         <div className="gb-nav__actions">
-          <button
-            type="button"
-            className="gb-portal-btn"
-            onClick={() => onOpenModal('parent-portal')}
-            aria-label="Parent Login"
-          >
-            <svg
-              className="gb-portal-btn__icon"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-            <span className="gb-portal-btn__text">Parent Login</span>
-          </button>
-          <button
-            type="button"
-            className="gb-portal-btn"
-            onClick={() => onOpenModal('student-portal')}
-            aria-label="Student Login"
-          >
-            <svg
-              className="gb-portal-btn__icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-              <path d="M6 12v5c3 3 9 3 12 0v-5" />
-            </svg>
-            <span className="gb-portal-btn__text">Student Login</span>
-          </button>
           <button
             type="button"
             className="gb-apply-btn"

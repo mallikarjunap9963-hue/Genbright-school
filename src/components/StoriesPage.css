@@ -2,7 +2,7 @@
   --stories-ink: #132c20;
   --stories-gold: #ffc548;
   color: var(--stories-ink);
-  background: #fff;
+  background: #FFFFFF;
   font-family: var(--font-sans);
 }
 
@@ -285,36 +285,13 @@
   color: #FFC548;
 }
 
-/* Categories Bar inside Explore section */
-.gb-stories__categories-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.65rem 0.95rem;
-  color: #43584c;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
-  font-weight: 700;
-  margin-top: 0.25rem;
-  line-height: 1.5;
-  text-align: center;
-  max-width: 960px;
-}
-
-.gb-stories__dot {
-  color: #FFC548;
-  font-weight: 900;
-  opacity: 0.9;
-}
-
 /* ==========================================================================
    MOSAIC GALLERY SECTION: 3-COLUMN EDITORIAL COLLAGE
    ========================================================================== */
 .gb-stories__mosaic-section {
   padding-top: clamp(2.5rem, 4vw, 4rem);
   padding-bottom: clamp(3.5rem, 5.5vw, 5rem);
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -535,7 +512,7 @@
   overflow: hidden;
   border: 1px solid var(--gb-border-dark);
   border-radius: 1.25rem;
-  background: #fff;
+  background: #FFFFFF;
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -575,7 +552,7 @@
   overflow: auto;
   border: 0;
   border-radius: 1rem;
-  background: #fff;
+  background: #FFFFFF;
   color: var(--stories-ink);
 }
 
@@ -594,7 +571,7 @@
   aspect-ratio: 1;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: #FFFFFF;
   color: var(--stories-ink);
   font-size: 1.5rem;
   cursor: pointer;
@@ -658,7 +635,7 @@
   grid-template-columns: 1fr 1.15fr;
   gap: clamp(2rem, 4vw, 3.75rem);
   align-items: center;
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 28px;
   border: 1px solid rgba(19, 44, 32, 0.08);
   box-shadow: 0 12px 36px rgba(19, 44, 32, 0.06);
@@ -806,5 +783,34 @@
 
   .gb-stories-bright-times__actions {
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   ALL-VIEWPORT RESPONSIVE POLISH (STORIES PAGE)
+   ========================================================================== */
+.gb-stories {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .gb-stories-hero {
+    padding: 0;
+  }
+
+  .gb-stories-bright-times__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gb-stories-bright-times__action {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-stories-hero__title {
+    font-size: clamp(1.7rem, 7.8vw, 2.2rem);
   }
 }

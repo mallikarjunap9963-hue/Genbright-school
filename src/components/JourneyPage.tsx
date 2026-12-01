@@ -199,35 +199,35 @@ const PROMISE_PATH_STAGES: PromisePathStage[] = [
 function PromiseStageIcon({ type }: { type: 'seed' | 'sprout' | 'sapling' | 'bloom' | 'flourish' }) {
   if (type === 'seed') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="gb-promise-stage-icon">
-        <path d="M14 24V14M14 14C14 10 10 6 5 7C5 12 9 14 14 14ZM14 14C14 10 18 6 23 7C23 12 19 14 14 14Z" stroke="#4D835F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#75A884" fillOpacity="0.35" />
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none" className="gb-promise-stage-icon">
+        <path d="M14 24V14M14 14C14 10 10 6 5 7C5 12 9 14 14 14ZM14 14C14 10 18 6 23 7C23 12 19 14 14 14Z" stroke="#D49520" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#FFC548" fillOpacity="0.35" />
       </svg>
     )
   }
   if (type === 'sprout') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="gb-promise-stage-icon">
-        <path d="M14 24V12M14 12C14 7 10 4 6 5C6 10 10 12 14 12ZM14 12C14 7 18 4 22 5C22 10 18 12 14 12ZM14 12V4" stroke="#4D835F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#75A884" fillOpacity="0.35" />
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none" className="gb-promise-stage-icon">
+        <path d="M14 24V12M14 12C14 7 10 4 6 5C6 10 10 12 14 12ZM14 12C14 7 18 4 22 5C22 10 18 12 14 12ZM14 12V4" stroke="#D49520" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#FFC548" fillOpacity="0.35" />
       </svg>
     )
   }
   if (type === 'sapling') {
     return (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
-        <path d="M16 28V6M16 18C13 18 9 14 10 10C14 10 16 14 16 18ZM16 14C19 14 23 10 22 6C18 6 16 10 16 14Z" stroke="#4D835F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#75A884" fillOpacity="0.35" />
+      <svg width="36" height="36" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
+        <path d="M16 28V6M16 18C13 18 9 14 10 10C14 10 16 14 16 18ZM16 14C19 14 23 10 22 6C18 6 16 10 16 14Z" stroke="#D49520" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="#FFC548" fillOpacity="0.35" />
       </svg>
     )
   }
   if (type === 'bloom') {
     return (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
+      <svg width="36" height="36" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
         <circle cx="16" cy="16" r="3.5" fill="#FFC548" stroke="#D49520" strokeWidth="2" />
         <path d="M16 4C17.5 7 17.5 9 16 10C14.5 9 14.5 7 16 4ZM16 28C17.5 25 17.5 23 16 22C14.5 23 14.5 25 16 28ZM4 16C7 17.5 9 17.5 10 16C9 14.5 7 14.5 4 16ZM28 16C25 17.5 23 17.5 22 16C23 14.5 25 14.5 28 16ZM7.5 7.5C10 9 11 11 10.5 12C9.5 11 7.5 10 7.5 7.5ZM24.5 24.5C22 23 21 21 21.5 20C22.5 21 24.5 22 24.5 24.5ZM7.5 24.5C10 23 11 21 10.5 20C9.5 21 7.5 22 7.5 24.5ZM24.5 7.5C22 9 21 11 21.5 12C22.5 11 24.5 10 24.5 7.5Z" fill="#FFC548" stroke="#D49520" strokeWidth="1.5" />
       </svg>
     )
   }
   return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
+    <svg width="36" height="36" viewBox="0 0 32 32" fill="none" className="gb-promise-stage-icon">
       <path d="M16 2L19.8 11.2L29.6 11.9L22.1 18.2L24.4 27.8L16 22.6L7.6 27.8L9.9 18.2L2.4 11.9L12.2 11.2L16 2Z" fill="#FFC548" stroke="#D49520" strokeWidth="2" strokeLinejoin="round" />
     </svg>
   )
@@ -429,14 +429,9 @@ export function JourneyPage({
 
                 {/* Main Headline */}
                 <h1 className="gb-journey-hero__title">
-                  YOUR CHILD’S{' '}
-                  <span className="gb-journey-hero__title-accent">JOURNEY.</span>
+                  THE STORY OF{' '}
+                  <span className="gb-journey-hero__title-accent">GROWING UP</span>
                 </h1>
-
-                {/* Chapter Eyebrow Tag */}
-                <div className="gb-journey-hero__chapter">
-                  <span className="gb-journey-hero__chapter-tag">The Story of Growing Up</span>
-                </div>
 
                 {/* Subtitle Lead */}
                 <div className="gb-journey-hero__lead-wrap">

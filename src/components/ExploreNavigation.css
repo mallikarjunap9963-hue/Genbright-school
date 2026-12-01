@@ -37,7 +37,7 @@
   list-style: none;
   border: 1px solid var(--gb-border-dark);
   border-radius: 0.75rem;
-  background: #fff;
+  background: #FFFFFF;
   box-shadow: 0 12px 30px rgba(19, 44, 32, 0.13);
 }
 
@@ -53,4 +53,23 @@
 
 .gb-explore-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
   background: #edf2e9;
+}
+
+@media (max-width: 1024px) {
+  .gb-explore-nav {
+    width: 100%;
+  }
+
+  .gb-explore-nav > summary.gb-nav__link {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .gb-explore-nav > ul {
+    position: static;
+    width: 100%;
+    margin-top: 0.35rem;
+    box-shadow: none;
+    border-color: rgba(19, 44, 32, 0.1);
+  }
 }

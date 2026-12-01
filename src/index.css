@@ -36,6 +36,7 @@ html {
   background-color: var(--gb-ivory);
   color: var(--gb-text-dark);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -46,11 +47,14 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font-family: inherit;
 }
 
-img {
+img,
+video,
+iframe {
   max-width: 100%;
   display: block;
 }

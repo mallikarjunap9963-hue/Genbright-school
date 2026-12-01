@@ -48,14 +48,30 @@ img {
   box-shadow: 0 4px 18px rgba(19, 44, 32, 0.08);
 }
 
+.gb-header__utility {
+  width: 100%;
+  background: transparent;
+}
+
+.gb-header__utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.3rem clamp(1rem, 2vw, 2rem) 0;
+}
+
 .gb-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   max-width: 1440px;
   margin: 0 auto;
-  min-height: 64px;
-  padding: 0 clamp(1rem, 2vw, 2rem);
+  min-height: 54px;
+  padding: 0.1rem clamp(1rem, 2vw, 2rem) 0.35rem;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -189,6 +205,7 @@ img {
 }
 
 .gb-nav__link {
+  position: relative;
   text-decoration: none;
   background: transparent;
   border: none;
@@ -200,16 +217,37 @@ img {
   color: #132c20;
   border-radius: 9999px;
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
+}
+
+.gb-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 22px;
+  height: 2px;
+  background-color: #FFC548;
+  border-radius: 9999px;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gb-nav__link:hover {
   background: transparent;
-  color: #617b4e;
+  box-shadow: none;
+  color: #132c20;
+}
+
+.gb-nav__link:hover::after,
+.gb-nav__link.active::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 .gb-nav__link.active {
-  background: #edf2e9;
+  background: transparent;
+  box-shadow: none;
   color: var(--gb-forest);
 }
 
@@ -229,15 +267,17 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  padding: 0 0.35rem;
-  height: 38px;
+  padding: 0 0.25rem;
+  height: 26px;
   border-radius: 0;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500 !important;
   line-height: 1;
   text-align: center;
@@ -263,6 +303,7 @@ img {
 .gb-portal-btn__text {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .gb-portal-btn__text::after {
@@ -10595,5 +10636,92 @@ img {
     padding-bottom: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   ALL-VIEWPORT RESPONSIVE SAFETY NET (HEADER, FOOTER, MODALS, CONTAINERS)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .gb-container,
+  .container {
+    padding-inline: clamp(1rem, 3.2vw, 1.75rem);
+  }
+
+  .gb-footer__grid,
+  .gb-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .gb-container,
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .gb-footer__grid,
+  .gb-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+
+  .gb-footer__bottom,
+  .gb-footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+  }
+
+  .gb-modal__dialog,
+  .gb-modal-card {
+    width: calc(100vw - 1.5rem) !important;
+    max-height: 90svh !important;
+    overflow-y: auto !important;
+    padding: 1.25rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .gb-header__utility-inner {
+    gap: 1rem;
+    padding: 0.28rem 1rem 0 !important;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+
+  .gb-header__utility .gb-portal-btn {
+    font-size: 0.82rem;
+    gap: 0.38rem;
+    height: 24px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-header__utility-inner {
+    gap: 0.85rem;
+    padding: 0.25rem 0.75rem 0 !important;
+  }
+
+  .gb-header__utility .gb-portal-btn {
+    font-size: 0.78rem;
+    gap: 0.32rem;
+    padding: 0 0.15rem;
+  }
+
+  .gb-header__inner {
+    padding-inline: 0.75rem !important;
+  }
+
+  .gb-brand__logo {
+    max-height: 36px !important;
+    width: auto !important;
+  }
+
+  .gb-btn {
+    max-width: 100%;
+    white-space: normal;
   }
 }

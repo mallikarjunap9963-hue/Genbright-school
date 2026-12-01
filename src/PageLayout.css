@@ -1,0 +1,44 @@
+:root {
+  --gb-content-section-space: 3rem;
+  --gb-content-section-space-mobile: 2rem;
+}
+
+.gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section),
+.gb-community-page section:not(.gb-community-hero):not(.gb-comm-closing-section),
+.gb-discover-page section:not(.gb-disc-hero):not(.gb-disc-closing-section),
+.gb-learning-page section:not(.gb-learn-hero):not(.gb-life-skills-split),
+.gb-life-page section:not(.gb-life-hero):not(.gb-scene02-section):not(.gb-scene10-campus-section):not(.gb-life-closing-cta),
+.gb-journey-page section:not(.gb-journey-hero):not(.gb-becoming-cta-section),
+.gb-explore-page section:not(.gb-explore-page__hero),
+.gb-stories section:not(.gb-stories-hero) {
+  padding-block: var(--gb-content-section-space) !important;
+}
+
+.gb-stories .gb-stories-explore {
+  padding-bottom: 0.75rem !important;
+}
+
+.gb-stories .gb-stories__mosaic-section {
+  padding-top: 0.75rem !important;
+}
+
+@media (max-width: 768px) {
+  .gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section),
+  .gb-community-page section:not(.gb-community-hero):not(.gb-comm-closing-section),
+  .gb-discover-page section:not(.gb-disc-hero):not(.gb-disc-closing-section),
+  .gb-learning-page section:not(.gb-learn-hero):not(.gb-life-skills-split),
+  .gb-life-page section:not(.gb-life-hero):not(.gb-scene02-section):not(.gb-scene10-campus-section):not(.gb-life-closing-cta),
+  .gb-journey-page section:not(.gb-journey-hero):not(.gb-becoming-cta-section),
+  .gb-explore-page section:not(.gb-explore-page__hero),
+  .gb-stories section:not(.gb-stories-hero) {
+    padding-block: var(--gb-content-section-space-mobile) !important;
+  }
+
+  .gb-stories .gb-stories-explore {
+    padding-bottom: 0.5rem !important;
+  }
+
+  .gb-stories .gb-stories__mosaic-section {
+    padding-top: 0.5rem !important;
+  }
+}
