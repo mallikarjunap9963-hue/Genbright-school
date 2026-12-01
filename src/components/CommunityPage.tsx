@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import './CommunityPage.css'
@@ -29,6 +29,24 @@ export function CommunityPage({
   onOpenAdmissions,
 }: CommunityPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
+  const [enquirySent, setEnquirySent] = useState(false)
+
+  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    const subject = encodeURIComponent(`GenBright Community Enquiry — ${fields.get('topic') || 'General'}`)
+    const body = encodeURIComponent(
+      [
+        `Name: ${fields.get('name')}`,
+        `Email / Phone: ${fields.get('contact')}`,
+        `Enquiry Type: ${fields.get('topic')}`,
+        `Message: ${fields.get('message') || 'Please get in touch with me.'}`,
+      ].join('\r\n')
+    )
+    window.location.href = `mailto:admissions@genbright.in?subject=${subject}&body=${body}`
+    setEnquirySent(true)
+    event.currentTarget.reset()
+  }
 
   // Section 05: Celebrations Gallery State
   const celebrationPhotos = [
@@ -182,7 +200,7 @@ export function CommunityPage({
                     </div>
                     <div className="gb-comm-collage-img-box gb-comm-collage-img-box--primary">
                       <img
-                        src="/images/community-mentors-collaboration.jpg"
+                        src="/images/scene-12-community-partners-hd.jpg"
                         alt="GenBright parents and mentors in thoughtful, collaborative dialogue"
                         className="gb-comm-collage-img"
                         loading="lazy"
@@ -763,7 +781,7 @@ export function CommunityPage({
           <div className="gb-container">
             <div className="gb-comm-mixed-age-card">
               <div className="gb-comm-stagger-grid">
-                {/* Left Column: Top Photo + Bottom Copy */}
+                {/* Left Column: Photo Only */}
                 <div className="gb-comm-stagger-col gb-comm-stagger-col--left">
                   <div className="gb-comm-stagger-frame">
                     <img
@@ -773,14 +791,9 @@ export function CommunityPage({
                       loading="lazy"
                     />
                   </div>
-                  <div className="gb-comm-stagger-copy gb-comm-stagger-copy--bottom">
-                    <p className="gb-comm-stagger-text">
-                      An older child discovers the patience required to explain an idea. A younger child finds courage in asking for help.
-                    </p>
-                  </div>
                 </div>
 
-                {/* Right Column: Top Quote/Content + Bottom Photo */}
+                {/* Right Column: Quote and All Paragraphs */}
                 <div className="gb-comm-stagger-col gb-comm-stagger-col--right">
                   <div className="gb-comm-stagger-copy gb-comm-stagger-copy--top">
                     <div className="gb-comm-pill-header">
@@ -795,15 +808,10 @@ export function CommunityPage({
                     <p className="gb-comm-stagger-lead">
                       Through Fellow Mixed-Age Learning, thoughtful collaboration across ages can encourage communication, empathy and responsibility.
                     </p>
-                  </div>
 
-                  <div className="gb-comm-stagger-frame">
-                    <img
-                      src="/images/scene-08-centre-mixed-age-hd.jpg"
-                      alt="Mixed-age learning and peer mentoring in action at GenBright"
-                      className="gb-comm-stagger-img"
-                      loading="lazy"
-                    />
+                    <p className="gb-comm-stagger-text" style={{ marginTop: '0.9rem' }}>
+                      An older child discovers the patience required to explain an idea. A younger child finds courage in asking for help.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -902,7 +910,7 @@ export function CommunityPage({
               {/* Left Flanking Photo Frame */}
               <div className="gb-comm-family-flank gb-comm-family-flank--left">
                 <img
-                  src="/images/community-mentors-collaboration.jpg"
+                  src="/images/scene-13-educator-mentoring-hd.jpg"
                   alt="Educators, mentors and families connecting together in GenBright community"
                   className="gb-comm-family-flank-img"
                   loading="lazy"
@@ -974,7 +982,8 @@ export function CommunityPage({
               <div className="gb-comm-closing__gradient" />
             </div>
 
-            <div className="gb-comm-closing__inner">
+            <div className="gb-comm-closing__inner gb-comm-closing__inner--split">
+              {/* Left Column: Heading, Copy, Explore Bar & Action Buttons */}
               <div className="gb-comm-closing__content">
                 <h2 className="gb-comm-closing__title">
                   <span className="gb-comm-closing__line1">GET IN</span>
@@ -996,7 +1005,7 @@ export function CommunityPage({
                   <span>Visit Campus</span>
                 </div>
 
-                {/* Interactive Action Buttons matching the reference design */}
+                {/* Interactive Action Buttons */}
                 <div className="gb-comm-closing__ctas">
                   <button
                     type="button"
@@ -1026,35 +1035,63 @@ export function CommunityPage({
                     </span>
                   </button>
                 </div>
+              </div>
 
-                {/* Form Submission Guidance & Official Enquiry Contacts */}
-                <div className="gb-comm-closing__guidance">
-                  <div className="gb-comm-closing__guidance-header">
-                    <span className="gb-comm-closing__guidance-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      </svg>
-                    </span>
-                    <h3 className="gb-comm-closing__guidance-title">Form submission guidance</h3>
-                  </div>
-                  <p className="gb-comm-closing__guidance-text">
-                    On the live website, provide validation, accessible labels, a privacy notice, spam protection and an acknowledgement without implying acceptance or registration. Route enquiries to the appropriate authorised school team.
-                  </p>
-                  <div className="gb-comm-closing__guidance-contact">
-                    <span className="gb-comm-closing__contact-item">
-                      <strong>Admissions:</strong>{' '}
-                      <a href="mailto:admissions@genbright.in" className="gb-comm-closing__contact-link">
-                        admissions@genbright.in
-                      </a>
-                    </span>
-                    <span className="gb-comm-closing__guidance-dot" aria-hidden="true">•</span>
-                    <span className="gb-comm-closing__contact-item">
-                      <strong>Website:</strong>{' '}
-                      <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-comm-closing__contact-link">
-                        www.genbright.in
-                      </a>
-                    </span>
-                  </div>
+              {/* Right Column: Normal Enquiry Form */}
+              <div className="gb-comm-closing__form-card">
+                <h3 className="gb-comm-closing__form-title">Send an Enquiry</h3>
+                <form className="gb-comm-closing__form" onSubmit={handleEnquirySubmit}>
+                  <label className="gb-comm-closing__field">
+                    <span>Your Name *</span>
+                    <input type="text" name="name" placeholder="Enter your full name" required />
+                  </label>
+
+                  <label className="gb-comm-closing__field">
+                    <span>Email or Phone *</span>
+                    <input type="text" name="contact" placeholder="Enter email or phone number" required />
+                  </label>
+
+                  <label className="gb-comm-closing__field">
+                    <span>Enquiry Type</span>
+                    <select name="topic" defaultValue="Parent Enquiry">
+                      <option value="Parent Enquiry">Parent Enquiry</option>
+                      <option value="Partnership Alliance">Partnership Alliance</option>
+                      <option value="Visit Campus">Visit Campus</option>
+                      <option value="General Enquiry">General Enquiry</option>
+                    </select>
+                  </label>
+
+                  <label className="gb-comm-closing__field">
+                    <span>Message</span>
+                    <textarea name="message" rows={3} placeholder="How can our team help you?" />
+                  </label>
+
+                  <button type="submit" className="gb-comm-closing__submit-btn">
+                    <span>Submit Enquiry</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+
+                  {enquirySent && (
+                    <p className="gb-comm-closing__form-note" role="status">
+                      Thank you — your email draft has been opened for our admissions team.
+                    </p>
+                  )}
+                </form>
+
+                <div className="gb-comm-closing__guidance-contact">
+                  <span className="gb-comm-closing__contact-item">
+                    <strong>Admissions:</strong>{' '}
+                    <a href="mailto:admissions@genbright.in" className="gb-comm-closing__contact-link">
+                      admissions@genbright.in
+                    </a>
+                  </span>
+                  <span className="gb-comm-closing__guidance-dot" aria-hidden="true">•</span>
+                  <span className="gb-comm-closing__contact-item">
+                    <strong>Website:</strong>{' '}
+                    <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-comm-closing__contact-link">
+                      www.genbright.in
+                    </a>
+                  </span>
                 </div>
               </div>
             </div>

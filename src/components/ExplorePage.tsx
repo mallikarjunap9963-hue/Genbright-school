@@ -77,127 +77,28 @@ function WeekendTimetable() {
             </h2>
           </div>
 
-          {/* Pricing Table / Pill Cards List */}
-          <div className="gb-weekend-table-scroll">
-            <div className="gb-weekend-pricing-table" role="table" aria-label="Weekend Club monthly packages">
-              {/* Table Header Pill */}
-              <div className="gb-weekend-table-header" role="row">
-                <div className="gb-weekend-th gb-weekend-th--pkg" role="columnheader">
-                  <svg className="gb-weekend-th-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                  </svg>
-                  <span>Package</span>
-                </div>
-                <div className="gb-weekend-th gb-weekend-th--sessions" role="columnheader">
-                  <svg className="gb-weekend-th-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                    <circle cx="8" cy="14" r="1" fill="currentColor" />
-                    <circle cx="12" cy="14" r="1" fill="currentColor" />
-                    <circle cx="16" cy="14" r="1" fill="currentColor" />
-                    <circle cx="8" cy="18" r="1" fill="currentColor" />
-                    <circle cx="12" cy="18" r="1" fill="currentColor" />
-                  </svg>
-                  <span>Sessions per month</span>
-                </div>
-                <div className="gb-weekend-th gb-weekend-th--activities" role="columnheader">
-                  <svg className="gb-weekend-th-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                  <span>Activities</span>
-                </div>
-                <div className="gb-weekend-th gb-weekend-th--fee" role="columnheader">
-                  <svg className="gb-weekend-th-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                    <line x1="7" y1="7" x2="7.01" y2="7" />
-                  </svg>
-                  <span>Monthly fee</span>
-                </div>
-              </div>
-
-              {/* Data Rows */}
-              <div className="gb-weekend-table-body" role="rowgroup">
+          {/* Normal Clean Table (No Background Color or Color Effects) */}
+          <div className="gb-weekend-plain-table-wrap" tabIndex={0} role="region" aria-label="Weekend Club monthly packages">
+            <table className="gb-weekend-plain-table">
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Sessions per month</th>
+                  <th scope="col">Activities</th>
+                  <th scope="col">Monthly fee</th>
+                </tr>
+              </thead>
+              <tbody>
                 {weekendPackageCards.map((pkg) => (
-                  <div
-                    key={pkg.id}
-                    className={`gb-weekend-row gb-weekend-row--${pkg.theme}`}
-                    role="row"
-                  >
-                    <div className="gb-weekend-td gb-weekend-td--pkg" role="cell">
-                      <div className={`gb-weekend-icon-badge gb-weekend-icon-badge--${pkg.theme}`}>
-                        {pkg.icon === 'sports' && (
-                          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <circle cx="20" cy="20" r="18" stroke="#163e23" strokeWidth="2.5" />
-                            <polygon points="20 12 24.5 15.2 22.8 20.4 17.2 20.4 15.5 15.2" fill="#163e23" />
-                            <line x1="20" y1="12" x2="20" y2="6.5" stroke="#163e23" strokeWidth="2" />
-                            <line x1="24.5" y1="15.2" x2="29.5" y2="12.5" stroke="#163e23" strokeWidth="2" />
-                            <line x1="22.8" y1="20.4" x2="26" y2="25.5" stroke="#163e23" strokeWidth="2" />
-                            <line x1="17.2" y1="20.4" x2="14" y2="25.5" stroke="#163e23" strokeWidth="2" />
-                            <line x1="15.5" y1="15.2" x2="10.5" y2="12.5" stroke="#163e23" strokeWidth="2" />
-                          </svg>
-                        )}
-                        {pkg.icon === 'palette' && (
-                          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <path d="M20 9C13.4 9 8 14.4 8 21c0 5 4.5 9 10 9 1.5 0 2.5-1 2.5-2.2 0-.6-.2-1.1-.6-1.6-.4-.5-.6-1-.6-1.7 0-1.4 1.1-2.5 2.5-2.5H23c4.4 0 8-3.6 8-8 0-6.6-5.4-12-11-12z" fill="#d97736" />
-                            <circle cx="13.5" cy="19.5" r="1.5" fill="#ffffff" />
-                            <circle cx="17.5" cy="14.5" r="1.5" fill="#fbd14b" />
-                            <circle cx="23.5" cy="14.5" r="1.5" fill="#38a3a5" />
-                            <circle cx="26.5" cy="19.5" r="1.5" fill="#e76f51" />
-                            <path d="M29 27L22 20" stroke="#794628" strokeWidth="2.2" strokeLinecap="round" />
-                          </svg>
-                        )}
-                        {pkg.icon === 'trophy' && (
-                          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <path d="M14 12h12v7c0 3.3-2.7 6-6 6s-6-2.7-6-6v-7z" fill="#2b82b8" stroke="#1a5f8a" strokeWidth="1.6" />
-                            <path d="M14 14H10c-1.1 0-2 .9-2 2v1c0 2.2 1.8 4 4 4h2" stroke="#1a5f8a" strokeWidth="1.8" />
-                            <path d="M26 14h4c1.1 0 2 .9 2 2v1c0 2.2-1.8 4-4 4h-2" stroke="#1a5f8a" strokeWidth="1.8" />
-                            <path d="M20 25v5m-5 0h10" stroke="#1a5f8a" strokeWidth="2.2" strokeLinecap="round" />
-                            <circle cx="20" cy="17" r="2.2" fill="#FFC548" />
-                          </svg>
-                        )}
-                        {pkg.icon === 'calendar' && (
-                          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <rect x="11" y="11" width="18" height="18" rx="3.5" fill="#7844b8" stroke="#5b2f91" strokeWidth="1.4" />
-                            <rect x="11" y="11" width="18" height="5" rx="1.5" fill="#5b2f91" />
-                            <circle cx="15" cy="9" r="1.2" fill="#5b2f91" />
-                            <circle cx="25" cy="9" r="1.2" fill="#5b2f91" />
-                            <polygon points="20 18 21.2 21 24.5 21.2 22 23.3 22.8 26.5 20 24.8 17.2 26.5 18 23.3 15.5 21.2 18.8 21" fill="#FFC548" />
-                          </svg>
-                        )}
-                        {pkg.icon === 'crown' && (
-                          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <path d="M11 25L13 15L17.5 20L20 13L22.5 20L27 15L29 25H11Z" fill="#d49a18" stroke="#996e0f" strokeWidth="1.5" />
-                            <circle cx="13" cy="14" r="1.5" fill="#c0392b" />
-                            <circle cx="20" cy="12" r="1.5" fill="#2980b9" />
-                            <circle cx="27" cy="14" r="1.5" fill="#27ae60" />
-                            <rect x="11" y="25" width="18" height="2.5" rx="1.2" fill="#996e0f" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="gb-weekend-pkg-name">{pkg.name}</span>
-                    </div>
-
-                    <div className="gb-weekend-td gb-weekend-td--sessions" role="cell">
-                      <span className={`gb-weekend-pill-badge gb-weekend-pill-badge--${pkg.theme}`}>
-                        {pkg.sessions}
-                      </span>
-                    </div>
-
-                    <div className="gb-weekend-td gb-weekend-td--activities" role="cell">
-                      <span className="gb-weekend-pkg-activities">{pkg.activities}</span>
-                    </div>
-
-                    <div className="gb-weekend-td gb-weekend-td--fee" role="cell">
-                      <span className={`gb-weekend-fee-badge gb-weekend-fee-badge--${pkg.theme}`}>
-                        {pkg.fee}
-                      </span>
-                    </div>
-                  </div>
+                  <tr key={pkg.id}>
+                    <th scope="row">{pkg.name}</th>
+                    <td>{pkg.sessions}</td>
+                    <td>{pkg.activities}</td>
+                    <td>{pkg.fee}</td>
+                  </tr>
                 ))}
-              </div>
-            </div>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -350,7 +251,7 @@ function NewsSections() {
 
           {/* 4 Photo Cards Grid */}
           <div className="gb-bt-cards-grid">
-            <a className="gb-bt-card" href="/stories">
+            <a className="gb-bt-card" href="/stories" aria-label="Latest News">
               <img
                 src="/images/scene-03-learner-guitar-hd.jpg"
                 alt="Latest News from GenBright World School"
@@ -358,12 +259,9 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-              <div className="gb-bt-card-content">
-                <h3 className="gb-bt-card-label">Latest News</h3>
-              </div>
             </a>
 
-            <a className="gb-bt-card" href={schoolEmail('Upcoming events at GenBright')}>
+            <a className="gb-bt-card" href={schoolEmail('Upcoming events at GenBright')} aria-label="Events Calendar">
               <img
                 src="/images/scene-03-learner-pickleball-hd.jpg"
                 alt="GenBright Events Calendar"
@@ -371,12 +269,9 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-              <div className="gb-bt-card-content">
-                <h3 className="gb-bt-card-label">Events Calendar</h3>
-              </div>
             </a>
 
-            <a className="gb-bt-card" href={schoolEmail('Request a Bright Times edition')}>
+            <a className="gb-bt-card" href={schoolEmail('Request a Bright Times edition')} aria-label="Bright Times">
               <img
                 src="/images/scene-03-learner-reading-hd.jpg"
                 alt="Bright Times school publication"
@@ -384,12 +279,9 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-              <div className="gb-bt-card-content">
-                <h3 className="gb-bt-card-label">Bright Times</h3>
-              </div>
             </a>
 
-            <a className="gb-bt-card" href={schoolEmail('GenBright archives enquiry')}>
+            <a className="gb-bt-card" href={schoolEmail('GenBright archives enquiry')} aria-label="Archives">
               <img
                 src="/images/scene-03-learner-hands-on-hd.jpg"
                 alt="GenBright school archives"
@@ -397,9 +289,6 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-              <div className="gb-bt-card-content">
-                <h3 className="gb-bt-card-label">Archives</h3>
-              </div>
             </a>
           </div>
         </div>
@@ -513,12 +402,6 @@ function CampusHighlights() {
             />
           </div>
           <div className="gb-campus-featured-card__body">
-            <span className="gb-campus-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC548" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m3 10 9-7 9 7v11H3z" />
-                <path d="M9 21v-7h6v7" />
-              </svg>
-            </span>
             <h2 className="gb-campus-featured-card__title">
               <span className="gb-campus-title-base">The campus</span>{' '}
               <span className="gb-campus-title-accent">at a glance</span>
@@ -530,14 +413,11 @@ function CampusHighlights() {
           </div>
         </article>
 
-        {/* 2-Column Split Grid for Items 03–13 */}
+        {/* 2-Column Split Grid for Campus Experiences */}
         <div className="gb-campus-grid">
           {campusSpaceItems.map((item) => (
             <article className="gb-campus-item-card" key={item.number}>
               <div className="gb-campus-item-card__body">
-                <span className="gb-campus-badge" aria-hidden="true">
-                  {item.number}
-                </span>
                 <h3 className="gb-campus-item-card__title">{item.title}</h3>
                 {item.lead && <p className="gb-campus-card__lead">{item.lead}</p>}
                 <p className="gb-campus-card__copy">{item.copy}</p>
@@ -832,9 +712,6 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                     <p className="gb-weekend-card__copy">
                       From ball games to basic athletic skills, swimming and movement play, children build strength, confidence and teamwork.
                     </p>
-                    <a className="gb-weekend-card__cta" href="#weekend-packages">
-                      Explore Sports Club <span aria-hidden="true">&rsaquo;</span>
-                    </a>
                   </div>
                   <div className="gb-weekend-card__visual">
                     <img
@@ -855,9 +732,6 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                     <p className="gb-weekend-card__copy">
                       Drawing, music, drama and hands-on making, children explore their ideas, express themselves and discover new talents.
                     </p>
-                    <a className="gb-weekend-card__cta" href="#weekend-packages">
-                      Explore Create Club <span aria-hidden="true">&rsaquo;</span>
-                    </a>
                   </div>
                   <div className="gb-weekend-card__visual">
                     <img

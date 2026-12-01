@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { schoolEmail } from '../data/explorePages'
 import './StoriesPage.css'
 
 interface MosaicPhoto {
@@ -319,56 +318,6 @@ export function StoriesPage() {
                   <span className="gb-stories__mosaic-badge">{mosaicPhotos[8].category}</span>
                 </div>
               </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          BRIGHT TIMES SECTION: 1-SIDE IMAGE, 1-SIDE TEXT
-          =================================================================== */}
-      <section className="gb-stories-bright-times" id="bright-times" aria-labelledby="bright-times-title">
-        <div className="gb-container gb-stories-bright-times__container">
-          <div className="gb-stories-bright-times__grid">
-            {/* Visual Column (1 Side Image) */}
-            <div className="gb-stories-bright-times__visual">
-              <img
-                src="/images/scene-09-motion-student-work-hd.jpg"
-                alt="GenBright student work, publications and meaningful learning moments"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            {/* Content Column (1 Side Text) */}
-            <div className="gb-stories-bright-times__content">
-              <h2 id="bright-times-title" className="gb-stories-bright-times__title">
-                <span className="gb-stories-bright-times__title-base">Bright</span>{' '}
-                <span className="gb-stories-bright-times__title-accent">Times</span>
-              </h2>
-
-              <p className="gb-stories-bright-times__copy">
-                Explore school stories, student work, events, achievements and publications. Our archives preserve meaningful moments so that families can revisit the journey.
-              </p>
-
-              {/* Action Bar: EXPLORE / Latest News • Events Calendar • Bright Times • Archives */}
-              <nav className="gb-stories-bright-times__actions" aria-label="Explore Bright Times and stories">
-                <span className="gb-stories-bright-times__actions-label">
-                  EXPLORE <span className="gb-stories-bright-times__slash">/</span>
-                </span>
-                <a className="gb-stories-bright-times__action gb-stories-bright-times__action--primary" href="/news">
-                  Latest News
-                </a>
-                <a className="gb-stories-bright-times__action" href={schoolEmail('Upcoming events at GenBright')}>
-                  Events Calendar
-                </a>
-                <a className="gb-stories-bright-times__action" href={schoolEmail('Request a Bright Times edition')}>
-                  Bright Times
-                </a>
-                <a className="gb-stories-bright-times__action" href={schoolEmail('GenBright archives enquiry')}>
-                  Archives
-                </a>
-              </nav>
             </div>
           </div>
         </div>

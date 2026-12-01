@@ -764,20 +764,7 @@
 }
 
 .gb-disc-pillars-section .gb-scene04-photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 42%,
-    rgba(26, 49, 71, 0.35) 65%,
-    rgba(26, 49, 71, 0.78) 84%,
-    rgba(26, 49, 71, 0.96) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-  border-radius: inherit;
+  display: none;
 }
 
 .gb-disc-pillars-section .gb-scene04-photo {
