@@ -808,11 +808,11 @@
    ILG CARDS: LOGO COLOR THEMES (CORAL, YELLOW, GREEN)
    ========================================================================== */
 
-/* Card 1: Vibrant Lime Green (#8ED41B / #95d31b) */
+/* Card 1: Brand Purple */
 .gb-ilg-card--lime,
 .gb-ilg-card--coral {
-  background: #8ED41B;
-  background: linear-gradient(155deg, #9ae222 0%, #83cb14 100%);
+  background: #711AC6;
+  background: linear-gradient(155deg, #711AC6 0%, #711AC6 100%);
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
@@ -824,13 +824,13 @@
 
 .gb-ilg-card--lime .gb-ilg-card__title,
 .gb-ilg-card--coral .gb-ilg-card__title {
-  color: #0f261b;
-  text-shadow: none;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .gb-ilg-card--lime .gb-ilg-card__copy,
 .gb-ilg-card--coral .gb-ilg-card__copy {
-  color: #143525;
+  color: rgba(255, 255, 255, 0.95);
   font-weight: 500;
 }
 
@@ -1611,7 +1611,7 @@
   height: clamp(440px, 48vw, 530px);
   border-radius: 9999px 9999px 28px 28px;
   overflow: hidden;
-  border: 10px solid #ffffff;
+  border: none;
   box-shadow: 0 20px 48px rgba(19, 44, 32, 0.12), 0 6px 18px rgba(0, 0, 0, 0.06);
   background-color: #e9ecef;
   z-index: 1;

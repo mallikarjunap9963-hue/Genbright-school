@@ -2100,18 +2100,8 @@ img {
 }
 
 .gb-scene04-photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom,
-      transparent 0%,
-      transparent 42%,
-      rgba(26, 49, 71, 0.35) 65%,
-      rgba(26, 49, 71, 0.78) 84%,
-      rgba(26, 49, 71, 0.96) 100%);
-  pointer-events: none;
-  z-index: 2;
-  border-radius: inherit;
+  content: none;
+  display: none !important;
 }
 
 .gb-app > .gb-story-main #scene-04 .gb-scene04-photo-frame::after {
@@ -6299,6 +6289,26 @@ img {
 }
 
 @media (max-width: 768px) {
+  #scene-10 .gb-scene10-banner__card,
+  .gb-scene10-banner__card {
+    padding: 2rem 1.25rem !important;
+  }
+
+  #scene-10 .gb-scene10-banner__inner,
+  .gb-scene10-banner__inner {
+    gap: 0.75rem !important;
+  }
+
+  #scene-10 .gb-scene10-banner__title,
+  .gb-scene10-banner__title {
+    margin-bottom: 0.35rem !important;
+  }
+
+  #scene-10 .gb-scene10-banner__copy,
+  .gb-scene10-banner__copy {
+    margin: 0 0 0.25rem !important;
+  }
+
   .gb-scene10-banner__actions {
     min-width: 0 !important;
     width: 100% !important;
@@ -6308,6 +6318,7 @@ img {
     flex-direction: column !important;
     align-items: stretch !important;
     width: 100% !important;
+    gap: 0.55rem !important;
   }
 
   .gb-scene10-ctas .gb-btn {
@@ -10383,4 +10394,206 @@ img {
   width: auto !important;
   max-width: fit-content !important;
   white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE FIX: HOMEPAGE HERO (#scene-01) — PREVENT TEXT CLIPPING
+   Ensures headline, full copy, and CTA buttons remain 100% visible on mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+  #scene-01 .gb-hero-fullvideo-stage,
+  .gb-hero-fullvideo-stage {
+    height: auto !important;
+    min-height: calc(100svh - 60px) !important;
+    padding: 3rem 1.15rem 5.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #scene-01 .gb-hero-overlay,
+  .gb-hero-overlay {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  #scene-01 .gb-hero-overlay__inner,
+  .gb-hero-overlay__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0.25rem !important;
+  }
+
+  #scene-01 .gb-hero-overlay__title,
+  .gb-hero-overlay__title {
+    font-size: clamp(1.9rem, 8.2vw, 2.75rem) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  #scene-01 .gb-hero-overlay__copy,
+  .gb-hero-overlay__copy {
+    font-size: clamp(0.9rem, 3.6vw, 1.02rem) !important;
+    line-height: 1.56 !important;
+    margin: 0.75rem auto 0 !important;
+    max-width: 100% !important;
+  }
+
+  #scene-01 .gb-hero-overlay__ctas,
+  .gb-hero-overlay__ctas {
+    margin-top: 1.25rem !important;
+    gap: 0.75rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  #scene-01 .gb-hero-overlay__ctas .gb-btn,
+  .gb-hero-overlay__ctas .gb-btn {
+    height: 46px !important;
+    font-size: 0.92rem !important;
+    padding: 0 7px 0 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #scene-01 .gb-hero-fullvideo-stage,
+  .gb-hero-fullvideo-stage {
+    padding: 2.5rem 1rem 5.25rem !important;
+  }
+
+  #scene-01 .gb-hero-overlay__title,
+  .gb-hero-overlay__title {
+    font-size: clamp(1.75rem, 8.4vw, 2.35rem) !important;
+  }
+
+  #scene-01 .gb-hero-overlay__copy,
+  .gb-hero-overlay__copy {
+    font-size: 0.88rem !important;
+    line-height: 1.52 !important;
+  }
+}
+
+/* Mobile Responsive Fix: Scene 04 & Scene 05 CTA buttons (prevent horizontal cutoff) */
+@media (max-width: 640px) {
+  .gb-scene04-ctas,
+  .gb-scene05-dark-split__ctas {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+  }
+
+  .gb-scene04-ctas .gb-btn,
+  .gb-scene05-dark-split__ctas .gb-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-between !important;
+    height: 48px !important;
+    padding: 0 7px 0 1.25rem !important;
+    font-size: 0.94rem !important;
+  }
+
+  /* Tighten excessive vertical gap between Scene 11 and Scene 12 on mobile */
+  #scene-11.gb-scene {
+    padding-bottom: 16px !important;
+  }
+
+  #scene-12.gb-scene {
+    padding-top: 16px !important;
+  }
+
+  #scene-11 .gb-scene11-collage,
+  #scene-11 .gb-scene11-ref,
+  #scene-12 .gb-scene12-ref {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE: CENTER ALL HOMEPAGE (.gb-scene) SECTION TEXT ON MOBILE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .gb-scene,
+  .gb-scene h1,
+  .gb-scene h2,
+  .gb-scene h3,
+  .gb-scene h4,
+  .gb-scene p,
+  .gb-scene .gb-scene__title,
+  .gb-scene .gb-scene__copy,
+  .gb-scene .gb-scene__eyebrow,
+  .gb-scene .gb-eyebrow,
+  .gb-scene [class*="title"],
+  .gb-scene [class*="copy"],
+  .gb-scene [class*="text"],
+  .gb-scene [class*="desc"],
+  .gb-scene [class*="subtitle"],
+  .gb-scene [class*="lead"],
+  .gb-scene [class*="header"],
+  .gb-scene [class*="content"] {
+    text-align: center !important;
+  }
+
+  .gb-scene p,
+  .gb-scene h1,
+  .gb-scene h2,
+  .gb-scene h3,
+  .gb-scene [class*="kicker"],
+  .gb-scene [class*="eyebrow"],
+  .gb-scene [class*="badge"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .gb-scene .gb-cta-group,
+  .gb-scene [class*="ctas"],
+  .gb-scene [class*="actions"] {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .gb-scene [class*="content"],
+  .gb-scene [class*="copy-col"],
+  .gb-scene [class*="text-col"] {
+    align-items: center !important;
+  }
+
+  /* Unified tight section-to-section spacing across every homepage section on mobile */
+  :root {
+    --gb-section-gap: 24px;
+  }
+
+  .gb-scene:not(.gb-scene--hero-fullvideo),
+  #scene-02.gb-scene,
+  #scene-03.gb-scene,
+  #scene-04.gb-scene,
+  #scene-05.gb-scene,
+  #scene-06.gb-scene,
+  #scene-07.gb-scene,
+  #scene-08.gb-scene,
+  #scene-09.gb-scene,
+  #scene-10.gb-scene,
+  #scene-11.gb-scene,
+  #scene-12.gb-scene,
+  #scene-13.gb-scene,
+  #scene-14.gb-scene,
+  #scene-15.gb-scene {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .gb-scene:not(.gb-scene--hero-fullvideo) > .container,
+  .gb-scene:not(.gb-scene--hero-fullvideo) > .gb-container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
 }

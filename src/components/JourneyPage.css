@@ -1628,8 +1628,126 @@
 }
 
 @media (max-width: 768px) {
+  .gb-journey-page {
+    overflow-x: clip;
+  }
+
+  /* Hero mobile responsiveness */
+  .gb-journey-hero__banner {
+    padding: 2.75rem 0 2.75rem !important;
+    min-height: auto !important;
+  }
+
+  .gb-journey-hero__container {
+    padding-left: 1.15rem !important;
+    padding-right: 1.15rem !important;
+  }
+
+  .gb-journey-hero__title {
+    font-size: clamp(1.85rem, 7.8vw, 2.6rem) !important;
+    line-height: 1.12 !important;
+    white-space: normal !important;
+  }
+
+  .gb-journey-hero__kicker-pill {
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .gb-journey-hero__text,
+  .gb-journey-hero__lead {
+    font-size: 0.94rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Uniform compact section spacing & centered text on mobile */
+  .gb-journey-page section:not(.gb-journey-hero):not(.gb-becoming-cta) {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  /* Stage rows stack cleanly with full-width media */
+  .gb-stage-row,
+  .gb-stage-row--reversed {
+    grid-template-columns: 1fr !important;
+    gap: 1.35rem !important;
+    padding: 1.5rem 0 !important;
+    text-align: center !important;
+  }
+
+  .gb-stage-row__media,
+  .gb-stage-row--reversed .gb-stage-row__media {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .gb-stage-row__content {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* Transitions section: prevent horizontal overflow on pillars */
+  .gb-transitions-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+    text-align: center !important;
+  }
+
+  .gb-transitions-pillars {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.65rem !important;
+  }
+
+  .gb-transitions-pillars > * {
+    white-space: normal !important;
+    flex: 1 1 130px;
+  }
+
+  /* Promise & roadmap section mobile layout */
+  .gb-promise-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+    text-align: center !important;
+  }
+
+  .gb-promise-stage-track,
+  .gb-promise-stages-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.85rem !important;
+    width: 100% !important;
+  }
+
+  .gb-promise-stage-node {
+    min-width: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+
+  /* FAQ section mobile polish */
+  .gb-journey-faq-item__trigger {
+    padding: 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .gb-journey-faq-item__question {
+    font-size: 0.98rem !important;
+    line-height: 1.38 !important;
+    text-align: left !important;
+  }
+
+  .gb-journey-faq-item__body {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Closing CTA banner mobile layout */
   .gb-becoming-cta__stage {
-    min-height: auto;
+    min-height: auto !important;
   }
 
   .gb-becoming-cta__gradient {
@@ -1640,10 +1758,34 @@
   }
 
   .gb-becoming-cta__inner {
-    padding: 3rem 1.5rem;
+    padding: 2.75rem 1.25rem !important;
+    text-align: center !important;
+  }
+
+  .gb-becoming-cta__ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
   }
 
   .gb-becoming-cta__btn {
-    width: 100%;
+    width: 100% !important;
+    justify-content: space-between !important;
+    white-space: normal !important;
+    text-align: left !important;
+    min-height: 50px;
+    padding: 0.55rem 0.65rem 0.55rem 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-promise-stage-track,
+  .gb-promise-stages-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gb-journey-hero__title {
+    font-size: clamp(1.65rem, 8.2vw, 2.2rem) !important;
   }
 }
