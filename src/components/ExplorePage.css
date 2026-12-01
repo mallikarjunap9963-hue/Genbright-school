@@ -884,8 +884,8 @@
   object-fit: cover;
   object-position: center 35%;
   z-index: 1;
-  opacity: 0.88;
-  filter: saturate(1.1) contrast(1.05);
+  opacity: 0.95;
+  filter: saturate(0.95) contrast(1.05);
   transform: scale(1.02);
 }
 
@@ -894,13 +894,13 @@
   inset: 0;
   background:
     radial-gradient(circle at 50% 40%,
-      rgba(0, 30, 65, 0.72) 0%,
-      rgba(0, 20, 48, 0.88) 60%,
-      rgba(0, 10, 30, 0.96) 100%),
+      rgba(0, 30, 65, 0.42) 0%,
+      rgba(0, 20, 48, 0.64) 60%,
+      rgba(0, 10, 30, 0.82) 100%),
     linear-gradient(180deg,
-      rgba(0, 20, 50, 0.8) 0%,
-      rgba(0, 35, 75, 0.65) 50%,
-      rgba(0, 15, 40, 0.92) 100%) !important;
+      rgba(0, 20, 50, 0.55) 0%,
+      rgba(0, 35, 75, 0.45) 50%,
+      rgba(0, 15, 40, 0.78) 100%) !important;
   z-index: 2;
   pointer-events: none;
 }
@@ -2343,6 +2343,7 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 600px) {
+
   .gb-careers-actions,
   .gb-careers-pills {
     width: 100%;
@@ -2852,6 +2853,7 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 1080px) {
+
   .gb-campus-featured-card,
   .gb-campus-grid {
     grid-template-columns: 1fr;
@@ -2868,4 +2870,65 @@ p.gb-weekend-outcome-prose,
     aspect-ratio: 16 / 10;
     order: -1;
   }
+}
+
+/* ==========================================================================
+   WEEKEND CLUB: NORMAL CLEAN TABLE (NO BACKGROUND COLORS / COLOR EFFECTS)
+   ========================================================================== */
+.gb-weekend-pricing-section {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.gb-weekend-plain-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(19, 44, 32, 0.18);
+  border-radius: 14px;
+  background: transparent;
+}
+
+.gb-weekend-plain-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: transparent;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  color: #132C20;
+}
+
+.gb-weekend-plain-table thead th {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #132C20;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid rgba(19, 44, 32, 0.22);
+  background: transparent;
+}
+
+.gb-weekend-plain-table tbody th,
+.gb-weekend-plain-table tbody td {
+  font-size: 0.98rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(19, 44, 32, 0.12);
+  background: transparent;
+  color: #132C20;
+}
+
+.gb-weekend-plain-table tbody th {
+  font-weight: 700;
+}
+
+.gb-weekend-plain-table tbody tr:last-child th,
+.gb-weekend-plain-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.gb-weekend-plain-table thead th:last-child,
+.gb-weekend-plain-table tbody td:last-child {
+  text-align: right;
+  font-weight: 700;
 }

@@ -2114,6 +2114,15 @@ img {
   border-radius: inherit;
 }
 
+.gb-app > .gb-story-main #scene-04 .gb-scene04-photo-frame::after {
+  display: none;
+}
+
+.gb-app > .gb-story-main #scene-04 .gb-scene04-glass-grid > :nth-child(2) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
 .gb-scene04-photo {
   width: 100%;
   height: 100%;
