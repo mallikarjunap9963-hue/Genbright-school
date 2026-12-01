@@ -670,7 +670,6 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
             )}
           </div>
         </div>
-        <img className="gb-explore-page__hero-photo" src={`/images/${page.photo.src}`} alt={page.photo.alt} fetchPriority="high" />
       </section>
 
       {path !== '/news' && path !== '/contact' && !isCampus && (
