@@ -69,8 +69,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     secondary: { label: 'Explore partnerships', href: '#partnerships' },
     sectionTitle: 'Partnerships beyond school',
     topics: [
-      { title: 'Preschools and early educators', copy: 'Share practices, learn alongside other early-years educators and help families navigate transitions with care.', photo: { src: 'scene-12-community-educators-hd.jpg', alt: 'An educator guiding young learners at an outdoor activity table' } },
-      { title: 'Community partnerships', copy: 'We welcome conversations with artists, scientists, farmers, entrepreneurs, higher education institutions, NGOs and industry partners.', photo: { src: 'community-mentors-collaboration.jpg', alt: 'Adults and children working together around a table in a pavilion' }, link: { label: 'Propose a partnership', href: schoolEmail('GenBright partnership proposal') } },
+      { title: 'Community partnerships', copy: 'We welcome conversations with artists, scientists, farmers, entrepreneurs, higher education institutions, NGOs and industry partners.', photo: { src: 'scene-12-community-partners-hd.jpg', alt: 'GenBright educators and students collaborating outdoors on campus' }, link: { label: 'Propose a partnership', href: schoolEmail('GenBright partnership proposal') } },
       { title: 'Volunteer', copy: 'Share a skill or perspective that helps children connect what they learn to the world around them.', photo: { src: 'scene-13-educator-guidance-hd.jpg', alt: 'An adult and student working together on a hands-on activity outdoors' }, link: { label: 'Ask about volunteering', href: schoolEmail('Volunteering with GenBright') } },
     ],
   },

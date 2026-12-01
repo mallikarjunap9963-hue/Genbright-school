@@ -333,10 +333,8 @@ export function AdmissionsPage({
         <section id="admission-first-step" className="gb-adm-section gb-adm-first-step-section" aria-label="The First Step">
           <div className="gb-container">
             <div className="gb-adm-first-step-layout">
-              {/* Left Column: Pill, Big Two-Tone Title, Paragraphs & CTAs */}
+              {/* Left Column: Big Two-Tone Title, Paragraphs & CTAs */}
               <div className="gb-adm-first-step__content">
-                <span className="gb-adm-pill gb-adm-pill--gold">The first step</span>
-
                 <h2 className="gb-adm-first-step__title">
                   <span className="gb-adm-title-dark">YOU ARE NOT SIMPLY CHOOSING CLASSROOMS. </span>
                   <span className="gb-adm-title-accent">YOU ARE CHOOSING PEOPLE WHO WILL BECOME PART OF YOUR CHILD’S EVERYDAY LIFE.</span>

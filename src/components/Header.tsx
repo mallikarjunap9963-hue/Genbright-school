@@ -14,9 +14,10 @@ interface HeaderProps {
   onOpenJourney?: () => void
   onOpenCommunity?: () => void
   onOpenAdmissions?: () => void
+  onOpenStories?: () => void
 }
 
-export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, onOpenDiscover3, onOpenLearning, onOpenLife, onOpenDiscover, onOpenJourney, onOpenCommunity, onOpenAdmissions }: HeaderProps) {
+export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, onOpenDiscover3, onOpenLearning, onOpenLife, onOpenDiscover, onOpenJourney, onOpenCommunity, onOpenAdmissions, onOpenStories }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [discoverMenuOpen, setDiscoverMenuOpen] = useState(false)
@@ -84,7 +85,18 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
           {NAV_ITEMS.map((item) => {
             if (item.label === 'Stories') {
               return (
-                <a key={item.label} href="/stories" className={`gb-nav__link ${activeScene === 'stories' ? 'active' : ''}`} aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                <a
+                  key={item.label}
+                  href="/stories"
+                  className={`gb-nav__link ${activeScene === 'stories' ? 'active' : ''}`}
+                  aria-current={activeScene === 'stories' ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (onOpenStories) {
+                      e.preventDefault()
+                      onOpenStories()
+                    }
+                  }}
+                >
                   {NAV_DESTINATIONS.Stories.label}
                 </a>
               )
@@ -339,7 +351,19 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
             {NAV_ITEMS.map((item) => (
               (item.label === 'Home' || item.label === 'Discover') ? null :
                 item.label === 'Stories' ? (
-                  <a key={item.label} href="/stories" className="gb-mobile-menu__link" aria-current={activeScene === 'stories' ? 'page' : undefined}>
+                  <a
+                    key={item.label}
+                    href="/stories"
+                    className="gb-mobile-menu__link"
+                    aria-current={activeScene === 'stories' ? 'page' : undefined}
+                    onClick={(e) => {
+                      setMobileMenuOpen(false)
+                      if (onOpenStories) {
+                        e.preventDefault()
+                        onOpenStories()
+                      }
+                    }}
+                  >
                     <span>{NAV_DESTINATIONS[item.label].label}</span>
                   </a>
                 ) :

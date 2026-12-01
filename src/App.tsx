@@ -106,6 +106,10 @@ export function App() {
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 
+  const handleLoaderComplete = useCallback(() => {
+    setShowLoader(false)
+  }, [])
+
   useEffect(() => {
     AOS.init({
       duration: 2200,
@@ -237,10 +241,6 @@ export function App() {
       observer?.disconnect()
     }
   }, [activeView])
-
-  const handleLoaderComplete = useCallback(() => {
-    setShowLoader(false)
-  }, [])
 
   useEffect(() => {
     if (activeView !== 'home') return
@@ -403,6 +403,128 @@ export function App() {
     }
   }, [])
 
+  const handleOpenStories = useCallback(() => {
+    setActiveView('stories')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.pathname !== '/stories') {
+      window.history.pushState(null, '', '/stories')
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleDocumentClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest('a')
+      if (!anchor) return
+
+      const href = anchor.getAttribute('href')
+      if (!href) return
+
+      if (
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:') ||
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        anchor.target === '_blank' ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        e.defaultPrevented
+      ) {
+        return
+      }
+
+      if (href.startsWith('/')) {
+        const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
+
+        if (cleanHref === '/stories') {
+          e.preventDefault()
+          handleOpenStories()
+          return
+        }
+
+        if (cleanHref === '/admissions' || cleanHref === '/admissions-at-genbright') {
+          e.preventDefault()
+          handleOpenAdmissions()
+          return
+        }
+
+        if (cleanHref === '/learning') {
+          e.preventDefault()
+          handleOpenLearning()
+          return
+        }
+
+        if (cleanHref === '/life' || cleanHref === '/life-at-genbright') {
+          e.preventDefault()
+          handleOpenLife()
+          return
+        }
+
+        if (cleanHref === '/journey' || cleanHref === '/your-childs-journey') {
+          e.preventDefault()
+          handleOpenJourney()
+          return
+        }
+
+        if (cleanHref === '/community' || cleanHref === '/the-genbright-community') {
+          e.preventDefault()
+          handleOpenCommunity()
+          return
+        }
+
+        if (cleanHref === '/discover') {
+          e.preventDefault()
+          handleOpenDiscover()
+          return
+        }
+        if (cleanHref === '/discover-2') {
+          e.preventDefault()
+          handleOpenDiscover2()
+          return
+        }
+        if (cleanHref === '/discover-3') {
+          e.preventDefault()
+          handleOpenDiscover3()
+          return
+        }
+
+        const exploreItem = EXPLORE_NAV_ITEMS.find((item) => item.href === cleanHref)
+        if (exploreItem) {
+          e.preventDefault()
+          setActiveView(exploreItem.href)
+          setChatOpen(false)
+          window.scrollTo({ top: 0, behavior: 'auto' })
+          if (window.location.pathname !== exploreItem.href) {
+            window.history.pushState(null, '', exploreItem.href)
+          }
+          return
+        }
+
+        if (cleanHref === '' || cleanHref === '/') {
+          e.preventDefault()
+          handleBackHome()
+          return
+        }
+      }
+    }
+
+    document.addEventListener('click', handleDocumentClick)
+    return () => document.removeEventListener('click', handleDocumentClick)
+  }, [
+    handleOpenStories,
+    handleOpenAdmissions,
+    handleOpenLearning,
+    handleOpenLife,
+    handleOpenJourney,
+    handleOpenCommunity,
+    handleOpenDiscover,
+    handleOpenDiscover2,
+    handleOpenDiscover3,
+    handleBackHome,
+  ])
+
   const handleOpenModal = useCallback((modalId: string) => {
     setActiveModal(modalId)
   }, [])
@@ -429,6 +551,7 @@ export function App() {
             onOpenJourney={handleOpenJourney}
             onOpenCommunity={handleOpenCommunity}
             onOpenAdmissions={handleOpenAdmissions}
+            onOpenStories={handleOpenStories}
           />
           {explorePage ? <ExplorePage path={explorePage.href} /> : <StoriesPage />}
           <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
@@ -540,6 +663,7 @@ export function App() {
             onOpenJourney={handleOpenJourney}
             onOpenCommunity={handleOpenCommunity}
             onOpenAdmissions={handleOpenAdmissions}
+            onOpenStories={handleOpenStories}
           />
 
           <StoryScenesList
