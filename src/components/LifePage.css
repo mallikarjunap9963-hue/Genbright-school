@@ -10,7 +10,7 @@
   color: #132c20;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ==========================================================================

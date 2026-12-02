@@ -9,7 +9,7 @@
   min-height: 100vh;
   background-color: #faf9f5;
   color: #132c20;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
 }
 
@@ -213,10 +213,10 @@
    ========================================================================== */
 
 .gb-comm-section {
-  padding-top: clamp(4.25rem, 6vw, 5.5rem) !important;
-  padding-bottom: clamp(4.25rem, 6vw, 5.5rem) !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  margin-top: 0;
+  margin-bottom: 0;
   position: relative;
   width: 100%;
 }
@@ -302,16 +302,16 @@
   margin-bottom: 0 !important;
 }
 
-.gb-community-page .gb-comm-pill-header + .gb-comm-collage-title,
-.gb-community-page .gb-comm-pill-header + .gb-comm-circle-title,
-.gb-community-page .gb-comm-pill-header + .gb-comm-center-title,
-.gb-community-page .gb-comm-pill-header + .gb-comm-portfolio-title,
-.gb-community-page .gb-comm-pill-header + .gb-comm-stagger-quote,
-.gb-community-page .gb-comm-pill-header + .gb-comm-wider-comm-title,
-.gb-community-page .gb-comm-pill-header + .gb-comm-portfolio-subheading,
-.gb-community-page .gb-comm-pill-header + .gb-comm-family-title,
-.gb-community-page .gb-comm-weekend-pill + .gb-comm-weekend-display-title,
-.gb-community-page .gb-comm-wider-world-pill + .gb-comm-wider-world-title {
+.gb-community-page .gb-comm-pill-header+.gb-comm-collage-title,
+.gb-community-page .gb-comm-pill-header+.gb-comm-circle-title,
+.gb-community-page .gb-comm-pill-header+.gb-comm-center-title,
+.gb-community-page .gb-comm-pill-header+.gb-comm-portfolio-title,
+.gb-community-page .gb-comm-pill-header+.gb-comm-stagger-quote,
+.gb-community-page .gb-comm-pill-header+.gb-comm-wider-comm-title,
+.gb-community-page .gb-comm-pill-header+.gb-comm-portfolio-subheading,
+.gb-community-page .gb-comm-pill-header+.gb-comm-family-title,
+.gb-community-page .gb-comm-weekend-pill+.gb-comm-weekend-display-title,
+.gb-community-page .gb-comm-wider-world-pill+.gb-comm-wider-world-title {
   margin-top: 0 !important;
 }
 
@@ -760,13 +760,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.5) 32%,
-    rgba(0, 0, 0, 0.1) 60%,
-    transparent 100%
-  );
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.5) 32%,
+      rgba(0, 0, 0, 0.1) 60%,
+      transparent 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1102,12 +1100,10 @@
   width: clamp(114px, 14.5vw, 148px);
   height: clamp(114px, 14.5vw, 148px);
   border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.42) 55%,
-    rgba(255, 255, 255, 0.56) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.42) 55%,
+      rgba(255, 255, 255, 0.56) 100%);
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
   border: 1.5px solid rgba(255, 255, 255, 0.82);
@@ -2232,8 +2228,8 @@
 
 @media (max-width: 580px) {
   .gb-comm-section {
-    padding-top: clamp(2.75rem, 5vw, 3.5rem) !important;
-    padding-bottom: clamp(2.75rem, 5vw, 3.5rem) !important;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .gb-comm-collage-media {
@@ -2458,6 +2454,7 @@
 }
 
 @media (max-width: 1024px) {
+
   .gb-comm-collage-content,
   .gb-comm-weekend-content,
   .gb-comm-wider-world-content,
@@ -2481,6 +2478,7 @@
 }
 
 @media (max-width: 768px) {
+
   /* Hero mobile responsiveness */
   .gb-community-hero__banner {
     padding: 2.75rem 0 !important;
@@ -2510,8 +2508,8 @@
   /* Uniform compact section spacing across all Community sections on mobile */
   .gb-comm-section,
   .gb-comm-little-circle-section {
-    padding-top: 2.5rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   /* Allow long pills to wrap cleanly on narrow screens */

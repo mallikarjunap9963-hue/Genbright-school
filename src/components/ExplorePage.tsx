@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react'
 import { EXPLORE_PAGES, schoolEmail } from '../data/explorePages'
-import { featuredNewsStory, newsGroups, newsStories } from '../data/newsStories'
+import { newsGroups, newsStories } from '../data/newsStories'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
 import './ExplorePage.css'
 
@@ -202,40 +202,32 @@ const newsAlbumPhotos = [
 function NewsSections() {
   return (
     <>
-      <section className="gb-news-stories" id="latest-news" aria-labelledby="news-stories-title">
+      <section className="gb-news-stories" id="latest-news" aria-label="News and Events">
         <div className="gb-container">
-          <header className="gb-news-stories__header">
-            <h2 id="news-stories-title">News &amp; <span>Events</span></h2>
-            <nav className="gb-news-stories__topics" aria-label="News topics">
-              {newsGroups.map(({ id, title }) => <a href={`#${id}`} key={id}>{title}</a>)}
-              <a href="#event-photos">Photos</a>
-            </nav>
-          </header>
-
-          <article className="gb-news-feature" id={featuredNewsStory.id}>
-            <img src="/images/scene-08-centre-making-hd.jpg" alt="GenBright students working together in the Makers Space" loading="lazy" decoding="async" />
-            <div className="gb-news-feature__body">
-              <time dateTime={featuredNewsStory.date.value}>{featuredNewsStory.date.label}</time>
-              <h3>{featuredNewsStory.title}</h3>
-              <p className="gb-news-story__subtitle">{featuredNewsStory.subtitle}</p>
-              <p>{featuredNewsStory.summary}</p>
-            </div>
-          </article>
-
-          {newsGroups.map(({ id, title }) => (
+          {newsGroups.map(({ id, titleBase, titleAccent }) => (
             <section className="gb-news-topic" id={id} key={id} aria-labelledby={`${id}-title`}>
-              <h3 id={`${id}-title`}>{title}</h3>
+              <h3 id={`${id}-title`} className="gb-news-topic__title">
+                <span className="gb-news-topic__title-base">{titleBase}</span>{' '}
+                <span className="gb-news-topic__title-accent">{titleAccent}</span>
+              </h3>
               <div className="gb-news-topic__grid">
                 {newsStories.filter((story) => story.group === id).map((story) => (
-                  <article className={`gb-news-story${story.photo ? ' gb-news-story--with-photo' : ''}`} id={story.id} key={story.id}>
-                    {story.photo && (
-                      <img className="gb-news-story__photo" src={`/images/news-events/${story.photo.file}.webp`} alt={story.photo.alt} loading="lazy" decoding="async" />
-                    )}
+                  <article className="gb-news-story gb-news-story--with-photo" id={story.id} key={story.id}>
+                    <div className="gb-news-story__media">
+                      <img className="gb-news-story__photo" src={story.photo.src} alt={story.photo.alt} loading="lazy" decoding="async" />
+                      {story.date && (
+                        <time className="gb-news-story__date-pill" dateTime={story.date.value}>
+                          {story.date.label}
+                        </time>
+                      )}
+                    </div>
                     <div className="gb-news-story__body">
-                      {story.date && <time dateTime={story.date.value}>{story.date.label}</time>}
-                      <h4>{story.title}</h4>
-                      <p className="gb-news-story__subtitle">{story.subtitle}</p>
-                      <p>{story.summary}</p>
+                      <h4 className="gb-news-story__heading">
+                        <span className="gb-news-story__title">{story.title}</span>
+                        <span className="gb-news-story__dash"> – </span>
+                        <span className="gb-news-story__subtitle">{story.subtitle}</span>
+                      </h4>
+                      <p className="gb-news-story__summary">{story.summary}</p>
                     </div>
                   </article>
                 ))}
@@ -723,7 +715,7 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
   const isLittleCircle = path === '/little-circle'
   const isCareers = path === '/careers'
   return (
-    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}`}>
+    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}${path === '/news' ? ' gb-explore-page--news' : ''}`}>
       <section className={`gb-disc-hero__banner gb-explore-page__hero${isCampus ? ' gb-explore-page__hero--campus' : ''}`} aria-labelledby="explore-page-title">
         <div className="gb-container gb-disc-hero__container">
           <div className="gb-disc-hero__content">
