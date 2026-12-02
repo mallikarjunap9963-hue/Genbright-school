@@ -476,6 +476,11 @@ export function LearningPage({
           <div className="gb-learn-hero__banner">
             <div className="gb-container gb-learn-hero__container">
               <div className="gb-learn-hero__content">
+                {/* Kicker Pill */}
+                <div className="gb-learn-hero__kicker-pill-wrap">
+                  <span className="gb-learn-hero__kicker-pill">LEARNING AT GENBRIGHT</span>
+                </div>
+
                 {/* Main Headline */}
                 <h1 className="gb-learn-hero__title">
                   <span className="gb-learn-hero__title-line1">WHERE CURIOSITY,</span>
@@ -574,7 +579,7 @@ export function LearningPage({
             <div className="gb-ilg-header">
               <div className="gb-ilg-header__left">
                 <h2 className="gb-ilg-header__title">
-                  <span className="gb-ilg-header__title-dark">Your child is not</span>
+                  <span className="gb-ilg-header__title-dark">Your child is not</span>{' '}
                   <span className="gb-ilg-header__title-accent">an average.</span>
                 </h2>
               </div>
@@ -984,7 +989,6 @@ export function LearningPage({
             <div className="gb-assess-split">
               {/* Left Column: Editorial Content with Exact Document Text Only */}
               <div className="gb-assess-content">
-                <span className="gb-assess-kicker">FLIP ASSESSMENT &amp; ILG</span>
                 <h2 className="gb-assess-title">
                   HOW WILL I KNOW MY <br />
                   <span className="gb-assess-title__accent">CHILD IS LEARNING?</span>
@@ -1159,8 +1163,6 @@ export function LearningPage({
 
               {/* Right Column: Content + Badges + Thumbnail Row */}
               <div className="gb-fix-split__content">
-                <span className="gb-fix-tag">PARENT PARTNERSHIP</span>
-
                 <h2 className="gb-fix-main-title">
                   You should never have to guess what your child is learning.{' '}
                   <span className="gb-fix-main-title__accent">Two Perspectives. One Child.</span>

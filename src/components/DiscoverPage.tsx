@@ -143,6 +143,11 @@ export function DiscoverPage({
           <div className="gb-disc-hero__banner">
             <div className="gb-container gb-disc-hero__container">
               <div className="gb-disc-hero__content">
+                {/* Kicker Pill */}
+                <div className="gb-disc-hero__kicker-pill-wrap">
+                  <span className="gb-disc-hero__kicker-pill">DISCOVER GENBRIGHT</span>
+                </div>
+
                 {/* Main Headline */}
                 <h1 className="gb-disc-hero__title">
                   <span className="gb-disc-hero__title-line1">WHAT KIND OF SCHOOL</span>

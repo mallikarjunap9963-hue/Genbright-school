@@ -203,11 +203,13 @@
   right: -15%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 82% 75% at 50% 50%,
-      rgba(10, 42, 85, 0.88) 0%,
-      rgba(10, 42, 85, 0.72) 45%,
-      rgba(10, 42, 85, 0.38) 75%,
-      transparent 100%);
+  background: radial-gradient(
+    ellipse 82% 75% at 50% 50%,
+    rgba(10, 42, 85, 0.88) 0%,
+    rgba(10, 42, 85, 0.72) 45%,
+    rgba(10, 42, 85, 0.38) 75%,
+    transparent 100%
+  );
   filter: blur(25px);
 }
 
@@ -215,13 +217,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 1rem;
+  padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background-color: #FFC548;
-  border: 1px solid #FFC548;
-  color: #132c20;
+  background-color: rgba(14, 56, 110, 0.72);
+  border: 1.5px solid #FFB800;
+  color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.74rem, 0.85vw, 0.8rem);
+  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -269,7 +273,7 @@
   max-width: 100%;
 }
 
-.gb-explore-page__hero--campus .gb-disc-hero__title>span {
+.gb-explore-page__hero--campus .gb-disc-hero__title > span {
   max-width: 100%;
   font-size: min(1em, 4.8cqi);
   white-space: nowrap;
@@ -1247,7 +1251,7 @@ p.gb-weekend-outcome-prose,
   margin-top: 0;
 }
 
-.gb-explore-page .gb-news-topic>h3,
+.gb-explore-page .gb-news-topic > h3,
 .gb-explore-page .gb-news-topic__title {
   margin: 0 0 1.45rem;
   font-family: var(--font-display, 'Outfit', sans-serif);
@@ -1680,7 +1684,6 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 640px) {
-
   .gb-news-feature,
   .gb-news-topic__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3510,7 +3513,6 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 1080px) {
-
   .gb-campus-featured-card,
   .gb-campus-grid {
     grid-template-columns: 1fr;
@@ -3527,7 +3529,7 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 768px) {
-  .gb-explore-page__hero--campus .gb-disc-hero__title>span {
+  .gb-explore-page__hero--campus .gb-disc-hero__title > span {
     white-space: normal;
     font-size: clamp(1.75rem, 7.6vw, 2.45rem);
     line-height: 1.15;
@@ -3614,7 +3616,7 @@ p.gb-weekend-outcome-prose,
     text-align: center;
   }
 
-  .gb-explore-page__hero--campus .gb-disc-hero__title>span {
+  .gb-explore-page__hero--campus .gb-disc-hero__title > span {
     font-size: clamp(1.55rem, 8vw, 2.1rem);
   }
 
@@ -3714,7 +3716,6 @@ p.gb-weekend-outcome-prose,
 }
 
 @media (max-width: 1024px) {
-
   .gb-contact-visit-grid,
   .gb-careers-showcase__grid,
   .gb-lc-partners-grid {

@@ -121,15 +121,17 @@
   display: inline-block;
   padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background: #FFC548;
-  border: 1.5px solid #FFC548;
-  color: #132c20;
+  background: rgba(14, 56, 110, 0.72);
+  border: 1.5px solid #FFB800;
+  color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(0.78rem, 0.9vw, 0.85rem);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 /* Main Headline */

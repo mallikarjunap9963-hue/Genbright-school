@@ -106,9 +106,9 @@
   gap: clamp(0.35rem, 0.7vw, 0.65rem);
   padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background: rgba(14, 56, 110, 0.68);
+  background: rgba(14, 56, 110, 0.72);
   border: 1.5px solid #FFB800;
-  color: #ffffff;
+  color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(0.78rem, 0.9vw, 0.85rem);
   font-weight: 800;
@@ -538,7 +538,7 @@
 
 .gb-transitions-heading__line1 {
   display: block;
-  color: #123C27;
+  color: #000000;
 }
 
 .gb-transitions-heading__line2 {
@@ -546,14 +546,14 @@
 }
 
 .gb-transitions-heading__with {
-  color: #123C27;
+  color: #000000;
   font-weight: 800;
   font-style: normal;
   margin-right: 0.35rem;
 }
 
 .gb-transitions-heading__care {
-  color: #E5A93C;
+  color: #FFC548;
 }
 
 .gb-transitions-desc {
@@ -1299,7 +1299,7 @@
 .gb-journey-faq-header {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto clamp(2rem, 3.5vw, 3rem);
+  margin: 0 auto 1.75rem;
 }
 
 .gb-journey-faq-title {
@@ -1308,12 +1308,12 @@
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #123C27;
-  margin: 0.65rem 0 1rem;
+  color: #000000;
+  margin: 0;
 }
 
 .gb-journey-faq-title--gold {
-  color: #D49520;
+  color: #FFC548;
 }
 
 .gb-journey-faq-lead {

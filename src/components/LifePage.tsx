@@ -535,17 +535,16 @@ export function LifePage({
           <div className="gb-life-hero__banner">
             <div className="gb-container gb-life-hero__container">
               <div className="gb-life-hero__content">
+                {/* Kicker Pill */}
+                <div className="gb-life-hero__kicker-pill-wrap">
+                  <span className="gb-life-hero__kicker-pill">LIFE AT GENBRIGHT</span>
+                </div>
+
                 {/* Main Headline */}
                 <h1 className="gb-life-hero__title">
-                  LIFE AT <span className="gb-life-hero__title-accent">GENBRIGHT</span>
+                  The little moments that make a school{' '}
+                  <span className="gb-life-hero__title-accent">feel like a second home.</span>
                 </h1>
-
-                {/* Subtitle Lead */}
-                <div className="gb-life-hero__lead-wrap">
-                  <p className="gb-life-hero__lead">
-                    The little moments that make a school feel like a second home.
-                  </p>
-                </div>
 
                 {/* Narrative Paragraph */}
                 <div className="gb-life-hero__story">
@@ -689,7 +688,7 @@ export function LifePage({
 
               <div className="gb-scene03-gallery-item">
                 <img
-                  src="/images/cambridge-student-reading-library.jpg"
+                  src="/images/scene-03-learner-reading-hd.jpg"
                   alt="Independent study, questions, and thoughtful reflection"
                   loading="lazy"
                   decoding="async"

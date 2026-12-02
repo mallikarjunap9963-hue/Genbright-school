@@ -412,18 +412,10 @@ export function JourneyPage({
           <div className="gb-journey-hero__banner">
             <div className="gb-container gb-journey-hero__container">
               <div className="gb-journey-hero__content">
-                {/* Stages Kicker Pill */}
+                {/* Kicker Pill */}
                 <div className="gb-journey-hero__kicker-pill-wrap">
                   <span className="gb-journey-hero__kicker-pill">
-                    <span className="gb-journey-hero__stage">Seed</span>
-                    <span className="gb-journey-hero__dot" aria-hidden="true">•</span>
-                    <span className="gb-journey-hero__stage">Sprout</span>
-                    <span className="gb-journey-hero__dot" aria-hidden="true">•</span>
-                    <span className="gb-journey-hero__stage">Sapling</span>
-                    <span className="gb-journey-hero__dot" aria-hidden="true">•</span>
-                    <span className="gb-journey-hero__stage">Bloom</span>
-                    <span className="gb-journey-hero__dot" aria-hidden="true">•</span>
-                    <span className="gb-journey-hero__stage">Flourish</span>
+                    YOUR CHILD’S JOURNEY
                   </span>
                 </div>
 
@@ -464,10 +456,9 @@ export function JourneyPage({
           <div className="gb-container">
             {/* Header */}
             <div className="gb-stage-gallery__header">
-              <span className="gb-journey-section-kicker">FIND YOUR CHILD’S STAGE</span>
               <h2 className="gb-journey-section-title">
-                <span className="gb-journey-title-dark">Five Communities. </span>
-                <span className="gb-journey-title-accent">One Continuous Journey.</span>
+                <span className="gb-journey-title-dark">Find Your </span>
+                <span className="gb-journey-title-accent">Child’s Stage</span>
               </h2>
               <p className="gb-stage-gallery__disclaimer">
                 Age ranges are indicative; placement follows the published admission cut-off and individual needs.
@@ -552,18 +543,13 @@ export function JourneyPage({
               <div className="gb-promise-hero-grid">
                 {/* Left Column: Heading, Copy & CTA */}
                 <div className="gb-promise-content">
-                  <div className="gb-promise-badge-wrap">
-                    <span className="gb-promise-badge">One Promise, Five Different Paths</span>
-                    <span className="gb-promise-accent-bar" aria-hidden="true" />
-                  </div>
-
                   <h2 className="gb-promise-heading">
-                    <span className="gb-promise-heading--dark">We will not assume that every child in the same age group </span>
-                    <span className="gb-promise-heading--gold">learns in the same way.</span>
+                    <span className="gb-promise-heading--dark">One Promise, </span>
+                    <span className="gb-promise-heading--gold">Five Different Paths.</span>
                   </h2>
 
                   <p className="gb-promise-desc">
-                    Through Individual Learning Goals, mentors seek to understand strengths, needs and progress. As children move between communities, goals evolve, but the principle remains: understand where your child is today and support their next meaningful step.
+                    We will not assume that every child in the same age group learns in the same way. Through Individual Learning Goals, mentors seek to understand strengths, needs and progress. As children move between communities, goals evolve, but the principle remains: understand where your child is today and support their next meaningful step.
                   </p>
 
                   <div className="gb-promise-cta-wrap">
@@ -588,16 +574,6 @@ export function JourneyPage({
                 {/* Right Column: Featured GenBright School Girl Portrait with Artistic Doodles */}
                 <div className="gb-promise-media">
                   <div className="gb-promise-media-card">
-                    {/* Organic Aura Glow */}
-                    <div className="gb-promise-aura" aria-hidden="true" />
-
-                    {/* Sunbeam Doodles above girl's head */}
-                    <div className="gb-promise-doodle-sun" aria-hidden="true">
-                      <svg width="68" height="46" viewBox="0 0 68 46" fill="none">
-                        <path d="M12 40L4 28M34 24L30 6M56 36L64 22" stroke="#FFC548" strokeWidth="3.5" strokeLinecap="round" />
-                      </svg>
-                    </div>
-
                     {/* Authentic School Learner Image Frame */}
                     <div className="gb-promise-portrait-wrap">
                       <img
@@ -606,14 +582,6 @@ export function JourneyPage({
                         className="gb-promise-portrait-img"
                         loading="lazy"
                       />
-                    </div>
-
-                    {/* Green Botanical Leaves Doodle on the right */}
-                    <div className="gb-promise-doodle-leaves" aria-hidden="true">
-                      <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
-                        <path d="M14 42C14 22 28 10 46 8C44 28 30 44 14 42Z" fill="#5E9970" />
-                        <path d="M26 48C26 32 36 22 50 20C48 34 38 48 26 48Z" fill="#38744C" />
-                      </svg>
                     </div>
                   </div>
                 </div>
@@ -775,13 +743,9 @@ export function JourneyPage({
             <div className="gb-journey-faq-container">
               {/* Header */}
               <div className="gb-journey-faq-header">
-                <span className="gb-journey-section-kicker">PARENT QUESTIONS</span>
                 <h2 className="gb-journey-faq-title">
-                  Frequently Asked <span className="gb-journey-faq-title--gold">Questions</span>
+                  Parent <span className="gb-journey-faq-title--gold">Questions</span>
                 </h2>
-                <p className="gb-journey-faq-lead">
-                  Practical answers to help you navigate your child’s learning journey and stage placements.
-                </p>
               </div>
 
               {/* Accordion Questions List */}

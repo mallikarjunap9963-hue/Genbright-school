@@ -276,9 +276,9 @@
   display: inline-block;
   padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background: rgba(14, 56, 110, 0.68);
+  background: rgba(14, 56, 110, 0.72);
   border: 1.5px solid #FFB800;
-  color: #ffffff;
+  color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(0.78rem, 0.9vw, 0.85rem);
   font-weight: 800;
@@ -741,7 +741,7 @@
 
 .gb-ilg-header__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(2.1rem, 3.35vw, 3rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
   font-weight: 700;
   line-height: 1.14;
   color: #ffffff;
@@ -751,12 +751,12 @@
 }
 
 .gb-ilg-header__title-dark {
-  display: block;
+  display: inline;
   color: #ffffff;
 }
 
 .gb-ilg-header__title-accent {
-  display: block;
+  display: inline;
   color: #FFC548;
 }
 
@@ -992,7 +992,6 @@
 
 /* Small Section Kickers / Pre-titles (Removed per user request) */
 .gb-learn-kicker,
-.gb-learn-hero__kicker-pill-wrap,
 .gb-fix-kicker-wrap,
 .gb-ilg-header__badge {
   display: none !important;

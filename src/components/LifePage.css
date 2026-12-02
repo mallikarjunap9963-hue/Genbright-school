@@ -18,7 +18,7 @@
    Matching reference media_1795777066760_e9fcaa5d.png across every section
    ========================================================================== */
 .gb-life-page [class*="-kicker"],
-.gb-life-page [class*="__kicker"],
+.gb-life-page [class*="__kicker"]:not(.gb-life-hero__kicker-pill-wrap):not(.gb-life-hero__kicker-pill),
 .gb-life-page .gb-life-kicker,
 .gb-scene01-kicker,
 .gb-scene02-kicker,
@@ -60,7 +60,7 @@
 }
 
 /* Enforce black text and yellow pill across all section themes & backgrounds */
-.gb-life-page section span[class*="kicker"],
+.gb-life-page section:not(.gb-life-hero) span[class*="kicker"],
 .gb-scene02-section .gb-scene02-kicker,
 .gb-scene04-editorial-section .gb-scene04-kicker,
 .gb-scene04-purple-section .gb-scene04-purple-kicker,
@@ -280,19 +280,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: fit-content !important;
-  max-width: fit-content !important;
-  padding: 0.28rem 1rem;
+  width: fit-content;
+  max-width: fit-content;
+  padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background-color: #FFC548 !important;
-  border: 1px solid #FFC548 !important;
-  color: #132c20 !important;
+  background-color: rgba(14, 56, 110, 0.72);
+  border: 1.5px solid #FFB800;
+  color: #FFB800;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.74rem, 0.85vw, 0.8rem);
+  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(255, 197, 72, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -300,7 +300,7 @@
 /* Main Headline with Accent Line */
 .gb-life-hero__title {
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -308,6 +308,7 @@
   text-transform: uppercase;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 5px rgba(0, 0, 0, 0.98);
   margin: 0 0 1rem;
+  max-width: 880px;
   text-align: center;
 }
 

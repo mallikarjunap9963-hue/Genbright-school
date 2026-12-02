@@ -1,5 +1,5 @@
 :root {
-  --gb-page-section-space: clamp(2.5rem, 4vw, 3.5rem);
+  --gb-page-section-space: 1.5rem;
 }
 
 .gb-admissions-page section:not([class*="hero"]):not(section section):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section),
