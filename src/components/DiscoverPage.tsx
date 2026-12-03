@@ -205,52 +205,103 @@ export function DiscoverPage({
         </section>
 
         {/* ===================================================================
-            SECTION 2: OUR PROMISE TO YOUR CHILD (3-CARD EDITORIAL GRID)
+            SECTION 2: OUR PROMISE TO YOUR CHILD (CENTERED COPY + 3-PHOTO ROW)
             =================================================================== */}
         <section className="gb-disc-section gb-disc-promise-section" id="promise" aria-label="Our Promise to Your Child">
           <div className="gb-container">
-            {/* Centered Section Header */}
+            {/* Centered Section Header & Aligned Paragraphs */}
             <div className="gb-disc-promise__header">
               <h2 className="gb-disc-promise__title">
                 Our promise to <span className="gb-disc-promise__title-accent">your child</span>
               </h2>
+              <div className="gb-disc-promise__copy">
+                <p className="gb-disc-promise__text">
+                  We want your child to be recognised as an individual: curious, capable, emotional, active, reflective and always growing.
+                </p>
+                <p className="gb-disc-promise__text gb-disc-promise__text--sub">
+                  Strong academics matter. So do kindness, imagination, independence, responsibility and joy.
+                </p>
+              </div>
             </div>
 
-            {/* 3-Column Card Grid: Card 1 has the full promise text, Cards 2 & 3 are covered full images */}
+            {/* 4-Column Staggered Glassmorphic Photo Cards */}
             <div className="gb-disc-promise__grid">
-              {/* Card 1: Featured Dark Shaded Card with the Complete Promise Text */}
-              <div className="gb-disc-promise-card gb-disc-promise-card--featured">
-                <div className="gb-disc-promise-card__body">
-                  <p className="gb-disc-promise-card__text">
-                    We want your child to be recognised as an individual: curious, capable, emotional, active, reflective and always growing.
-                  </p>
-                  <p className="gb-disc-promise-card__text gb-disc-promise-card__text--sub">
-                    Strong academics matter. So do kindness, imagination, independence, responsibility and joy.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 2: Covered Full Image Card (No Content) */}
-              <div className="gb-disc-promise-card gb-disc-promise-card--photo">
+              <article className="gb-disc-promise-card gb-disc-promise-card--photo">
                 <img
                   src="/images/academically-prepared-students-hd.jpg"
-                  alt="GenBright students actively engaged in academic learning"
+                  alt="GenBright students actively engaged in academic learning and reading"
                   loading="lazy"
                   decoding="async"
                   className="gb-disc-promise-card__full-img"
                 />
-              </div>
+                <div className="gb-disc-promise-card__glass">
+                  <span className="gb-disc-promise-card__icon gb-disc-promise-card__icon--gold" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                  </span>
+                  <h3 className="gb-disc-promise-card__title">Curious</h3>
+                </div>
+              </article>
 
-              {/* Card 3: Covered Full Image Card (No Content) */}
-              <div className="gb-disc-promise-card gb-disc-promise-card--photo">
+              <article className="gb-disc-promise-card gb-disc-promise-card--photo gb-disc-promise-card--elevated">
                 <img
                   src="/images/scene-02-happy-craft-hd.jpg"
-                  alt="GenBright school girls smiling and crafting together in uniform"
+                  alt="GenBright students imagining and crafting together in the classroom"
                   loading="lazy"
                   decoding="async"
                   className="gb-disc-promise-card__full-img"
                 />
-              </div>
+                <div className="gb-disc-promise-card__glass">
+                  <span className="gb-disc-promise-card__icon gb-disc-promise-card__icon--coral" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                      <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                      <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                      <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z" />
+                    </svg>
+                  </span>
+                  <h3 className="gb-disc-promise-card__title">Imaginative</h3>
+                </div>
+              </article>
+
+              <article className="gb-disc-promise-card gb-disc-promise-card--photo gb-disc-promise-card--elevated">
+                <img
+                  src="/images/scene-08-centre-community-hd.jpg"
+                  alt="GenBright learners collaborating joyfully with curiosity and kindness"
+                  loading="lazy"
+                  decoding="async"
+                  className="gb-disc-promise-card__full-img"
+                />
+                <div className="gb-disc-promise-card__glass">
+                  <span className="gb-disc-promise-card__icon gb-disc-promise-card__icon--mint" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </span>
+                  <h3 className="gb-disc-promise-card__title">Kindness</h3>
+                </div>
+              </article>
+
+              <article className="gb-disc-promise-card gb-disc-promise-card--photo">
+                <img
+                  src="/images/scene-03-learner-pickleball-hd.jpg"
+                  alt="GenBright student playing outdoors with energy and independence"
+                  loading="lazy"
+                  decoding="async"
+                  className="gb-disc-promise-card__full-img"
+                />
+                <div className="gb-disc-promise-card__glass">
+                  <span className="gb-disc-promise-card__icon gb-disc-promise-card__icon--sky" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                  </span>
+                  <h3 className="gb-disc-promise-card__title">Independent</h3>
+                </div>
+              </article>
             </div>
           </div>
         </section>
