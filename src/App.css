@@ -8938,7 +8938,7 @@ img {
   color: #ffffff;
   cursor: pointer;
   font: inherit;
-  font-size: 0.77rem;
+  font-size: clamp(0.68rem, 1.2vw, 0.95rem);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-align: center;
@@ -9144,7 +9144,6 @@ img {
     min-height: 92px;
     gap: 5px;
     padding: 6px 3px;
-    font-size: 0.56rem;
     letter-spacing: 0.035em;
   }
 
@@ -9166,7 +9165,6 @@ img {
   .gb-hero-quick-access__link {
     padding-right: 3px;
     padding-left: 3px;
-    font-size: 0.58rem;
     letter-spacing: 0.02em;
   }
 
@@ -9677,6 +9675,15 @@ img {
 #scene-07 .gb-scene07-clean-metrics {
   border-top-color: rgba(255, 255, 255, 0.2) !important;
   border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Tighten the gap between the learning centres carousel and the gallery. */
+#scene-08.gb-scene:has(+ #scene-09) {
+  padding-bottom: clamp(0.75rem, 1.4vw, 1.25rem) !important;
+}
+
+#scene-08 + #scene-09.gb-scene {
+  padding-top: clamp(0.75rem, 1.4vw, 1.25rem) !important;
 }
 
 /* Scene 09: Childhood in Motion copy strictly black (previous text preserved) */
