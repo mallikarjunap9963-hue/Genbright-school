@@ -15,16 +15,36 @@ import { CommunityPage } from './components/CommunityPage'
 import { AdmissionsPage } from './components/AdmissionsPage'
 import { StoriesPage } from './components/StoriesPage'
 import { ExplorePage } from './components/ExplorePage'
+import { EventsNewsPage } from './components/EventsNewsPage'
+import { EventDetailPage } from './components/EventDetailPage'
 import { EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 import './PageLayout.css'
 import './ActionButtons.css'
 
-type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions' | 'stories' | ExplorePath
+type ActiveView =
+  | 'home'
+  | 'discover'
+  | 'discover2'
+  | 'discover3'
+  | 'learning'
+  | 'life'
+  | 'journey'
+  | 'community'
+  | 'admissions'
+  | 'stories'
+  | 'events'
+  | `event:${string}`
+  | ExplorePath
 
 function getInitialView(): ActiveView {
   if (typeof window === 'undefined') return 'home'
   const pathname = window.location.pathname.replace(/\/$/, '')
+  if (pathname === '/events' || pathname === '/news') return 'events'
+  if (pathname.startsWith('/events/')) {
+    const slug = pathname.slice('/events/'.length).trim()
+    if (slug) return `event:${slug}`
+  }
   const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === pathname)
   if (explorePage) return explorePage.href
   if (pathname === '/stories') return 'stories'
@@ -144,6 +164,8 @@ export function App() {
         '.gb-admissions-page',
         '.gb-stories',
         '.gb-explore-page',
+        '.gb-en-page',
+        '.gb-en-detail-page',
       ]
 
       const textSelectors = [
@@ -427,6 +449,26 @@ export function App() {
     }
   }, [])
 
+  const handleOpenEvents = useCallback(() => {
+    setActiveView('events')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.pathname !== '/events') {
+      window.history.pushState(null, '', '/events')
+    }
+  }, [])
+
+  const handleOpenEventDetail = useCallback((slug: string) => {
+    const cleanSlug = slug.replace(/^\/+|\/+$/g, '')
+    setActiveView(`event:${cleanSlug}`)
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    const targetPath = `/events/${cleanSlug}`
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath)
+    }
+  }, [])
+
   useEffect(() => {
     const handleDocumentClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest('a')
@@ -452,6 +494,21 @@ export function App() {
 
       if (href.startsWith('/')) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
+
+        if (cleanHref === '/events' || cleanHref === '/news') {
+          e.preventDefault()
+          handleOpenEvents()
+          return
+        }
+
+        if (cleanHref.startsWith('/events/')) {
+          const slug = cleanHref.slice('/events/'.length)
+          if (slug) {
+            e.preventDefault()
+            handleOpenEventDetail(slug)
+            return
+          }
+        }
 
         if (cleanHref === '/stories') {
           e.preventDefault()
@@ -528,6 +585,8 @@ export function App() {
     document.addEventListener('click', handleDocumentClick)
     return () => document.removeEventListener('click', handleDocumentClick)
   }, [
+    handleOpenEvents,
+    handleOpenEventDetail,
     handleOpenStories,
     handleOpenAdmissions,
     handleOpenLearning,
@@ -552,7 +611,35 @@ export function App() {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'stories' || explorePage ? (
+      {activeView === 'events' || activeView.startsWith('event:') ? (
+        <>
+          <Header
+            activeScene={activeView}
+            onScrollTo={handleBackHome}
+            onOpenModal={handleOpenModal}
+            onOpenDiscover2={handleOpenDiscover2}
+            onOpenDiscover3={handleOpenDiscover3}
+            onOpenLearning={handleOpenLearning}
+            onOpenLife={handleOpenLife}
+            onOpenDiscover={handleOpenDiscover}
+            onOpenJourney={handleOpenJourney}
+            onOpenCommunity={handleOpenCommunity}
+            onOpenAdmissions={handleOpenAdmissions}
+            onOpenStories={handleOpenStories}
+          />
+          {activeView === 'events' ? (
+            <EventsNewsPage onSelectEvent={handleOpenEventDetail} />
+          ) : (
+            <EventDetailPage
+              slug={activeView.slice('event:'.length)}
+              onBackHome={() => handleBackHome()}
+              onBackToEvents={handleOpenEvents}
+              onSelectEvent={handleOpenEventDetail}
+            />
+          )}
+          <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
+        </>
+      ) : activeView === 'stories' || explorePage ? (
         <>
           <Header
             activeScene={activeView}

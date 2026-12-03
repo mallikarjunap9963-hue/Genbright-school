@@ -6,8 +6,12 @@
 }
 
 /* Keep display titles compact and give smaller headings room to wrap. */
-#root .gb-app :is(h1, h2):not(:where(.gb-d2-hero-serif, .gb-hero-overlay__title)) {
+#root .gb-app :is(h1, h2):not(:where(.gb-d2-hero-serif, .gb-hero-overlay__title, .gb-en-hero__title, .gb-en-featured-card__title, .gb-en-detail-title, .gb-en-grid-header__title)) {
   line-height: var(--gb-title-line-height) !important;
+}
+
+section[id] {
+  scroll-margin-top: 120px;
 }
 
 #root .gb-app :is(h3, h4, h5, h6) {
