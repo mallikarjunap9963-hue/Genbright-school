@@ -291,27 +291,19 @@ export function AdmissionsPage({
                 {/* Eyebrow Kicker Pill */}
                 <div className="gb-admissions-hero__kicker-pill-wrap">
                   <span className="gb-admissions-hero__kicker-pill">
-                    Admissions 2027–28
+                    ADMISSIONS AT GENBRIGHT
                   </span>
                 </div>
 
                 {/* Main Headline */}
                 <h1 className="gb-admissions-hero__title">
-                  ADMISSIONS AT{' '}
-                  <span className="gb-admissions-hero__title-accent">GENBRIGHT.</span>
+                  EVERY EXTRAORDINARY JOURNEY{' '}
+                  <span className="gb-admissions-hero__title-accent">BEGINS WITH A SMALL STEP.</span>
                 </h1>
 
-                {/* Subtitle Lead */}
-                <div className="gb-admissions-hero__lead-wrap">
-                  <p className="gb-admissions-hero__lead">
-                    Every extraordinary journey begins with a small step.
-                  </p>
-                </div>
-
-                {/* Academic Year Badge */}
+                {/* Academic Year Subtitle */}
                 <div className="gb-admissions-hero__badge-wrap">
                   <span className="gb-admissions-hero__badge">
-                    <span className="gb-admissions-hero__badge-icon" aria-hidden="true">🎓</span>
                     <span>ACADEMIC YEAR 2027–28 • NURSERY TO GRADE 8</span>
                   </span>
                 </div>
@@ -322,6 +314,11 @@ export function AdmissionsPage({
                     A publication-ready, parent-centred website narrative with a detachable student admission application and campus visit enquiry form.
                   </p>
                 </div>
+
+                {/* Campus Location & Website Line */}
+                <p className="gb-admissions-hero__meta">
+                  GenBright World School <span aria-hidden="true">|</span> Donthanpalle, Mokila, Hyderabad <span aria-hidden="true">|</span> www.genbright.in
+                </p>
               </div>
             </div>
           </div>

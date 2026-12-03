@@ -186,16 +186,16 @@ export function CommunityPage({
                     <div className="gb-comm-collage-circle-doodle" aria-hidden="true" />
                     <div className="gb-comm-collage-img-box gb-comm-collage-img-box--secondary">
                       <img
-                        src="/images/handson-classroom-desks.jpg"
-                        alt="Creative materials and hands-on discovery activities at GenBright"
+                        src="/images/news-events/classroom-gathering.webp"
+                        alt="Families and educators gathered together in a GenBright classroom"
                         className="gb-comm-collage-img"
                         loading="lazy"
                       />
                     </div>
                     <div className="gb-comm-collage-img-box gb-comm-collage-img-box--primary">
                       <img
-                        src="/images/scene-12-community-partners-hd.jpg"
-                        alt="GenBright parents and mentors in thoughtful, collaborative dialogue"
+                        src="/images/scene-13-educator-mentoring-hd.jpg"
+                        alt="GenBright parents and educators in collaborative partnership"
                         className="gb-comm-collage-img"
                         loading="lazy"
                       />
@@ -208,37 +208,31 @@ export function CommunityPage({
                   {/* Top Editorial Block */}
                   <div className="gb-comm-collage-intro">
                     <div className="gb-comm-pill-header">
-                      <span className="gb-comm-pill gb-comm-pill--green">Parents are partners, not spectators</span>
+                      <span className="gb-comm-pill gb-comm-pill--green">The community at a glance</span>
                     </div>
                     <h2 className="gb-comm-collage-title">
-                      <span className="gb-comm-title-dark">Nobody knows your child </span>
-                      <span className="gb-comm-title-accent">quite like you do.</span>
+                      <span className="gb-comm-title-dark">Parents are partners, </span>
+                      <span className="gb-comm-title-accent">not spectators</span>
                     </h2>
                     <p className="gb-comm-text gb-comm-collage-lead">
-                      You know the stories behind their smiles, the questions they ask at bedtime, their small victories, worries and emerging dreams.
+                      Nobody knows your child quite like you do. You know the stories behind their smiles, the questions they ask at bedtime, their small victories, worries and emerging dreams.
                     </p>
                     <p className="gb-comm-text">
                       Through our Fix Parent Partnership Centre, GenBright seeks to build meaningful relationships between families and educators. We value conversations that help us understand each child more fully, celebrate progress, discuss challenges and work together when children need support.
                     </p>
                   </div>
 
-                  {/* Four Pillars Flow with Website Theme Colors (No Card Box, Distinct Colors) */}
+                  {/* Content-Related Partnership Icons */}
                   <div className="gb-comm-pillars-wrapper">
-                    <h3 className="gb-comm-pillars-title">
-                      <span className="gb-comm-title-dark">Four pillars of </span>
-                      <span className="gb-comm-title-accent">parent partnership</span>
-                    </h3>
-
                     <div className="gb-comm-collage-pillars">
-                      {/* 1. Connect - Teal */}
+                      {/* 1. Understand - Teal */}
                       <div className="gb-comm-collage-pillar-step">
                         <div className="gb-comm-pillar-badge gb-comm-pillar-badge--teal" aria-hidden="true">
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                           </svg>
                         </div>
-                        <span className="gb-comm-pillar-name">Connect</span>
+                        <span className="gb-comm-pillar-name">Understand</span>
                       </div>
 
                       <div className="gb-comm-pillar-arrow" aria-hidden="true">
@@ -247,26 +241,9 @@ export function CommunityPage({
                         </svg>
                       </div>
 
-                      {/* 2. Collaborate - Yellow / Gold */}
+                      {/* 2. Celebrate Progress - Yellow / Gold */}
                       <div className="gb-comm-collage-pillar-step">
                         <div className="gb-comm-pillar-badge gb-comm-pillar-badge--yellow" aria-hidden="true">
-                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                          </svg>
-                        </div>
-                        <span className="gb-comm-pillar-name">Collaborate</span>
-                      </div>
-
-                      <div className="gb-comm-pillar-arrow" aria-hidden="true">
-                        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
-                        </svg>
-                      </div>
-
-                      {/* 3. Celebrate - Blue */}
-                      <div className="gb-comm-collage-pillar-step">
-                        <div className="gb-comm-pillar-badge gb-comm-pillar-badge--blue" aria-hidden="true">
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                           </svg>
@@ -280,14 +257,33 @@ export function CommunityPage({
                         </svg>
                       </div>
 
-                      {/* 4. Support - Amber / Coral */}
+                      {/* 3. Discuss Challenges - Blue */}
+                      <div className="gb-comm-collage-pillar-step">
+                        <div className="gb-comm-pillar-badge gb-comm-pillar-badge--blue" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                          </svg>
+                        </div>
+                        <span className="gb-comm-pillar-name">Discuss</span>
+                      </div>
+
+                      <div className="gb-comm-pillar-arrow" aria-hidden="true">
+                        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M1 6h20M16 1.5l5 4.5-5 4.5" />
+                        </svg>
+                      </div>
+
+                      {/* 4. Work Together - Coral */}
                       <div className="gb-comm-collage-pillar-step">
                         <div className="gb-comm-pillar-badge gb-comm-pillar-badge--coral" aria-hidden="true">
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                           </svg>
                         </div>
-                        <span className="gb-comm-pillar-name">Support</span>
+                        <span className="gb-comm-pillar-name">Work Together</span>
                       </div>
                     </div>
                   </div>
@@ -306,21 +302,18 @@ export function CommunityPage({
               {/* Centered Editorial Header (Services We Offer style) */}
               <div className="gb-comm-circle-header">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">The Parent Circle</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">Four pillars of parent partnership</span>
                 </div>
                 <h2 className="gb-comm-circle-title">
-                  <span className="gb-comm-title-dark">What if a parent meeting </span>
-                  <span className="gb-comm-title-accent">felt more like a discovery?</span>
+                  <span className="gb-comm-title-dark">The </span>
+                  <span className="gb-comm-title-accent">Parent Circle</span>
                 </h2>
                 <p className="gb-comm-circle-subtitle">
-                  Imagine entering your child’s learning world through experiences rather than a report card: a science activity, a mathematical challenge, a creative task, or a moment of movement and reflection.
+                  What if a parent meeting felt more like a discovery? Imagine entering your child’s learning world through experiences rather than a report card: a science activity, a mathematical challenge, a creative task, or a moment of movement and reflection.
                 </p>
                 <p className="gb-comm-circle-lead">
                   The GenBright Parent Circle is conceived as a space for connection, conversation and shared discovery. Through interactive experiences and dialogue, families gain a deeper understanding of what happens at school.
                 </p>
-                <div className="gb-comm-circle-stations-tag">
-                  <span>Experience stations</span>
-                </div>
               </div>
 
               {/* 4-Column Stations Gallery Grid (Reference Image Design) */}
@@ -406,14 +399,14 @@ export function CommunityPage({
               {/* Centered Top Header */}
               <div className="gb-comm-center-header">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">GenBright Little Circle</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">Experience stations</span>
                 </div>
                 <h2 className="gb-comm-center-title">
-                  <span className="gb-comm-title-dark">Little beginnings </span>
-                  <span className="gb-comm-title-accent">deserve big possibilities.</span>
+                  <span className="gb-comm-title-dark">GenBright </span>
+                  <span className="gb-comm-title-accent">Little Circle</span>
                 </h2>
                 <p className="gb-comm-center-lead">
-                  Every child’s journey begins with curiosity, language, movement, relationships and the confidence to try something independently.
+                  Little beginnings deserve big possibilities. Every child’s journey begins with curiosity, language, movement, relationships and the confidence to try something independently.
                 </p>
               </div>
 
@@ -560,12 +553,12 @@ export function CommunityPage({
                 {/* Right: Content Column */}
                 <div className="gb-comm-weekend-content">
                   <div className="gb-comm-weekend-pill">
-                    The Weekend Club
+                    Partnership framework
                   </div>
 
                   <h2 className="gb-comm-weekend-display-title">
-                    <span className="gb-comm-title-dark">SOME LESSONS ARE TOO<br />IMPORTANT<br /></span>
-                    <span className="gb-comm-title-accent gb-comm-weekend-title-highlight">TO REMAIN ON A PAGE.</span>
+                    <span className="gb-comm-title-dark">The </span>
+                    <span className="gb-comm-title-accent gb-comm-weekend-title-highlight">Weekend Club</span>
                   </h2>
 
                   <p className="gb-comm-weekend-lead">
@@ -647,7 +640,7 @@ export function CommunityPage({
                 {/* Left Column: Header, Copy, Thumbnails */}
                 <div className="gb-comm-portfolio-content">
                   <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--gold">A community that celebrates together</span>
+                    <span className="gb-comm-pill gb-comm-pill--gold">Activities across four worlds</span>
                   </div>
 
                   <h2 className="gb-comm-portfolio-title">
@@ -731,7 +724,7 @@ export function CommunityPage({
                 {/* Left: Content Column */}
                 <div className="gb-comm-wider-world-content">
                   <div className="gb-comm-wider-world-pill">
-                    Learning to care for the wider world
+                    A living community gallery
                   </div>
 
                   <h2 className="gb-comm-wider-world-title">
@@ -786,17 +779,13 @@ export function CommunityPage({
                 {/* Right Column: Quote and All Paragraphs */}
                 <div className="gb-comm-stagger-col gb-comm-stagger-col--right">
                   <div className="gb-comm-stagger-copy gb-comm-stagger-copy--top">
-                    <div className="gb-comm-pill-header">
-                      <span className="gb-comm-pill gb-comm-pill--green">Learning across ages and generations</span>
-                    </div>
-
                     <h2 className="gb-comm-stagger-quote">
-                      <span className="gb-comm-title-dark">“The world becomes more interesting </span>
-                      <span className="gb-comm-title-accent">when children are encouraged to explore it together.”</span>
+                      <span className="gb-comm-title-dark">Learning across </span>
+                      <span className="gb-comm-title-accent">ages and generations</span>
                     </h2>
 
                     <p className="gb-comm-stagger-lead">
-                      Through Fellow Mixed-Age Learning, thoughtful collaboration across ages can encourage communication, empathy and responsibility.
+                      The world becomes more interesting when children are encouraged to explore it together. Through Fellow Mixed-Age Learning, thoughtful collaboration across ages can encourage communication, empathy and responsibility.
                     </p>
 
                     <p className="gb-comm-stagger-text" style={{ marginTop: '0.9rem' }}>
@@ -818,13 +807,9 @@ export function CommunityPage({
               <div className="gb-comm-wider-comm-grid">
                 {/* Left Column: Content and Info Block */}
                 <div className="gb-comm-wider-comm-content">
-                  <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--gold">The wider learning community</span>
-                  </div>
-
                   <h2 className="gb-comm-wider-comm-title">
-                    <span className="gb-comm-title-dark">Connecting learning with </span>
-                    <span className="gb-comm-title-accent">the wider world</span>
+                    <span className="gb-comm-title-dark">The wider </span>
+                    <span className="gb-comm-title-accent">learning community</span>
                   </h2>
 
                   <p className="gb-comm-wider-comm-text">
@@ -865,7 +850,7 @@ export function CommunityPage({
               <div className="gb-comm-people-card">
                 <div className="gb-comm-people-card__content">
                   <div className="gb-comm-pill-header">
-                    <span className="gb-comm-pill gb-comm-pill--green">The people who make the community</span>
+                    <span className="gb-comm-pill gb-comm-pill--green">From curiosity to possibility</span>
                   </div>
                   <h3 className="gb-comm-portfolio-subheading">
                     <span className="gb-comm-title-dark">The people who make </span>
@@ -910,26 +895,22 @@ export function CommunityPage({
               {/* Center Editorial Card */}
               <div className="gb-comm-family-center-card">
                 <div className="gb-comm-pill-header">
-                  <span className="gb-comm-pill gb-comm-pill--gold">The community grows with every family</span>
+                  <span className="gb-comm-pill gb-comm-pill--gold">Find your place at GenBright</span>
                 </div>
 
                 <h2 className="gb-comm-family-title">
-                  <span className="gb-comm-title-dark">A place that once felt new begins to feel like </span>
-                  <span className="gb-comm-title-accent">part of your family’s story.</span>
+                  <span className="gb-comm-title-dark">The community grows </span>
+                  <span className="gb-comm-title-accent">with every family</span>
                 </h2>
 
                 <div className="gb-comm-family-divider" aria-hidden="true" />
 
-                <p className="gb-comm-family-kicker">
-                  One day, the faces become familiar.
+                <p className="gb-comm-family-text">
+                  One day, the faces become familiar. You know the parent waiting beside you at pickup. Your child knows where to find their favourite mentor. The school garden has grown. The children have grown. The friendships have deepened.
                 </p>
 
                 <p className="gb-comm-family-text">
-                  You know the parent waiting beside you at pickup. Your child knows where to find their favourite mentor. The school garden has grown. The children have grown. The friendships have deepened.
-                </p>
-
-                <p className="gb-comm-family-text">
-                  We hope the GenBright Community becomes more than a collection of people who share a school: a community connected by curiosity, care and the belief that every child has something wonderful to contribute.
+                  A place that once felt new begins to feel like part of your family’s story. We hope the GenBright Community becomes more than a collection of people who share a school: a community connected by curiosity, care and the belief that every child has something wonderful to contribute.
                 </p>
 
                 <div className="gb-comm-family-brand-motto">
