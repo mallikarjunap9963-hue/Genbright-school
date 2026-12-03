@@ -421,7 +421,14 @@
 }
 
 .gb-adm-cta-group .gb-adm-btn {
-  width: min(100%, 14.5rem);
+  min-width: min(100%, 14.5rem);
+  max-width: 100%;
+  white-space: normal;
+}
+
+.gb-adm-cta-group .gb-adm-btn > span:not([aria-hidden]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* 2x2 Photo Grid matching the Reference Design */

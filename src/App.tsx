@@ -18,6 +18,7 @@ import { ExplorePage } from './components/ExplorePage'
 import { EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 import './PageLayout.css'
+import './ActionButtons.css'
 
 type ActiveView = 'home' | 'discover' | 'discover2' | 'discover3' | 'learning' | 'life' | 'journey' | 'community' | 'admissions' | 'stories' | ExplorePath
 

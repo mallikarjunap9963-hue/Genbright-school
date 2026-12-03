@@ -1,6 +1,17 @@
 :root {
   --gb-content-section-space: clamp(2.5rem, 4vw, 3.5rem);
   --gb-content-section-space-mobile: 2rem;
+  --gb-title-line-height: 1;
+  --gb-subheading-line-height: 1;
+}
+
+/* Keep display titles compact and give smaller headings room to wrap. */
+#root .gb-app :is(h1, h2):not(:where(.gb-d2-hero-serif, .gb-hero-overlay__title)) {
+  line-height: var(--gb-title-line-height) !important;
+}
+
+#root .gb-app :is(h3, h4, h5, h6) {
+  line-height: var(--gb-subheading-line-height) !important;
 }
 
 .gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(section section),

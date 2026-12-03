@@ -1058,7 +1058,6 @@ export function CommunityPage({
 
                   <button type="submit" className="gb-comm-closing__submit-btn">
                     <span>Submit Enquiry</span>
-                    <span aria-hidden="true">→</span>
                   </button>
 
                   {enquirySent && (

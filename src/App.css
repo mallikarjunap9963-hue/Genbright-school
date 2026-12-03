@@ -2327,6 +2327,18 @@ img {
   margin: 0;
 }
 
+#scene-04 .gb-scene04-glass-grid {
+  --gb-subheading-line-height: 1.15;
+}
+
+#scene-04 .gb-scene04-glass-grid .gb-glass-pillar-card__kicker {
+  line-height: 1.35;
+}
+
+#scene-04 .gb-scene04-glass-grid .gb-glass-pillar-card__desc {
+  line-height: 1.45;
+}
+
 @media (max-width: 1024px) {
   .gb-scene04-top {
     grid-template-columns: 1fr;

@@ -542,7 +542,7 @@ export function LifePage({
 
                 {/* Main Headline */}
                 <h1 className="gb-life-hero__title">
-                  The little moments that make a school{' '}
+                  <span className="gb-life-hero__title-line1">The little moments that make a school</span>{' '}
                   <span className="gb-life-hero__title-accent">feel like a second home.</span>
                 </h1>
 
@@ -785,7 +785,7 @@ export function LifePage({
             <div className="gb-scene05-cell gb-scene05-cell--header">
               <span className="gb-scene05-editorial-kicker">MEALTIMES</span>
               <h2 className="gb-scene05-editorial-title">
-                <span className="gb-scene05-title-dark">FOOD,<br />NOURISHMENT<br />AND<br /></span>
+                <span className="gb-scene05-title-dark">FOOD, NOURISHMENT AND</span>{' '}
                 <span className="gb-scene05-title-gold">INDEPENDENCE</span>
               </h2>
               <p className="gb-scene05-editorial-lead">

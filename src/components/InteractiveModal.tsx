@@ -106,7 +106,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </span>
                 </label>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Enquiry →
+                  Submit Enquiry
                 </button>
               </form>
             )}
@@ -130,7 +130,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Secure Sign In →
+                  Secure Sign In
                 </button>
               </form>
             )}
@@ -154,7 +154,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Student Sign In →
+                  Student Sign In
                 </button>
               </form>
             )}
@@ -217,7 +217,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Partnership Interest →
+                  Submit Partnership Interest
                 </button>
               </form>
             )}
@@ -252,7 +252,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Proposal →
+                  Submit Proposal
                 </button>
               </form>
             )}
@@ -280,7 +280,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Educator Profile →
+                  Submit Educator Profile
                 </button>
               </form>
             )}
@@ -316,7 +316,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                   </label>
                 </div>
                 <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Enquiry →
+                  Submit Enquiry
                 </button>
               </form>
             )}
