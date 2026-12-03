@@ -23,13 +23,6 @@
   flex: none;
 }
 
-.gb-explore-nav[open] > summary.gb-nav__link {
-  background: #FFC548;
-  box-shadow: 0 3px 10px rgba(255, 197, 72, 0.32);
-  color: #0a2246;
-  font-weight: 700;
-}
-
 .gb-explore-nav[open] > summary svg {
   transform: rotate(180deg);
 }

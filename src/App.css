@@ -384,48 +384,53 @@ img {
   line-height: 1.2;
   white-space: nowrap;
   color: #0a2246;
-  border-radius: 9999px;
+  border-radius: 8px;
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.gb-nav__link:hover {
-  background: rgba(255, 197, 72, 0.22);
-  box-shadow: none;
-  color: #0a2246;
-}
-
-.gb-nav__link.active {
-  background: #FFC548;
-  box-shadow: 0 3px 10px rgba(255, 197, 72, 0.32);
-  color: #0a2246;
-  font-weight: 700;
-  padding: 0.48rem clamp(0.8rem, 1vw, 1.05rem);
-}
-
 .gb-nav__discover-split {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  border-radius: 9999px;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.gb-nav__discover-split:hover {
-  background: rgba(255, 197, 72, 0.22);
+.gb-nav__link:not(.gb-d2 *):hover,
+.gb-nav__discover-split:hover > :is(.gb-nav__link, .gb-nav__discover-toggle),
+.gb-mobile-menu__link:hover {
+  color: #805500;
 }
 
-.gb-nav__discover-split:has(.gb-nav__link.active),
-.gb-nav__discover-split:has(.gb-nav__discover-toggle.is-open) {
-  background: #FFC548;
-  box-shadow: 0 3px 10px rgba(255, 197, 72, 0.32);
-  padding-inline: 0.35rem;
+.gb-nav__link.active:not(.gb-d2 *),
+.gb-explore-nav[open] > .gb-nav__link:not(.gb-d2 *),
+.gb-nav__discover-split:has(.gb-nav__discover-toggle.is-open) > .gb-nav__link,
+.gb-mobile-menu__link[aria-current='page'] {
+  color: #805500;
 }
 
-.gb-nav__discover-split .gb-nav__link,
-.gb-nav__discover-split .gb-nav__link:hover,
-.gb-nav__discover-split .gb-nav__link.active {
-  background: transparent;
-  box-shadow: none;
+.gb-nav__link.active:not(.gb-nav__discover-split *, .gb-d2 *)::after,
+.gb-explore-nav[open] > .gb-nav__link:not(.gb-d2 *)::after,
+.gb-nav__discover-split:has(.gb-nav__link.active, .gb-nav__discover-toggle.is-open)::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c78b12;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.gb-nav__link:focus-visible,
+.gb-nav__discover-toggle:focus-visible,
+.gb-mobile-menu__link:focus-visible {
+  outline: 2px solid #0a2246;
+  outline-offset: 2px;
+}
+
+.gb-nav__discover-split .gb-nav__link {
   padding-right: 0.22rem;
 }
 
@@ -638,7 +643,6 @@ img {
 }
 
 .gb-mobile-menu__link {
-  text-decoration: none;
   text-decoration: none;
   display: flex;
   justify-content: space-between;
