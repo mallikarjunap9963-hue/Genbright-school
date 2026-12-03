@@ -159,3 +159,45 @@ section[id] {
     line-height: 1.62;
   }
 }
+
+/* Site-wide paragraph bullet markers across every page (including index page) */
+:is(
+  .gb-scene,
+  .gb-d2,
+  .gb-discover-page,
+  .gb-learning-page,
+  .gb-life-page,
+  .gb-journey-page,
+  .gb-community-page,
+  .gb-admissions-page,
+  .gb-stories,
+  .gb-explore-page,
+  .gb-en-page,
+  .gb-en-detail-page
+) p:not(
+  :where(
+    header *,
+    footer *,
+    .gb-ref-footer *,
+    .gb-modal *,
+    .gb-chat-widget *,
+    .gb-admissions-hero__meta,
+    .gb-adm-gallery-card__sub,
+    .gb-en-grid-header__meta,
+    .gb-disc-promise-card__sub,
+    [class*="__caption"],
+    [class*="__meta"],
+    [class*="__eyebrow"],
+    [class*="__kicker"]
+  )
+)::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFC548;
+  box-shadow: 0 0 0 2px rgba(255, 197, 72, 0.22);
+  margin-right: 0.6rem;
+  vertical-align: 0.14em;
+}

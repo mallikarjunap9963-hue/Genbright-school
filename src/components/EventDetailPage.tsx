@@ -123,18 +123,19 @@ export function EventDetailPage({
       {/* Main Article Body */}
       <article className="gb-en-detail-article">
         <div className="gb-container gb-en-detail-article__inner">
-          {/* 5. Large Featured Event Photograph */}
-          <figure className="gb-en-detail-feature-media">
-            <img
-              src={event.image.src}
-              alt={event.image.alt}
-              className="gb-en-detail-feature-media__img"
-            />
-          </figure>
+          {/* 5 & 6. 50/50 Split: Featured Photograph Left + Complete PDF Description Right */}
+          <div className="gb-en-detail-split">
+            <figure className="gb-en-detail-feature-media">
+              <img
+                src={event.image.src}
+                alt={event.image.alt}
+                className="gb-en-detail-feature-media__img"
+              />
+            </figure>
 
-          {/* 6. Complete Original Description from PDF */}
-          <div className="gb-en-detail-prose">
-            <p className="gb-en-detail-prose__text">{event.description}</p>
+            <div className="gb-en-detail-prose">
+              <p className="gb-en-detail-prose__text">{event.description}</p>
+            </div>
           </div>
 
           {/* 7. Event Image Gallery */}
