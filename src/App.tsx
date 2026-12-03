@@ -132,20 +132,27 @@ export function App() {
   useEffect(() => {
     let observer: IntersectionObserver | null = null
     const frameId = window.requestAnimationFrame(() => {
+      const pageRoots = [
+        '.gb-scene',
+        '.gb-d2',
+        '.gb-discover-page',
+        '.gb-learning-page',
+        '.gb-life-page',
+        '.gb-journey-page',
+        '.gb-community-page',
+        '.gb-admissions-page',
+        '.gb-stories',
+        '.gb-explore-page',
+      ]
+
       const textSelectors = [
-        '.gb-scene h1',
-        '.gb-scene h2',
-        '.gb-scene h3',
-        '.gb-scene p',
-        '.gb-d2 h1',
-        '.gb-d2 h2',
-        '.gb-d2 h3',
-        '.gb-d2 p',
-        '.gb-life-page h1',
-        '.gb-life-page h2',
-        '.gb-life-page h3',
-        '.gb-life-page p',
-        '.gb-life-page span[class*="kicker"]',
+        ...pageRoots.flatMap((root) => [
+          `${root} h1`,
+          `${root} h2`,
+          `${root} h3`,
+          `${root} p`,
+          `${root} span[class*="kicker"]`,
+        ]),
         '.gb-ref-footer h1',
         '.gb-ref-footer h2',
         '.gb-ref-footer h3',
@@ -155,6 +162,12 @@ export function App() {
 
       document.querySelectorAll(textSelectors.join(',')).forEach((element) => {
         const htmlElement = element as HTMLElement
+        if (
+          htmlElement.closest('header, nav, button, [role="dialog"], .gb-modal, .gb-chat-drawer')
+        ) {
+          return
+        }
+
         const scene = htmlElement.closest('.gb-scene')
         const sceneId = scene?.id
         const isVerticalSection =

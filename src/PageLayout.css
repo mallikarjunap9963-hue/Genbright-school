@@ -53,7 +53,32 @@
   }
 }
 
-/* Uniform neat typography and balanced measure across all Hero paragraphs */
+/* Uniform hero headline size across inner pages (Home hero excluded) */
+.gb-admissions-hero__title,
+.gb-community-hero__title,
+.gb-disc-hero__title,
+.gb-explore-page__hero .gb-disc-hero__title,
+.gb-explore-page--contact .gb-disc-hero__title,
+.gb-explore-page__hero--campus .gb-disc-hero__title,
+.gb-journey-hero__title,
+.gb-learn-hero__title,
+.gb-life-hero__title,
+.gb-stories .gb-stories-hero__title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.gb-explore-page__hero--campus .gb-disc-hero__title > span {
+  font-size: inherit;
+  white-space: normal;
+}
+
+/* Uniform neat typography and balanced measure across inner-page Hero paragraphs */
 .gb-admissions-hero__lead,
 .gb-community-hero__lead,
 .gb-disc-hero__lead,
@@ -75,8 +100,7 @@
 .gb-journey-hero__text,
 .gb-learn-hero__text,
 .gb-life-hero__text,
-.gb-stories .gb-stories-hero__text,
-.gb-hero-overlay__copy {
+.gb-stories .gb-stories-hero__text {
   max-width: 68ch;
   margin-inline: auto;
   text-align: center;
@@ -86,6 +110,20 @@
 }
 
 @media (max-width: 768px) {
+  .gb-admissions-hero__title,
+  .gb-community-hero__title,
+  .gb-disc-hero__title,
+  .gb-explore-page__hero .gb-disc-hero__title,
+  .gb-explore-page--contact .gb-disc-hero__title,
+  .gb-explore-page__hero--campus .gb-disc-hero__title,
+  .gb-journey-hero__title,
+  .gb-learn-hero__title,
+  .gb-life-hero__title,
+  .gb-stories .gb-stories-hero__title {
+    font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+    line-height: 1.14;
+  }
+
   .gb-admissions-hero__lead,
   .gb-community-hero__lead,
   .gb-disc-hero__lead,
@@ -100,8 +138,7 @@
   .gb-journey-hero__text,
   .gb-learn-hero__text,
   .gb-life-hero__text,
-  .gb-stories .gb-stories-hero__text,
-  .gb-hero-overlay__copy {
+  .gb-stories .gb-stories-hero__text {
     max-width: 100%;
     padding-inline: 0.35rem;
     line-height: 1.62;

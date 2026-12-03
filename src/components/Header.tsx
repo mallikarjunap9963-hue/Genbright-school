@@ -35,7 +35,9 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDiscoverMenuOpen(false)
+      if (e.key === 'Escape') {
+        setDiscoverMenuOpen(false)
+      }
     }
     const handleOutside = (e: MouseEvent) => {
       if (discoverWrapRef.current && !discoverWrapRef.current.contains(e.target as Node)) {
@@ -66,55 +68,55 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
 
   return (
     <header className={`gb-header ${scrolled ? 'gb-header--scrolled' : ''}`}>
-      {/* Top-Right Portal Login Row */}
+      {/* Top Navy Utility Bar */}
       <div className="gb-header__utility">
         <div className="gb-container gb-header__utility-inner">
-          <button
-            type="button"
-            className="gb-portal-btn"
-            onClick={() => onOpenModal('parent-portal')}
-            aria-label="Parent Login"
-          >
-            <svg
-              className="gb-portal-btn__icon"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div className="gb-header__utility-actions">
+            <button
+              type="button"
+              className="gb-portal-btn"
+              onClick={() => onOpenModal('parent-portal')}
+              aria-label="Parent Login"
             >
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-            <span className="gb-portal-btn__text">Parent Login</span>
-          </button>
-          <button
-            type="button"
-            className="gb-portal-btn"
-            onClick={() => onOpenModal('student-portal')}
-            aria-label="Student Login"
-          >
-            <svg
-              className="gb-portal-btn__icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+              <svg
+                className="gb-portal-btn__icon"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span className="gb-portal-btn__text">Parent Login</span>
+            </button>
+
+            <span className="gb-header__utility-divider" aria-hidden="true" />
+
+            <button
+              type="button"
+              className="gb-portal-btn"
+              onClick={() => onOpenModal('student-portal')}
+              aria-label="Student Login"
             >
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-              <path d="M6 12v5c3 3 9 3 12 0v-5" />
-            </svg>
-            <span className="gb-portal-btn__text">Student Login</span>
-          </button>
+              <svg
+                className="gb-portal-btn__icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 1.93 2.91 3.5 6.5 3.5s6.5-1.57 6.5-3.5V13L12 16.5z" />
+              </svg>
+              <span className="gb-portal-btn__text">Student Login</span>
+            </button>
+          </div>
         </div>
       </div>
 

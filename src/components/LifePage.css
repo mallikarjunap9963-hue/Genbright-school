@@ -2033,13 +2033,21 @@
   margin: 0;
 }
 
-/* Vertical FAQ Accordion List matching clean light style */
+/* Two-Column FAQ Accordion Grid matching clean light style */
 .gb-life-matters__accordion {
-  max-width: 900px;
+  max-width: 1180px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .gb-life-matters__accordion {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
 
 .gb-life-faq-item {
