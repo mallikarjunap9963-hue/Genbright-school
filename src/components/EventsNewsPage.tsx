@@ -14,6 +14,42 @@ interface EventsNewsPageProps {
 
 const ITEMS_PER_PAGE = 8
 
+function renderCategoryIcon(category: EventCategoryFilter) {
+  if (category === 'All') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+    )
+  }
+  if (category === 'Learning & Exploration') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+      </svg>
+    )
+  }
+  if (category === 'Celebrations & Special Events') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+    )
+  }
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  )
+}
+
 export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<EventCategoryFilter>('All')
   const [currentPage, setCurrentPage] = useState(1)
@@ -80,16 +116,9 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
     }
   }
 
-  const useTwoColGrid = paginatedEvents.length === 4 || paginatedEvents.length === 2
-  const useWideLead = !useTwoColGrid && paginatedEvents.length >= 5 && paginatedEvents.length % 3 === 2
-
-  const renderEventCard = (event: EventNewsItem, idx: number) => {
-    const isWideFeature = idx === 0 && useWideLead
+  const renderEventCard = (event: EventNewsItem) => {
     return (
-      <article
-        key={event.slug}
-        className={`gb-en-card${isWideFeature ? ' gb-en-card--wide' : ''}`}
-      >
+      <article key={event.slug} className="gb-en-card">
         <a
           href={`/events/${event.slug}`}
           className="gb-en-card__link"
@@ -104,9 +133,6 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
               decoding="async"
               className="gb-en-card__img"
             />
-            {event.category && (
-              <span className="gb-en-card__cat-badge">{event.category}</span>
-            )}
           </div>
 
           <div className="gb-en-card__body">
@@ -115,7 +141,7 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
             )}
             <h3 className="gb-en-card__title">{event.title}</h3>
             <p className="gb-en-card__preview">
-              {getEventPreview(event.description, isWideFeature ? 185 : 132)}
+              {getEventPreview(event.description, 128)}
             </p>
             <span className="gb-en-card__cta">
               <span>Read More</span>
@@ -170,6 +196,9 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
                   className={`gb-en-filter-btn${isActive ? ' is-active' : ''}`}
                   onClick={() => handleCategoryChange(category)}
                 >
+                  <span className="gb-en-filter-btn__icon">
+                    {renderCategoryIcon(category)}
+                  </span>
                   <span>{category}</span>
                   <span className="gb-en-filter-btn__count">{categoryCounts[category]}</span>
                 </button>
@@ -196,22 +225,22 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
                     alt={featuredEvent.image.alt}
                     className="gb-en-featured-card__img"
                   />
-                  <span className="gb-en-featured-card__ribbon">Featured Event</span>
                 </div>
 
                 <div className="gb-en-featured-card__content">
-                  <div className="gb-en-featured-card__meta">
-                    {featuredEvent.category && (
-                      <span className="gb-en-featured-card__category">
-                        {featuredEvent.category}
-                      </span>
-                    )}
-                    {featuredEvent.date && (
-                      <time className="gb-en-featured-card__date">
-                        {featuredEvent.date}
-                      </time>
-                    )}
-                  </div>
+                  <span className="gb-en-featured-card__ribbon">Featured Event</span>
+
+                  {featuredEvent.date && (
+                    <time className="gb-en-featured-card__date">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                      </svg>
+                      <span>{featuredEvent.date}</span>
+                    </time>
+                  )}
 
                   <h2 id="gb-en-featured-heading" className="gb-en-featured-card__title">
                     {featuredEvent.title}
@@ -223,21 +252,20 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
 
                   <span className="gb-en-featured-card__cta">
                     <span>Read More</span>
-                    <span className="gb-en-featured-card__cta-circle" aria-hidden="true">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
                   </span>
                 </div>
               </a>
@@ -251,17 +279,21 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
         <div className="gb-container">
           <div className="gb-en-grid-header">
             <h2 className="gb-en-grid-header__title">
-              {selectedCategory === 'All' ? 'More Events & Highlights' : selectedCategory}
+              <span className="gb-en-grid-header__icon" aria-hidden="true">
+                {renderCategoryIcon(selectedCategory)}
+              </span>
+              <span>
+                {selectedCategory === 'All' ? 'All Events & News' : selectedCategory}
+              </span>
             </h2>
             <p className="gb-en-grid-header__meta">
               Showing {paginatedEvents.length} of {gridEvents.length}{' '}
               {gridEvents.length === 1 ? 'event' : 'events'}
-              {showFeaturedSection ? ' (plus Featured Event above)' : ''}
             </p>
           </div>
 
-          <div className={`gb-en-grid${useTwoColGrid ? ' gb-en-grid--two-col' : ''}`}>
-            {paginatedEvents.map((event, idx) => renderEventCard(event, idx))}
+          <div className="gb-en-grid">
+            {paginatedEvents.map((event) => renderEventCard(event))}
           </div>
 
           {totalPages > 1 && (

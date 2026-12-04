@@ -333,11 +333,15 @@ export function AdmissionsPage({
               {/* Left Column: Big Two-Tone Title, Paragraphs & CTAs */}
               <div className="gb-adm-first-step__content">
                 <h2 className="gb-adm-first-step__title">
-                  <span className="gb-adm-title-dark">YOU ARE NOT SIMPLY CHOOSING CLASSROOMS. </span>
-                  <span className="gb-adm-title-accent">YOU ARE CHOOSING PEOPLE WHO WILL BECOME PART OF YOUR CHILD’S EVERYDAY LIFE.</span>
+                  <span className="gb-adm-title-dark">THE </span>
+                  <span className="gb-adm-title-accent">FIRST STEP</span>
                 </h2>
 
                 <p className="gb-adm-first-step__lead">
+                  You are not simply choosing classrooms. You are choosing people who will become part of your child’s everyday life.
+                </p>
+
+                <p className="gb-adm-first-step__text">
                   Perhaps you have been looking for a school where your child will be understood. A place where academic learning is meaningful, curiosity is encouraged and childhood is respected. Perhaps your child is entering school for the first time, or perhaps you are looking for an environment that better reflects the learner they are becoming.
                 </p>
 
@@ -487,13 +491,12 @@ export function AdmissionsPage({
 
             <div className="gb-container gb-adm-community__inner">
               <div className="gb-adm-community-content">
-                <span className="gb-adm-pill gb-adm-pill--gold">Find your child’s learning community</span>
                 <h3 className="gb-adm-community-title">
-                  <span className="gb-adm-title-white">INTENTIONAL PATHWAYS FOR </span>
-                  <span className="gb-adm-title-accent">EVERY AGE & STAGE.</span>
+                  <span className="gb-adm-title-white">FIND YOUR CHILD’S </span>
+                  <span className="gb-adm-title-accent">LEARNING COMMUNITY</span>
                 </h3>
                 <p className="gb-adm-community-text">
-                  Our admissions team will help identify the appropriate learning community using the school’s age cut-off rules, previous schooling and individual learning needs. Age ranges are indicative, not a substitute for the published eligibility policy.
+                  Intentional pathways for every age &amp; stage. Our admissions team will help identify the appropriate learning community using the school’s age cut-off rules, previous schooling and individual learning needs. Age ranges are indicative, not a substitute for the published eligibility policy.
                 </p>
               </div>
             </div>
@@ -506,10 +509,9 @@ export function AdmissionsPage({
         <section id="admission-process" className="gb-adm-section gb-adm-journey-section" aria-label="Your Admissions Journey">
           <div className="gb-container">
             <div className="gb-adm-journey-header">
-              <span className="gb-adm-pill gb-adm-pill--gold">Your admissions journey</span>
               <h2 className="gb-adm-journey-title">
-                <span className="gb-adm-title-dark">A THOUGHTFUL, CLEAR </span>
-                <span className="gb-adm-title-accent">PATHWAY FORWARD.</span>
+                <span className="gb-adm-title-dark">YOUR </span>
+                <span className="gb-adm-title-accent">ADMISSIONS JOURNEY</span>
               </h2>
             </div>
 
@@ -586,16 +588,12 @@ export function AdmissionsPage({
 
                 {/* Right: Editorial Typography, Highlight Metrics & Motto */}
                 <div className="gb-adm-exp__content">
-                  <div className="gb-adm-exp__eyebrow-row">
-                    <span className="gb-adm-exp__pill">Come experience the campus</span>
-                  </div>
-
                   <h2 className="gb-adm-exp__title">
-                    Some things are best <span className="gb-adm-title-accent">understood by being here.</span>
+                    Come experience <span className="gb-adm-title-accent">the campus</span>
                   </h2>
 
                   <p className="gb-adm-exp__desc">
-                    Walk through the spaces, meet our team, ask the questions that matter to your family and bring your child to experience the environment. We want you to leave with a genuine sense of whether your child could belong here.
+                    Some things are best understood by being here. Walk through the spaces, meet our team, ask the questions that matter to your family and bring your child to experience the environment. We want you to leave with a genuine sense of whether your child could belong here.
                   </p>
 
                   {/* Motto Tag (Matching Exact User Text) */}
@@ -624,13 +622,12 @@ export function AdmissionsPage({
             <div className="gb-adm-prep-layout">
               {/* Left Column: Heading, Checklist, Contact & Action */}
               <div className="gb-adm-prep-content">
-                <span className="gb-adm-pill">Preparing for the first day</span>
                 <h2 className="gb-adm-prep-title">
-                  <span className="gb-adm-title-dark">A SMOOTH START </span>
-                  <span className="gb-adm-title-accent">FOR EVERY CHILD.</span>
+                  <span className="gb-adm-title-dark">PREPARING FOR </span>
+                  <span className="gb-adm-title-accent">THE FIRST DAY</span>
                 </h2>
                 <p className="gb-adm-prep-lead">
-                  A new school brings new routines, people and experiences. Some children settle quickly; others need more time. We support families through relevant joining information, communication arrangements and age-appropriate guidance.
+                  A smooth start for every child. A new school brings new routines, people and experiences. Some children settle quickly; others need more time. We support families through relevant joining information, communication arrangements and age-appropriate guidance.
                 </p>
 
                 {/* 2-Column Transition Checklist */}
@@ -735,12 +732,12 @@ export function AdmissionsPage({
 
               {/* Overlapping Floating Slate Card on the Left (Matching Reference Design) */}
               <div className="gb-adm-learner-floating-card">
-                <span className="gb-adm-pill gb-adm-pill--gold">A school that listens</span>
                 <h3 className="gb-adm-learner-card-title">
-                  Understanding the learner.
+                  <span className="gb-adm-title-white">A SCHOOL </span>
+                  <span className="gb-adm-title-accent">THAT LISTENS</span>
                 </h3>
                 <p className="gb-adm-learner-card-text">
-                  What makes your child laugh? What do they love doing? What worries them? What are they proud of? What has their learning journey been like so far? These conversations matter. Admissions should help us understand the learner—not only collect information.
+                  Understanding the learner. What makes your child laugh? What do they love doing? What worries them? What are they proud of? What has their learning journey been like so far? These conversations matter. Admissions should help us understand the learner—not only collect information.
                 </p>
               </div>
             </div>
@@ -754,10 +751,9 @@ export function AdmissionsPage({
           <div className="gb-container">
             {/* Header */}
             <div className="gb-adm-faqs-header">
-              <span className="gb-adm-pill gb-adm-pill--gold">Parent questions</span>
               <h2 className="gb-ref-title gb-adm-faqs-title">
-                <span className="gb-adm-title-dark">FREQUENTLY </span>
-                <span className="gb-adm-title-accent">ASKED QUESTIONS.</span>
+                <span className="gb-adm-title-dark">PARENT </span>
+                <span className="gb-adm-title-accent">QUESTIONS</span>
               </h2>
               <p className="gb-lead-copy gb-adm-faqs-lead">
                 Practical, transparent answers to help you navigate your child’s admissions, curriculum pathways, and everyday campus routines at GenBright World School.
@@ -831,13 +827,12 @@ export function AdmissionsPage({
 
               <div className="gb-adm-invitation__inner">
                 <div className="gb-adm-invitation-content">
-                  <span className="gb-adm-pill gb-adm-pill--gold">The invitation</span>
                   <h2 className="gb-adm-invitation-title">
-                    <span className="gb-adm-title-white">AN OPEN </span>
-                    <span className="gb-adm-title-accent">DOOR.</span>
+                    <span className="gb-adm-title-white">THE </span>
+                    <span className="gb-adm-title-accent">INVITATION</span>
                   </h2>
                   <p className="gb-adm-invitation-text">
-                    You do not need to have made your decision before visiting us. You may still be exploring, comparing possibilities or wondering what your child needs next. We would love to hear about your child, show you our learning environment and help you understand what GenBright can offer.
+                    An open door. You do not need to have made your decision before visiting us. You may still be exploring, comparing possibilities or wondering what your child needs next. We would love to hear about your child, show you our learning environment and help you understand what GenBright can offer.
                   </p>
                   <div className="gb-adm-invitation-actions">
                     <button
@@ -855,7 +850,9 @@ export function AdmissionsPage({
                     </button>
                   </div>
                   <div className="gb-adm-brand-statement">
-                    <strong>GENBRIGHT WORLD SCHOOL</strong> — WHERE A BEAUTIFUL JOURNEY OF LEARNING BEGINS.
+                    <strong>GENBRIGHT WORLD SCHOOL</strong> — WHERE A{' '}
+                    <span className="gb-adm-brand-statement__mint">BEAUTIFUL JOURNEY</span> OF{' '}
+                    <span className="gb-adm-brand-statement__sky">LEARNING BEGINS.</span>
                   </div>
                 </div>
               </div>
