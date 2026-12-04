@@ -767,53 +767,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   HOME NAVBAR DISCOVER SPLIT DROPDOWN (MATCHES "LABEL | v" REFERENCE)
-   -------------------------------------------------------------------------- */
-.gb-nav__discover-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.gb-nav__discover-split {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.05rem;
-}
-
-.gb-nav__discover-toggle {
-  display: inline-grid;
-  place-items: center;
-  background: transparent;
-  border: none;
-  padding: 0.35rem 0.4rem;
-  color: #132c20;
-  cursor: pointer;
-  transition: color 200ms ease, transform 200ms ease;
-}
-
-.gb-nav__discover-toggle:hover,
-.gb-nav__discover-toggle.is-open {
-  color: #617b4e;
-}
-
-.gb-nav__discover-toggle svg {
-  transition: transform 200ms ease;
-}
-
-.gb-nav__discover-toggle.is-open svg {
-  transform: rotate(180deg);
-}
-
-.gb-home-d2-dropdown {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  left: 0;
-  min-width: 245px;
-  z-index: 150;
-}
-
-/* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
 @container gb-showcase-header (max-width: 1080px) {

@@ -68,7 +68,7 @@
         height: 2rem !important;
         margin-inline-start: auto !important;
         border-radius: 50% !important;
-        background: var(--gb-action-circle-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7 M7 7h10v10'/%3E%3C/svg%3E") center / 16px 16px no-repeat !important;
+        background: var(--gb-action-circle-fill) var(--gb-action-arrow, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132c20' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7 M7 7h10v10'/%3E%3C/svg%3E")) center / 16px 16px no-repeat !important;
       }
 
       & > span:not([aria-hidden]) {
@@ -104,6 +104,12 @@
       &:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
         --gb-action-circle-fill: var(--gb-action-hover-circle-fill);
         background: var(--gb-action-hover-fill) !important;
+      }
+
+      &.gb-apply-btn:is(.gb-header *) {
+        --gb-action-circle-fill: #031e3c;
+        --gb-action-hover-circle-fill: #031e3c;
+        --gb-action-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc548' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7 M7 7h10v10'/%3E%3C/svg%3E");
       }
 
       &:active:not(:disabled, [aria-disabled='true']) {
