@@ -279,7 +279,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenDiscover2, 
             <button
               type="button"
               className="gb-apply-btn"
-              onClick={() => onOpenModal('admissions')}
+              onClick={() => onOpenModal('student-application')}
             >
               Apply Now
             </button>

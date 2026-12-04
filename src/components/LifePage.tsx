@@ -1567,7 +1567,7 @@ export function LifePage({
                     <button
                       type="button"
                       className="gb-life-closing-btn gb-life-closing-btn--gold"
-                      onClick={() => onOpenModal('admissions')}
+                      onClick={() => onOpenModal('campus-visit')}
                     >
                       <span>Book a Campus Visit</span>
                       <span className="gb-life-closing-btn__arrow" aria-hidden="true">

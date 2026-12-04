@@ -1104,6 +1104,85 @@ img {
   margin: 0 auto;
 }
 
+.gb-hero-aerial {
+  width: min(960px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-top: 3px solid #ffc548;
+  border-radius: 18px;
+  background: #031e3c;
+  color: #fff;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+}
+
+.gb-hero-aerial::backdrop {
+  background: rgba(3, 21, 38, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.gb-hero-aerial__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.85rem 0.8rem clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.gb-hero-aerial__heading h2 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(1rem, 2.5vw, 1.3rem) / 1.3 var(--font-sans, sans-serif);
+}
+
+.gb-hero-aerial__heading p {
+  margin: 0.2rem 0 0;
+  color: #ffdc8b;
+  font-size: 0.78rem;
+}
+
+.gb-hero-aerial__heading button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffc548;
+  cursor: pointer;
+  font-size: 1.55rem;
+}
+
+.gb-hero-aerial__heading button:is(:hover, :focus-visible) {
+  background: rgba(255, 197, 72, 0.15);
+}
+
+.gb-hero-aerial iframe {
+  display: block;
+  width: 100%;
+  height: min(540px, calc(100dvh - 7rem));
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gb-hero-aerial[open] {
+    animation: gb-aerial-enter 260ms ease-out both;
+  }
+
+  @keyframes gb-aerial-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 .gb-hero-overlay__eyebrow {
   display: inline-block;
   font-size: 0.76rem;
@@ -4719,6 +4798,197 @@ img {
   gap: 0.6rem !important;
   margin-bottom: 1.5rem;
   font-weight: 400 !important;
+}
+
+.gb-modal-card.gb-modal-card--school-form {
+  max-width: 720px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #e7e0d3;
+  border-top: 4px solid #ffc548;
+  border-radius: 18px;
+  background: #fcfaf5;
+}
+
+.gb-modal-card--school-form .gb-modal-close {
+  border-radius: 50%;
+  color: #031e3c;
+}
+
+.gb-school-form__header h3 {
+  padding-right: 2.75rem;
+  color: #031e3c;
+  font: 750 clamp(1.35rem, 3vw, 1.9rem) / 1.2 var(--font-sans, sans-serif);
+}
+
+.gb-school-form__header p {
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.gb-school-form__progress {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d8e3d5;
+  border-radius: 10px;
+  background: #edf3eb;
+}
+
+.gb-school-form__progress-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  color: #031e3c;
+}
+
+.gb-school-form__progress-label span {
+  font-size: 0.8rem;
+}
+
+.gb-school-form__progress progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  accent-color: #54744e;
+}
+
+.gb-school-form .gb-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.15rem;
+}
+
+.gb-school-form__field--wide {
+  grid-column: 1 / -1;
+}
+
+.gb-school-form label {
+  color: #172f47;
+  font-size: 0.86rem;
+}
+
+.gb-school-form h4,
+.gb-school-form legend {
+  margin-bottom: 0.65rem;
+  color: #031e3c;
+  font-weight: 700;
+}
+
+.gb-school-form fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.gb-school-form input:not([type='checkbox']),
+.gb-school-form select,
+.gb-school-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c6ced6;
+  border-radius: 8px;
+  background: #fff;
+  color: #031e3c;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.gb-school-form :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid #224e73;
+  outline-offset: 2px;
+}
+
+.gb-school-form textarea {
+  resize: vertical;
+}
+
+.gb-school-form .gb-checkbox {
+  width: fit-content;
+  margin: 0.75rem 0;
+}
+
+.gb-school-form .gb-checkbox input {
+  flex: none;
+  margin-top: 0.2em;
+  accent-color: #031e3c;
+}
+
+.gb-school-form .gb-school-form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.15rem 0;
+}
+
+.gb-school-form__choices .gb-checkbox {
+  align-items: center;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #c6ced6;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.gb-school-form__choices .gb-checkbox:has(input:checked) {
+  border-color: #af7915;
+  background: #fff2d1;
+}
+
+.gb-school-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e7e0d3;
+}
+
+.gb-school-form__button {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ffc548;
+  color: #031e3c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gb-school-form__button--secondary {
+  border-color: #c6ced6;
+  background: #fff;
+}
+
+.gb-school-form__button:hover:not(:disabled) {
+  background: #ffda82;
+}
+
+.gb-school-form__button--secondary:hover:not(:disabled) {
+  background: #f1eee7;
+}
+
+.gb-school-form__button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gb-school-form .gb-school-form__error {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #ebc5b8;
+  border-radius: 8px;
+  background: #fff4ef;
+  color: #842f21;
+}
+
+@media (max-width: 540px) {
+  .gb-school-form .gb-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gb-signature {

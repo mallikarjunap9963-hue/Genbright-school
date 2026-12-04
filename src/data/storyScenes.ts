@@ -122,7 +122,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'They grow up only once.',
     theme: 'white',
     primaryCta: { label: 'Discover Our Story', actionType: 'scroll', target: 'scene-02' },
-    secondaryCta: { label: 'Book a Campus Visit', actionType: 'modal', target: 'admissions' },
+    secondaryCta: { label: 'Book a Campus Visit', actionType: 'modal', target: 'campus-visit' },
   },
   {
     id: 'scene-02',
@@ -342,7 +342,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'GenBright World School buses and campus grounds beneath open sky',
     theme: 'white',
     primaryCta: { label: 'Begin Your GenBright Journey', actionType: 'modal', target: 'admissions' },
-    secondaryCta: { label: 'Visit Our Campus', actionType: 'modal', target: 'admissions' },
+    secondaryCta: { label: 'Visit Our Campus', actionType: 'modal', target: 'campus-visit' },
   },
 ]
 

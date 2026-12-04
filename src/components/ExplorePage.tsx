@@ -1,5 +1,5 @@
-import type { FormEvent } from 'react'
-import { EXPLORE_PAGES, schoolEmail } from '../data/explorePages'
+import { SchoolForm } from './SchoolForm'
+import { EXPLORE_PAGES } from '../data/explorePages'
 import { newsGroups, newsStories } from '../data/newsStories'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
 import './ExplorePage.css'
@@ -65,7 +65,7 @@ const weekendPackageCards: WeekendPackageCard[] = [
   },
 ]
 
-function WeekendTimetable() {
+function WeekendTimetable({ onOpenModal }: { onOpenModal: (id: string) => void }) {
   return (
     <>
       <section className="gb-weekend-pricing-section" id="weekend-packages" aria-labelledby="weekend-packages-title">
@@ -158,12 +158,12 @@ function WeekendTimetable() {
               <a className="gb-weekend-outcome-action gb-weekend-outcome-action--primary" href="#weekend-packages">
                 Explore Activities
               </a>
-              <a className="gb-weekend-outcome-action" href={schoolEmail('Weekend Club registration of interest')}>
+              <button type="button" className="gb-weekend-outcome-action" onClick={() => onOpenModal('weekend-club')}>
                 Register Interest
-              </a>
-              <a className="gb-weekend-outcome-action" href={schoolEmail('Weekend Club enquiry')}>
+              </button>
+              <button type="button" className="gb-weekend-outcome-action" onClick={() => onOpenModal('weekend-club')}>
                 Contact Weekend Club
-              </a>
+              </button>
             </nav>
 
             {/* Brand Vision Signoff */}
@@ -199,7 +199,7 @@ const newsAlbumPhotos = [
   { file: 'school-gathering', alt: 'Students and adults gathered outside the school on a red carpet' },
 ]
 
-function NewsSections() {
+function NewsSections({ onOpenModal }: { onOpenModal: (id: string) => void }) {
   return (
     <>
       <section className="gb-news-stories" id="latest-news" aria-label="News and Events">
@@ -283,7 +283,7 @@ function NewsSections() {
               </span>
             </a>
 
-            <a className="gb-bt-btn gb-bt-btn--outline" href={schoolEmail('Upcoming events at GenBright')}>
+            <button type="button" className="gb-bt-btn gb-bt-btn--outline" onClick={() => onOpenModal('events-enquiry')}>
               <span className="gb-bt-btn-text">Events Calendar</span>
               <span className="gb-bt-btn-circle gb-bt-btn-circle--gold" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#132C20" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -291,9 +291,9 @@ function NewsSections() {
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </span>
-            </a>
+            </button>
 
-            <a className="gb-bt-btn gb-bt-btn--outline" href={schoolEmail('Request a Bright Times edition')}>
+            <button type="button" className="gb-bt-btn gb-bt-btn--outline" onClick={() => onOpenModal('bright-times-enquiry')}>
               <span className="gb-bt-btn-text">Bright Times</span>
               <span className="gb-bt-btn-circle gb-bt-btn-circle--gold" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#132C20" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -301,9 +301,9 @@ function NewsSections() {
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </span>
-            </a>
+            </button>
 
-            <a className="gb-bt-btn gb-bt-btn--outline" href={schoolEmail('GenBright archives enquiry')}>
+            <button type="button" className="gb-bt-btn gb-bt-btn--outline" onClick={() => onOpenModal('archives-enquiry')}>
               <span className="gb-bt-btn-text">Archives</span>
               <span className="gb-bt-btn-circle gb-bt-btn-circle--gold" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#132C20" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -311,7 +311,7 @@ function NewsSections() {
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </span>
-            </a>
+            </button>
           </nav>
 
           {/* 4 Photo Cards Grid */}
@@ -326,7 +326,7 @@ function NewsSections() {
               <div className="gb-bt-card-overlay" aria-hidden="true" />
             </a>
 
-            <a className="gb-bt-card" href={schoolEmail('Upcoming events at GenBright')} aria-label="Events Calendar">
+            <button type="button" className="gb-bt-card" onClick={() => onOpenModal('events-enquiry')} aria-label="Events Calendar">
               <img
                 src="/images/scene-03-learner-pickleball-hd.jpg"
                 alt="GenBright Events Calendar"
@@ -334,9 +334,9 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-            </a>
+            </button>
 
-            <a className="gb-bt-card" href={schoolEmail('Request a Bright Times edition')} aria-label="Bright Times">
+            <button type="button" className="gb-bt-card" onClick={() => onOpenModal('bright-times-enquiry')} aria-label="Bright Times">
               <img
                 src="/images/scene-03-learner-reading-hd.jpg"
                 alt="Bright Times school publication"
@@ -344,9 +344,9 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-            </a>
+            </button>
 
-            <a className="gb-bt-card" href={schoolEmail('GenBright archives enquiry')} aria-label="Archives">
+            <button type="button" className="gb-bt-card" onClick={() => onOpenModal('archives-enquiry')} aria-label="Archives">
               <img
                 src="/images/scene-03-learner-hands-on-hd.jpg"
                 alt="GenBright school archives"
@@ -354,7 +354,7 @@ function NewsSections() {
                 loading="lazy"
               />
               <div className="gb-bt-card-overlay" aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -498,22 +498,8 @@ function CampusHighlights() {
   )
 }
 
-function VisitEnquiry() {
+function VisitEnquiry({ onOpenModal }: { onOpenModal: (id: string) => void }) {
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND_INFO.schoolName} ${BRAND_INFO.address}`)}`
-
-  const draftVisitEmail = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    const body = [
-      'Hello GenBright, I would like to request a campus visit.',
-      '',
-      `Parent or guardian: ${fields.get('name')}`,
-      `Preferred contact: ${fields.get('contact')}`,
-      `Child’s age or grade of interest: ${fields.get('grade')}`,
-      `Preferred visit date: ${fields.get('date') || 'Flexible'}`,
-    ].join('\r\n')
-    window.location.href = schoolEmail('Campus visit enquiry', body)
-  }
 
   return (
     <section id="visit-enquiry" aria-labelledby="visit-title">
@@ -544,75 +530,7 @@ function VisitEnquiry() {
             </div>
           </div>
 
-          <form className="gb-contact-form-card__form" onSubmit={draftVisitEmail}>
-            <div className="gb-contact-form-card__field">
-              <span className="gb-contact-form-card__field-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-              </span>
-              <label className="gb-contact-form-card__label">
-                <span>Parent or guardian name <strong className="gb-contact-form-card__req">*</strong></span>
-                <input name="name" autoComplete="name" placeholder="Enter your name" required />
-              </label>
-            </div>
-
-            <div className="gb-contact-form-card__field">
-              <span className="gb-contact-form-card__field-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </span>
-              <label className="gb-contact-form-card__label">
-                <span>Preferred email or phone <strong className="gb-contact-form-card__req">*</strong></span>
-                <input name="contact" placeholder="Enter email or phone number" required />
-              </label>
-            </div>
-
-            <div className="gb-contact-form-card__field">
-              <span className="gb-contact-form-card__field-icon gb-contact-form-card__field-icon--green" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </span>
-              <label className="gb-contact-form-card__label">
-                <span>Child’s age or grade of interest <strong className="gb-contact-form-card__req">*</strong></span>
-                <input name="grade" placeholder="e.g., 4 years / Pre-K" required />
-              </label>
-            </div>
-
-            <div className="gb-contact-form-card__field">
-              <span className="gb-contact-form-card__field-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-              </span>
-              <label className="gb-contact-form-card__label">
-                <span>Preferred visit date (optional)</span>
-                <input name="date" type="date" />
-              </label>
-            </div>
-
-            <div className="gb-contact-form-card__submit-wrap">
-              <button type="submit" className="gb-contact-form-card__submit">
-                <span>Book a Campus Visit</span>
-                <span className="gb-contact-form-card__submit-circle" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </span>
-              </button>
-            </div>
-          </form>
+          <SchoolForm route={{ kind: 'campus-visit' }} showHeading={false} />
         </div>
         <address className="gb-explore-page__card gb-contact-campus-card">
           <div className="gb-contact-campus-card__media">
@@ -671,15 +589,15 @@ function VisitEnquiry() {
           <hr className="gb-contact-campus-card__divider" />
 
           <div className="gb-contact-campus-card__actions">
-            <a
+            <button type="button"
               className="gb-contact-campus-card__btn gb-contact-campus-card__btn--primary"
-              href={schoolEmail('GenBright admissions enquiry')}
+              onClick={() => onOpenModal('admissions')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
               <span>Begin an Enquiry</span>
-            </a>
+            </button>
 
             <a
               className="gb-contact-campus-card__btn gb-contact-campus-card__btn--outline"
@@ -707,7 +625,7 @@ const topicSections = {
   '/careers': 'career-opportunities',
 }
 
-export function ExplorePage({ path }: { path: ExplorePath }) {
+export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenModal: (id: string) => void }) {
   const page = EXPLORE_PAGES[path]
   const label = EXPLORE_NAV_ITEMS.find(({ href }) => href === path)?.label
   const isCampus = path === '/campus'
@@ -822,15 +740,15 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                     <span className="gb-lc-partner-actions__label">
                       EXPLORE <span className="gb-lc-partner-actions__slash">/</span>
                     </span>
-                    <a className="gb-lc-partner-card__link" href={schoolEmail('Join GenBright Little Circle')}>
+                    <button type="button" className="gb-lc-partner-card__link" onClick={() => onOpenModal('little-circle')}>
                       Join Little Circle
-                    </a>
-                    <a className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" href={schoolEmail('GenBright partnership proposal')}>
+                    </button>
+                    <button type="button" className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" onClick={() => onOpenModal('community-partner')}>
                       Propose a Partnership
-                    </a>
-                    <a className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" href={schoolEmail('Volunteering with GenBright')}>
+                    </button>
+                    <button type="button" className="gb-lc-partner-card__link gb-lc-partner-card__link--outline" onClick={() => onOpenModal('community-partner')}>
                       Volunteer
-                    </a>
+                    </button>
                   </nav>
                 </div>
 
@@ -880,20 +798,18 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                   <span className="gb-careers-actions-divider" aria-hidden="true" />
 
                   <div className="gb-careers-pills">
-                    <a className="gb-careers-pill-btn" href={schoolEmail('Current roles at GenBright')}>
+                    <button type="button" className="gb-careers-pill-btn" onClick={() => onOpenModal('careers')}>
                       <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                       </svg>
                       <span>Explore Open Roles</span>
-                    </a>
+                    </button>
 
-                    <a
+                    <button
+                      type="button"
                       className="gb-careers-pill-btn"
-                      href={schoolEmail(
-                        'GenBright careers profile',
-                        'Hello GenBright,\n\nI am interested in joining your team. My area of interest is:\n\nI have attached my profile for your consideration.'
-                      )}
+                      onClick={() => onOpenModal('careers')}
                     >
                       <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -903,16 +819,16 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
                         <line x1="14" y1="13" x2="17" y2="13" />
                         <line x1="14" y1="16" x2="17" y2="16" />
                       </svg>
-                      <span>Submit Your Profile</span>
-                    </a>
+                      <span>Send a Careers Enquiry</span>
+                    </button>
 
-                    <a className="gb-careers-pill-btn" href={schoolEmail('GenBright internship enquiry')}>
+                    <button type="button" className="gb-careers-pill-btn" onClick={() => onOpenModal('careers')}>
                       <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                         <path d="M6 12v5c3 3 9 3 12 0v-5" />
                       </svg>
                       <span>Explore Internships</span>
-                    </a>
+                    </button>
                   </div>
                 </nav>
               </div>
@@ -933,9 +849,9 @@ export function ExplorePage({ path }: { path: ExplorePath }) {
         </section>
       )}
       {path === '/campus' && <CampusHighlights />}
-      {path === '/weekend-club' && <WeekendTimetable />}
-      {path === '/news' && <NewsSections />}
-      {path === '/contact' && <VisitEnquiry />}
+      {path === '/weekend-club' && <WeekendTimetable onOpenModal={onOpenModal} />}
+      {path === '/news' && <NewsSections onOpenModal={onOpenModal} />}
+      {path === '/contact' && <VisitEnquiry onOpenModal={onOpenModal} />}
     </main>
   )
 }

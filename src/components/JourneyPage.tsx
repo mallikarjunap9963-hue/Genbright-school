@@ -838,7 +838,7 @@ export function JourneyPage({
                     <button
                       type="button"
                       className="gb-becoming-cta__btn gb-becoming-cta__btn--gold"
-                      onClick={() => onOpenModal('admissions')}
+                      onClick={() => onOpenModal('campus-visit')}
                     >
                       <span>Book a Campus Visit</span>
                       <span className="gb-becoming-cta__btn-arrow" aria-hidden="true">

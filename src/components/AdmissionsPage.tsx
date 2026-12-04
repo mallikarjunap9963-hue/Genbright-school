@@ -442,7 +442,7 @@ export function AdmissionsPage({
                 <button
                   type="button"
                   className="gb-adm-btn gb-adm-btn--outline"
-                  onClick={() => onOpenModal('admissions')}
+                  onClick={() => onOpenModal('campus-visit')}
                 >
                   <span>Book a Campus Visit</span>
                   <span className="gb-adm-btn__arrow" aria-hidden="true">
@@ -838,7 +838,7 @@ export function AdmissionsPage({
                     <button
                       type="button"
                       className="gb-adm-btn gb-adm-btn--gold"
-                      onClick={() => onOpenModal('admissions')}
+                      onClick={() => onOpenModal('campus-visit')}
                     >
                       <span>Visit GenBright</span>
                       <span className="gb-adm-btn__arrow" aria-hidden="true">
@@ -907,11 +907,11 @@ export function AdmissionsPage({
               {/* Right Column: Download Application Card */}
               <div className="gb-adm-download-card">
                 <h3 className="gb-adm-download-title">Student Admission Application Form</h3>
-                <p className="gb-adm-download-subtitle">Nursery to Grade 8 | Complete in block letters.</p>
+                <p className="gb-adm-download-subtitle">Nursery to Grade 8</p>
                 <button
                   type="button"
                   className="gb-adm-download-btn"
-                  onClick={() => onOpenModal('admissions')}
+                  onClick={() => onOpenModal('student-application')}
                 >
                   <svg
                     width="18"
@@ -928,7 +928,7 @@ export function AdmissionsPage({
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span>Download Form</span>
+                  <span>Open Application Form</span>
                 </button>
               </div>
             </div>

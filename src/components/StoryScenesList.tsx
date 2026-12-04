@@ -115,7 +115,7 @@ const HERO_QUICK_LINKS = [
   { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
   { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
   { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
-  { label: 'Campus Visit', icon: 'campus', action: 'modal:admissions' },
+  { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
   { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
   { label: 'Admissions', icon: 'admissions', action: 'scroll:scene-15' },
 ]
@@ -201,6 +201,7 @@ const FOUNDERS_AND_LEADERS = [
 ]
 
 interface StoryScenesListProps {
+  showAerialTour?: boolean
   onScrollTo: (id: string) => void
   onOpenModal: (modalId: string) => void
   excludeHero?: boolean
@@ -396,18 +397,36 @@ function renderCentreIcon(name: string) {
   )
 }
 
+let hasOpenedAerialTour = false
+
 export const StoryScenesList = React.memo(function StoryScenesList({
   onScrollTo,
   onOpenModal,
   excludeHero = false,
+  showAerialTour = false,
 }: StoryScenesListProps) {
   const mainRef = useRef<HTMLElement | null>(null)
+  const aerialTourRef = useRef<HTMLDialogElement>(null)
+  const [aerialTourOpen, setAerialTourOpen] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const centresCarouselRef = useRef<HTMLDivElement | null>(null)
   const [canScrollCentresBack, setCanScrollCentresBack] = useState(false)
   const [canScrollCentresForward, setCanScrollCentresForward] = useState(true)
   const [campusSlideIndex, setCampusSlideIndex] = useState(0)
   const [isCampusPaused, setIsCampusPaused] = useState(false)
+
+  useEffect(() => {
+    const dialog = aerialTourRef.current
+    if (!showAerialTour || excludeHero || !dialog || hasOpenedAerialTour) return
+
+    const timer = window.setTimeout(() => {
+      dialog.showModal()
+      hasOpenedAerialTour = true
+      setAerialTourOpen(true)
+    }, 3500)
+
+    return () => window.clearTimeout(timer)
+  }, [excludeHero, showAerialTour])
 
   const handleQuickLink = (action: string) => {
     const [type, target] = action.split(':')
@@ -587,6 +606,30 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                     </div>
                   </div>
                 </div>
+                <dialog
+                  ref={aerialTourRef}
+                  className="gb-hero-aerial"
+                  aria-labelledby="gb-hero-aerial-title"
+                  onClose={() => setAerialTourOpen(false)}
+                >
+                  <div className="gb-hero-aerial__heading">
+                    <div>
+                      <h2 id="gb-hero-aerial-title">Aerial Campus Tour</h2>
+                      <p>Drag to explore GenBright from above</p>
+                    </div>
+                    <form method="dialog">
+                      <button type="submit" aria-label="Close aerial tour">×</button>
+                    </form>
+                  </div>
+                  {aerialTourOpen && (
+                    <iframe
+                      src="https://www.makemy360.com/genbrightworldschool/"
+                      title="Aerial view of GenBright World School"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  )}
+                </dialog>
                 <nav className="gb-hero-quick-access" aria-label="Hero quick links">
                   <div className="gb-hero-quick-access__links">
                     {HERO_QUICK_LINKS.map((link) => (

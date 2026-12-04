@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { SchoolForm } from './SchoolForm'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import './CommunityPage.css'
@@ -29,25 +30,6 @@ export function CommunityPage({
   onOpenAdmissions,
 }: CommunityPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
-  const [enquirySent, setEnquirySent] = useState(false)
-
-  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    const subject = encodeURIComponent(`GenBright Community Enquiry — ${fields.get('topic') || 'General'}`)
-    const body = encodeURIComponent(
-      [
-        `Name: ${fields.get('name')}`,
-        `Email / Phone: ${fields.get('contact')}`,
-        `Enquiry Type: ${fields.get('topic')}`,
-        `Message: ${fields.get('message') || 'Please get in touch with me.'}`,
-      ].join('\r\n')
-    )
-    window.location.href = `mailto:admissions@genbright.in?subject=${subject}&body=${body}`
-    setEnquirySent(true)
-    event.currentTarget.reset()
-  }
-
   // Section 05: Celebrations Gallery State
   const celebrationPhotos = [
     {
@@ -995,7 +977,7 @@ export function CommunityPage({
                   <button
                     type="button"
                     className="gb-comm-closing-btn gb-comm-closing-btn--white"
-                    onClick={() => onOpenModal('admissions')}
+                    onClick={() => onOpenModal('campus-visit')}
                   >
                     <span>Visit GenBright</span>
                     <span className="gb-comm-closing-btn__arrow" aria-hidden="true">
@@ -1011,42 +993,7 @@ export function CommunityPage({
               {/* Right Column: Normal Enquiry Form */}
               <div className="gb-comm-closing__form-card">
                 <h3 className="gb-comm-closing__form-title">Send an Enquiry</h3>
-                <form className="gb-comm-closing__form" onSubmit={handleEnquirySubmit}>
-                  <label className="gb-comm-closing__field">
-                    <span>Your Name *</span>
-                    <input type="text" name="name" placeholder="Enter your full name" required />
-                  </label>
-
-                  <label className="gb-comm-closing__field">
-                    <span>Email or Phone *</span>
-                    <input type="text" name="contact" placeholder="Enter email or phone number" required />
-                  </label>
-
-                  <label className="gb-comm-closing__field">
-                    <span>Enquiry Type</span>
-                    <select name="topic" defaultValue="Parent Enquiry">
-                      <option value="Parent Enquiry">Parent Enquiry</option>
-                      <option value="Partnership Alliance">Partnership Alliance</option>
-                      <option value="Visit Campus">Visit Campus</option>
-                      <option value="General Enquiry">General Enquiry</option>
-                    </select>
-                  </label>
-
-                  <label className="gb-comm-closing__field">
-                    <span>Message</span>
-                    <textarea name="message" rows={3} placeholder="How can our team help you?" />
-                  </label>
-
-                  <button type="submit" className="gb-comm-closing__submit-btn">
-                    <span>Submit Enquiry</span>
-                  </button>
-
-                  {enquirySent && (
-                    <p className="gb-comm-closing__form-note" role="status">
-                      Thank you — your email draft has been opened for our admissions team.
-                    </p>
-                  )}
-                </form>
+                <SchoolForm route={{ kind: 'community-enquiry' }} showHeading={false} />
 
                 <div className="gb-comm-closing__guidance-contact">
                   <span className="gb-comm-closing__contact-item">

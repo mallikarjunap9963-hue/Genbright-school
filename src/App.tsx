@@ -655,7 +655,7 @@ export function App() {
             onOpenAdmissions={handleOpenAdmissions}
             onOpenStories={handleOpenStories}
           />
-          {explorePage ? <ExplorePage path={explorePage.href} /> : <StoriesPage />}
+          {explorePage ? <ExplorePage path={explorePage.href} onOpenModal={handleOpenModal} /> : <StoriesPage />}
           <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
         </>
       ) : activeView === 'discover' ? (
@@ -771,6 +771,7 @@ export function App() {
           <StoryScenesList
             onScrollTo={scrollToScene}
             onOpenModal={handleOpenModal}
+            showAerialTour={!showLoader && !activeModal && !chatOpen}
           />
 
           <Footer

@@ -436,7 +436,7 @@ export function DiscoverPage({
                   <button
                     type="button"
                     className="gb-disc-closing-btn gb-disc-closing-btn--white"
-                    onClick={() => onOpenModal('admissions')}
+                    onClick={() => onOpenModal('campus-visit')}
                   >
                     <span>Visit GenBright</span>
                     <span className="gb-disc-closing-btn__arrow" aria-hidden="true">

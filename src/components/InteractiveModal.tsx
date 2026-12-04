@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react'
-import { BRAND_FILM_VOICEOVER, BRAND_INFO } from '../data/storyScenes'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { SchoolForm } from './SchoolForm'
+import { getSchoolForm } from '../data/schoolForms'
+import { BRAND_FILM_VOICEOVER } from '../data/storyScenes'
 
 interface InteractiveModalProps {
   modalId: string | null
@@ -7,110 +9,56 @@ interface InteractiveModalProps {
 }
 
 export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
-  const [submitted, setSubmitted] = useState(false)
+  const [loginAttempted, setLoginAttempted] = useState(false)
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!modalId) return
+    const previousFocus = document.activeElement
+    closeButton.current?.focus()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLoginAttempted(false)
+        onClose()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus()
+    }
+  }, [modalId, onClose])
 
   if (!modalId) return null
 
+  const route = getSchoolForm(modalId)
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    setLoginAttempted(true)
   }
 
   const handleClose = () => {
-    setSubmitted(false)
+    setLoginAttempted(false)
     onClose()
   }
 
   return (
-    <div className="gb-modal-backdrop" onClick={handleClose} role="dialog" aria-modal="true">
-      <div className="gb-modal-card" onClick={(e) => e.stopPropagation()}>
+    <div className="gb-modal-backdrop" onClick={handleClose} role="dialog" aria-modal="true" aria-label="GenBright information and forms">
+      <div className={route ? 'gb-modal-card gb-modal-card--school-form' : 'gb-modal-card'} onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
           className="gb-modal-close"
+          ref={closeButton}
           onClick={handleClose}
           aria-label="Close"
         >
           ✕
         </button>
 
-        {submitted ? (
-          <div className="gb-modal-confirmation">
-            <span className="gb-eyebrow">THANK YOU FROM GENBRIGHT</span>
-            <h3>Your request has been received.</h3>
-            <p>
-              Our admissions and community companions at {BRAND_INFO.schoolName} (Mokila,
-              Hyderabad) will connect with you shortly.
-            </p>
-            <button
-              type="button"
-              className="gb-btn gb-btn--primary-forest"
-              onClick={handleClose}
-            >
-              Return to the 15-Scene Story
-            </button>
-          </div>
-        ) : (
+        {route ? <SchoolForm key={modalId} route={route} /> : (
           <>
-            {modalId === 'admissions' && (
-              <form className="gb-modal-form" onSubmit={handleSubmit}>
-                <span className="gb-eyebrow">ADMISSIONS 2027–28 · MOKILA, HYDERABAD</span>
-                <h3>Begin Your GenBright Journey</h3>
-                <p>
-                  Nursery to Grade 8 · Book a Campus Visit, Counsellor Call, or Admission
-                  Information Pack.
-                </p>
-                <div className="gb-form-grid">
-                  <label>
-                    Parent / Guardian Name *
-                    <input type="text" required placeholder="Your full name" />
-                  </label>
-                  <label>
-                    Mobile Number *
-                    <input type="tel" required placeholder="+91 98765 43210" />
-                  </label>
-                  <label>
-                    Email Address *
-                    <input type="email" required placeholder="parent@example.com" />
-                  </label>
-                  <label>
-                    Child’s Name *
-                    <input type="text" required placeholder="Child's name" />
-                  </label>
-                  <label>
-                    Grade of Interest (2027–28) *
-                    <select required defaultValue="">
-                      <option value="" disabled>
-                        Select Programme Stage
-                      </option>
-                      <option>Seed — Nursery & PP1</option>
-                      <option>Sprout — PP2 & Grade 1</option>
-                      <option>Sapling — Grades 2 & 3</option>
-                      <option>Bloom — Grades 4 & 5</option>
-                      <option>Flourish — Grades 6 to 8</option>
-                    </select>
-                  </label>
-                  <label>
-                    Preferred Next Step *
-                    <select required defaultValue="Campus Visit">
-                      <option>Campus Visit (Mokila)</option>
-                      <option>Counsellor Call</option>
-                      <option>Admission Information Pack</option>
-                    </select>
-                  </label>
-                </div>
-                <label className="gb-checkbox">
-                  <input type="checkbox" required />
-                  <span>
-                    I consent to GenBright World School contacting me regarding admissions and
-                    campus visits.
-                  </span>
-                </label>
-                <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Enquiry
-                </button>
-              </form>
-            )}
-
+            {loginAttempted && <p role="alert">Online portal sign-in is unavailable. Please contact the school for access.</p>}
             {modalId === 'parent-portal' && (
               <form className="gb-modal-form" onSubmit={handleSubmit}>
                 <span className="gb-eyebrow">PARENT PORTAL · SECURE SIGN IN</span>
@@ -194,131 +142,24 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
               </div>
             )}
 
-            {modalId === 'little-circle' && (
-              <form className="gb-modal-form" onSubmit={handleSubmit}>
-                <span className="gb-eyebrow">SCENE 11 · LITTLE CIRCLE ALLIANCE</span>
-                <h3>Preschool Partnership Registration</h3>
-                <div className="gb-form-grid">
-                  <label>
-                    Preschool Name *
-                    <input type="text" required placeholder="Preschool name" />
-                  </label>
-                  <label>
-                    Contact Person *
-                    <input type="text" required placeholder="Director / Principal name" />
-                  </label>
-                  <label>
-                    Locality in Hyderabad *
-                    <input type="text" required placeholder="e.g., Mokila, Kokapet, Tellapur" />
-                  </label>
-                  <label>
-                    Phone / Email *
-                    <input type="text" required placeholder="Contact details" />
-                  </label>
-                </div>
-                <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Partnership Interest
-                </button>
-              </form>
+            {modalId === 'privacy' && (
+              <div className="gb-modal-editorial">
+                <h3>Privacy and School Policies</h3>
+                {import.meta.env.VITE_SCHOOL_PRIVACY_NOTICE_URL ? (
+                  <a href={import.meta.env.VITE_SCHOOL_PRIVACY_NOTICE_URL} target="_blank" rel="noopener noreferrer">Read the school’s privacy notice</a>
+                ) : <p>The school’s online privacy notice is currently unavailable.</p>}
+              </div>
             )}
 
-            {modalId === 'community-partner' && (
-              <form className="gb-modal-form" onSubmit={handleSubmit}>
-                <span className="gb-eyebrow">SCENE 12 · COMMUNITY PARTNERSHIPS</span>
-                <h3>Partner, Mentor or Volunteer with GenBright</h3>
-                <div className="gb-form-grid">
-                  <label>
-                    Organisation / Individual *
-                    <input type="text" required placeholder="Name or institution" />
-                  </label>
-                  <label>
-                    Category *
-                    <select required defaultValue="Arts & Culture">
-                      <option>Arts & Culture</option>
-                      <option>Industry & Technology</option>
-                      <option>Higher Education</option>
-                      <option>Environment & Farming</option>
-                      <option>NGO & Social Impact</option>
-                      <option>Sports & Wellbeing</option>
-                    </select>
-                  </label>
-                  <label>
-                    Contact Details *
-                    <input type="text" required placeholder="Email or phone" />
-                  </label>
-                  <label>
-                    Proposed Contribution *
-                    <input type="text" required placeholder="Workshop, residency, mentorship..." />
-                  </label>
-                </div>
-                <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Proposal
-                </button>
-              </form>
+            {modalId === 'terms' && (
+              <div className="gb-modal-editorial">
+                <h3>Website Terms</h3>
+                <p>The school’s website terms are currently unavailable.</p>
+              </div>
             )}
 
-            {modalId === 'careers' && (
-              <form className="gb-modal-form" onSubmit={handleSubmit}>
-                <span className="gb-eyebrow">SCENE 13 · CAREERS & EDUCATOR FELLOWSHIP</span>
-                <h3>Grow as an Educator at GenBright</h3>
-                <div className="gb-form-grid">
-                  <label>
-                    Full Name *
-                    <input type="text" required placeholder="Your name" />
-                  </label>
-                  <label>
-                    Email & Phone *
-                    <input type="text" required placeholder="you@example.com" />
-                  </label>
-                  <label>
-                    Role / Learning Centre of Interest *
-                    <input type="text" required placeholder="Cambridge Mentor, STEAM, Arts..." />
-                  </label>
-                  <label>
-                    Experience & Qualifications *
-                    <input type="text" required placeholder="Years & credentials" />
-                  </label>
-                </div>
-                <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Educator Profile
-                </button>
-              </form>
-            )}
-
-            {!['admissions', 'parent-portal', 'student-portal', 'founder-letter', 'film-voiceover', 'bright-times', 'little-circle', 'community-partner', 'careers'].includes(modalId) && (
-              <form className="gb-modal-form" onSubmit={handleSubmit}>
-                <span className="gb-eyebrow">ENQUIRY &amp; CAMPUS VISIT · GENBRIGHT WORLD SCHOOL</span>
-                <h3>Begin Your GenBright Journey</h3>
-                <p>
-                  Connect with our admissions &amp; academic counsellors at Mokila, Hyderabad.
-                </p>
-                <div className="gb-form-grid">
-                  <label>
-                    Your Name *
-                    <input type="text" required placeholder="Full name" />
-                  </label>
-                  <label>
-                    Mobile Number *
-                    <input type="tel" required placeholder="+91 98765 43210" />
-                  </label>
-                  <label>
-                    Email Address *
-                    <input type="email" required placeholder="name@example.com" />
-                  </label>
-                  <label>
-                    Interested In *
-                    <select required defaultValue="Campus Visit">
-                      <option>Campus Visit (Mokila)</option>
-                      <option>Admissions 2027–28</option>
-                      <option>Cambridge Curriculum Details</option>
-                      <option>Counsellor Callback</option>
-                    </select>
-                  </label>
-                </div>
-                <button type="submit" className="gb-btn gb-btn--primary-forest">
-                  Submit Enquiry
-                </button>
-              </form>
+            {!['parent-portal', 'student-portal', 'founder-letter', 'film-voiceover', 'bright-times', 'privacy', 'terms'].includes(modalId) && (
+              <SchoolForm key={modalId} route={{ kind: 'community-enquiry' }} />
             )}
           </>
         )}

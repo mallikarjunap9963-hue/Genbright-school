@@ -11,7 +11,7 @@ const HERO_QUICK_LINKS = [
   { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
   { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
   { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
-  { label: 'Campus Visit', icon: 'campus', action: 'modal:admissions' },
+  { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
   { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
   { label: 'Admissions', icon: 'admissions', action: 'scroll:scene-15' },
 ]
@@ -261,7 +261,7 @@ export function Discover2Page({
                   <button
                     type="button"
                     className="gb-d2-apply-btn"
-                    onClick={() => onOpenModal('admissions')}
+                    onClick={() => onOpenModal('student-application')}
                   >
                     Apply Now
                   </button>
@@ -375,7 +375,7 @@ export function Discover2Page({
               </div>
 
               <div className="gb-d2-mobile-actions">
-                <button type="button" className="gb-d2-apply-btn" onClick={() => onOpenModal('admissions')}>
+                <button type="button" className="gb-d2-apply-btn" onClick={() => onOpenModal('student-application')}>
                   Apply Now
                 </button>
                 <button
