@@ -576,7 +576,26 @@
   color: #314438 !important;
   margin: 0 0 1.25rem !important;
   max-width: 100% !important;
-  flex-grow: 1;
+}
+
+.gb-explore-page .gb-weekend-card__activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gb-weekend-card__activities li {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid #d5e4d0;
+  border-radius: 999px;
+  background: #f0f6ec;
+  color: #163d32;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .gb-weekend-card__cta {

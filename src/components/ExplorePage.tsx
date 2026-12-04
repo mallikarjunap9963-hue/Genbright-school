@@ -1,5 +1,5 @@
 import { SchoolForm } from './SchoolForm'
-import { EXPLORE_PAGES } from '../data/explorePages'
+import { EXPLORE_PAGES, WEEKEND_CLUBS } from '../data/explorePages'
 import { newsGroups, newsStories } from '../data/newsStories'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
 import './ExplorePage.css'
@@ -155,7 +155,7 @@ function WeekendTimetable({ onOpenModal }: { onOpenModal: (id: string) => void }
               <span className="gb-weekend-outcome-actions-label">
                 EXPLORE <span className="gb-weekend-outcome-slash">/</span>
               </span>
-              <a className="gb-weekend-outcome-action gb-weekend-outcome-action--primary" href="#weekend-packages">
+              <a className="gb-weekend-outcome-action gb-weekend-outcome-action--primary" href="#weekend-activities">
                 Explore Activities
               </a>
               <button type="button" className="gb-weekend-outcome-action" onClick={() => onOpenModal('weekend-club')}>
@@ -668,12 +668,13 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
                     ? 'gb-careers-showcase'
                     : undefined
           }
-          aria-labelledby={topicSections[path]}
+          id={isWeekend ? 'weekend-activities' : undefined}
+          aria-labelledby={isWeekend ? 'weekend-activities-title' : topicSections[path]}
         >
           <div className="gb-container">
             {isWeekend ? (
               <div className="gb-weekend-section-header">
-                <h2 id={topicSections[path]} className="gb-weekend-section-title">
+                <h2 id="weekend-activities-title" className="gb-weekend-section-title">
                   <span className="gb-explore-page__title-base">Find Something They’ll Look</span>{' '}
                   <span className="gb-explore-page__title-accent">Forward To</span>
                 </h2>
@@ -684,45 +685,21 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
 
             {isWeekend ? (
               <div className="gb-weekend-cards-grid">
-                {/* Card 1: MOVE – SPORTS CLUB */}
-                <article className="gb-weekend-card">
-                  <div className="gb-weekend-card__body">
-                    <div className="gb-weekend-card__kicker">
-                      <span>MOVE – SPORTS CLUB</span>
+                {WEEKEND_CLUBS.map(({ title, heading, copy, activities, photo }) => (
+                  <article className="gb-weekend-card" key={title}>
+                    <div className="gb-weekend-card__body">
+                      <p className="gb-weekend-card__kicker">{title}</p>
+                      <h3 className="gb-weekend-card__title">{heading}</h3>
+                      <p className="gb-weekend-card__copy">{copy}</p>
+                      <ul className="gb-weekend-card__activities" aria-label={`${title} activities`}>
+                        {activities.map((activity) => <li key={activity}>{activity}</li>)}
+                      </ul>
                     </div>
-                    <h3 className="gb-weekend-card__title">Build Skills for Active Living</h3>
-                    <p className="gb-weekend-card__copy">
-                      From ball games to basic athletic skills, swimming and movement play, children build strength, confidence and teamwork.
-                    </p>
-                  </div>
-                  <div className="gb-weekend-card__visual">
-                    <img
-                      src="/images/scene-08-centre-swimming.jpg"
-                      alt="Two young smiling students swimming in campus pool"
-                      loading="lazy"
-                    />
-                  </div>
-                </article>
-
-                {/* Card 2: CREATE CLUB */}
-                <article className="gb-weekend-card">
-                  <div className="gb-weekend-card__body">
-                    <div className="gb-weekend-card__kicker">
-                      <span>CREATE CLUB</span>
+                    <div className="gb-weekend-card__visual">
+                      <img src={`/images/${photo.src}`} alt={photo.alt} loading="lazy" />
                     </div>
-                    <h3 className="gb-weekend-card__title">Explore, Create and Express</h3>
-                    <p className="gb-weekend-card__copy">
-                      Drawing, music, drama and hands-on making, children explore their ideas, express themselves and discover new talents.
-                    </p>
-                  </div>
-                  <div className="gb-weekend-card__visual">
-                    <img
-                      src="/images/scene-03-learner-guitar-hd.jpg"
-                      alt="Student practicing guitar in creative studio"
-                      loading="lazy"
-                    />
-                  </div>
-                </article>
+                  </article>
+                ))}
               </div>
             ) : isLittleCircle ? (
               <article className="gb-lc-partner-card gb-lc-partner-card--featured">

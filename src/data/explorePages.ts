@@ -19,6 +19,23 @@ type ExplorePageContent = {
   topics?: Topic[]
 }
 
+export const WEEKEND_CLUBS = [
+  {
+    title: 'Move – Sports Club',
+    heading: 'Build Skills for Active Living',
+    copy: 'Through play and practice, children build strength, confidence and teamwork.',
+    activities: ['Football', 'Basketball', 'Pickleball', 'Skating', 'Archery', 'Swimming'],
+    photo: { src: 'scene-08-centre-swimming.jpg', alt: 'Two swimmers practising in a pool' },
+  },
+  {
+    title: 'Create Club',
+    heading: 'Explore, Create and Express',
+    copy: 'Children experiment with new ideas, express themselves and build practical skills.',
+    activities: ['Dance', 'Music', 'Musical Instruments', 'Pottery', 'Art', 'Baking', 'Coding', 'Robotics', 'Farming'],
+    photo: { src: 'scene-03-learner-guitar-hd.jpg', alt: 'A learner practising guitar' },
+  },
+]
+
 export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
   '/campus': {
     title: 'Seven acres.',
@@ -47,10 +64,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     primary: { label: 'Explore activities', href: '#weekend-activities' },
     secondary: { label: 'Register interest', href: schoolEmail('GenBright Weekend Club registration interest') },
     sectionTitle: 'Find something they’ll look forward to',
-    topics: [
-      { title: 'Move – Sports Club', copy: 'Football, basketball, pickleball, skating, archery and swimming give children opportunities to move, practise and play together.', photo: { src: 'scene-08-centre-swimming.jpg', alt: 'Two swimmers practising in a pool' } },
-      { title: 'Create Club', copy: 'Dance, music, instruments, pottery, art, baking, coding, robotics and farming give children room to experiment and build practical skills.', photo: { src: 'scene-03-learner-guitar-hd.jpg', alt: 'A learner practising guitar' } },
-    ],
+    topics: WEEKEND_CLUBS,
   },
   '/news': {
     title: 'There is always',
