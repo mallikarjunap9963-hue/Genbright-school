@@ -685,8 +685,16 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
 
             {isWeekend ? (
               <div className="gb-weekend-cards-grid">
-                {WEEKEND_CLUBS.map(({ title, heading, copy, activities, photo }) => (
+                {WEEKEND_CLUBS.map(({ title, heading, copy, activities, activityPhotos }) => (
                   <article className="gb-weekend-card" key={title}>
+                    <div className="gb-weekend-card__visual">
+                      {activityPhotos.map(({ label, src, alt }) => (
+                        <figure key={label} className="gb-weekend-card__photo">
+                          <img src={`/images/${src}`} alt={alt} loading="lazy" decoding="async" />
+                          <figcaption>{label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
                     <div className="gb-weekend-card__body">
                       <p className="gb-weekend-card__kicker">{title}</p>
                       <h3 className="gb-weekend-card__title">{heading}</h3>
@@ -694,9 +702,6 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
                       <ul className="gb-weekend-card__activities" aria-label={`${title} activities`}>
                         {activities.map((activity) => <li key={activity}>{activity}</li>)}
                       </ul>
-                    </div>
-                    <div className="gb-weekend-card__visual">
-                      <img src={`/images/${photo.src}`} alt={photo.alt} loading="lazy" />
                     </div>
                   </article>
                 ))}

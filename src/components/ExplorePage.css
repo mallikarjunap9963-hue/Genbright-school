@@ -515,27 +515,18 @@
 /* Individual Card */
 .gb-weekend-card {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  background: #FFFFFF;
-  border-radius: 22px;
-  border: 1px solid rgba(19, 44, 32, 0.08);
-  box-shadow: 0 10px 32px rgba(19, 44, 32, 0.06);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e8e3d9;
   overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-  min-height: 290px;
-}
-
-.gb-weekend-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 42px rgba(19, 44, 32, 0.11);
 }
 
 .gb-weekend-card__body {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.35rem, 2.2vw, 2rem);
-  z-index: 2;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .gb-weekend-card__kicker {
@@ -547,7 +538,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1f8a1a;
+  color: #755013;
   margin-bottom: 0.5rem;
 }
 
@@ -623,18 +614,44 @@
 }
 
 .gb-weekend-card__visual {
-  position: relative;
-  overflow: hidden;
-  height: 100%;
-  min-height: 240px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  aspect-ratio: 16 / 9;
+  background: #fff;
 }
 
-.gb-weekend-card__visual img {
+.gb-weekend-card__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #031e3c;
+}
+
+.gb-weekend-card__photo:first-child {
+  grid-row: span 2;
+}
+
+.gb-weekend-card__photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
+}
+
+.gb-weekend-card__photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.2rem 0.65rem 0.45rem;
+  background: linear-gradient(transparent, rgba(3, 30, 60, 0.85));
+  color: #fff;
+  font-size: clamp(0.68rem, 1.05vw, 0.85rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* Responsive adjustments */
@@ -644,22 +661,6 @@
     max-width: 650px;
     margin-left: auto;
     margin-right: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .gb-weekend-card {
-    grid-template-columns: 1fr;
-  }
-
-  .gb-weekend-card__visual {
-    height: 200px;
-    min-height: 200px;
-  }
-
-  .gb-weekend-card__visual img {
-    mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
   }
 }
 

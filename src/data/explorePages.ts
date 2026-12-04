@@ -26,6 +26,11 @@ export const WEEKEND_CLUBS = [
     copy: 'Through play and practice, children build strength, confidence and teamwork.',
     activities: ['Football', 'Basketball', 'Pickleball', 'Skating', 'Archery', 'Swimming'],
     photo: { src: 'scene-08-centre-swimming.jpg', alt: 'Two swimmers practising in a pool' },
+    activityPhotos: [
+      { label: 'Swimming', src: 'scene-08-centre-swimming.jpg', alt: 'Two learners practising in the pool' },
+      { label: 'Football', src: 'scene-09-motion-football-hd.jpg', alt: 'Learners playing football on the field' },
+      { label: 'Pickleball', src: 'scene-03-learner-pickleball-hd.jpg', alt: 'A learner playing pickleball' },
+    ],
   },
   {
     title: 'Create Club',
@@ -33,6 +38,11 @@ export const WEEKEND_CLUBS = [
     copy: 'Children experiment with new ideas, express themselves and build practical skills.',
     activities: ['Dance', 'Music', 'Musical Instruments', 'Pottery', 'Art', 'Baking', 'Coding', 'Robotics', 'Farming'],
     photo: { src: 'scene-03-learner-guitar-hd.jpg', alt: 'A learner practising guitar' },
+    activityPhotos: [
+      { label: 'Musical Instruments', src: 'scene-03-learner-guitar-hd.jpg', alt: 'A learner practising guitar' },
+      { label: 'Art', src: 'scene-08-centre-art-hd.jpg', alt: 'A learner working on a craft project' },
+      { label: 'Farming', src: 'news-events/garden-learning.webp', alt: 'Learners taking part in a garden activity' },
+    ],
   },
 ]
 
