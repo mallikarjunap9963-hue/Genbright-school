@@ -447,13 +447,13 @@
   gap: 0.75rem;
 }
 
-.gb-explore-page form label {
+.gb-explore-page form label:not(.gb-checkbox) {
   display: grid;
   gap: 0.25rem;
   font-weight: 650;
 }
 
-.gb-explore-page form input {
+.gb-explore-page form input:not([type='checkbox']) {
   width: 100%;
   min-height: 44px;
   padding: 0.55rem;

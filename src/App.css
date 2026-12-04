@@ -4660,8 +4660,9 @@ img {
   background: rgba(13, 31, 23, 0.72);
   backdrop-filter: blur(6px);
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  padding: 1.5rem;
+  padding: clamp(0.75rem, 3.5vw, 1.5rem);
 }
 
 .gb-modal-card {
@@ -4672,8 +4673,9 @@ img {
   max-width: 640px;
   border-radius: 0;
   padding: 2.5rem;
-  max-height: 90vh;
+  max-height: min(90dvh, 100%);
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
 }
 
@@ -4728,7 +4730,7 @@ img {
   color: var(--gb-forest);
 }
 
-.gb-modal-form input,
+.gb-modal-form input:not([type='checkbox']),
 .gb-modal-form select {
   padding: 0.7rem 0.85rem;
   border-radius: 0;
@@ -4850,13 +4852,16 @@ img {
 }
 
 .gb-school-form .gb-checkbox {
+  display: flex;
   width: fit-content;
   margin: 0.75rem 0;
 }
 
-.gb-school-form .gb-checkbox input {
-  flex: none;
-  margin-top: 0.2em;
+.gb-school-form .gb-checkbox input[type='checkbox'] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0.2em 0 0;
   accent-color: #031e3c;
 }
 
@@ -4869,12 +4874,17 @@ img {
 
 .gb-school-form__choices .gb-checkbox {
   align-items: center;
+  min-height: 40px;
   margin: 0;
   padding: 0.4rem 0.65rem;
   border: 1px solid #c6ced6;
   border-radius: 999px;
   background: #fff;
   cursor: pointer;
+}
+
+.gb-school-form__choices .gb-checkbox input[type='checkbox'] {
+  margin-top: 0;
 }
 
 .gb-school-form__choices .gb-checkbox:has(input:checked) {
@@ -11274,11 +11284,14 @@ img {
     gap: 0.75rem !important;
   }
 
-  .gb-modal__dialog,
-  .gb-modal-card {
+  .gb-modal__dialog {
     width: calc(100vw - 1.5rem) !important;
     max-height: 90svh !important;
     overflow-y: auto !important;
+  }
+
+  .gb-modal__dialog,
+  .gb-modal-card {
     padding: 1.25rem !important;
   }
 }
