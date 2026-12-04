@@ -23,7 +23,6 @@ export interface EventNewsItem {
   title: string
   date?: string
   category?: EventCategory
-  featured?: boolean
   description: string
   image: EventImage
   gallery: EventImage[]
@@ -36,7 +35,6 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     title: 'Summer Camp 2026 – A Summer of Discovery',
     date: 'April – May 2026',
     category: 'Learning & Exploration',
-    featured: true,
     description:
       'A summer filled with creativity, exploration and joyful learning! From art and drama to calligraphy, writing and hands-on money activities, our young learners discovered new interests and explored their creativity. What began as a summer of fun became the beginning of many lifelong learning journeys at GenBright.',
     image: {

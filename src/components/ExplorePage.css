@@ -3735,15 +3735,29 @@ p.gb-weekend-outcome-prose,
   }
 
   .gb-weekend-plain-table-wrap {
-    overflow-x: visible;
     border-radius: 12px;
   }
 
-  .gb-weekend-plain-table {
+  #weekend-packages-title {
+    font-size: clamp(1rem, 5.6vw, 2.05rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  #weekend-packages-title > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .gb-explore-page .gb-weekend-plain-table {
     min-width: 0;
     width: 100%;
-    table-layout: auto;
+    table-layout: fixed;
   }
+
+  .gb-weekend-plain-table thead th:nth-child(1) { width: 28%; }
+  .gb-weekend-plain-table thead th:nth-child(2) { width: 18%; }
+  .gb-weekend-plain-table thead th:nth-child(3) { width: 32%; }
+  .gb-weekend-plain-table thead th:nth-child(4) { width: 22%; }
 
   .gb-weekend-plain-table thead th,
   .gb-weekend-plain-table tbody th,
@@ -3751,7 +3765,7 @@ p.gb-weekend-outcome-prose,
     padding: 0.65rem 0.45rem;
     font-size: 0.8rem;
     line-height: 1.35;
-    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 
   .gb-weekend-plain-table thead th:nth-child(2),
@@ -3759,7 +3773,6 @@ p.gb-weekend-outcome-prose,
     text-align: center;
   }
 
-  .gb-weekend-plain-table thead th:last-child,
   .gb-weekend-plain-table tbody td:last-child {
     white-space: nowrap;
   }

@@ -58,6 +58,7 @@ export function EventDetailPage({
     currentIndex >= 0 && currentIndex < EVENTS_NEWS_ITEMS.length - 1
       ? EVENTS_NEWS_ITEMS[currentIndex + 1]
       : null
+  const titleParts = event.title.match(/^(.+?)\s+[–—]\s+(.+)$/)
 
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, action: () => void) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -68,7 +69,7 @@ export function EventDetailPage({
   return (
     <main className="gb-en-detail-page">
       {/* Top Navy Editorial Header Band */}
-      <section className="gb-en-detail-hero">
+      <section className="gb-en-detail-hero" aria-labelledby="gb-en-detail-title">
         <div className="gb-container gb-en-detail-hero__inner">
           {/* 1. Breadcrumb Navigation */}
           <nav className="gb-en-breadcrumbs" aria-label="Breadcrumb">
@@ -103,20 +104,20 @@ export function EventDetailPage({
             </ol>
           </nav>
 
-          {/* 2. Event Category (only if assigned in PDF) & 4. Event Date (only if provided in PDF) */}
-          {(event.category || event.date) && (
-            <div className="gb-en-detail-meta">
-              {event.category && (
-                <span className="gb-en-detail-meta__category">{event.category}</span>
-              )}
-              {event.date && (
-                <time className="gb-en-detail-meta__date">{event.date}</time>
-              )}
-            </div>
+          {event.category && (
+            <span className="gb-en-detail-meta__category">{event.category}</span>
           )}
 
-          {/* 3. Full Original Event Title */}
-          <h1 className="gb-en-detail-title">{event.title}</h1>
+          <h1 id="gb-en-detail-title" className="gb-en-detail-title" aria-label={titleParts ? event.title : undefined}>
+            {titleParts ? (
+              <>
+                <span>{titleParts[1]}</span>{' '}
+                <span className="gb-en-detail-title__accent">{titleParts[2]}</span>
+              </>
+            ) : event.title}
+          </h1>
+
+          {event.date && <time className="gb-en-detail-meta__date">{event.date}</time>}
         </div>
       </section>
 

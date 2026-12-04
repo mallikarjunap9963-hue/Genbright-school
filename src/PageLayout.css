@@ -6,7 +6,7 @@
 }
 
 /* Keep display titles compact and give smaller headings room to wrap. */
-#root .gb-app :is(h1, h2):not(:where(.gb-d2-hero-serif, .gb-hero-overlay__title, .gb-en-hero__title, .gb-en-featured-card__title, .gb-en-detail-title, .gb-en-grid-header__title)) {
+#root .gb-app :is(h1, h2):not(:where(.gb-d2-hero-serif, .gb-hero-overlay__title, .gb-en-hero__title, .gb-en-detail-title, .gb-en-grid-header__title)) {
   line-height: var(--gb-title-line-height) !important;
 }
 
@@ -78,7 +78,8 @@ section[id] {
 .gb-journey-hero__title,
 .gb-learn-hero__title,
 .gb-life-hero__title,
-.gb-stories .gb-stories-hero__title {
+.gb-stories .gb-stories-hero__title,
+.gb-en-detail-title {
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(2.2rem, 5.2vw, 4.2rem);
   font-weight: 800;
@@ -134,7 +135,8 @@ section[id] {
   .gb-journey-hero__title,
   .gb-learn-hero__title,
   .gb-life-hero__title,
-  .gb-stories .gb-stories-hero__title {
+  .gb-stories .gb-stories-hero__title,
+  .gb-en-detail-title {
     font-size: clamp(1.85rem, 7.6vw, 2.65rem);
     line-height: 1.14;
   }

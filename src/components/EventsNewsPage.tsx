@@ -54,11 +54,6 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<EventCategoryFilter>('All')
   const [currentPage, setCurrentPage] = useState(1)
 
-  const featuredEvent = useMemo(
-    () => EVENTS_NEWS_ITEMS.find((item) => item.featured) ?? EVENTS_NEWS_ITEMS[0],
-    []
-  )
-
   const categoryCounts = useMemo(() => {
     const counts: Record<EventCategoryFilter, number> = {
       All: EVENTS_NEWS_ITEMS.length,
@@ -74,20 +69,9 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
     return counts
   }, [])
 
-  const showFeaturedSection =
-    selectedCategory === 'All' || featuredEvent.category === selectedCategory
-
-  const gridEvents = useMemo(() => {
-    const matching =
-      selectedCategory === 'All'
-        ? EVENTS_NEWS_ITEMS
-        : EVENTS_NEWS_ITEMS.filter((item) => item.category === selectedCategory)
-
-    if (showFeaturedSection) {
-      return matching.filter((item) => item.slug !== featuredEvent.slug)
-    }
-    return matching
-  }, [selectedCategory, showFeaturedSection, featuredEvent.slug])
+  const gridEvents = selectedCategory === 'All'
+    ? EVENTS_NEWS_ITEMS
+    : EVENTS_NEWS_ITEMS.filter((item) => item.category === selectedCategory)
 
   const totalPages = Math.max(1, Math.ceil(gridEvents.length / ITEMS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
@@ -208,72 +192,6 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
           </div>
         </div>
       </section>
-
-      {/* Featured Event Section */}
-      {showFeaturedSection && (
-        <section className="gb-en-featured-section" aria-labelledby="gb-en-featured-heading">
-          <div className="gb-container">
-            <article className="gb-en-featured-card">
-              <a
-                href={`/events/${featuredEvent.slug}`}
-                className="gb-en-featured-card__link"
-                onClick={(e) => handleCardNavigation(e, featuredEvent.slug)}
-                aria-label={`Read more about ${featuredEvent.title}`}
-              >
-                <div className="gb-en-featured-card__media">
-                  <img
-                    src={featuredEvent.image.src}
-                    alt={featuredEvent.image.alt}
-                    className="gb-en-featured-card__img"
-                  />
-                </div>
-
-                <div className="gb-en-featured-card__content">
-                  <span className="gb-en-featured-card__ribbon">Featured Event</span>
-
-                  {featuredEvent.date && (
-                    <time className="gb-en-featured-card__date">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      <span>{featuredEvent.date}</span>
-                    </time>
-                  )}
-
-                  <h2 id="gb-en-featured-heading" className="gb-en-featured-card__title">
-                    {featuredEvent.title}
-                  </h2>
-
-                  <p className="gb-en-featured-card__desc">
-                    {featuredEvent.description}
-                  </p>
-
-                  <span className="gb-en-featured-card__cta">
-                    <span>Read More</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </div>
-              </a>
-            </article>
-          </div>
-        </section>
-      )}
 
       {/* Editorial Event Cards Grid + Pagination */}
       <section className="gb-en-grid-section" id="events-grid-top" aria-label="All events and news">
