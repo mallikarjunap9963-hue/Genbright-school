@@ -128,4 +128,23 @@
       }
     }
   }
+
+  @media (max-width: 768px) {
+    .gb-app :is(#scene-01 .gb-hero-overlay__ctas .gb-btn, .gb-header .gb-apply-btn) {
+      gap: 0.4rem !important;
+      padding: 0.2rem 0.35rem 0.2rem 0.7rem !important;
+      font-size: 0.76rem !important;
+
+      &::after {
+        flex-basis: 1.4rem !important;
+        width: 1.4rem !important;
+        height: 1.4rem !important;
+        background-size: 12px 12px !important;
+      }
+    }
+
+    .gb-app .gb-header .gb-apply-btn {
+      min-height: 36px !important;
+    }
+  }
 }

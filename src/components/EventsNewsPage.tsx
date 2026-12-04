@@ -173,7 +173,8 @@ export function EventsNewsPage({ onSelectEvent }: EventsNewsPageProps) {
         <div className="gb-container gb-en-hero__inner">
           <span className="gb-en-hero__kicker">GENBRIGHT WORLD SCHOOL</span>
           <h1 id="gb-en-hero-title" className="gb-en-hero__title">
-            Events &amp; <span className="gb-en-hero__title-accent">News</span>
+            <span>Events &amp;</span>{' '}
+            <span className="gb-en-hero__title-accent">News</span>
           </h1>
           <p className="gb-en-hero__subtitle">
             Stay updated with the latest happenings, celebrations and milestones at GenBright.

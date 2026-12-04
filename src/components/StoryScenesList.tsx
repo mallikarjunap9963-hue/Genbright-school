@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react'
+import { HomeNewsCarousel } from './HomeNewsCarousel'
 import {
   STORY_SCENES,
   HERO_VIDEO_REELS,
@@ -556,7 +557,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
               ? 'gb-scene--alabaster'
               : 'gb-scene--white'
 
-        return (
+        const sceneSection = (
           <section
             key={scene.id}
             id={scene.id}
@@ -1588,6 +1589,9 @@ export const StoryScenesList = React.memo(function StoryScenesList({
             )}
           </section>
         )
+        return scene.number === '15' && !excludeHero
+          ? [<HomeNewsCarousel key="homepage-news" />, sceneSection]
+          : sceneSection
       })}
     </main>
   )
