@@ -962,7 +962,7 @@ export function CommunityPage({
             </div>
 
             <div className="gb-community-contact__form">
-              <h3>Send an enquiry</h3>
+              <h3>Send an <span>enquiry</span></h3>
               <SchoolForm route={{ kind: 'community-enquiry' }} showHeading={false} />
             </div>
           </div>

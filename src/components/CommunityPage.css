@@ -1804,34 +1804,36 @@
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(2rem, 4.5vw, 4rem);
   width: min(100% - 3rem, 82rem);
   margin-inline: auto;
-  padding-block: clamp(3rem, 7vw, 7rem);
-  color: #092746;
+  padding-block: var(--gb-content-section-space, clamp(2.5rem, 4vw, 3.5rem));
+  color: #132c20;
 }
 
 .gb-community-contact__intro h2 {
   margin: 0;
+  color: #132c20;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+  font-size: clamp(2.1rem, 3.35vw, 3rem);
   font-weight: 800;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-  text-transform: none;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
 }
 
 .gb-community-contact__intro h2 span {
-  text-decoration: underline solid #ffc548 0.11em;
-  text-underline-offset: 0.12em;
+  color: #ffc548;
+  text-decoration: none;
 }
 
 .gb-community-contact__intro p {
-  max-width: 34ch;
-  margin: 1.2rem 0;
-  color: #40536a;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
+  max-width: 42ch;
+  margin: 1rem 0 1.25rem;
+  color: #435b4d;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.94rem, 1.05vw, 1.04rem);
+  line-height: 1.72;
 }
 
 .gb-community-contact__actions {
@@ -1895,17 +1897,24 @@
 
 .gb-community-contact__form h3 {
   margin: 0 0 0.6rem;
-  color: #092746;
-  font-size: clamp(1.65rem, 2.5vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-transform: none;
+  color: #132c20;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.gb-community-contact__form h3 span {
+  color: #ffc548;
 }
 
 @media (max-width: 900px) {
   .gb-community-contact {
     grid-template-columns: minmax(0, 1fr);
     width: min(100% - 2rem, 42rem);
+    padding-block: var(--gb-content-section-space-mobile, 2rem);
   }
 
   .gb-community-contact__photo {
