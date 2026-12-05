@@ -546,6 +546,9 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   return (
     <main ref={mainRef} className="gb-story-main">
       {visibleScenes.map((scene) => {
+        if (scene.number === '13') {
+          return <HomeNewsCarousel key="homepage-news" />
+        }
         const isImageScene = scene.hasImage
         const num = parseInt(scene.number, 10)
         const bgSurfaceClass =
@@ -1316,13 +1319,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                           <button
                             type="button"
                             className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.primaryCta)}
-                          >
-                            {scene.primaryCta.label}
-                          </button>
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-dark"
                             onClick={() => handleCta(scene.secondaryCta)}
                           >
                             {scene.secondaryCta.label}
@@ -1589,9 +1585,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
             )}
           </section>
         )
-        return scene.number === '15' && !excludeHero
-          ? [<HomeNewsCarousel key="homepage-news" />, sceneSection]
-          : sceneSection
+        return sceneSection
       })}
     </main>
   )
