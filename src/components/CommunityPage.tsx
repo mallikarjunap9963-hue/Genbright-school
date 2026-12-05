@@ -918,102 +918,39 @@ export function CommunityPage({
           </div>
         </section>
 
-        {/* ===================================================================
-            SECTION 11: GET IN TOUCH (SIGNATURE CLOSING BANNER & ENQUIRY)
-            =================================================================== */}
-        <section className="gb-comm-closing-section" id="get-in-touch" aria-label="Get in Touch">
-          {/* Signature Closing Stage: School Buses with Blue/Navy Gradient */}
-          <div className="gb-comm-closing-stage">
-            <div className="gb-comm-closing__bg" aria-hidden="true">
+        <section className="gb-comm-closing-section" id="get-in-touch" aria-labelledby="community-contact-title">
+          <div className="gb-community-contact">
+            <div className="gb-community-contact__intro">
+              <h2 id="community-contact-title">Get in <span>touch.</span></h2>
+              <p>Ask about community programmes, explore a partnership or plan a visit to GenBright.</p>
+
+              <div className="gb-community-contact__actions">
+                <button type="button" className="gb-comm-closing-btn" onClick={() => onOpenModal('admissions')}>
+                  Admissions Enquiry
+                </button>
+                <button type="button" className="gb-comm-closing-btn" onClick={() => onOpenModal('campus-visit')}>
+                  Visit GenBright
+                </button>
+              </div>
+
+              <a className="gb-community-contact__email" href="mailto:admissions@genbright.in">
+                admissions@genbright.in
+              </a>
+
               <img
                 src="/images/scene-15-next-chapter-buses-hd.jpg"
-                alt="GenBright World School buses and campus grounds beneath open sky"
-                className="gb-comm-closing__bg-img"
+                alt="GenBright school buses on campus"
+                className="gb-community-contact__photo"
                 loading="lazy"
                 decoding="async"
               />
-              <div className="gb-comm-closing__gradient" />
             </div>
 
-            <div className="gb-comm-closing__inner gb-comm-closing__inner--split">
-              {/* Left Column: Heading, Copy, Explore Bar & Action Buttons */}
-              <div className="gb-comm-closing__content">
-                <h2 className="gb-comm-closing__title">
-                  <span className="gb-comm-closing__line1">GET IN</span>
-                  <span className="gb-comm-closing__line2">TOUCH.</span>
-                </h2>
-
-                <p className="gb-comm-closing__copy">
-                  For partnerships, enquiries or to learn more about the GenBright community.
-                </p>
-
-                {/* Explore Bar */}
-                <div className="gb-comm-closing__explore-bar">
-                  <span className="gb-comm-closing__explore-kicker">EXPLORE</span>
-                  <span className="gb-comm-closing__explore-divider">/</span>
-                  <span>Parent Enquiry</span>
-                  <span className="gb-comm-closing__dot">•</span>
-                  <span>Partnership Alliance</span>
-                  <span className="gb-comm-closing__dot">•</span>
-                  <span>Visit Campus</span>
-                </div>
-
-                {/* Interactive Action Buttons */}
-                <div className="gb-comm-closing__ctas">
-                  <button
-                    type="button"
-                    className="gb-comm-closing-btn gb-comm-closing-btn--white"
-                    onClick={() => onOpenModal('admissions')}
-                  >
-                    <span>Admissions Enquiry</span>
-                    <span className="gb-comm-closing-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="gb-comm-closing-btn gb-comm-closing-btn--white"
-                    onClick={() => onOpenModal('campus-visit')}
-                  >
-                    <span>Visit GenBright</span>
-                    <span className="gb-comm-closing-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Normal Enquiry Form */}
-              <div className="gb-comm-closing__form-card">
-                <h3 className="gb-comm-closing__form-title">Send an Enquiry</h3>
-                <SchoolForm route={{ kind: 'community-enquiry' }} showHeading={false} />
-
-                <div className="gb-comm-closing__guidance-contact">
-                  <span className="gb-comm-closing__contact-item">
-                    <strong>Admissions:</strong>{' '}
-                    <a href="mailto:admissions@genbright.in" className="gb-comm-closing__contact-link">
-                      admissions@genbright.in
-                    </a>
-                  </span>
-                  <span className="gb-comm-closing__guidance-dot" aria-hidden="true">•</span>
-                  <span className="gb-comm-closing__contact-item">
-                    <strong>Website:</strong>{' '}
-                    <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-comm-closing__contact-link">
-                      www.genbright.in
-                    </a>
-                  </span>
-                </div>
-              </div>
+            <div className="gb-community-contact__form">
+              <h3>Send an enquiry</h3>
+              <SchoolForm route={{ kind: 'community-enquiry' }} showHeading={false} />
             </div>
           </div>
-
         </section>
       </main>
 
