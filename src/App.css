@@ -9357,13 +9357,29 @@ img {
   height: 60px;
   place-items: center;
   padding: 4px;
-  overflow: hidden;
   border: 3px solid #829b70 !important;
   border-radius: 50% !important;
   background: #ffffff !important;
   box-shadow: 0 6px 22px rgba(19, 44, 32, 0.22) !important;
   cursor: pointer;
   transition: transform 220ms ease, box-shadow 220ms ease !important;
+}
+
+.gb-chat-widget__prompt {
+  position: absolute;
+  right: -3px;
+  bottom: calc(100% + 10px);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #829b70;
+  border-radius: 999px;
+  background: #fff;
+  color: #163d32;
+  box-shadow: 0 3px 12px rgb(19 44 32 / 16%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+  white-space: nowrap;
 }
 
 .gb-chat-widget__toggle img {

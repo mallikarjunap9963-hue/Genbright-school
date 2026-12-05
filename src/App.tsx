@@ -831,8 +831,9 @@ export function App() {
         className={`gb-chat-widget__toggle ${chatOpen ? 'is-open' : ''}`}
         onClick={() => setChatOpen((open) => !open)}
         aria-expanded={chatOpen}
-        aria-label={chatOpen ? 'Close GenBright chat' : 'Open GenBright chat'}
+        aria-label={chatOpen ? 'Close GenBright chat' : 'Need help? Open GenBright chat'}
       >
+        {!chatOpen && <span className="gb-chat-widget__prompt" aria-hidden="true">Need help?</span>}
         <img src="/images/chat%20bot%20img.avif" alt="" aria-hidden="true" />
       </button>
 
