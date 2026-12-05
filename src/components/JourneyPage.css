@@ -1284,7 +1284,7 @@
    ========================================================================== */
 
 .gb-journey-faq-section {
-  padding: clamp(4.25rem, 6vw, 5.5rem) 0;
+  padding: clamp(3.75rem, 5vw, 4.75rem) 0;
   background-color: #FFFFFF;
   border: none !important;
   border-top: none !important;
@@ -1299,7 +1299,7 @@
 .gb-journey-faq-header {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 1.35rem;
 }
 
 .gb-journey-faq-title {
