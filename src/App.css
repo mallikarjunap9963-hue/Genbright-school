@@ -995,20 +995,26 @@ img {
 }
 
 .gb-hero-fullvideo-stage {
+  /* The sticky site header occupies space above the hero in normal flow. */
+  --gb-home-header-height: calc(36px + clamp(64px, 4.85vw, 78px));
   position: relative;
   width: 100%;
-  height: calc(100vh - 60px);
-  min-height: 600px;
-  padding-bottom: 64px;
+  min-height: calc(100svh - var(--gb-home-header-height));
   overflow: hidden;
   display: flex;
-  align-items: center;
-  transition: padding-bottom 240ms ease;
+  flex-direction: column;
 }
 
-.gb-hero-fullvideo-stage:has(.gb-hero-quick-access:hover),
-.gb-hero-fullvideo-stage:has(.gb-hero-quick-access:focus-within) {
-  padding-bottom: 142px;
+.gb-hero-fullvideo-stage > .gb-hero-overlay {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  padding-block: clamp(1rem, 4svh, 2rem);
+}
+
+.gb-hero-fullvideo-stage > .gb-hero-quick-access {
+  position: relative;
+  width: 100%;
 }
 
 .gb-hero-fullvideo__media {
@@ -9474,14 +9480,6 @@ img {
 }
 
 @media (hover: none) {
-  .gb-hero-fullvideo-stage {
-    padding-bottom: 92px;
-  }
-
-  .gb-hero-fullvideo-stage:has(.gb-hero-quick-access:focus-within) {
-    padding-bottom: 92px;
-  }
-
   .gb-hero-quick-access__links,
   .gb-hero-quick-access:hover .gb-hero-quick-access__links,
   .gb-hero-quick-access:focus-within .gb-hero-quick-access__links {
@@ -11061,6 +11059,7 @@ img {
 @media (max-width: 480px) {
   #scene-01 .gb-hero-fullvideo-stage,
   .gb-hero-fullvideo-stage {
+    --gb-home-header-height: 92px;
     padding: 2.5rem 1rem 5.25rem !important;
   }
 
@@ -11078,7 +11077,7 @@ img {
 
 @media (max-width: 768px) {
   #scene-01 .gb-hero-fullvideo-stage {
-    min-height: calc(100svh - 92px) !important;
+    min-height: calc(100svh - var(--gb-home-header-height)) !important;
     padding: 0 !important;
   }
 
@@ -11092,11 +11091,6 @@ img {
   #scene-01 .gb-hero-overlay__ctas {
     gap: 0.45rem !important;
     margin-top: 1rem !important;
-  }
-
-  #scene-01 .gb-hero-quick-access {
-    position: relative;
-    width: 100%;
   }
 
   #scene-01 .gb-hero-quick-access__links {
