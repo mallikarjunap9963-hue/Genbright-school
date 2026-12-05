@@ -345,8 +345,8 @@ export function App() {
     setActiveView('discover')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#discover') {
-      window.history.pushState(null, '', '/#discover')
+    if (window.location.pathname !== '/discover' || window.location.hash) {
+      window.history.pushState(null, '', '/discover')
     }
   }, [])
 
@@ -354,8 +354,8 @@ export function App() {
     setActiveView('discover2')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#discover-2') {
-      window.history.pushState(null, '', '/#discover-2')
+    if (window.location.pathname !== '/discover-2' || window.location.hash) {
+      window.history.pushState(null, '', '/discover-2')
     }
   }, [])
 
@@ -363,8 +363,8 @@ export function App() {
     setActiveView('discover3')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#discover-3') {
-      window.history.pushState(null, '', '/#discover-3')
+    if (window.location.pathname !== '/discover-3' || window.location.hash) {
+      window.history.pushState(null, '', '/discover-3')
     }
   }, [])
 
@@ -372,8 +372,8 @@ export function App() {
     setActiveView('learning')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#learning') {
-      window.history.pushState(null, '', '/#learning')
+    if (window.location.pathname !== '/learning' || window.location.hash) {
+      window.history.pushState(null, '', '/learning')
     }
   }, [])
 
@@ -381,8 +381,8 @@ export function App() {
     setActiveView('life')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#life-at-genbright') {
-      window.history.pushState(null, '', '/#life-at-genbright')
+    if (window.location.pathname !== '/life-at-genbright' || window.location.hash) {
+      window.history.pushState(null, '', '/life-at-genbright')
     }
   }, [])
 
@@ -390,8 +390,8 @@ export function App() {
     setActiveView('journey')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#journey') {
-      window.history.pushState(null, '', '/#journey')
+    if (window.location.pathname !== '/journey' || window.location.hash) {
+      window.history.pushState(null, '', '/journey')
     }
   }, [])
 
@@ -399,8 +399,8 @@ export function App() {
     setActiveView('community')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#community') {
-      window.history.pushState(null, '', '/#community')
+    if (window.location.pathname !== '/community' || window.location.hash) {
+      window.history.pushState(null, '', '/community')
     }
   }, [])
 
@@ -408,16 +408,16 @@ export function App() {
     setActiveView('admissions')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.hash !== '#admissions') {
-      window.history.pushState(null, '', '/#admissions')
+    if (window.location.pathname !== '/admissions' || window.location.hash) {
+      window.history.pushState(null, '', '/admissions')
     }
   }, [])
 
   const handleBackHome = useCallback(
     (targetScene?: string) => {
       setActiveView('home')
-      if (window.location.hash !== '#discover-1') {
-        window.history.pushState(null, '', '/#discover-1')
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.pushState(null, '', '/')
       }
       if (targetScene && targetScene !== 'scene-01') {
         window.setTimeout(() => scrollToScene(targetScene), 60)
