@@ -4721,6 +4721,11 @@ img {
   margin-bottom: 1.5rem;
 }
 
+.gb-required-mark {
+  color: #b42318;
+  font-weight: 700;
+}
+
 .gb-modal-form label {
   display: flex;
   flex-direction: column;

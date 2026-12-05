@@ -1813,9 +1813,11 @@
 
 .gb-community-contact__intro h2 {
   margin: 0;
-  font-size: clamp(2.75rem, 5.7vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
@@ -1826,7 +1828,7 @@
 
 .gb-community-contact__intro p {
   max-width: 34ch;
-  margin: 1.5rem 0;
+  margin: 1.2rem 0;
   color: #40536a;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.6;
@@ -1838,13 +1840,38 @@
   gap: 0.75rem;
 }
 
-.gb-community-contact__email {
-  display: block;
-  margin-block: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #d9d3c6;
+.gb-community-contact__details {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #e5ded0;
+  border-radius: 1.25rem;
+  background: #fff;
+  font-style: normal;
+}
+
+.gb-community-contact__details > div + div {
+  padding-top: 1rem;
+  border-top: 1px solid #e5ded0;
+}
+
+.gb-community-contact__details h3 {
+  margin: 0 0 0.35rem;
   color: #092746;
-  font-weight: 700;
+  font-size: 1rem;
+}
+
+.gb-community-contact__details p {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+}
+
+.gb-community-contact__details a {
+  display: block;
+  width: fit-content;
+  color: #123c27;
+  font-weight: 650;
+  line-height: 1.65;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
@@ -1852,6 +1879,7 @@
 
 .gb-community-contact__photo {
   display: block;
+  margin-block: 1.25rem;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;

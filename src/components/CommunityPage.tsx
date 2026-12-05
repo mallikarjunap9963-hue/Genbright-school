@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { BRAND_INFO } from '../data/storyScenes'
 import { SchoolForm } from './SchoolForm'
 import { Header } from './Header'
 import { Footer } from './Footer'
@@ -933,10 +934,6 @@ export function CommunityPage({
                 </button>
               </div>
 
-              <a className="gb-community-contact__email" href="mailto:admissions@genbright.in">
-                admissions@genbright.in
-              </a>
-
               <img
                 src="/images/scene-15-next-chapter-buses-hd.jpg"
                 alt="GenBright school buses on campus"
@@ -944,6 +941,19 @@ export function CommunityPage({
                 loading="lazy"
                 decoding="async"
               />
+
+              <address className="gb-community-contact__details">
+                <div>
+                  <h3>Visit our campus</h3>
+                  <p>{BRAND_INFO.schoolName}<br />{BRAND_INFO.address}</p>
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND_INFO.schoolName}, ${BRAND_INFO.address}`)}`}>Get directions <span aria-hidden="true">↗</span></a>
+                </div>
+                <div>
+                  <h3>Call or email</h3>
+                  <a href={`tel:${BRAND_INFO.phone.replaceAll(' ', '')}`}>{BRAND_INFO.phone}</a>
+                  <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
+                </div>
+              </address>
             </div>
 
             <div className="gb-community-contact__form">

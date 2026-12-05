@@ -14,7 +14,7 @@ function Field({ name, label, type = 'text', required = false, fullWidth = false
 }) {
   return (
     <label className={fullWidth ? 'gb-school-form__field--wide' : undefined}>
-      {label}{required ? ' *' : ''}
+      <span>{label}{required && <span className="gb-required-mark" aria-hidden="true"> *</span>}</span>
       {type === 'textarea'
         ? <textarea name={name} required={required} rows={fullWidth ? 2 : 3} maxLength={3000} placeholder={placeholder} autoComplete={autoComplete} />
         : <input name={name} type={type} required={required} maxLength={200} />}
@@ -30,7 +30,7 @@ function Choice({ name, label, options, initial = '' }: {
 }) {
   return (
     <label>
-      {label} *
+      <span>{label}<span className="gb-required-mark" aria-hidden="true"> *</span></span>
       <select name={name} defaultValue={initial} required>
         <option value="" disabled>Select an option</option>
         {options.map((option) => <option key={option}>{option}</option>)}
@@ -182,7 +182,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             <Field name="declarantName" label="Parent or guardian signing the declaration" required />
             <label className="gb-checkbox">
               <input name="declaration" type="checkbox" value="yes" required />
-              I confirm these details are accurate and agree to their use to process this application. I understand that submitting an application does not confirm a seat.
+              <span>I confirm these details are accurate and agree to their use to process this application. I understand that submitting an application does not confirm a seat.<span className="gb-required-mark" aria-hidden="true"> *</span></span>
             </label>
           </fieldset>
         </>
@@ -212,7 +212,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             ))}
           </fieldset>
           <Field name="message" label="Message or questions" type="textarea" />
-          <label className="gb-checkbox"><input type="checkbox" name="contactConsent" value="yes" required /> I agree to be contacted about this enquiry.</label>
+          <label className="gb-checkbox"><input type="checkbox" name="contactConsent" value="yes" required /> <span>I agree to be contacted about this enquiry.<span className="gb-required-mark" aria-hidden="true"> *</span></span></label>
         </>
       )}
       {privacyUrl && <p><a href={privacyUrl} target="_blank" rel="noopener noreferrer">Read the school’s privacy notice</a></p>}

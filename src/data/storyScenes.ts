@@ -60,6 +60,7 @@ export const BRAND_INFO = {
   heroWhisper:
     'Will my child be happy? Will they be understood? Will they learn enough? Who will care for them? The child is the hero; the parent is the heart of the story; GenBright is the trusted companion.',
   address: '5-159, Donthanpalle, Mokila, Hyderabad - 501203',
+  phone: '+91 988 433 5050',
   email: 'admissions@genbright.in',
   website: 'www.genbright.in',
 }

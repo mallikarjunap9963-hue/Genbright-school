@@ -69,11 +69,11 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                 </p>
                 <div className="gb-form-stack">
                   <label>
-                    Registered Email or Mobile *
+                    <span>Registered Email or Mobile<span className="gb-required-mark" aria-hidden="true"> *</span></span>
                     <input type="text" required placeholder="parent@genbright.in" />
                   </label>
                   <label>
-                    Password *
+                    <span>Password<span className="gb-required-mark" aria-hidden="true"> *</span></span>
                     <input type="password" required placeholder="••••••••" />
                   </label>
                 </div>
@@ -93,11 +93,11 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
                 </p>
                 <div className="gb-form-stack">
                   <label>
-                    Learner ID *
+                    <span>Learner ID<span className="gb-required-mark" aria-hidden="true"> *</span></span>
                     <input type="text" required placeholder="GB-2027-001" />
                   </label>
                   <label>
-                    Passcode *
+                    <span>Passcode<span className="gb-required-mark" aria-hidden="true"> *</span></span>
                     <input type="password" required placeholder="••••••" />
                   </label>
                 </div>
