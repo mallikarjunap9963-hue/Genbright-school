@@ -25,17 +25,19 @@ section[id] {
 .gb-life-page section:not(.gb-life-hero):not(.gb-scene02-section):not(.gb-scene10-campus-section):not(.gb-life-closing-cta):not(section section),
 .gb-journey-page section:not(.gb-journey-hero):not(.gb-becoming-cta-section):not(section section),
 .gb-explore-page section:not(.gb-explore-page__hero):not(section section),
-.gb-stories section:not(.gb-stories-hero):not(section section) {
+.gb-stories section:not(.gb-stories-hero):not(.gb-stories-explore):not(.gb-stories__mosaic-section):not(section section) {
   padding-block: var(--gb-content-section-space);
   margin-block: 0;
 }
 
 .gb-stories section.gb-stories-explore {
+  padding-top: var(--gb-content-section-space);
   padding-bottom: 0;
 }
 
 .gb-stories section.gb-stories__mosaic-section {
   padding-top: 1rem;
+  padding-bottom: var(--gb-content-section-space);
 }
 
 .gb-journey-page section.gb-journey-faq-section {
@@ -54,17 +56,19 @@ section[id] {
   .gb-life-page section:not(.gb-life-hero):not(.gb-scene02-section):not(.gb-scene10-campus-section):not(.gb-life-closing-cta):not(section section),
   .gb-journey-page section:not(.gb-journey-hero):not(.gb-becoming-cta-section):not(section section),
   .gb-explore-page section:not(.gb-explore-page__hero):not(section section),
-  .gb-stories section:not(.gb-stories-hero):not(section section) {
+  .gb-stories section:not(.gb-stories-hero):not(.gb-stories-explore):not(.gb-stories__mosaic-section):not(section section) {
     padding-block: var(--gb-content-section-space-mobile);
     margin-block: 0;
   }
 
   .gb-stories section.gb-stories-explore {
+    padding-top: var(--gb-content-section-space-mobile);
     padding-bottom: 0;
   }
 
   .gb-stories section.gb-stories__mosaic-section {
     padding-top: 0.75rem;
+    padding-bottom: var(--gb-content-section-space-mobile);
   }
 
 }
