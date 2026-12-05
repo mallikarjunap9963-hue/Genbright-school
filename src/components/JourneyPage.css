@@ -1673,6 +1673,14 @@
     padding-bottom: 2.5rem !important;
   }
 
+  .gb-journey-page #transitions-with-care {
+    padding-bottom: 1rem !important;
+  }
+
+  .gb-journey-page #parent-questions {
+    padding-top: 0 !important;
+  }
+
   /* Stage rows stack cleanly with full-width media */
   .gb-stage-row,
   .gb-stage-row--reversed {

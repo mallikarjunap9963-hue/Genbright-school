@@ -42,6 +42,10 @@ section[id] {
   padding-top: 0;
 }
 
+.gb-journey-page section.gb-transitions-section {
+  padding-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
 @media (max-width: 768px) {
   .gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(section section),
   .gb-community-page section:not(.gb-community-hero):not(.gb-comm-closing-section):not(section section),
@@ -63,9 +67,6 @@ section[id] {
     padding-top: 0.75rem;
   }
 
-  .gb-journey-page section.gb-journey-faq-section {
-    padding-top: 0;
-  }
 }
 
 /* Uniform hero headline size across inner pages (Home hero excluded) */

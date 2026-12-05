@@ -1842,23 +1842,20 @@
 
 .gb-community-contact__details {
   display: grid;
-  gap: 1rem;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid #e5ded0;
-  border-radius: 1.25rem;
-  background: #fff;
+  gap: 0.9rem;
   font-style: normal;
 }
 
-.gb-community-contact__details > div + div {
-  padding-top: 1rem;
-  border-top: 1px solid #e5ded0;
+.gb-community-contact__detail {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
 }
 
-.gb-community-contact__details h3 {
-  margin: 0 0 0.35rem;
-  color: #092746;
-  font-size: 1rem;
+.gb-community-contact__detail > svg {
+  margin-top: 0.15rem;
+  color: #123c27;
 }
 
 .gb-community-contact__details p {

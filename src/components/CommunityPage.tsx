@@ -943,14 +943,19 @@ export function CommunityPage({
               />
 
               <address className="gb-community-contact__details">
-                <div>
-                  <h3>Visit our campus</h3>
-                  <p>{BRAND_INFO.schoolName}<br />{BRAND_INFO.address}</p>
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND_INFO.schoolName}, ${BRAND_INFO.address}`)}`}>Get directions <span aria-hidden="true">↗</span></a>
+                <div className="gb-community-contact__detail">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <div>
+                    <p>{BRAND_INFO.schoolName}<br />{BRAND_INFO.address}</p>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND_INFO.schoolName}, ${BRAND_INFO.address}`)}`}>Get directions <span aria-hidden="true">↗</span></a>
+                  </div>
                 </div>
-                <div>
-                  <h3>Call or email</h3>
+                <div className="gb-community-contact__detail">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z" /></svg>
                   <a href={`tel:${BRAND_INFO.phone.replaceAll(' ', '')}`}>{BRAND_INFO.phone}</a>
+                </div>
+                <div className="gb-community-contact__detail">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
                   <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
                 </div>
               </address>
