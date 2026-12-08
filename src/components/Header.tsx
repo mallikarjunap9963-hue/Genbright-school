@@ -1,6 +1,67 @@
 import { useState, useEffect, useRef } from 'react'
-import { EXPLORE_NAV_ITEMS, NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
-import { AdmissionsNavigation, ExploreNavigation } from './ExploreNavigation'
+import { NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import './HeaderMenu.css'
+
+const ABOUT_US_LINKS = [
+  { label: 'Our Story', href: '/discover#our-story' },
+  { label: 'Our Founders', href: '/#scene-07' },
+  { label: 'Our Advisors', href: '/discover#our-advisors' },
+]
+
+const PROGRAM_LINKS = ['Seed', 'Sprout', 'Sapling', 'Bloom', 'Flourish'].map((label) => ({
+  label,
+  href: NAV_DESTINATIONS.Program.href + '#stage-' + label.toLowerCase(),
+}))
+
+const MENU_GROUPS = {
+  'About Us': ABOUT_US_LINKS,
+  Program: PROGRAM_LINKS,
+  Learning: [
+    { label: 'Philosophy', href: '/learning#four-pillars' },
+    { label: 'ILG', href: '/learning#individual-learning' },
+    { label: 'A Day in GenBright', href: '/learning#daily-life' },
+    { label: 'GLIP', href: '/contact' },
+    { label: 'Learning Centres', href: '/learning#learning-centres' },
+  ],
+  Life: [
+    { label: 'Campus', href: '/campus' },
+    { label: 'Academic Calendar', href: '/events' },
+    { label: 'Food and Nutrition', href: '/life#life-scene-05' },
+    { label: 'Sports', href: '/life#life-scene-06' },
+    { label: 'Experiences and Experiments', href: '/life#life-scene-04' },
+    { label: 'Weekend Club', href: '/weekend-club' },
+  ],
+  Community: [
+    { label: 'Parents', href: '/community#section-01' },
+    { label: 'Little Circle', href: '/little-circle' },
+    { label: 'Mentors', href: '/community#section-09' },
+    { label: 'Support Teams', href: '/community#section-09' },
+    NAV_DESTINATIONS.Careers,
+  ],
+  Media: [
+    { label: 'News', href: '/news' },
+    { label: 'Social Media', href: '/#social-media' },
+  ],
+  Admissions: [
+    { label: 'Admission Journey', href: '/admissions#admission-process' },
+    { label: 'Enquiry', href: '/contact#visit-enquiry' },
+    { label: 'Visit', href: '/admissions#admission-experience' },
+    { label: 'Parent Questions', href: '/admissions#admission-faqs' },
+  ],
+}
+
+type MenuGroup = keyof typeof MENU_GROUPS
+
+const MENU_PHOTOS: Record<MenuGroup | 'Home', string> = {
+  Home: 'scene-06-campus-building-hd.jpg',
+  'About Us': 'scene-06-circle-assembly.jpg',
+  Program: 'scene-03-learner-project.webp',
+  Learning: 'academically-prepared-students.jpg',
+  Life: 'scene-06-outdoor-craft.jpg',
+  Community: 'news-events/school-community.webp',
+  Media: 'news-events/stage-gathering.webp',
+  Admissions: 'scene-15-next-chapter-buses-hd.jpg',
+}
 
 interface HeaderProps {
   activeScene: string
@@ -17,15 +78,13 @@ interface HeaderProps {
   onOpenStories?: () => void
 }
 
-export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, onOpenLife, onOpenDiscover, onOpenJourney, onOpenCommunity, onOpenAdmissions, onOpenStories }: HeaderProps) {
+export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, onOpenLife, onOpenDiscover, onOpenJourney, onOpenCommunity, onOpenAdmissions }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const mobileToggleRef = useRef<HTMLButtonElement>(null)
-  const navRef = useRef<HTMLElement>(null)
-  const searchRef = useRef<HTMLDivElement>(null)
-  const searchButtonRef = useRef<HTMLButtonElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuGroup, setMenuGroup] = useState<MenuGroup>('About Us')
+  const [previewHome, setPreviewHome] = useState(false)
+  const menuRef = useRef<HTMLDialogElement>(null)
+  const submenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,55 +96,87 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
   }, [])
 
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (navRef.current?.contains(document.activeElement) && mobileToggleRef.current?.offsetWidth) {
-          mobileToggleRef.current.focus()
-        }
-        setMobileMenuOpen(false)
-        if (searchRef.current?.contains(document.activeElement)) searchButtonRef.current?.focus()
-        setSearchOpen(false)
-      }
-    }
-    const handleOutside = (e: MouseEvent) => {
-      if (!searchRef.current?.contains(e.target as Node)) setSearchOpen(false)
-    }
-    window.addEventListener('keydown', handleEscape)
-    document.addEventListener('mousedown', handleOutside)
-    return () => {
-      window.removeEventListener('keydown', handleEscape)
-      document.removeEventListener('mousedown', handleOutside)
-    }
-  }, [])
+    const menu = menuRef.current
+    if (menuOpen && menu && !menu.open) menu.showModal()
+    if (!menuOpen && menu?.open) menu.close()
+  }, [menuOpen])
 
+  const currentPhoto = MENU_PHOTOS[previewHome ? 'Home' : menuGroup]
   const currentSceneNumber = STORY_SCENES.find((scene) => scene.id === activeScene)?.number
 
   const pageActions = {
     Home: () => onScrollTo('scene-01'),
-    Discover: onOpenDiscover,
-    Journey: onOpenJourney,
+    'About Us': onOpenDiscover,
+    Program: onOpenJourney,
     Learning: onOpenLearning,
     Life: onOpenLife,
     Community: onOpenCommunity,
-    Stories: onOpenStories,
     Admissions: onOpenAdmissions,
   }
-  const searchResults = [...Object.values(NAV_DESTINATIONS), ...EXPLORE_NAV_ITEMS]
-    .filter(({ label }) => label.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+  const renderMenuGroup = (group: MenuGroup, isActive: boolean) => {
+    const label = group === 'Admissions' ? 'Admissions & Contact Us' : group
+    const navigate = group === 'Media' ? undefined : pageActions[group]
+
+    return (
+      <div
+        className="gb-menu-overlay__item"
+        key={group}
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse') setMenuGroup(group)
+        }}
+      >
+        <a
+          className={!previewHome && menuGroup === group ? 'gb-nav__link active' : 'gb-nav__link'}
+          href={NAV_DESTINATIONS[group].href}
+          aria-current={isActive ? 'page' : undefined}
+          onFocus={() => setMenuGroup(group)}
+          onClick={(event) => {
+            if (!navigate || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            navigate()
+          }}
+        >
+          {label}
+        </a>
+        <button
+          type="button"
+          className="gb-menu-overlay__submenu-toggle"
+          data-menu-group
+          aria-label={label + ' submenu'}
+          aria-controls="gb-menu-submenu"
+          aria-pressed={menuGroup === group}
+          onClick={(event) => {
+            setMenuGroup(group)
+            if (event.detail === 0) {
+              requestAnimationFrame(() => submenuRef.current?.querySelector('a')?.focus())
+            }
+          }}
+        >
+          <span aria-hidden="true">Links</span>
+        </button>
+      </div>
+    )
+  }
 
   return (
     <header className={`gb-header ${scrolled ? 'gb-header--scrolled' : ''}`}>
-      {/* Top Navy Utility Bar */}
-      <div className="gb-header__utility">
-        <div className="gb-container gb-header__utility-inner">
-          <div className="gb-header__utility-tagline">
-            <svg className="gb-header__utility-cap" width="36" height="26" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
-              <path d="M12 1 0 7l12 6 8-4v6h2V8l2-1L12 1ZM5 11v4l7 4 7-4v-4l-7 3.5L5 11Z" />
-            </svg>
-            <span className="gb-header__utility-motto">Nurturing Today... Inspiring Tomorrow...</span>
-            <span className="gb-header__utility-divider" aria-hidden="true" />
-          </div>
-          <div className="gb-header__utility-actions">
+      {/* Main Navigation Bar */}
+      <div className="gb-header__main">
+        <div className="gb-container gb-nav">
+          <button
+            type="button"
+            className="gb-brand"
+            onClick={() => onScrollTo('scene-01')}
+            aria-label="GenBright World School Home"
+          >
+            <img
+              src="/genbright-logo.png"
+              alt="GenBright World School Logo"
+              className="gb-brand__logo"
+            />
+          </button>
+
+          <div className="gb-nav__logins">
             <button
               type="button"
               className="gb-portal-btn"
@@ -110,7 +201,6 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
               <span className="gb-portal-btn__text">Parent Login</span>
             </button>
 
-            <span className="gb-header__utility-divider" aria-hidden="true" />
 
             <button
               type="button"
@@ -130,81 +220,14 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
               </svg>
               <span className="gb-portal-btn__text">Student Login</span>
             </button>
-            <span className="gb-header__utility-divider" aria-hidden="true" />
-            <div className="gb-header__search-wrap" ref={searchRef}>
-              <button
-                type="button"
-                ref={searchButtonRef}
-                className="gb-header__search-btn"
-                aria-label="Search site"
-                aria-expanded={searchOpen}
-                onClick={() => {
-                  setSearchQuery('')
-                  setSearchOpen((open) => !open)
-                }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="6.5" />
-                  <path d="m16 16 5 5" />
-                </svg>
-              </button>
-              {searchOpen && (
-                <div className="gb-header__search-popover" role="search" aria-label="Site search">
-                  <input
-                    type="search"
-                    autoFocus
-                    className="gb-header__search-input"
-                    aria-label="Search school pages"
-                    placeholder="Search school pages"
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                  />
-                  <div className="gb-header__search-results">
-                    {searchResults.map(({ href, label }) => {
-                      const item = NAV_ITEMS.find(({ label }) => NAV_DESTINATIONS[label].href === href)
-                      const navigate = item && pageActions[item.label]
-                      return (
-                        <a
-                          key={href}
-                          href={href}
-                          className="gb-header__search-item"
-                          onClick={(event) => {
-                            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-                            setSearchOpen(false)
-                            if (navigate) {
-                              event.preventDefault()
-                              navigate()
-                            }
-                          }}
-                        >
-                          {label}
-                        </a>
-                      )
-                    })}
-                    {searchResults.length === 0 && <p className="gb-header__search-empty" role="status">No matching pages.</p>}
-                  </div>
-                </div>
-              )}
-            </div>
+            <a
+              className="gb-header__careers"
+              href={NAV_DESTINATIONS.Careers.href}
+              aria-current={activeScene === NAV_DESTINATIONS.Careers.href ? 'page' : undefined}
+            >
+              {NAV_DESTINATIONS.Careers.label}
+            </a>
           </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <div className="gb-header__main">
-        <div className="gb-container gb-nav">
-          <button
-            type="button"
-            className="gb-brand"
-            onClick={() => onScrollTo('scene-01')}
-            aria-label="GenBright World School Home"
-          >
-            <img
-              src="/genbright-logo.png"
-              alt="GenBright World School Logo"
-              className="gb-brand__logo"
-            />
-          </button>
 
           <div className="gb-nav__actions">
             <button
@@ -216,72 +239,106 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
             </button>
             <button
               type="button"
-              ref={mobileToggleRef}
-              className="gb-mobile-toggle"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-controls="gb-primary-navigation"
-              aria-expanded={mobileMenuOpen}
+              className="gb-menu-toggle"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-haspopup="dialog"
+              aria-controls="gb-header-menu"
+              aria-expanded={menuOpen}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d={mobileMenuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
-              </svg>
+              <span className="gb-menu-toggle__icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
-
-          <nav
-            ref={navRef}
-            id="gb-primary-navigation"
-            className={`gb-nav__links${mobileMenuOpen ? ' gb-nav__links--open' : ''}`}
-            aria-label="Main navigation"
-            onClick={(event) => {
-              if ((event.target as Element).closest('button, a')) setMobileMenuOpen(false)
-            }}
-          >
-            {NAV_ITEMS.map((item) => {
-              if (item.label === 'Stories') {
-                return (
-                  <a
-                    key={item.label}
-                    href="/stories"
-                    className={`gb-nav__link ${activeScene === 'stories' ? 'active' : ''}`}
-                    aria-current={activeScene === 'stories' ? 'page' : undefined}
-                    onClick={(e) => {
-                      if (onOpenStories) {
-                        e.preventDefault()
-                        onOpenStories()
-                      }
-                    }}
-                  >
-                    {NAV_DESTINATIONS.Stories.label}
-                  </a>
-                )
-              }
-              const isActive = activeScene === item.label.toLowerCase()
-                || item.scenes.some((scene) => scene === currentSceneNumber)
-              const navigate = pageActions[item.label] ?? (() => onScrollTo(item.target))
-              if (item.label === 'Admissions') {
-                return <AdmissionsNavigation key={item.label} isActive={isActive} activePath={activeScene} navigate={navigate} />
-              }
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  className={`gb-nav__link ${isActive ? 'active' : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
-                  aria-label={NAV_DESTINATIONS[item.label].label}
-                  onClick={navigate}
-                >
-                  {item.label}
-                </button>
-              )
-            })}
-            <ExploreNavigation activePath={activeScene} />
-          </nav>
         </div>
-
       </div>
 
+      <dialog
+        ref={menuRef}
+        id="gb-header-menu"
+        className="gb-menu-overlay"
+        aria-label="Site menu"
+        onCancel={(event) => {
+          event.preventDefault()
+          setMenuOpen(false)
+        }}
+      >
+        <div className="gb-menu-overlay__layout">
+          <div className="gb-menu-overlay__photo" aria-hidden="true">
+            {Object.values(MENU_PHOTOS).map((photo) => (
+              <img
+                key={photo}
+                src={'/images/' + photo}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                data-current={photo === currentPhoto ? '' : undefined}
+              />
+            ))}
+          </div>
+          <div className="gb-menu-overlay__content">
+            <div className="gb-menu-overlay__top">
+              <img src="/genbright-logo.png" alt="GenBright World School" />
+              <button className="gb-menu-overlay__close" type="button" onClick={() => setMenuOpen(false)} aria-label="Close navigation menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                  <path d="m6.5 6.5 11 11m0-11-11 11" />
+                </svg>
+              </button>
+            </div>
+            <nav
+              className="gb-menu-overlay__navigation"
+              aria-label="Main navigation"
+              onClick={(event) => {
+                if ((event.target as Element).closest('button:not([data-menu-group]), a')) setMenuOpen(false)
+              }}
+            >
+              <div className="gb-menu-overlay__primary">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeScene === item.target || activeScene === item.label.toLowerCase()
+                    || item.scenes.some((scene) => scene === currentSceneNumber)
+                  if (item.label === 'About Us' || item.label === 'Program' || item.label === 'Learning' || item.label === 'Life' || item.label === 'Community' || item.label === 'Media' || item.label === 'Admissions') {
+                    return renderMenuGroup(item.label, isActive)
+                  }
+                  const navigate = pageActions[item.label] ?? (() => onScrollTo(item.target))
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      className="gb-nav__link"
+                      aria-current={isActive ? 'page' : undefined}
+                      aria-label={NAV_DESTINATIONS[item.label].label}
+                      onPointerEnter={() => setPreviewHome(true)}
+                      onPointerLeave={() => setPreviewHome(false)}
+                      onFocus={() => setPreviewHome(true)}
+                      onBlur={() => setPreviewHome(false)}
+                      onClick={() => {
+                        setPreviewHome(false)
+                        navigate()
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="gb-menu-overlay__explore" id="gb-menu-submenu" ref={submenuRef}>
+                <div className="gb-menu-overlay__submenu" key={menuGroup}>
+                  <ul>
+                    {MENU_GROUPS[menuGroup].map(({ href, label }) => (
+                      <li key={label}>
+                        <a href={href} aria-current={href === activeScene ? 'page' : undefined}>{label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </dialog>
     </header>
   )
 }

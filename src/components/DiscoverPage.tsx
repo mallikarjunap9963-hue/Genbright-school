@@ -451,6 +451,13 @@ export function DiscoverPage({
             </div>
           </div>
         </section>
+
+        <section className="gb-disc-section" id="our-advisors" aria-labelledby="our-advisors-heading">
+          <div className="gb-container">
+            <h2 id="our-advisors-heading">Our Advisors</h2>
+            <p>For information about GenBright’s advisors, <a href="/contact">contact the school</a>.</p>
+          </div>
+        </section>
       </main>
 
       {/* Site-wide Footer */}

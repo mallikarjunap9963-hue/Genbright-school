@@ -76,23 +76,25 @@ export const BRAND_FILM_VOICEOVER = [
 
 export const NAV_ITEMS = [
   { label: 'Home', target: 'scene-01', scenes: ['01', '04', '07'] },
-  { label: 'Discover', target: 'discover', scenes: [] },
-  { label: 'Journey', target: 'journey', scenes: [] },
+  { label: 'About Us', target: 'discover', scenes: [] },
+  { label: 'Program', target: 'journey', scenes: [] },
   { label: 'Learning', target: 'scene-03', scenes: ['03', '05', '08'] },
   { label: 'Life', target: 'scene-02', scenes: ['02', '06'] },
   { label: 'Community', target: 'community', scenes: ['13'] },
-  { label: 'Stories', target: 'stories', scenes: [] },
+  { label: 'Media', target: 'events', scenes: [] },
   { label: 'Admissions', target: 'admissions', scenes: [] },
 ] as const
 
 export const NAV_DESTINATIONS = {
   Home: { label: 'Home', href: '/' },
-  Discover: { label: 'Discover GenBright', href: '/discover' },
-  Journey: { label: 'Your Child’s Journey', href: '/journey' },
+  'About Us': { label: 'About Us', href: '/discover' },
+  Program: { label: 'Program', href: '/journey' },
   Learning: { label: 'Learning at GenBright', href: '/learning' },
   Life: { label: 'Life at GenBright', href: '/life-at-genbright' },
   Community: { label: 'The GenBright Community', href: '/community' },
   Stories: { label: 'Gallery & Stories', href: '/stories' },
+  Media: { label: 'Media', href: '/news' },
+  Careers: { label: 'Careers', href: '/careers' },
   Admissions: { label: 'Admissions 2027–28', href: '/admissions' },
 } as const
 
@@ -204,7 +206,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'GenBright World School modern campus building facade with architectural wave entrance and landscaped grounds',
     theme: 'white',
     primaryCta: { label: 'Explore Campus', actionType: 'scroll', target: 'scene-08', homeHref: '/campus' },
-    secondaryCta: { label: 'View Gallery', actionType: 'scroll', target: 'campus-photo-gallery' },
+    secondaryCta: { label: 'View 360° Campus Tour', actionType: 'scroll', target: 'campus-aerial-tour' },
   },
   {
     id: 'scene-07',

@@ -1,0 +1,298 @@
+.gb-menu-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b2850;
+  color: #fff;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 240ms ease, transform 300ms ease,
+    display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+
+.gb-menu-overlay[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .gb-menu-overlay[open] {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+html:has(.gb-menu-overlay[open]) {
+  overflow: hidden;
+}
+
+.gb-menu-overlay__layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 29%) minmax(0, 1fr);
+  min-height: 100%;
+}
+
+.gb-menu-overlay__photo {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #193958;
+}
+
+.gb-menu-overlay__photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.gb-menu-overlay__photo img[data-current] {
+  opacity: 1;
+}
+
+.gb-menu-overlay__content {
+  padding: 0 clamp(1.25rem, 4.5vw, 5rem) clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.gb-menu-overlay__top {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: clamp(0.8rem, 2.4dvh, 1.75rem);
+  border-bottom: 1px solid #ffffff30;
+  background: #0b2850;
+}
+
+.gb-menu-overlay__top img {
+  width: clamp(8.5rem, 15vw, 12rem);
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.gb-menu-overlay__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  color: #0b2850;
+  background: #fff;
+  box-shadow: 0 3px 10px #04162c40;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.gb-menu-overlay__close:hover {
+  border-color: #ffc548;
+  background: #17375e;
+  color: #ffc548;
+}
+
+.gb-menu-overlay__navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding-top: clamp(1rem, 3dvh, 2rem);
+  scroll-margin-top: 7rem;
+}
+
+.gb-menu-overlay[open] .gb-menu-overlay__navigation > div {
+  animation: gb-menu-content-in 340ms 70ms ease both;
+}
+
+.gb-menu-overlay[open] .gb-menu-overlay__navigation > :last-child {
+  animation-delay: 120ms;
+}
+
+@keyframes gb-menu-content-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gb-menu-overlay__primary {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.1rem;
+}
+
+.gb-menu-overlay__item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.3rem;
+}
+
+.gb-menu-overlay__item > a {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.gb-menu-overlay__submenu-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.gb-menu-overlay__submenu-toggle > span {
+  visibility: hidden;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.gb-menu-overlay__submenu-toggle:focus-visible > span {
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .gb-menu-overlay__submenu-toggle > span {
+    visibility: visible;
+  }
+}
+
+.gb-menu-overlay__submenu-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: #ffc548;
+}
+
+.gb-header .gb-menu-overlay__navigation .gb-nav__link,
+.gb-header .gb-menu-overlay__navigation .gb-nav__link:is(:hover, .active) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(0.22rem, 0.7dvh, 0.4rem) 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font-size: clamp(1.125rem, min(3.1vw, 5dvh), 2.375rem);
+  line-height: 1.15;
+  text-align: left;
+  white-space: normal;
+}
+
+.gb-header .gb-menu-overlay__navigation .gb-nav__link::after,
+.gb-header .gb-menu-overlay__navigation .gb-nav__link.active::after {
+  content: '';
+  position: absolute;
+  inset: auto -0.5rem 0 0;
+  height: 3px;
+  background: #ffc548;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.gb-header .gb-menu-overlay__navigation .gb-nav__link:is(:hover, :focus-visible, .active, [aria-pressed="true"])::after {
+  transform: scaleX(1);
+}
+
+.gb-menu-overlay :is(button, a, summary):focus-visible {
+  outline: 2px solid #ffc548;
+  outline-offset: 4px;
+}
+
+.gb-menu-overlay__explore {
+  border-inline-start: 1px solid #ffffff30;
+  padding-inline-start: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.gb-menu-overlay__submenu {
+  animation: gb-menu-submenu-in 180ms ease both;
+}
+
+@keyframes gb-menu-submenu-in {
+  from { opacity: 0; transform: translateX(5px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.gb-menu-overlay__explore ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gb-menu-overlay__explore a {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.42rem 0;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.gb-menu-overlay__navigation :is(a, button) {
+  scroll-margin-top: 7rem;
+}
+
+.gb-menu-overlay__explore a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #ffc548;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.gb-menu-overlay__explore a:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 860px) {
+  .gb-menu-overlay__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gb-menu-overlay__photo {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-menu-overlay__navigation {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 0.75rem;
+  }
+
+  .gb-menu-overlay__explore {
+    padding-inline-start: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-menu-overlay,
+  .gb-menu-overlay *,
+  .gb-menu-overlay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

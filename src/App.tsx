@@ -17,7 +17,7 @@ import { StoriesPage } from './components/StoriesPage'
 import { ExplorePage } from './components/ExplorePage'
 import { EventsNewsPage } from './components/EventsNewsPage'
 import { EventDetailPage } from './components/EventDetailPage'
-import { EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
+import { BRAND_INFO, EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 import './PageLayout.css'
 import './ActionButtons.css'
@@ -322,8 +322,9 @@ export function App() {
     const scrollToLinkedSection = () => {
       const hash = window.location.hash.slice(1)
       const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
-      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'academic-excellence']
-      if (!id || (!explorePage && !targets.includes(id))) return
+      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'academic-excellence', 'our-story', 'scene-07', 'our-advisors', 'social-media']
+      const isJourneyStage = activeView === 'journey' && id.startsWith('stage-')
+      if (!id || (!explorePage && activeView !== 'learning' && activeView !== 'life' && activeView !== 'community' && activeView !== 'admissions' && !isJourneyStage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         if (document.getElementById(id)) scrollToScene(id)
@@ -782,6 +783,20 @@ export function App() {
         modalId={activeModal}
         onClose={handleCloseModal}
       />
+
+      {activeView === 'home' && !chatOpen && (
+        <a
+          className="gb-chat-widget__whatsapp"
+          href={'https://wa.me/' + BRAND_INFO.phone.replace(/\D/g, '')}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with GenBright on WhatsApp"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-8.64 15.03L2 22l5.1-1.34A10 10 0 1 0 12 2Zm0 18.2a8.17 8.17 0 0 1-4.19-1.15l-.32-.19-2.84.75.76-2.77-.21-.34A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.54.06-.24-.13-1.04-.39-1.98-1.23-.73-.65-1.22-1.45-1.36-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.24-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.59.25 1.05.41 1.41.52.59.19 1.12.16 1.55.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z" />
+          </svg>
+        </a>
+      )}
 
       {chatOpen && (
         <section className="gb-chat-widget" aria-label="GenBright chat">

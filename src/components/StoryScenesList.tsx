@@ -53,28 +53,7 @@ const LEARNER_PROFILES = [
   },
 ]
 
-const CAMPUS_SLIDESHOW = [
-  {
-    id: 'camp-1',
-    imageUrl: '/images/scene-06-campus-building-hd.jpg',
-    alt: 'GenBright World School modern campus building facade with architectural wave entrance and landscaped grounds',
-  },
-  {
-    id: 'camp-2',
-    imageUrl: '/images/scene-06-classroom-puzzle-hd.jpg',
-    alt: 'Student solving hands-on geometric puzzle board in Cambridge classroom',
-  },
-  {
-    id: 'camp-3',
-    imageUrl: '/images/scene-06-sports-court-hd.jpg',
-    alt: 'GenBright students running and playing outdoor sports on campus court',
-  },
-  {
-    id: 'camp-4',
-    imageUrl: '/images/scene-06-cricket-nets-hd.jpg',
-    alt: 'Student practicing athletic skills at the campus sports cricket nets arena',
-  },
-]
+const CAMPUS_TOUR_URL = 'https://www.makemy360.com/genbrightworldschool/'
 
 const HERO_QUICK_LINKS = [
   { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
@@ -371,14 +350,13 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   showAerialTour = false,
 }: StoryScenesListProps) {
   const mainRef = useRef<HTMLElement | null>(null)
+  const heroStageRef = useRef<HTMLDivElement>(null)
   const aerialTourRef = useRef<HTMLDialogElement>(null)
   const [aerialTourOpen, setAerialTourOpen] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const centresCarouselRef = useRef<HTMLDivElement | null>(null)
   const [canScrollCentresBack, setCanScrollCentresBack] = useState(false)
   const [canScrollCentresForward, setCanScrollCentresForward] = useState(true)
-  const [campusSlideIndex, setCampusSlideIndex] = useState(0)
-  const [isCampusPaused, setIsCampusPaused] = useState(false)
 
   useEffect(() => {
     const dialog = aerialTourRef.current
@@ -393,27 +371,26 @@ export const StoryScenesList = React.memo(function StoryScenesList({
     return () => window.clearTimeout(timer)
   }, [excludeHero, showAerialTour])
 
+  useEffect(() => {
+    const stage = heroStageRef.current
+    const header = mainRef.current?.previousElementSibling
+    if (!stage || !(header instanceof HTMLElement) || header.tagName !== 'HEADER') return
+
+    const updateHeaderHeight = () => {
+      stage.style.setProperty('--gb-home-header-height', header.getBoundingClientRect().height + 'px')
+    }
+
+    updateHeaderHeight()
+    const observer = new ResizeObserver(updateHeaderHeight)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [excludeHero])
+
   const handleQuickLink = (action: string) => {
     const [type, target] = action.split(':')
     if (type === 'scroll') onScrollTo(target)
     if (type === 'modal') onOpenModal(target)
   }
-
-  const handlePrevCampusSlide = () => {
-    setCampusSlideIndex((prev) => (prev - 1 + CAMPUS_SLIDESHOW.length) % CAMPUS_SLIDESHOW.length)
-  }
-
-  const handleNextCampusSlide = () => {
-    setCampusSlideIndex((prev) => (prev + 1) % CAMPUS_SLIDESHOW.length)
-  }
-
-  useEffect(() => {
-    if (isCampusPaused) return
-    const timer = setInterval(() => {
-      setCampusSlideIndex((prev) => (prev + 1) % CAMPUS_SLIDESHOW.length)
-    }, 4500)
-    return () => clearInterval(timer)
-  }, [isCampusPaused])
 
   // Pause Hero video when not visible in viewport to prevent GPU/CPU background decoding lag
   useEffect(() => {
@@ -535,7 +512,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
           >
             {/* SCENE 01: HERO FILM */}
             {scene.number === '01' ? (
-              <div className="gb-hero-fullvideo-stage">
+              <div className="gb-hero-fullvideo-stage" ref={heroStageRef}>
                 <video
                   ref={videoRef}
                   key={currentHeroReel.id}
@@ -593,7 +570,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                   </div>
                   {aerialTourOpen && (
                     <iframe
-                      src="https://www.makemy360.com/genbrightworldschool/"
+                      src={CAMPUS_TOUR_URL}
                       title="Aerial view of GenBright World School"
                       allowFullScreen
                       referrerPolicy="no-referrer-when-downgrade"
@@ -946,13 +923,15 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                         >
                           {scene.primaryCta.label}
                         </button>
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--outline-white"
-                          onClick={() => handleCta(scene.secondaryCta)}
-                        >
-                          {scene.secondaryCta.label}
-                        </button>
+                        {excludeHero && (
+                          <button
+                            type="button"
+                            className="gb-btn gb-btn--outline-white"
+                            onClick={() => handleCta(scene.secondaryCta)}
+                          >
+                            {scene.secondaryCta.label}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -968,85 +947,36 @@ export const StoryScenesList = React.memo(function StoryScenesList({
 
                       <AnimatedCopy text={scene.copy} className="gb-scene06-copy" />
 
-                      <div className="gb-cta-group gb-scene06-ctas">
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--primary-forest"
-                          onClick={() => handleCta(scene.primaryCta)}
-                        >
-                          {scene.primaryCta.label}
-                        </button>
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--outline-dark"
-                          onClick={() => handleCta(scene.secondaryCta)}
-                        >
-                          {scene.secondaryCta.label}
-                        </button>
-                      </div>
+                      {excludeHero && (
+                        <div className="gb-cta-group gb-scene06-ctas">
+                          <button
+                            type="button"
+                            className="gb-btn gb-btn--primary-forest"
+                            onClick={() => handleCta(scene.primaryCta)}
+                          >
+                            {scene.primaryCta.label}
+                          </button>
+                          <button
+                            type="button"
+                            className="gb-btn gb-btn--outline-dark"
+                            onClick={() => handleCta(scene.secondaryCta)}
+                          >
+                            {scene.secondaryCta.label}
+                          </button>
+                        </div>
+                      )}
                     </div>
 
-                    {/* RIGHT COLUMN: PREVIOUS ARCH SHAPED IMAGE STYLE WITH SLIDING CAROUSEL */}
                     <div className="gb-scene06-media">
-                      <div
-                        id="campus-photo-gallery" className="gb-scene06-arch-frame"
-                        role="region"
-                        aria-label="Campus photos carousel"
-                        onMouseEnter={() => setIsCampusPaused(true)}
-                        onMouseLeave={() => setIsCampusPaused(false)}
-                      >
-                        <div
-                          className="gb-scene06-slider-track"
-                          style={{ transform: `translateX(-${campusSlideIndex * 100}%)` }}
-                        >
-                          {CAMPUS_SLIDESHOW.map((slide, idx) => (
-                            <div key={slide.id} className="gb-scene06-slider-slide">
-                              <img
-                                src={slide.imageUrl}
-                                alt={slide.alt}
-                                className="gb-scene06-arch-img"
-                                loading={idx === 0 ? 'eager' : 'lazy'}
-                                decoding="async"
-                              />
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* SLIDER NAVIGATION ARROWS */}
-                        <button
-                          type="button"
-                          className="gb-scene06-arrow gb-scene06-arrow--prev"
-                          onClick={handlePrevCampusSlide}
-                          aria-label="Previous campus photo"
-                        >
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="15 18 9 12 15 6" />
-                          </svg>
-                        </button>
-                        <button
-                          type="button"
-                          className="gb-scene06-arrow gb-scene06-arrow--next"
-                          onClick={handleNextCampusSlide}
-                          aria-label="Next campus photo"
-                        >
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="9 18 15 12 9 6" />
-                          </svg>
-                        </button>
-
-                        {/* SLIDER DOTS */}
-                        <div className="gb-scene06-dots" aria-label="Campus photo indicators">
-                          {CAMPUS_SLIDESHOW.map((_, dotIdx) => (
-                            <button
-                              key={dotIdx}
-                              type="button"
-                              className={`gb-scene06-dot ${dotIdx === campusSlideIndex ? 'is-active' : ''}`}
-                              onClick={() => setCampusSlideIndex(dotIdx)}
-                              aria-label={`Go to slide ${dotIdx + 1}`}
-                            />
-                          ))}
-                        </div>
-                      </div>
+                      <iframe
+                        id="campus-aerial-tour"
+                        className="gb-scene06-tour"
+                        src={CAMPUS_TOUR_URL}
+                        title="360° aerial tour of GenBright World School"
+                        loading="lazy"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
                     </div>
                   </div>
                 ) : scene.number === '07' ? (

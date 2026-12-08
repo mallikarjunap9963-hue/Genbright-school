@@ -37,7 +37,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
 
           <div className="gb-ref-footer__brand-right">
             {/* SOCIAL ICONS (MATCHING REFERENCE STYLE) */}
-            <div className="gb-ref-footer__socials" aria-label="Follow GenBright on social media">
+            <div id="social-media" className="gb-ref-footer__socials" aria-label="Follow GenBright on social media">
               <a
                 href="https://twitter.com"
                 target="_blank"
