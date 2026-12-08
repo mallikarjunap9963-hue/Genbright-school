@@ -13,7 +13,7 @@ const HERO_QUICK_LINKS = [
   { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
   { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
-  { label: 'Admissions', icon: 'admissions', action: 'scroll:scene-15' },
+  { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
 ]
 
 interface Discover2PageProps {

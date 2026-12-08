@@ -195,8 +195,7 @@ export function App() {
         const sceneId = scene?.id
         const isVerticalSection =
           sceneId === 'scene-03' ||
-          sceneId === 'scene-08' ||
-          sceneId === 'scene-09'
+          sceneId === 'scene-08'
         const textStartsFromRight =
           sceneId === 'scene-05' ||
           sceneId === 'scene-07'
@@ -221,8 +220,6 @@ export function App() {
         '#scene-06 .gb-scene06-media',
         '#scene-07 .gb-scene07-carousel-container',
         '#scene-08 .gb-centres-carousel',
-        '#scene-09 .gb-scene09-mosaic-grid',
-        '#scene-12 .gb-scene12-ref__media-outer',
         '#scene-13 .gb-scene13-media-wrap',
       ]
 
@@ -231,8 +228,7 @@ export function App() {
         const sceneId = htmlElement.closest('.gb-scene')?.id
         const isVerticalSection =
           sceneId === 'scene-03' ||
-          sceneId === 'scene-08' ||
-          sceneId === 'scene-09'
+          sceneId === 'scene-08'
         const mediaStartsFromLeft =
           sceneId === 'scene-05' ||
           sceneId === 'scene-07'
@@ -324,8 +320,9 @@ export function App() {
   useEffect(() => {
     let frame: number
     const scrollToLinkedSection = () => {
-      const id = window.location.hash.slice(1)
-      const targets = ['scene-06', 'scene-10', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres']
+      const hash = window.location.hash.slice(1)
+      const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
+      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'academic-excellence']
       if (!id || (!explorePage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {

@@ -8,6 +8,8 @@ import {
   type SceneCTA,
 } from '../data/storyScenes'
 
+const HOME_SCENE_ORDER = ['01', '05', '06', '13', '04', '07', '03']
+
 const LEARNER_PROFILES = [
   {
     title: 'The Dreamer',
@@ -51,39 +53,6 @@ const LEARNER_PROFILES = [
   },
 ]
 
-const CHILDHOOD_MOTION_GALLERY = [
-  {
-    id: 'motion-1',
-    title: 'Joyful Collaboration & Craft',
-    imageUrl: '/images/scene-09-motion-paper-globe-hd.jpg',
-    imageAlt: 'Two smiling GenBright students happily crafting paper-mâché globes together outdoors in the sunlit courtyard',
-  },
-  {
-    id: 'motion-2',
-    title: 'Hands-on Problem Solving',
-    imageUrl: '/images/scene-09-motion-classroom-hd.jpg',
-    imageAlt: 'GenBright students engaged in hands-on problem solving and Montessori learning in the classroom',
-  },
-  {
-    id: 'motion-3',
-    title: 'Scientific Wonder & Inquiry',
-    imageUrl: '/images/scene-09-motion-science-inquiry-hd.jpg',
-    imageAlt: 'GenBright educator and student exploring human biology and anatomy charts in the science classroom',
-  },
-  {
-    id: 'motion-4',
-    title: 'Student Work & Courage',
-    imageUrl: '/images/scene-09-motion-student-work-hd.jpg',
-    imageAlt: 'GenBright student proudly engaging with emotional wellbeing charts and creative student work display',
-  },
-  {
-    id: 'motion-5',
-    title: 'Active Athletics & Team Sports',
-    imageUrl: '/images/scene-09-motion-football-hd.jpg',
-    imageAlt: 'GenBright students and sports coach playing football together on the outdoor campus athletic field',
-  },
-]
-
 const CAMPUS_SLIDESHOW = [
   {
     id: 'camp-1',
@@ -107,18 +76,13 @@ const CAMPUS_SLIDESHOW = [
   },
 ]
 
-const COMMUNITY_IMAGE = {
-  imageUrl: '/images/scene-12-community-partners-hd.jpg',
-  alt: 'GenBright leadership, educators, mentors and students collaborating on creative projects in the campus community',
-}
-
 const HERO_QUICK_LINKS = [
   { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
   { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
   { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
   { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
-  { label: 'Admissions', icon: 'admissions', action: 'scroll:scene-15' },
+  { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
 ]
 
 function HeroQuickLinkIcon({ name }: { name: string }) {
@@ -530,7 +494,9 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   }
 
   const handleCta = (cta: SceneCTA) => {
-    if (cta.actionType === 'scroll') {
+    if (!excludeHero && cta.homeHref) {
+      window.location.assign(cta.homeHref)
+    } else if (cta.actionType === 'scroll') {
       onScrollTo(cta.target)
     } else {
       onOpenModal(cta.target)
@@ -541,7 +507,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
 
   const visibleScenes = excludeHero
     ? STORY_SCENES.filter((scene) => scene.number !== '01')
-    : STORY_SCENES
+    : HOME_SCENE_ORDER.flatMap((number) => STORY_SCENES.filter((scene) => scene.number === number))
 
   return (
     <main ref={mainRef} className="gb-story-main">
@@ -565,7 +531,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
             key={scene.id}
             id={scene.id}
             className={`gb-scene ${bgSurfaceClass} ${isImageScene ? 'gb-scene--with-image' : 'gb-scene--no-image'
-              } ${scene.number === '05' || scene.number === '10' ? 'gb-scene--fluid' : ''} ${scene.number === '10' || scene.number === '15' ? 'gb-scene--fullwidth' : ''} ${scene.number === '15' ? 'gb-scene--attached-footer' : ''}`}
+              } ${scene.number === '05' ? 'gb-scene--fluid' : ''}`}
           >
             {/* SCENE 01: HERO FILM */}
             {scene.number === '01' ? (
@@ -651,7 +617,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                 </nav>
               </div>
             ) : (
-              <div className={scene.number === '05' || scene.number === '10' || scene.number === '15' ? 'gb-container-fluid gb-scene__container--fluid' : 'gb-container gb-scene__container'}>
+              <div className={scene.number === '05' ? 'gb-container-fluid gb-scene__container--fluid' : 'gb-container gb-scene__container'}>
                 {/* SCENE 08: 13 LEARNING CENTRES */}
                 {scene.number === '08' ? (
                   <div className="gb-layout-scene08">
@@ -1023,7 +989,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                     {/* RIGHT COLUMN: PREVIOUS ARCH SHAPED IMAGE STYLE WITH SLIDING CAROUSEL */}
                     <div className="gb-scene06-media">
                       <div
-                        className="gb-scene06-arch-frame"
+                        id="campus-photo-gallery" className="gb-scene06-arch-frame"
                         role="region"
                         aria-label="Campus photos carousel"
                         onMouseEnter={() => setIsCampusPaused(true)}
@@ -1160,224 +1126,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                       </div>
                     </div>
                   </div>
-                ) : scene.number === '09' ? (
-                  /* SCENE 09: CHILDHOOD IN MOTION (5-IMAGE MOSAIC MATCHING USER REFERENCE: 1 BIG ON LEFT, 2X2 ON RIGHT) */
-                  <div className="gb-scene09-mosaic-stage">
-                    {/* Header Stack: Title + Copy + CTA Buttons placed ABOVE gallery */}
-                    <div className="gb-scene09-mosaic-header">
-                      <h2 className="gb-scene09-mosaic-headline">
-                        <span className="gb-scene09-headline__dark">Childhood</span>{' '}
-                        <span className="gb-scene09-headline__gold">in Motion</span>
-                      </h2>
-                      <p className="gb-scene09-mosaic-copy">
-                        {scene.copy}
-                      </p>
-
-                      <div className="gb-cta-group gb-scene09-mosaic-ctas">
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--primary-forest"
-                          onClick={() => handleCta(scene.primaryCta)}
-                        >
-                          {scene.primaryCta.label}
-                        </button>
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--outline-dark"
-                          onClick={() => handleCta(scene.secondaryCta)}
-                        >
-                          {scene.secondaryCta.label}
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* 5-Image Mosaic Grid matching reference (1 Big on Left, 2x2 on Right, badge pills removed as requested) */}
-                    <div className="gb-scene09-mosaic-grid" aria-label="Childhood in Motion Gallery">
-                      {/* Left Big Card */}
-                      <div className="gb-mosaic-card gb-mosaic-card--big">
-                        <img
-                          src={CHILDHOOD_MOTION_GALLERY[0].imageUrl}
-                          alt={CHILDHOOD_MOTION_GALLERY[0].imageAlt}
-                          className="gb-mosaic-card__img"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-
-                      {/* Right 2x2 Subgrid */}
-                      <div className="gb-mosaic-subgrid">
-                        {CHILDHOOD_MOTION_GALLERY.slice(1).map((item) => (
-                          <div key={item.id} className="gb-mosaic-card gb-mosaic-card--small">
-                            <img
-                              src={item.imageUrl}
-                              alt={item.imageAlt}
-                              className="gb-mosaic-card__img"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ) : scene.number === '10' ? (
-                  /* SCENE 10: FULL-WIDTH NEWS & HAPPENINGS BANNER */
-                  <div className="gb-scene10-banner">
-                    <div className="gb-scene10-banner__card">
-                      <div className="gb-scene10-banner__inner">
-                        <div className="gb-scene10-banner__content">
-                          <h2 className="gb-scene10-banner__title">
-                            <span className="gb-scene10-title--dark">{scene.titleDark} </span>
-                            <span className="gb-scene10-title--gold">{scene.titleGrey}</span>
-                          </h2>
-                          <AnimatedCopy text={scene.copy} className="gb-scene10-banner__copy" />
-                        </div>
-
-                        <div className="gb-scene10-banner__actions">
-                          <div className="gb-cta-group gb-scene10-ctas">
-                            <button
-                              type="button"
-                              className="gb-btn gb-btn--primary-forest"
-                              onClick={() => handleCta(scene.primaryCta)}
-                            >
-                              {scene.primaryCta.label}
-                            </button>
-                            <button
-                              type="button"
-                              className="gb-btn gb-btn--outline-dark"
-                              onClick={() => handleCta(scene.secondaryCta)}
-                            >
-                              {scene.secondaryCta.label}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : scene.number === '11' ? (
-                  /* SCENE 11: GENBRIGHT LITTLE CIRCLE (EXACT 4-IMAGE PINWHEEL COLLAGE MATCHING USER REFERENCE) */
-                  <div className="gb-scene11-pinwheel-stage">
-                    <div className="gb-scene11-collage-container">
-                      {/* TOP-LEFT IMAGE: EARLY-YEARS COLLABORATIVE MONTESSORI & PUZZLE LEARNING */}
-                      <div className="gb-scene11-img-slot gb-scene11-img-slot--tl">
-                        <img
-                          src="/images/scene-11-montessori-map-table-hd.jpg"
-                          alt="GenBright students collaborating on world map puzzles and Montessori materials in early childhood classroom"
-                          className="gb-scene11-img"
-                          style={{ objectPosition: '50% 32%' }}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-
-                      {/* TOP-RIGHT IMAGE: STRATEGIC PEER COLLABORATION & LOGIC PLAY */}
-                      <div className="gb-scene11-img-slot gb-scene11-img-slot--tr">
-                        <img
-                          src="/images/scene-11-students-boardgame-hd.jpg"
-                          alt="Two GenBright students collaborating and playing a strategy board game in the classroom"
-                          className="gb-scene11-img"
-                          style={{ objectPosition: 'center 42%' }}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-
-                      {/* BOTTOM-LEFT IMAGE: NURTURING EDUCATORS & PRESCHOOL CIRCLE */}
-                      <div className="gb-scene11-img-slot gb-scene11-img-slot--bl">
-                        <img
-                          src="/images/scene-06-circle-assembly-hd.jpg"
-                          alt="Early childhood educators, mentors and preschool community in a collaborative circle"
-                          className="gb-scene11-img"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-
-                      {/* BOTTOM-RIGHT IMAGE: JOYFUL OUTDOOR NATURE PLAY & FRIENDSHIP */}
-                      <div className="gb-scene11-img-slot gb-scene11-img-slot--br">
-                        <img
-                          src="/images/scene-06-outdoor-craft-hd.jpg"
-                          alt="Preschool children and educators collaborating on creative outdoor making"
-                          className="gb-scene11-img"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-
-                      {/* CENTER OVERLAPPING WHITE CONTENT CARD */}
-                      <div className="gb-scene11-center-card">
-                        <h2 className="gb-scene11-center-card__title">
-                          <span className="gb-ref-title__dark">{scene.titleDark}</span>
-                          <span className="gb-ref-title__grey">{scene.titleGrey}</span>
-                        </h2>
-
-                        <p className="gb-scene11-center-card__kicker">Preschool Partnership Alliance · GenBright</p>
-
-                        <p className="gb-scene11-center-card__copy">{scene.copy}</p>
-
-                        <div className="gb-cta-group gb-scene11-center-card__ctas">
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : scene.number === '12' ? (
-                  /* SCENE 12: IT TAKES A COMMUNITY — OVERLAPPING DARK CARD & IMAGE LAYOUT MATCHING USER REFERENCE */
-                  <div className="gb-scene12-ref-stage">
-                    {/* Overlapping Dark Content Card (Left) */}
-                    <div className="gb-scene12-ref__card">
-                      <h2 className="gb-scene12-ref__title">
-                        <span className="gb-scene12-ref__title-white">{scene.titleDark}</span>{' '}
-                        <span className="gb-scene12-ref__title-gold">{scene.titleGrey}</span>
-                      </h2>
-
-                      <p className="gb-scene12-ref__copy">
-                        {scene.copy}
-                      </p>
-
-                      <div className="gb-cta-group gb-scene12-ref__ctas">
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--primary-gold"
-                          onClick={() => handleCta(scene.primaryCta)}
-                        >
-                          {scene.primaryCta.label}
-                        </button>
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--outline-white"
-                          onClick={() => handleCta(scene.secondaryCta)}
-                        >
-                          {scene.secondaryCta.label}
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Main Photo Outer Container with Underlapping Wireframe Box */}
-                    <div className="gb-scene12-ref__media-outer">
-                      {/* Decorative Wireframe Box tucked directly behind photo bottom-left corner */}
-                      <div className="gb-scene12-ref__wireframe" aria-hidden="true" />
-
-                      {/* Main Photo Wrapper with Slider (Right) */}
-                      {/* Main Featured Photo (Single image, no multi-image carousel) */}
-                      <div className="gb-scene12-ref__media-wrap">
-                        <img
-                          src={COMMUNITY_IMAGE.imageUrl}
-                          alt={COMMUNITY_IMAGE.alt}
-                          className="gb-scene12-ref__img"
-                          style={{ objectPosition: 'center 26%' }}
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </div>
-                    </div>
-                  </div>
                 ) : scene.number === '13' ? (
                   /* SCENE 13: WHAT IF TEACHING COULD BE A JOURNEY OF DISCOVERY, TOO? (2 IMAGES LAYOUT) */
                   <div className="gb-scene13-layout">
@@ -1431,95 +1179,8 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                       </div>
                     </div>
                   </div>
-                ) : scene.number === '14' ? (
-                  /* SCENE 14: LIVING ARCHIVES (MATCHING USER REFERENCE BANNER WITH ARCHIVE ARTIFACT BACKGROUND) */
-                  <div className="gb-scene14-banner">
-                    <div className="gb-scene14-banner__card">
-                      {/* Background Visual: Authentic campus outdoor nature pavilion & living archives */}
-                      <div className="gb-scene14-banner__bg" aria-hidden="true">
-                        <img
-                          src="/images/scene-14-archives-campus-turf-hd.jpg"
-                          alt="GenBright outdoor nature learning pavilion surrounded by lush tropical gardens and botanical pathway"
-                          className="gb-scene14-banner__bg-img"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div className="gb-scene14-banner__overlay" />
-                      </div>
-
-                      {/* Centered Content Stack matching user reference */}
-                      <div className="gb-scene14-banner__content">
-                        <h2 className="gb-scene14-banner__title">
-                          Some moments deserve<br />
-                          <span>to be remembered.</span>
-                        </h2>
-                        <p className="gb-scene14-banner__copy">
-                          {scene.copy}
-                        </p>
-
-                        {/* Primary and Secondary CTA Buttons on the same line */}
-                        <div className="gb-cta-group gb-scene14-banner__ctas">
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.primaryCta)}
-                          >
-                            {scene.primaryCta.label}
-                          </button>
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-white"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : scene.number === '15' ? (
-                  /* SCENE 15: YOUR NEXT CHAPTER STARTS HERE — STAGE DESIGN (MATCHING USER REFERENCE) */
-                  <div className="gb-scene15-stage">
-                    <div className="gb-scene15-stage__bg" aria-hidden="true">
-                      <img
-                        src="/images/scene-15-next-chapter-buses-hd.jpg"
-                        alt="GenBright World School buses and campus grounds beneath open sky"
-                        className="gb-scene15-stage__bg-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="gb-scene15-stage__gradient" />
-                    </div>
-
-                    <div className="gb-scene15-stage__inner">
-                      <div className="gb-scene15-stage__content">
-                        <h2 className="gb-scene15-stage__title">
-                          <span className="gb-scene15-line1">Perhaps their next chapter</span>
-                          <span className="gb-scene15-line2">begins here.</span>
-                        </h2>
-                        <p className="gb-scene15-stage__copy">{scene.copy}</p>
-
-                        <div className="gb-cta-group gb-scene15-stage__ctas">
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.primaryCta)}
-                          >
-                            {scene.primaryCta.label}
-                          </button>
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-white"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 ) : isImageScene ? (
-                  /* IMAGE SCENES (03, 05, 07, 09, 11, 13, 15): STRICTLY PDF HEADLINE + PDF COPY + PDF CTAS + IMAGE */
+                  /* IMAGE SCENES (03, 05, 07): STRICTLY PDF HEADLINE + PDF COPY + PDF CTAS + IMAGE */
                   <div className="gb-split-scene">
                     <div className="gb-split-scene__text">
                       <SceneReferenceHeader

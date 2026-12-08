@@ -122,7 +122,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <button type="button" onClick={() => onScrollTo('scene-15')}>Admissions</button>
+                <a href="/admissions">Admissions</a>
               </li>
             </ul>
           </div>
