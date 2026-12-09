@@ -1,9 +1,8 @@
 const HERO_QUICK_LINKS = [
-  { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
-  { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
-  { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
+  { label: 'Calendar', icon: 'calendar', action: 'route:/calendar' },
+  { label: 'Learning', icon: 'book', action: 'route:/learning' },
+  { label: "Let's Talk", icon: 'chat', action: 'external:https://wa.me/919884335050' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
-  { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
   { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
 ]
 
@@ -46,7 +45,12 @@ interface HeroQuickAccessBarProps {
 
 export function HeroQuickAccessBar({ onScrollTo, onOpenModal }: HeroQuickAccessBarProps) {
   const handleQuickLink = (action: string) => {
+    if (action.startsWith('external:')) {
+      window.open(action.slice('external:'.length), '_blank', 'noopener,noreferrer')
+      return
+    }
     const [type, target] = action.split(':')
+    if (type === 'route') window.location.assign(target)
     if (type === 'scroll') onScrollTo(target)
     if (type === 'modal') onOpenModal(target)
   }

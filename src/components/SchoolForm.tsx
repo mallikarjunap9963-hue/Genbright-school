@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import type { SchoolFormRoute } from '../data/schoolForms'
 
 type FieldType = 'text' | 'email' | 'tel' | 'date' | 'textarea'
@@ -22,38 +22,122 @@ function Field({ name, label, type = 'text', required = false, fullWidth = false
   )
 }
 
-function Choice({ name, label, options, initial = '' }: {
+function Choice({ name, label, options, initial = '', required = true }: {
   name: string
   label: string
   options: string[]
   initial?: string
+  required?: boolean
 }) {
   return (
     <label>
-      <span>{label}<span className="gb-required-mark" aria-hidden="true"> *</span></span>
-      <select name={name} defaultValue={initial} required>
-        <option value="" disabled>Select an option</option>
+      <span>{label}{required && <span className="gb-required-mark" aria-hidden="true"> *</span>}</span>
+      <select name={name} defaultValue={initial} required={required}>
+        <option value="" disabled={required}>Select an option</option>
         {options.map((option) => <option key={option}>{option}</option>)}
       </select>
     </label>
   )
 }
 
-function Checks({ name, label, options }: { name: string; label: string; options: string[] }) {
-  return (
-    <fieldset className="gb-school-form__choices">
-      <legend>{label}</legend>
-      {options.map((option) => (
-        <label className="gb-checkbox" key={option}>
-          <input type="checkbox" name={name} value={option} />
-          {option}
-        </label>
-      ))}
-    </fieldset>
-  )
+const stages = ['Application and student', 'Family and emergency contacts', 'Schooling, care and services', 'Documents and declaration']
+const MAX_PHOTO_BYTES = 200 * 1024
+const MAX_DOC_BYTES = 5 * 1024 * 1024
+
+interface UploadCardProps {
+  name: string
+  label: string
+  hint: string
+  accept: string
+  maxBytes: number
+  maxLabel: string
+  imageOnly?: boolean
 }
 
-const stages = ['Application and student', 'Family and emergency contacts', 'Schooling, care and services', 'Documents and declaration']
+function UploadCard({ name, label, hint, accept, maxBytes, maxLabel, imageOnly = false }: UploadCardProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [fileMeta, setFileMeta] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    if (!file) {
+      setFileMeta(null)
+      setError(null)
+      return
+    }
+    if (imageOnly && !file.type.startsWith('image/')) {
+      input.value = ''
+      setFileMeta(null)
+      setError('Please select a valid image file (JPG, PNG or WebP).')
+      return
+    }
+    if (file.size > maxBytes) {
+      input.value = ''
+      setFileMeta(null)
+      setError(`File must be ${maxLabel} or smaller.`)
+      return
+    }
+    setError(null)
+    const sizeLabel =
+      file.size >= 1024 * 1024
+        ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+        : `${Math.max(1, Math.round(file.size / 1024))} KB`
+    setFileMeta(`${file.name} (${sizeLabel})`)
+  }
+
+  function handleClear() {
+    if (inputRef.current) inputRef.current.value = ''
+    setFileMeta(null)
+    setError(null)
+  }
+
+  return (
+    <div className={`gb-upload-card${fileMeta ? ' is-selected' : ''}${error ? ' has-error' : ''}`}>
+      <div className="gb-upload-card__top">
+        <div className="gb-upload-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <div className="gb-upload-card__info">
+          <span className="gb-upload-card__title">{label}</span>
+          <span className="gb-upload-card__hint">{hint}</span>
+        </div>
+      </div>
+
+      <div className="gb-upload-card__controls">
+        <label className="gb-upload-card__trigger">
+          <input
+            ref={inputRef}
+            name={name}
+            type="file"
+            accept={accept}
+            onChange={handleChange}
+            className="gb-upload-card__input"
+          />
+          <span>{fileMeta ? 'Change file' : 'Choose file'}</span>
+        </label>
+        {fileMeta && (
+          <button
+            type="button"
+            className="gb-upload-card__clear"
+            onClick={handleClear}
+            aria-label={`Remove ${label}`}
+          >
+            Remove
+          </button>
+        )}
+      </div>
+
+      {fileMeta && <p className="gb-upload-card__meta">{fileMeta}</p>}
+      {error && <p className="gb-upload-card__error" role="alert">{error}</p>}
+    </div>
+  )
+}
 
 export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRoute; showHeading?: boolean }) {
   const { kind, role, interest, subject } = route
@@ -91,7 +175,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
     try {
       const url = new URL(endpoint, window.location.origin)
       if (url.protocol !== 'https:' && url.origin !== window.location.origin) throw new Error('Invalid endpoint')
-      const response = await fetch(url, { method: 'POST', body: new URLSearchParams([...data].map(([key, value]) => [key, String(value)])) })
+      const response = await fetch(url, { method: 'POST', body: new URLSearchParams([...data].map(([key, value]) => [key, value instanceof File ? value.name : String(value)])) })
       if (!response.ok || !(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('Submission failed')
       const result: unknown = await response.json()
       if (typeof result !== 'object' || result === null || !('accepted' in result) || result.accepted !== true) throw new Error('Submission was not accepted')
@@ -130,16 +214,17 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
           </div>
           <fieldset hidden={step !== 0} data-application-step>
             <div className="gb-form-grid">
-              <Choice name="grade" label="Grade applying for" options={['Nursery', 'LKG', 'UKG', ...Array.from({ length: 8 }, (_, i) => `Grade ${i + 1}`)]} />
-              <Field name="applicationDate" label="Application date" type="date" />
-              <Field name="studentName" label="Student full name" required />
-              <Field name="dateOfBirth" label="Date of birth" type="date" required />
+              <Choice name="grade" label="Grade applying for" required={false} options={['Nursery', 'LKG', 'UKG', ...Array.from({ length: 8 }, (_, i) => `Grade ${i + 1}`)]} />
+              <Field name="applicationDate" label="Application date" type="date" required />
+              <Field name="studentName" label="Student full name" />
+              <Field name="dateOfBirth" label="Date of birth" type="date" />
               <Field name="preferredName" label="Preferred name" />
               <Field name="homeLanguage" label="Home language" />
               <Field
                 name="homeAddress"
                 label="Home address"
                 type="textarea"
+                required
                 fullWidth
                 autoComplete="street-address"
                 placeholder="House or flat number, street, area, city and PIN code"
@@ -149,7 +234,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
           <fieldset hidden={step !== 1} data-application-step>
             <div className="gb-form-grid">
               <Field name="guardian1Name" label="Parent or guardian 1 name" required />
-              <Field name="guardian1Relationship" label="Relationship to student" required />
+              <Choice name="guardian1Relationship" label="Relationship to student" options={['Mother', 'Father', 'Others']} />
               <Field name="guardian1Phone" label="Parent or guardian 1 phone" type="tel" required />
               <Field name="guardian1Email" label="Parent or guardian 1 email" type="email" required />
               <Field name="guardian2Name" label="Parent or guardian 2 name" />
@@ -157,7 +242,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
               <Field name="guardian2Phone" label="Parent or guardian 2 phone" type="tel" />
               <Field name="guardian2Email" label="Parent or guardian 2 email" type="email" />
               <Field name="emergencyName" label="Emergency contact name" required />
-              <Field name="emergencyRelationship" label="Emergency contact relationship" required />
+              <Choice name="emergencyRelationship" label="Emergency contact relationship" options={['Mother', 'Father', 'Others']} />
               <Field name="emergencyPhone" label="Emergency contact phone" type="tel" required />
             </div>
           </fieldset>
@@ -175,10 +260,44 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             <p>The school handles photo, media, field-trip and activity permissions separately.</p>
           </fieldset>
           <fieldset hidden={step !== 3} data-application-step>
-            <Checks name="supportingDocuments" label="Supporting documents available, if applicable" options={[
-              'Proof of date of birth', 'Student photograph', 'Parent or guardian ID', 'Previous school reports',
-              'Transfer or leaving certificate', 'Relevant care or support information', 'Other requested documents',
-            ]} />
+            <div className="gb-school-form__uploads-section">
+              <p className="gb-school-form__uploads-heading">Optional documents &amp; student photograph</p>
+              <div className="gb-school-form__upload-grid">
+                <UploadCard
+                  name="dobProof"
+                  label="Proof of date of birth"
+                  hint="PDF, JPG or PNG · Optional (max 5 MB)"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
+                  maxBytes={MAX_DOC_BYTES}
+                  maxLabel="5 MB"
+                />
+                <UploadCard
+                  name="aadhaarDoc"
+                  label="Aadhaar"
+                  hint="PDF, JPG or PNG · Optional (max 5 MB)"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
+                  maxBytes={MAX_DOC_BYTES}
+                  maxLabel="5 MB"
+                />
+                <UploadCard
+                  name="tcDoc"
+                  label="TC (Transfer Certificate)"
+                  hint="PDF, JPG or PNG · Optional (max 5 MB)"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
+                  maxBytes={MAX_DOC_BYTES}
+                  maxLabel="5 MB"
+                />
+                <UploadCard
+                  name="studentPhoto"
+                  label="Student photograph"
+                  hint="JPG, PNG or WebP · Max 200 KB"
+                  accept="image/jpeg,image/png,image/webp"
+                  maxBytes={MAX_PHOTO_BYTES}
+                  maxLabel="200 KB"
+                  imageOnly
+                />
+              </div>
+            </div>
             <Field name="declarantName" label="Parent or guardian signing the declaration" required />
             <label className="gb-checkbox">
               <input name="declaration" type="checkbox" value="yes" required />
@@ -186,25 +305,45 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             </label>
           </fieldset>
         </>
+      ) : isVisit ? (
+        <>
+          <div className="gb-form-grid">
+            <Field name="name" label="Parent or guardian name" required />
+            <Field name="childName" label="Child’s name" required />
+            <Field name="childAge" label="Child’s age" required />
+            <Field name="visitDate" label="Preferred visit date" type="date" required />
+            <Field name="phone" label="Phone" type="tel" required />
+            <Field name="email" label="Email" type="email" required />
+            <Field
+              name="address"
+              label="Address"
+              type="textarea"
+              required
+              fullWidth
+              autoComplete="street-address"
+              placeholder="House or flat number, street, area, city and PIN code"
+            />
+          </div>
+          <Field name="message" label="Message or questions" type="textarea" required />
+          <label className="gb-checkbox"><input type="checkbox" name="contactConsent" value="yes" required /> <span>I agree to be contacted about this enquiry.<span className="gb-required-mark" aria-hidden="true"> *</span></span></label>
+        </>
       ) : (
         <>
           <div className="gb-form-grid">
-            {!isVisit && <Choice name="role" label="I am contacting as" initial={role} options={['Parent', 'Preschool', 'Weekend Club family', 'Collaborator', 'Applicant']} />}
-            <Field name="name" label={isVisit ? 'Parent or guardian name' : 'Name'} required />
-            {!isVisit && <Field name="organisation" label={role === 'Preschool' ? 'Preschool name' : 'Organisation, if relevant'} required={role === 'Preschool'} />}
+            <Choice name="role" label="I am contacting as" initial={role} options={['Parent', 'Preschool', 'Weekend Club family', 'Collaborator', 'Applicant']} />
+            <Field name="name" label="Name" required />
+            <Field name="organisation" label={role === 'Preschool' ? 'Preschool name' : 'Organisation, if relevant'} required={role === 'Preschool'} />
             <Field name="phone" label="Phone" type="tel" required />
             <Field name="email" label="Email" type="email" required />
             <Field name="city" label="Area or city" />
-            <Field name="childGrade" label="Child’s age or grade" required={isVisit} />
-            {isVisit && <Field name="visitDate" label="Preferred visit date" type="date" />}
-            {!isVisit && <Choice name="contactMethod" label="Preferred contact method" options={['Phone', 'Email', 'WhatsApp']} />}
+            <Field name="childGrade" label="Child’s age or grade" />
+            <Choice name="contactMethod" label="Preferred contact method" options={['Phone', 'Email', 'WhatsApp']} />
             {role === 'Applicant' && <Field name="roleInterest" label="Role or learning centre of interest" required />}
             {role === 'Applicant' && <Field name="qualifications" label="Experience and qualifications" type="textarea" />}
           </div>
           <fieldset className="gb-school-form__choices">
             <legend>Areas of interest</legend>
-            {(isVisit ? ['Cambridge academics', 'Early Years', 'Learning Centres', 'Life skills', 'Admissions information', 'Transport', 'Other']
-              : ['Parent Circle', 'Little Circle', 'Weekend Club', 'Events', 'Partnerships']).map((option) => (
+            {['Parent Circle', 'Little Circle', 'Weekend Club', 'Events', 'Partnerships'].map((option) => (
               <label className="gb-checkbox" key={option}>
                 <input type="checkbox" name="interests" value={option} defaultChecked={option === interest} />
                 {option}

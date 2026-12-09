@@ -1205,3 +1205,552 @@
     font-size: clamp(1.65rem, 7.2vw, 2.1rem);
   }
 }
+
+
+/* ==========================================================================
+   OUR FOUNDERS & LEADERSHIP SECTION (ABOUT US PAGE)
+   ========================================================================== */
+.gb-disc-founders-section {
+  background: #ffffff;
+  padding: clamp(3.25rem, 5.5vw, 5rem) 0 clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.gb-disc-founders-section + .gb-home-contact {
+  border-top-width: 1.25rem;
+}
+
+.gb-disc-founders__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(2rem, 3.5vw, 3rem);
+}
+
+.gb-disc-founders__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #125435;
+  text-transform: uppercase;
+}
+
+.gb-disc-founders__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+}
+
+.gb-disc-founders__title-navy {
+  color: #031e3c;
+}
+
+.gb-disc-founders__title-gold {
+  color: #ffc548;
+}
+
+.gb-disc-founders__lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #3a4f63;
+}
+
+/* FEATURED FOUNDER SPOTLIGHT */
+.gb-disc-founder-spotlight {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  background: linear-gradient(135deg, #031e3c 0%, #003469 100%);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  box-shadow: 0 22px 48px rgba(3, 30, 60, 0.16);
+}
+
+.gb-disc-founder-spotlight__media {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0a2a4d;
+}
+
+.gb-disc-founder-spotlight__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-disc-founder-spotlight__body {
+  color: #ffffff;
+  padding: 0.5rem clamp(0.25rem, 1.5vw, 1.25rem);
+}
+
+.gb-disc-founder-spotlight__badge {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 197, 72, 0.16);
+  border: 1px solid rgba(255, 197, 72, 0.5);
+  color: #ffc548;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.9rem;
+}
+
+.gb-disc-founder-spotlight__name {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.gb-disc-founder-spotlight__role {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffc548;
+}
+
+.gb-disc-founder-spotlight__bio {
+  margin: 0 0 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.gb-disc-founder-spotlight__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.gb-disc-founder-spotlight__stats strong {
+  display: block;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  color: #ffc548;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.gb-disc-founder-spotlight__stats span {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* 4-COLUMN FULL-BLEED OVERLAY LEADERSHIP CARDS */
+.gb-disc-founders-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gb-disc-founders-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.gb-disc-founder-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gb-disc-founder-profile__photo-btn {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+}
+
+.gb-disc-founder-profile__photo-wrap {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.gb-disc-founder-profile__photo-btn:hover .gb-disc-founder-profile__photo-wrap,
+.gb-disc-founder-profile__photo-btn:focus-visible .gb-disc-founder-profile__photo-wrap {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.22);
+}
+
+.gb-disc-founder-profile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-disc-advisor-profile .gb-disc-founder-profile__photo-wrap {
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+.gb-disc-advisor-profile .gb-disc-founder-profile__img {
+  border-radius: 50%;
+}
+
+.gb-disc-advisor-profile .gb-disc-founder-profile__photo-btn:hover .gb-disc-founder-profile__photo-wrap,
+.gb-disc-advisor-profile .gb-disc-founder-profile__photo-btn:focus-visible .gb-disc-founder-profile__photo-wrap {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+.gb-disc-founder-profile__name {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: #0b1623;
+  line-height: 1.2;
+}
+
+.gb-disc-founder-profile__meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.gb-disc-founder-profile__role {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #d86a43;
+}
+
+.gb-disc-founder-profile__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: transparent;
+  color: #145c7a;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.gb-disc-founder-profile__more:hover {
+  background: #edf6fa;
+  border-color: #145c7a;
+  color: #0b3d52;
+}
+
+/* OUR ADVISORS SECTION (CIRCULAR PORTRAIT GRID) */
+.gb-disc-advisors-section {
+  background: #f8fafc;
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid #e6edf5;
+}
+
+.gb-disc-advisors-section + .gb-home-contact {
+  border-top-width: 1.5rem;
+}
+
+.gb-disc-advisors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.gb-disc-advisor-profile__photo-btn {
+  width: 196px;
+  margin-bottom: 1rem;
+}
+
+.gb-disc-advisor-profile__name {
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  margin-bottom: 0.28rem;
+}
+
+.gb-disc-advisor-profile__role {
+  font-size: 0.88rem;
+  margin-bottom: 0.55rem;
+}
+
+.gb-disc-advisor-profile__desc {
+  margin: 0;
+  max-width: 250px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #4a5d73;
+}
+
+@media (max-width: 1024px) {
+  .gb-disc-advisors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .gb-disc-advisors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOUNDER BIO POPUP MODAL */
+.gb-founder-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(3, 22, 46, 0.64);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.gb-founder-modal {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 28px 64px rgba(3, 22, 46, 0.32);
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
+}
+
+.gb-founder-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #dce3ec;
+  background: #f8fafc;
+  color: #031e3c;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gb-founder-modal__close:hover {
+  background: #031e3c;
+  color: #ffffff;
+}
+
+.gb-founder-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e6edf5;
+  margin-bottom: 1.25rem;
+  padding-right: 2rem;
+}
+
+.gb-founder-modal__avatar-ring {
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  overflow: hidden;
+  background: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+.gb-founder-modal__avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-founder-modal__role-badge {
+  display: inline-block;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: #fff5e0;
+  border: 1px solid #f0cf7b;
+  color: #9e6b0c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.gb-founder-modal__name {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  color: #031e3c;
+  line-height: 1.15;
+}
+
+.gb-founder-modal__school {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #54687d;
+}
+
+.gb-founder-modal__bio {
+  margin: 0 0 1.15rem;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #24364a;
+}
+
+.gb-founder-modal__highlights {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #031e3c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.gb-founder-modal__highlights li::marker {
+  color: #c5a55b;
+}
+
+@media (max-width: 560px) {
+  .gb-founder-modal__header {
+    flex-direction: column;
+    text-align: center;
+    padding-right: 0;
+  }
+}
+
+.gb-disc-founder-card {
+  position: relative;
+  aspect-ratio: 4 / 4.8;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid #e6edf5;
+  background: #0a2240;
+  box-shadow: 0 14px 34px rgba(3, 30, 60, 0.12);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.gb-disc-founder-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffc548;
+  box-shadow: 0 22px 44px rgba(3, 30, 60, 0.2);
+}
+
+.gb-disc-founder-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gb-disc-founder-card:hover .gb-disc-founder-card__img {
+  transform: scale(1.06);
+}
+
+.gb-disc-founder-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 22, 46, 0) 44%,
+    rgba(3, 22, 46, 0.68) 76%,
+    rgba(3, 22, 46, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.gb-disc-founder-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 1.15rem 1rem 1.2rem;
+  text-align: center;
+}
+
+.gb-disc-founder-card__name {
+  margin: 0 0 0.28rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.gb-disc-founder-card__role {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 1024px) {
+  .gb-disc-founders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .gb-disc-founder-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-disc-founder-spotlight__media {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .gb-disc-founders-grid {
+    grid-template-columns: 1fr;
+  }
+}

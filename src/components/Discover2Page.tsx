@@ -8,11 +8,10 @@ import './Discover2Page.css'
 
 
 const HERO_QUICK_LINKS = [
-  { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
-  { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
-  { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
+  { label: 'Calendar', icon: 'calendar', action: 'route:/calendar' },
+  { label: 'Learning', icon: 'book', action: 'route:/learning' },
+  { label: "Let's Talk", icon: 'chat', action: 'external:https://wa.me/919884335050' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
-  { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
   { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
 ]
 
@@ -558,7 +557,11 @@ export function Discover2Page({
                   type="button"
                   className="gb-hero-quick-access__link"
                   onClick={() => {
-                    if (link.action.startsWith('scroll:')) {
+                    if (link.action.startsWith('external:')) {
+                      window.open(link.action.slice('external:'.length), '_blank', 'noopener,noreferrer')
+                    } else if (link.action.startsWith('route:')) {
+                      window.location.assign(link.action.replace('route:', ''))
+                    } else if (link.action.startsWith('scroll:')) {
                       scrollToDiscover2Section(link.action.replace('scroll:', ''))
                     } else if (link.action.startsWith('modal:')) {
                       onOpenModal(link.action.replace('modal:', ''))

@@ -56,11 +56,10 @@ const LEARNER_PROFILES = [
 const CAMPUS_TOUR_URL = 'https://www.makemy360.com/genbrightworldschool/'
 
 const HERO_QUICK_LINKS = [
-  { label: 'Calendar', icon: 'calendar', action: 'modal:bright-times' },
-  { label: 'Learning', icon: 'book', action: 'scroll:scene-03' },
-  { label: "Let's Talk", icon: 'chat', action: 'modal:admissions' },
+  { label: 'Calendar', icon: 'calendar', action: 'route:/calendar' },
+  { label: 'Learning', icon: 'book', action: 'route:/learning' },
+  { label: "Let's Talk", icon: 'chat', action: 'external:https://wa.me/919884335050' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
-  { label: 'Parent Portal', icon: 'parent', action: 'modal:parent-portal' },
   { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
 ]
 
@@ -145,7 +144,6 @@ const FOUNDERS_AND_LEADERS = [
 ]
 
 interface StoryScenesListProps {
-  showAerialTour?: boolean
   onScrollTo: (id: string) => void
   onOpenModal: (modalId: string) => void
   excludeHero?: boolean
@@ -341,35 +339,18 @@ function renderCentreIcon(name: string) {
   )
 }
 
-let hasOpenedAerialTour = false
-
 export const StoryScenesList = React.memo(function StoryScenesList({
   onScrollTo,
   onOpenModal,
   excludeHero = false,
-  showAerialTour = false,
 }: StoryScenesListProps) {
   const mainRef = useRef<HTMLElement | null>(null)
   const heroStageRef = useRef<HTMLDivElement>(null)
-  const aerialTourRef = useRef<HTMLDialogElement>(null)
-  const [aerialTourOpen, setAerialTourOpen] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const centresCarouselRef = useRef<HTMLDivElement | null>(null)
   const [canScrollCentresBack, setCanScrollCentresBack] = useState(false)
   const [canScrollCentresForward, setCanScrollCentresForward] = useState(true)
-
-  useEffect(() => {
-    const dialog = aerialTourRef.current
-    if (!showAerialTour || excludeHero || !dialog || hasOpenedAerialTour) return
-
-    const timer = window.setTimeout(() => {
-      dialog.showModal()
-      hasOpenedAerialTour = true
-      setAerialTourOpen(true)
-    }, 3500)
-
-    return () => window.clearTimeout(timer)
-  }, [excludeHero, showAerialTour])
+  const [tourInteractive, setTourInteractive] = useState(false)
 
   useEffect(() => {
     const stage = heroStageRef.current
@@ -387,7 +368,12 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   }, [excludeHero])
 
   const handleQuickLink = (action: string) => {
+    if (action.startsWith('external:')) {
+      window.open(action.slice('external:'.length), '_blank', 'noopener,noreferrer')
+      return
+    }
     const [type, target] = action.split(':')
+    if (type === 'route') window.location.assign(target)
     if (type === 'scroll') onScrollTo(target)
     if (type === 'modal') onOpenModal(target)
   }
@@ -553,30 +539,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                     </div>
                   </div>
                 </div>
-                <dialog
-                  ref={aerialTourRef}
-                  className="gb-hero-aerial"
-                  aria-labelledby="gb-hero-aerial-title"
-                  onClose={() => setAerialTourOpen(false)}
-                >
-                  <div className="gb-hero-aerial__heading">
-                    <div>
-                      <h2 id="gb-hero-aerial-title">Aerial Campus Tour</h2>
-                      <p>Drag to explore GenBright from above</p>
-                    </div>
-                    <form method="dialog">
-                      <button type="submit" aria-label="Close aerial tour">×</button>
-                    </form>
-                  </div>
-                  {aerialTourOpen && (
-                    <iframe
-                      src={CAMPUS_TOUR_URL}
-                      title="Aerial view of GenBright World School"
-                      allowFullScreen
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  )}
-                </dialog>
                 <nav className="gb-hero-quick-access" aria-label="Hero quick links">
                   <div className="gb-hero-quick-access__links">
                     {HERO_QUICK_LINKS.map((link) => (
@@ -826,23 +788,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                         </h2>
 
                         <AnimatedCopy text={scene.copy} className="gb-lead-copy gb-scene04-lead" />
-
-                        <div className="gb-cta-group gb-scene04-ctas">
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.primaryCta)}
-                          >
-                            {scene.primaryCta.label}
-                          </button>
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-dark"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        </div>
                       </div>
 
                       <div className="gb-scene04-top__visual">
@@ -947,36 +892,68 @@ export const StoryScenesList = React.memo(function StoryScenesList({
 
                       <AnimatedCopy text={scene.copy} className="gb-scene06-copy" />
 
-                      {excludeHero && (
-                        <div className="gb-cta-group gb-scene06-ctas">
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--primary-forest"
-                            onClick={() => handleCta(scene.primaryCta)}
-                          >
-                            {scene.primaryCta.label}
-                          </button>
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-dark"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        </div>
-                      )}
+                      <div className="gb-cta-group gb-scene06-ctas">
+                        <button
+                          type="button"
+                          className="gb-btn gb-btn--primary-forest"
+                          onClick={() => handleCta(scene.primaryCta)}
+                        >
+                          {scene.primaryCta.label}
+                        </button>
+                        <button
+                          type="button"
+                          className="gb-btn gb-btn--outline-dark"
+                          onClick={() => handleCta(scene.secondaryCta)}
+                        >
+                          {scene.secondaryCta.label}
+                        </button>
+                      </div>
                     </div>
 
                     <div className="gb-scene06-media">
-                      <iframe
-                        id="campus-aerial-tour"
-                        className="gb-scene06-tour"
-                        src={CAMPUS_TOUR_URL}
-                        title="360° aerial tour of GenBright World School"
-                        loading="lazy"
-                        allowFullScreen
-                        referrerPolicy="no-referrer-when-downgrade"
-                      />
+                      <div className="gb-scene06-tour-frame">
+                        <div className="gb-scene06-tour-bar">
+                          <div className="gb-scene06-tour-bar__title">
+                            <span className="gb-scene06-tour-bar__dot" aria-hidden="true" />
+                            <span>360° Aerial Campus Tour</span>
+                          </div>
+                          <a
+                            href={CAMPUS_TOUR_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="gb-scene06-tour-bar__link"
+                          >
+                            Full View ↗
+                          </a>
+                        </div>
+                        <div
+                          className={`gb-scene06-tour-stage${tourInteractive ? ' is-interactive' : ''}`}
+                          onMouseLeave={() => setTourInteractive(false)}
+                        >
+                          <iframe
+                            id="campus-aerial-tour"
+                            className="gb-scene06-tour"
+                            src={CAMPUS_TOUR_URL}
+                            title="360° aerial tour of GenBright World School"
+                            loading="lazy"
+                            scrolling="no"
+                            allowFullScreen
+                            referrerPolicy="no-referrer-when-downgrade"
+                          />
+                          {!tourInteractive && (
+                            <button
+                              type="button"
+                              className="gb-scene06-tour-overlay"
+                              onClick={() => setTourInteractive(true)}
+                              aria-label="Activate interactive 360 degree campus tour"
+                            >
+                              <span className="gb-scene06-tour-overlay__pill">
+                                Click to explore 360° campus
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ) : scene.number === '07' ? (

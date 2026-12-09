@@ -125,7 +125,7 @@ export const STORY_SCENES: StorySceneData[] = [
       'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1400&q=85',
     imageAlt: 'They grow up only once.',
     theme: 'white',
-    primaryCta: { label: 'Discover Our Story', actionType: 'scroll', target: 'scene-02', homeHref: '/discover' },
+    primaryCta: { label: 'About Our Story', actionType: 'scroll', target: 'scene-02', homeHref: '/discover' },
     secondaryCta: { label: 'Book a Campus Visit', actionType: 'modal', target: 'campus-visit' },
   },
   {
@@ -206,7 +206,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'GenBright World School modern campus building facade with architectural wave entrance and landscaped grounds',
     theme: 'white',
     primaryCta: { label: 'Explore Campus', actionType: 'scroll', target: 'scene-08', homeHref: '/campus' },
-    secondaryCta: { label: 'View 360° Campus Tour', actionType: 'scroll', target: 'campus-aerial-tour' },
+    secondaryCta: { label: 'View Gallery', actionType: 'scroll', target: 'campus-aerial-tour' },
   },
   {
     id: 'scene-07',

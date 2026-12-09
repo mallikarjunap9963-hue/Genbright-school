@@ -17,6 +17,8 @@ import { StoriesPage } from './components/StoriesPage'
 import { ExplorePage } from './components/ExplorePage'
 import { EventsNewsPage } from './components/EventsNewsPage'
 import { EventDetailPage } from './components/EventDetailPage'
+import { CalendarPage } from './components/CalendarPage'
+import { HomeContactSection } from './components/HomeContactSection'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 import './PageLayout.css'
@@ -33,6 +35,7 @@ type ActiveView =
   | 'community'
   | 'admissions'
   | 'stories'
+  | 'calendar'
   | 'events'
   | `event:${string}`
   | ExplorePath
@@ -48,6 +51,7 @@ function getInitialView(): ActiveView {
   const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === pathname)
   if (explorePage) return explorePage.href
   if (pathname === '/stories') return 'stories'
+  if (pathname === '/calendar') return 'calendar'
   if (
     window.location.pathname === '/admissions' ||
     window.location.pathname === '/admissions-at-genbright' ||
@@ -125,7 +129,9 @@ export function App() {
   const [activeModal, setActiveModal] = useState<string | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
   const [showLoader, setShowLoader] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    () =>
+      getInitialView() !== 'calendar' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 
   const handleLoaderComplete = useCallback(() => {
@@ -656,6 +662,20 @@ export function App() {
           {explorePage ? <ExplorePage path={explorePage.href} onOpenModal={handleOpenModal} /> : <StoriesPage />}
           <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
         </>
+      ) : activeView === 'calendar' ? (
+        <CalendarPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
       ) : activeView === 'discover' ? (
         <DiscoverPage
           onBackHome={handleBackHome}
@@ -769,8 +789,9 @@ export function App() {
           <StoryScenesList
             onScrollTo={scrollToScene}
             onOpenModal={handleOpenModal}
-            showAerialTour={!showLoader && !activeModal && !chatOpen}
           />
+
+          <HomeContactSection />
 
           <Footer
             onScrollTo={scrollToScene}
@@ -784,18 +805,59 @@ export function App() {
         onClose={handleCloseModal}
       />
 
-      {activeView === 'home' && !chatOpen && (
-        <a
-          className="gb-chat-widget__whatsapp"
-          href={'https://wa.me/' + BRAND_INFO.phone.replace(/\D/g, '')}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with GenBright on WhatsApp"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2a10 10 0 0 0-8.64 15.03L2 22l5.1-1.34A10 10 0 1 0 12 2Zm0 18.2a8.17 8.17 0 0 1-4.19-1.15l-.32-.19-2.84.75.76-2.77-.21-.34A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.54.06-.24-.13-1.04-.39-1.98-1.23-.73-.65-1.22-1.45-1.36-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.24-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.59.25 1.05.41 1.41.52.59.19 1.12.16 1.55.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z" />
-          </svg>
-        </a>
+      {!chatOpen && (
+        <div className="gb-floating-social" aria-label="Social media quick links">
+          <a
+            className="gb-floating-social__btn gb-floating-social__btn--instagram"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow GenBright on Instagram"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
+            <span className="gb-floating-social__label">Instagram</span>
+          </a>
+          <a
+            className="gb-floating-social__btn gb-floating-social__btn--facebook"
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow GenBright on Facebook"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.7V21h3.4Z" />
+            </svg>
+            <span className="gb-floating-social__label">Facebook</span>
+          </a>
+          <a
+            className="gb-floating-social__btn gb-floating-social__btn--youtube"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Subscribe to GenBright on YouTube"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z" />
+            </svg>
+            <span className="gb-floating-social__label">YouTube</span>
+          </a>
+          <a
+            className="gb-floating-social__btn gb-chat-widget__whatsapp"
+            href={'https://wa.me/' + BRAND_INFO.phone.replace(/\D/g, '')}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with GenBright on WhatsApp"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.64 15.03L2 22l5.1-1.34A10 10 0 1 0 12 2Zm0 18.2a8.17 8.17 0 0 1-4.19-1.15l-.32-.19-2.84.75.76-2.77-.21-.34A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.54.06-.24-.13-1.04-.39-1.98-1.23-.73-.65-1.22-1.45-1.36-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.24-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.59.25 1.05.41 1.41.52.59.19 1.12.16 1.55.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z" />
+            </svg>
+            <span className="gb-floating-social__label">WhatsApp</span>
+          </a>
+        </div>
       )}
 
       {chatOpen && (
