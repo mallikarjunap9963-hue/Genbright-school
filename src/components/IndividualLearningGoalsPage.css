@@ -1,0 +1,10 @@
+.gb-ilg-page {
+  width: 100%;
+  overflow-x: clip;
+  background: #ffffff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-ilg-page .gb-home-contact {
+  padding-top: clamp(2rem, 3.5vw, 3rem) !important;
+}

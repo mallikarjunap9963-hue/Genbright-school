@@ -704,8 +704,7 @@ img {
   content-visibility: visible !important;
   contain: none !important;
   position: relative;
-  border-top: clamp(2.75rem, 4.5vw, 4.25rem) solid #ffffff;
-  background: #00b273 !important;
+  background: #ffffff !important;
   background-clip: padding-box;
 }
 
@@ -6170,7 +6169,7 @@ img {
   height: 100%;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 48px rgba(19, 44, 32, 0.14);
+  box-shadow: none;
   border: 1px solid rgba(19, 44, 32, 0.08);
   background: #132c20;
 }
@@ -8095,7 +8094,7 @@ img {
   overflow: hidden;
   background: #031e3c;
   border: 1px solid rgba(3, 30, 60, 0.14);
-  box-shadow: 0 24px 56px rgba(3, 30, 60, 0.18);
+  box-shadow: none;
 }
 
 .gb-scene06-tour-bar {
@@ -8164,45 +8163,7 @@ img {
   height: 100%;
   border: 0;
   background: #081c30;
-  pointer-events: none;
-}
-
-.gb-scene06-tour-stage.is-interactive .gb-scene06-tour {
   pointer-events: auto;
-}
-
-.gb-scene06-tour-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 1rem;
-  border: 0;
-  background: linear-gradient(180deg, transparent 62%, rgba(3, 30, 60, 0.42) 100%);
-  cursor: pointer;
-}
-
-.gb-scene06-tour-overlay__pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.48rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(3, 30, 60, 0.88);
-  border: 1px solid rgba(255, 197, 72, 0.7);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 20px rgba(3, 30, 60, 0.3);
-  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-}
-
-.gb-scene06-tour-overlay:hover .gb-scene06-tour-overlay__pill {
-  background: #ffc548;
-  color: #031e3c;
-  transform: translateY(-2px);
 }
 
 @media (max-width: 900px) {
@@ -10045,7 +10006,7 @@ img {
 
 #scene-03.gb-scene,
 #scene-03.gb-scene.gb-scene--green {
-  background-color: #00b273 !important;
+  background-color: #ffffff !important;
 }
 
 /* Scene 13: Royal Blue (#0064EC) Background with 100% visible white title & white copy */
@@ -11451,5 +11412,427 @@ img {
   .gb-btn {
     max-width: 100%;
     white-space: normal;
+  }
+}
+
+/* Uniform pure-white spacing between every homepage section */
+.gb-story-main {
+  --gb-home-section-gap: clamp(2.25rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gb-home-section-gap);
+  background-color: #ffffff;
+}
+
+.gb-story-main > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* White homepage sections rely on .gb-story-main gap so they never double-stack white space */
+.gb-story-main > #scene-06.gb-scene,
+.gb-story-main > #scene-04.gb-scene {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* The entry popup gets its own image-and-form layout; section forms keep their existing design. */
+.gb-modal-card.gb-modal-card--campus-visit {
+  width: min(1020px, 100%);
+  max-width: 1020px;
+  max-height: 90dvh;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid rgba(3, 30, 60, 0.14);
+  border-top: 4px solid #ffc548;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 28px 70px rgba(3, 22, 46, 0.34);
+}
+
+.gb-modal-card--campus-visit .gb-modal-close {
+  z-index: 4;
+  top: 1rem;
+  right: 1rem;
+  background: #f1f5f9;
+  color: #031e3c;
+  border: 1px solid #dce5f0;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.gb-modal-card--campus-visit .gb-modal-close:hover {
+  background: #031e3c;
+  color: #ffffff;
+  border-color: #031e3c;
+}
+
+.gb-campus-visit-popup {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.88fr) minmax(0, 1.12fr);
+  min-height: 500px;
+  max-height: calc(90dvh - 4px);
+}
+
+.gb-campus-visit-popup__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  min-width: 0;
+  overflow: hidden;
+  background: #031e3c;
+  color: #ffffff;
+}
+
+.gb-campus-visit-popup__visual::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 30, 60, 0.45) 0%,
+    rgba(3, 30, 60, 0.08) 38%,
+    rgba(3, 30, 60, 0.88) 100%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.gb-campus-visit-popup__visual-img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.gb-campus-visit-popup__top-badge {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  background: rgba(3, 30, 60, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 197, 72, 0.65);
+  color: #ffc548;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gb-campus-visit-popup__top-badge > span:first-child {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc548;
+}
+
+.gb-campus-visit-popup__school-name {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  background: rgba(3, 30, 60, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.gb-campus-visit-popup__school-name small {
+  color: #ffc548;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.gb-campus-visit-popup__school-name strong {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.gb-campus-visit-popup__school-name span {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.gb-campus-visit-popup__form {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  padding: clamp(1.35rem, 2.8vw, 2.15rem);
+}
+
+.gb-campus-visit-popup__pill {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: #fff6df;
+  border: 1px solid #f4d686;
+  color: #031e3c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__header h3 {
+  margin-bottom: 0.35rem;
+  color: #031e3c;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__header p {
+  margin-bottom: 1.05rem;
+  color: #54687d;
+  font-size: 0.85rem;
+}
+
+.gb-campus-visit-popup__form .gb-school-form .gb-form-grid {
+  gap: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.gb-campus-visit-popup__form .gb-school-form label {
+  gap: 0.28rem;
+  color: #031e3c;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gb-campus-visit-popup__form .gb-school-form input:not([type='checkbox']),
+.gb-campus-visit-popup__form .gb-school-form select,
+.gb-campus-visit-popup__form .gb-school-form textarea {
+  min-height: 40px;
+  padding: 0.5rem 0.78rem;
+  border: 1.5px solid #d7e1ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #031e3c;
+  font-size: 0.88rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gb-campus-visit-popup__form .gb-school-form input:not([type='checkbox']):focus,
+.gb-campus-visit-popup__form .gb-school-form select:focus,
+.gb-campus-visit-popup__form .gb-school-form textarea:focus {
+  border-color: #003469;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 52, 105, 0.1);
+  outline: none;
+}
+
+.gb-campus-visit-popup__form .gb-school-form textarea {
+  min-height: 58px;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__choices {
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__choices .gb-checkbox {
+  min-height: 34px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.76rem;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__actions {
+  justify-content: stretch;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #ffc94d, #ffb72e);
+  color: #031e3c;
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(255, 197, 72, 0.28);
+  transition: transform 0.16s ease, background-color 0.18s ease;
+}
+
+.gb-campus-visit-popup__form .gb-school-form__button:hover:not(:disabled) {
+  background: #ffd36a;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .gb-modal-card.gb-modal-card--campus-visit {
+    max-height: 92svh;
+  }
+
+  .gb-campus-visit-popup {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 205px minmax(0, 1fr);
+    height: auto;
+    max-height: 92svh;
+    min-height: 0;
+  }
+
+  .gb-campus-visit-popup__visual {
+    padding: 0.85rem;
+  }
+
+  .gb-campus-visit-popup__school-name {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .gb-campus-visit-popup__school-name strong {
+    font-size: 0.98rem;
+  }
+
+  .gb-campus-visit-popup__school-name span {
+    font-size: 0.76rem;
+  }
+
+  .gb-campus-visit-popup__form {
+    justify-content: flex-start;
+    padding: 1.25rem;
+  }
+}
+
+/* Remove resting and hover shadows from the four Scene 04 pillar cards. */
+#root .gb-app #scene-04 .gb-glass-pillar-card,
+#root .gb-app #scene-04 .gb-glass-pillar-card:hover,
+#root .gb-app #scene-04 .gb-glass-pillar-card--1,
+#root .gb-app #scene-04 .gb-glass-pillar-card--1:hover,
+#root .gb-app #scene-04 .gb-glass-pillar-card--2,
+#root .gb-app #scene-04 .gb-glass-pillar-card--2:hover,
+#root .gb-app #scene-04 .gb-glass-pillar-card--3,
+#root .gb-app #scene-04 .gb-glass-pillar-card--3:hover,
+#root .gb-app #scene-04 .gb-glass-pillar-card--4,
+#root .gb-app #scene-04 .gb-glass-pillar-card--4:hover {
+  box-shadow: none !important;
+}
+
+/* Keep the index-page section surfaces consistently white; preserve the media hero. */
+#root .gb-app .gb-story-main > *:not(#scene-01),
+.gb-home-contact {
+  background: #ffffff !important;
+}
+
+/* Scene 03 uses dark text on its white background for clear contrast. */
+#scene-03 .gb-ref-title__dark {
+  color: #092b47 !important;
+}
+
+#scene-03 .gb-ref-title__grey {
+  color: #ffc548 !important;
+}
+
+#scene-03 .gb-learning-profiles__intro p,
+#scene-03 .gb-learning-profiles__intro .gb-body-copy {
+  color: #475569 !important;
+}
+
+/* Keep the Scene 07 heritage section white like the rest of the index page. */
+#scene-07.gb-scene {
+  background-color: #ffffff !important;
+}
+
+#scene-07 .gb-ref-title__dark,
+#scene-07 .gb-scene07-clean-heading {
+  color: #092b47 !important;
+}
+
+#scene-07 .gb-ref-title__grey {
+  color: #ffc548 !important;
+}
+
+#scene-07 .gb-scene07-clean-copy,
+#scene-07 .gb-scene07-clean-content p {
+  color: #475569 !important;
+}
+
+#scene-07 .gb-scene07-clean-metric strong {
+  color: #092b47 !important;
+}
+
+#scene-07 .gb-scene07-clean-metric span {
+  color: #475569 !important;
+}
+
+#scene-07 .gb-scene07-clean-metrics {
+  border-color: rgba(9, 43, 71, 0.2) !important;
+}
+
+/* Use the same vertical rhythm for every index-page section after the hero. */
+:root {
+  --gb-index-section-space: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+.gb-story-main {
+  gap: 0 !important;
+}
+
+.gb-story-main > *:not(#scene-01) {
+  padding-block: var(--gb-index-section-space) !important;
+}
+
+#root .gb-app .gb-story-main > .gb-scene:not(#scene-01) {
+  margin-block: 0 !important;
+  padding-block: var(--gb-index-section-space) !important;
+}
+
+#root .gb-app .gb-story-main > #scene-01 {
+  padding-bottom: var(--gb-index-section-space) !important;
+}
+
+.gb-home-contact {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  border-top: 0 !important;
+}
+
+#root .gb-app .gb-testimonials {
+  margin-block: 0 !important;
+  padding-block: var(--gb-index-section-space) !important;
+}
+
+.gb-home-contact .gb-hc-d2 {
+  padding: 0 !important;
+}
+
+.gb-home-contact + .gb-ref-footer {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gb-index-section-space: 1rem;
+  }
+
+  .gb-story-main > *:not(#scene-01) {
+    padding-block: var(--gb-index-section-space) !important;
   }
 }

@@ -3,9 +3,9 @@ import { NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
 import './HeaderMenu.css'
 
 const ABOUT_US_LINKS = [
-  { label: 'Our Story', href: '/discover#our-story' },
+  { label: 'Our Story', href: '/about-us#our-story' },
   { label: 'Our Founders', href: '/#scene-07' },
-  { label: 'Our Advisors', href: '/discover#our-advisors' },
+  { label: 'Our Advisors', href: '/about-us#our-advisors' },
 ]
 
 const PROGRAM_LINKS = ['Seed', 'Sprout', 'Sapling', 'Bloom', 'Flourish'].map((label) => ({
@@ -18,7 +18,7 @@ const MENU_GROUPS = {
   Program: PROGRAM_LINKS,
   Learning: [
     { label: 'Philosophy', href: '/learning#four-pillars' },
-    { label: 'ILG', href: '/learning#individual-learning' },
+    { label: 'ILG', href: '/individual-learning-goals' },
     { label: 'A Day in GenBright', href: '/learning#daily-life' },
     { label: 'GLIP', href: '/contact' },
     { label: 'Learning Centres', href: '/learning#learning-centres' },

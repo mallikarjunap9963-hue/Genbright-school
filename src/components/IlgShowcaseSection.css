@@ -1,0 +1,296 @@
+.gb-ilg-showcase {
+  --ilg-navy: #031e3c;
+  --ilg-blue: #003469;
+  --ilg-gold: #ffc548;
+  --ilg-gold-hover: #f0b429;
+  --ilg-surface: #ffffff;
+  --ilg-ink: #1e293b;
+  --ilg-muted: #475569;
+  position: relative;
+  width: 100%;
+  background: var(--ilg-surface);
+  color: var(--ilg-navy);
+  padding: clamp(2.25rem, 3.5vw, 3.25rem) 0;
+  overflow: hidden;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-ilg-page .gb-ilg-showcase {
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
+}
+
+.gb-ilg-showcase__header {
+  max-width: 860px;
+  margin-bottom: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+.gb-ilg-showcase__title {
+  margin: 0 0 0.65rem;
+  color: var(--ilg-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.1rem, 3.35vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+
+.gb-ilg-showcase__title span {
+  color: var(--ilg-gold);
+}
+
+.gb-ilg-showcase__intro {
+  margin: 0;
+  color: var(--ilg-ink);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+  line-height: 1.72;
+}
+
+/* 2-COLUMN LARGE FADE CARDS MATCHING REFERENCE DESIGN */
+.gb-ilg-fade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+  align-items: stretch;
+}
+
+.gb-ilg-fade-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 30, 60, 0.09);
+  box-shadow: 0 14px 36px rgba(3, 30, 60, 0.08);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gb-ilg-fade-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 197, 72, 0.8);
+  box-shadow: 0 20px 44px rgba(3, 30, 60, 0.13);
+}
+
+.gb-ilg-fade-card__hero {
+  position: relative;
+  min-height: 315px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.gb-ilg-fade-card__media {
+  order: 2;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.gb-ilg-fade-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.gb-ilg-fade-card__content {
+  order: 1;
+  position: relative;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gb-ilg-fade-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: #fff7df;
+  border: 1px solid rgba(255, 197, 72, 0.65);
+  color: var(--ilg-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gb-ilg-fade-card__title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.6rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  text-transform: none !important;
+}
+
+.gb-ilg-fade-card__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ilg-gold);
+}
+
+.gb-ilg-fade-card__title-prefix {
+  color: var(--ilg-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gb-ilg-fade-card__title-main {
+  color: var(--ilg-navy);
+  font-size: clamp(1.32rem, 1.7vw, 1.62rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.gb-ilg-fade-card__copy {
+  margin: 0 0 0.85rem;
+  color: var(--ilg-muted);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  line-height: 1.62;
+}
+
+.gb-ilg-fade-card__example {
+  margin: 0 0 1.15rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--ilg-gold);
+  background: #f6f8fc;
+  color: var(--ilg-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.gb-ilg-fade-card__example strong {
+  color: var(--ilg-blue);
+}
+
+.gb-ilg-fade-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.35rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ilg-gold);
+  color: var(--ilg-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255, 197, 72, 0.34);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.gb-ilg-fade-card__cta:hover {
+  background: var(--ilg-navy);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* 4TH SYMMETRICAL CARD: HOW TO SET AN ILG */
+.gb-ilg-fade-card--steps {
+  justify-content: space-between;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+}
+
+.gb-ilg-steps-card__head {
+  padding: clamp(1.5rem, 2.6vw, 2rem) clamp(1.5rem, 2.6vw, 2.1rem) 0.65rem;
+}
+
+.gb-ilg-steps-card__list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.25rem clamp(1.5rem, 2.6vw, 2.1rem) 1.25rem;
+  list-style: none;
+}
+
+.gb-ilg-steps-card__row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.gb-ilg-steps-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: var(--ilg-blue);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.gb-ilg-steps-card__row h4 {
+  margin: 0 0 0.12rem;
+  color: var(--ilg-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gb-ilg-steps-card__row p {
+  margin: 0;
+  color: var(--ilg-muted);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.48;
+}
+
+.gb-ilg-steps-card__footer {
+  padding: 0.5rem clamp(1.5rem, 2.6vw, 2.1rem) clamp(1.5rem, 2.6vw, 2rem);
+}
+
+@media (max-width: 1080px) {
+  .gb-ilg-fade-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .gb-ilg-fade-card__hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .gb-ilg-fade-card__media {
+    order: 1;
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .gb-ilg-fade-card__content {
+    order: 2;
+    padding: 1.25rem;
+  }
+}

@@ -60,7 +60,6 @@ export function CommunityPage({
   }
 
   useEffect(() => {
-    document.title = 'The GenBright Community | GenBright World School'
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 

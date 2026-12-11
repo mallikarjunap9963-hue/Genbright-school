@@ -16,7 +16,7 @@ interface JourneyPageProps {
   onOpenAdmissions?: () => void
 }
 
-interface StageCommunity {
+export interface StageCommunity {
   id: string
   num: string
   name: string
@@ -27,12 +27,15 @@ interface StageCommunity {
   parentQuestion: string
   description: string
   nurtureTags: string[]
+  practicalExamples: string[]
+  progressIndicators: string[]
   imageUrl: string
+  secondaryImageUrl: string
   imageAlt: string
   reverseLayout: boolean
 }
 
-const STAGE_COMMUNITIES: StageCommunity[] = [
+export const STAGE_COMMUNITIES: StageCommunity[] = [
   {
     id: 'stage-seed',
     num: '01',
@@ -41,7 +44,7 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
     educationStage: 'Early Years',
     kicker: 'A gentle start to wonder and belonging',
     tagline: 'A little hand. A whole new world.',
-    parentQuestion: '“Will someone comfort my child when I’m not there?”',
+    parentQuestion: '“Will someone comfort my child when I am not there?”',
     description: 'In the Seed stage, learning begins with feeling safe. Our youngest learners are welcomed into a warm, nurturing environment where familiar routines, caring relationships, and gentle encouragement help them develop belonging. We recognise that settling into school is a process, not a race. Sensory play, movement, stories, music, art, nature, and everyday interactions support communication, coordination, curiosity, and early independence. A shared toy becomes an early lesson in friendship, and a simple routine a step towards confidence.',
     nurtureTags: [
       'Belonging & Trust',
@@ -51,7 +54,19 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
       'Movement & Coordination',
       'First Friendships',
     ],
+    practicalExamples: [
+      'Explore a basket of natural textures, then choose a favourite object to show a mentor.',
+      'Join a familiar song with a gesture, sound, or repeated word.',
+      'Practise a simple classroom routine, such as choosing a story and returning it to its place.',
+    ],
+    progressIndicators: [
+      'Settles into familiar routines with growing comfort.',
+      'Uses gestures, sounds, or words to communicate needs and interests.',
+      'Returns to activities that invite curiosity and sensory exploration.',
+      'Begins to share space, materials, and moments of play with others.',
+    ],
     imageUrl: '/images/scene-02-happy-blocks-hd.jpg',
+    secondaryImageUrl: '/images/scene-02-happy-craft-hd.jpg',
     imageAlt: 'GenBright Seed stage early learners exploring sensory building blocks and early discovery',
     reverseLayout: true,
   },
@@ -60,7 +75,7 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
     num: '02',
     name: 'SPROUT',
     ageGroup: '4 to 5 yrs',
-    educationStage: 'Early Years',
+    educationStage: 'Pre-Primary',
     kicker: 'Curiosity takes shape',
     tagline: 'Look! I did it myself!',
     parentQuestion: '“Will my child be ready for primary school?”',
@@ -72,8 +87,20 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
       'Collaborative Inquiry',
       'Personal Routines & Choices',
     ],
-    imageUrl: '/images/scene-06-classroom-puzzle-hd.jpg',
-    imageAlt: 'GenBright Sprout stage children solving classroom puzzles and learning collaboration',
+    practicalExamples: [
+      'Retell a familiar story using pictures, props, or a sequence of events.',
+      'Count and sort objects while building or pretending in a play setting.',
+      'Plan a shared make-believe game and agree on roles with classmates.',
+    ],
+    progressIndicators: [
+      'Communicates ideas and feelings with increasing confidence.',
+      'Follows familiar multi-step routines with growing independence.',
+      'Joins collaborative play and begins to negotiate simple choices.',
+      'Explores early literacy and numeracy through meaningful activities.',
+    ],
+    imageUrl: '/images/sprout-child-exploring-clay.png',
+    secondaryImageUrl: '/images/scene-06-outdoor-craft-hd.jpg',
+    imageAlt: 'A GenBright learner in the Sprout age group proudly sharing a clay creation during an outdoor activity',
     reverseLayout: false,
   },
   {
@@ -81,7 +108,7 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
     num: '03',
     name: 'SAPLING',
     ageGroup: '6 to 8 yrs',
-    educationStage: 'Grades 1–3',
+    educationStage: 'Primary · Grades 1–3',
     kicker: 'Strengthening roots and structure',
     tagline: 'But why?',
     parentQuestion: '“What if my child is ahead in one subject and needs help in another?”',
@@ -94,7 +121,19 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
       'Collaboration & Empathy',
       'Organisation & Persistence',
     ],
+    practicalExamples: [
+      'Read a short text, identify a key idea, and explain it in their own words.',
+      'Solve a maths problem in more than one way and describe the reasoning.',
+      'Investigate a question about plants or water, record observations, and share a conclusion.',
+    ],
+    progressIndicators: [
+      'Sustains attention through increasingly complex learning tasks.',
+      'Explains thinking, makes connections, and asks relevant follow-up questions.',
+      'Organises materials and begins work with less prompting.',
+      'Uses reflection and feedback to choose a next step.',
+    ],
     imageUrl: '/images/scene-03-learner-reading-hd.jpg',
+    secondaryImageUrl: '/images/scene-03-learner-hands-on-hd.jpg',
     imageAlt: 'GenBright Sapling stage primary student engaged in Cambridge Primary reading and inquiry',
     reverseLayout: true,
   },
@@ -103,7 +142,7 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
     num: '04',
     name: 'BLOOM',
     ageGroup: '9 to 11 yrs',
-    educationStage: 'Grades 4–5',
+    educationStage: 'Primary · Grades 4–5',
     kicker: 'Expression, voice, and identity',
     tagline: 'I have an idea. Can we try it?',
     parentQuestion: '“How will my child be ready for more demanding academics?”',
@@ -116,7 +155,19 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
       'Self-Management & Leadership',
       'Positive Peer Relationships',
     ],
+    practicalExamples: [
+      'Research a question using books and trusted digital sources, then present the evidence.',
+      'Work with peers to design, test, and improve a solution to a practical challenge.',
+      'Set a short learning goal, check progress, and share what changed along the way.',
+    ],
+    progressIndicators: [
+      'Communicates ideas clearly in discussion, writing, and presentations.',
+      'Uses evidence to explain a conclusion and consider other viewpoints.',
+      'Manages more of the planning and completion of a learning task.',
+      'Shows empathy, responsibility, and initiative in group work.',
+    ],
     imageUrl: '/images/scene-09-motion-paper-globe-hd.jpg',
+    secondaryImageUrl: '/images/scene-09-motion-science-inquiry-hd.jpg',
     imageAlt: 'GenBright Bloom stage students collaborating on hands-on interdisciplinary projects',
     reverseLayout: false,
   },
@@ -125,7 +176,7 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
     num: '05',
     name: 'FLOURISH',
     ageGroup: '11 to 13 yrs',
-    educationStage: 'Grades 6–8',
+    educationStage: 'Middle School · Grades 6–8',
     kicker: 'Purpose, independence, and leadership',
     tagline: 'I want to find my own way.',
     parentQuestion: '“How will you support my child through early adolescence?”',
@@ -138,7 +189,19 @@ const STAGE_COMMUNITIES: StageCommunity[] = [
       'Digital Literacy & Responsible AI',
       'Identity, Resilience & Community',
     ],
+    practicalExamples: [
+      'Frame a research question, compare sources, and present a reasoned response.',
+      'Connect an academic idea to a practical project through Forge, Fly, Form, or Feed.',
+      'Plan a team task, share responsibilities, and reflect on the outcome.',
+    ],
+    progressIndicators: [
+      'Applies knowledge and structured reasoning to unfamiliar problems.',
+      'Plans multi-step work and takes responsibility for agreed actions.',
+      'Uses technology thoughtfully and can explain choices about sources or tools.',
+      'Communicates with confidence while listening to and learning from others.',
+    ],
     imageUrl: '/images/academically-prepared-students-hd.jpg',
+    secondaryImageUrl: '/images/scene-08-centre-industry-hd.jpg',
     imageAlt: 'GenBright Flourish stage middle school students demonstrating leadership and academic readiness',
     reverseLayout: true,
   },
@@ -486,14 +549,11 @@ export function JourneyPage({
                       <span className="gb-stage-row__kicker-text">{stage.kicker}</span>
                     </div>
 
-                    {/* Stage Title in Brand Colors */}
-                    <h3 className={`gb-stage-row__title gb-stage-row__title--${stage.id}`}>
-                      {stage.name}
-                    </h3>
-
-                    {/* Age in Teal Parentheses */}
-                    <div className="gb-stage-row__age">
-                      ({stage.ageGroup})
+                    <div className="gb-stage-row__heading">
+                      <h3 className={`gb-stage-row__title gb-stage-row__title--${stage.id}`}>
+                        {stage.name}
+                      </h3>
+                      <span className="gb-stage-row__age">({stage.ageGroup})</span>
                     </div>
 
                     {/* Description Paragraph */}
@@ -514,6 +574,19 @@ export function JourneyPage({
                         </span>
                       ))}
                     </div>
+
+                    <a
+                      className="gb-stage-row__explore"
+                      href={`/program/${stage.id.replace('stage-', '')}`}
+                      aria-label={`Explore more about ${stage.name.toLowerCase()}`}
+                    >
+                      <span>Explore More</span>
+                      <span className="gb-stage-row__explore-arrow" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M7 17 17 7M7 7h10v10" />
+                        </svg>
+                      </span>
+                    </a>
                   </div>
 
                   {/* Image Column */}
@@ -552,23 +625,6 @@ export function JourneyPage({
                     We will not assume that every child in the same age group learns in the same way. Through Individual Learning Goals, mentors seek to understand strengths, needs and progress. As children move between communities, goals evolve, but the principle remains: understand where your child is today and support their next meaningful step.
                   </p>
 
-                  <div className="gb-promise-cta-wrap">
-                    <button
-                      type="button"
-                      className="gb-promise-cta-btn"
-                      onClick={() => {
-                        const el = document.getElementById('find-your-stage')
-                        if (el) el.scrollIntoView({ behavior: 'smooth' })
-                      }}
-                      aria-label="Our Learning Journey — Explore communities"
-                    >
-                      <span>Our Learning Journey</span>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </button>
-                  </div>
                 </div>
 
                 {/* Right Column: Featured GenBright School Girl Portrait with Artistic Doodles */}
@@ -646,96 +702,6 @@ export function JourneyPage({
         </section>
 
         {/* ===================================================================
-            SECTION: TRANSITIONS WITH CARE
-            =================================================================== */}
-        <section className="gb-journey-section gb-transitions-section" id="transitions-with-care" aria-label="Transitions with Care">
-          <div className="gb-container">
-            <div className="gb-transitions-grid">
-              {/* Left Column: Authentic School Mentor & Student Photo Frame with Sunbeam Doodle */}
-              <div className="gb-transitions-media-col">
-                <div className="gb-transitions-frame-wrap">
-                  {/* Sunbeam Doodle */}
-                  <div className="gb-transitions-doodle-sun" aria-hidden="true">
-                    <svg width="48" height="42" viewBox="0 0 48 42" fill="none">
-                      <path d="M8 32 L 2 22 M24 20 L 22 4 M40 30 L 46 18" stroke="#FFC548" strokeWidth="3" strokeLinecap="round" />
-                    </svg>
-                  </div>
-
-                  {/* Authentic School Mentor & Student Photo */}
-                  <div className="gb-transitions-photo-arch">
-                    <img
-                      src="/images/scene-13-educator-mentoring-hd.jpg"
-                      alt="GenBright pastoral mentor warmly guiding and supporting a young school student in conversation"
-                      className="gb-transitions-img"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Title, Underline, Paragraph Copy & 3 Feature Pillars */}
-              <div className="gb-transitions-content-col">
-                <h2 className="gb-transitions-heading">
-                  <span className="gb-transitions-heading__line1">Transitions</span>
-                  <span className="gb-transitions-heading__line2">
-                    <span className="gb-transitions-heading__with">with </span>
-                    <span className="gb-transitions-heading__care">Care</span>
-                  </span>
-                </h2>
-
-                <p className="gb-transitions-desc">
-                  Growing up should feel like an adventure, not a sudden leap. New mentors, friendships and expectations can bring excitement and uncertainty. We believe transitions deserve thoughtful attention. Mentor observations, learning evidence and family conversations can inform how children settle into new stages.
-                </p>
-
-                {/* 3 Core Transition Pillars */}
-                <div className="gb-transitions-pillars">
-                  {/* Pillar 1: Mentor Support - Green Theme */}
-                  <div className="gb-transitions-pillar">
-                    <div className="gb-transitions-pillar__icon gb-transitions-pillar__icon--green" aria-hidden="true">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                      </svg>
-                    </div>
-                    <span className="gb-transitions-pillar__label">Mentor<br />Support</span>
-                  </div>
-
-                  <div className="gb-transitions-pillar__divider" aria-hidden="true" />
-
-                  {/* Pillar 2: Learning Evidence - Blue Theme */}
-                  <div className="gb-transitions-pillar">
-                    <div className="gb-transitions-pillar__icon gb-transitions-pillar__icon--blue" aria-hidden="true">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                        <line x1="9" y1="7" x2="15" y2="7" />
-                        <line x1="9" y1="11" x2="15" y2="11" />
-                      </svg>
-                    </div>
-                    <span className="gb-transitions-pillar__label">Learning<br />Evidence</span>
-                  </div>
-
-                  <div className="gb-transitions-pillar__divider" aria-hidden="true" />
-
-                  {/* Pillar 3: Family Partnership - Gold Theme */}
-                  <div className="gb-transitions-pillar">
-                    <div className="gb-transitions-pillar__icon gb-transitions-pillar__icon--gold" aria-hidden="true">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                        <path d="M12 11c-1.5-1.5-3 0-3 1.5 0 2 3 3.5 3 3.5s3-1.5 3-3.5c0-1.5-1.5-3-3-1.5z" fill="#D49520" stroke="#D49520" strokeWidth="0.5" />
-                      </svg>
-                    </div>
-                    <span className="gb-transitions-pillar__label">Family<br />Partnership</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
             SECTION: PARENT QUESTIONS (FAQS ACCORDION DESIGN)
             =================================================================== */}
         <section className="gb-journey-section gb-journey-faq-section" id="parent-questions" aria-label="Parent Questions">
@@ -755,7 +721,7 @@ export function JourneyPage({
                   return (
                     <article
                       key={qIdx}
-                      className={`gb-journey-faq-item ${isActive ? 'is-active' : ''}`}
+                      className={`gb-journey-faq-item ${isActive ? 'is-active' : ''} ${item.question === 'Can I visit before applying?' ? 'gb-journey-faq-item--centered' : ''}`}
                       onClick={() => setActiveQuestion(isActive ? null : qIdx)}
                     >
                       <div className="gb-journey-faq-item__header">
@@ -796,64 +762,6 @@ export function JourneyPage({
           </div>
         </section>
 
-        {/* ===================================================================
-            CLOSING CTA BANNER: THE CHILD THEY ARE BECOMING
-            =================================================================== */}
-        <section className="gb-becoming-cta-section" id="the-child-they-are-becoming" aria-label="The Child They Are Becoming">
-          <div className="gb-becoming-cta__container">
-            <div className="gb-becoming-cta__stage">
-              {/* Background Image: School Buses & Campus Tree */}
-              <div className="gb-becoming-cta__bg" aria-hidden="true">
-                <img
-                  src="/images/scene-15-next-chapter-buses-hd.jpg"
-                  alt="GenBright World School buses and campus grounds beneath open sky"
-                  className="gb-becoming-cta__bg-img"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="gb-becoming-cta__gradient" />
-              </div>
-
-              <div className="gb-becoming-cta__inner">
-                <div className="gb-becoming-cta__content">
-                  <span className="gb-becoming-cta__kicker">
-                    VISIT GENBRIGHT WORLD SCHOOL
-                  </span>
-
-                  <h2 className="gb-becoming-cta__title">
-                    <span className="gb-becoming-cta__line1">THE CHILD THEY</span>
-                    <span className="gb-becoming-cta__line2">ARE BECOMING.</span>
-                  </h2>
-
-                  <div className="gb-becoming-cta__story">
-                    <p className="gb-becoming-cta__text">
-                      One day, you will look back and wonder how they grew so quickly. The little hand that once held yours will become more independent. The questions will become more thoughtful. Their world will expand.
-                    </p>
-                    <p className="gb-becoming-cta__text">
-                      Through every stage, we hope your child carries something important from GenBright: the confidence to learn, the courage to try, the kindness to connect and the freedom to be themselves.
-                    </p>
-                  </div>
-
-                  <div className="gb-becoming-cta__actions">
-                    <button
-                      type="button"
-                      className="gb-becoming-cta__btn gb-becoming-cta__btn--gold"
-                      onClick={() => onOpenModal('campus-visit')}
-                    >
-                      <span>Book a Campus Visit</span>
-                      <span className="gb-becoming-cta__btn-arrow" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7" />
-                          <polyline points="7 7 17 7 17 17" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer onScrollTo={(id) => onBackHome(id)} onOpenModal={onOpenModal} />

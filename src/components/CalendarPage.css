@@ -650,6 +650,11 @@
   padding: 2.25rem 0 0;
 }
 
+.gb-life-page .gb-cal-holidays-section {
+  background: #ffffff;
+  padding: clamp(2.5rem, 4.2vw, 3.75rem) 0;
+}
+
 .gb-cal-holidays-card {
   background: transparent;
   border: 0;

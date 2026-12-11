@@ -17,7 +17,7 @@ function Field({ name, label, type = 'text', required = false, fullWidth = false
       <span>{label}{required && <span className="gb-required-mark" aria-hidden="true"> *</span>}</span>
       {type === 'textarea'
         ? <textarea name={name} required={required} rows={fullWidth ? 2 : 3} maxLength={3000} placeholder={placeholder} autoComplete={autoComplete} />
-        : <input name={name} type={type} required={required} maxLength={200} />}
+        : <input name={name} type={type} required={required} maxLength={200} placeholder={placeholder} autoComplete={autoComplete} />}
     </label>
   )
 }
@@ -308,24 +308,13 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
       ) : isVisit ? (
         <>
           <div className="gb-form-grid">
-            <Field name="name" label="Parent or guardian name" required />
-            <Field name="childName" label="Child’s name" required />
-            <Field name="childAge" label="Child’s age" required />
+            <Field name="name" label="Parent or guardian name" placeholder="Enter your full name" required />
+            <Field name="childName" label="Child’s name" placeholder="Enter child’s name" required />
+            <Field name="childAge" label="Child’s age" placeholder="e.g. 6 years / Grade 1" required />
             <Field name="visitDate" label="Preferred visit date" type="date" required />
-            <Field name="phone" label="Phone" type="tel" required />
-            <Field name="email" label="Email" type="email" required />
-            <Field
-              name="address"
-              label="Address"
-              type="textarea"
-              required
-              fullWidth
-              autoComplete="street-address"
-              placeholder="House or flat number, street, area, city and PIN code"
-            />
+            <Field name="phone" label="Phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            <Field name="email" label="Email" type="email" placeholder="name@example.com" required />
           </div>
-          <Field name="message" label="Message or questions" type="textarea" required />
-          <label className="gb-checkbox"><input type="checkbox" name="contactConsent" value="yes" required /> <span>I agree to be contacted about this enquiry.<span className="gb-required-mark" aria-hidden="true"> *</span></span></label>
         </>
       ) : (
         <>
@@ -367,7 +356,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             }
             goToStep(step + 1)
           }}>Continue</button>
-        ) : <button type="submit" className="gb-school-form__button" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : isApplication ? 'Submit Application' : 'Send Enquiry'}</button>}
+        ) : <button type="submit" className="gb-school-form__button" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : isApplication ? 'Submit Application' : isVisit ? 'Schedule Campus Visit →' : 'Send Enquiry'}</button>}
       </div>
     </form>
   )

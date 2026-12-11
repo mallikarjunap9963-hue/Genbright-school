@@ -87,8 +87,8 @@ export const NAV_ITEMS = [
 
 export const NAV_DESTINATIONS = {
   Home: { label: 'Home', href: '/' },
-  'About Us': { label: 'About Us', href: '/discover' },
-  Program: { label: 'Program', href: '/journey' },
+  'About Us': { label: 'About Us', href: '/about-us' },
+  Program: { label: 'Program', href: '/program' },
   Learning: { label: 'Learning at GenBright', href: '/learning' },
   Life: { label: 'Life at GenBright', href: '/life-at-genbright' },
   Community: { label: 'The GenBright Community', href: '/community' },
@@ -125,7 +125,7 @@ export const STORY_SCENES: StorySceneData[] = [
       'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1400&q=85',
     imageAlt: 'They grow up only once.',
     theme: 'white',
-    primaryCta: { label: 'About Our Story', actionType: 'scroll', target: 'scene-02', homeHref: '/discover' },
+    primaryCta: { label: 'About Our Story', actionType: 'scroll', target: 'scene-02', homeHref: '/about-us' },
     secondaryCta: { label: 'Book a Campus Visit', actionType: 'modal', target: 'campus-visit' },
   },
   {
@@ -157,8 +157,8 @@ export const STORY_SCENES: StorySceneData[] = [
     imageUrl: '/images/scene-03-learner-guitar-hd.jpg',
     imageAlt: 'What if they learn differently? - GenBright individual learner profiles',
     theme: 'white',
-    primaryCta: { label: 'Understand ILG', actionType: 'scroll', target: 'scene-05' },
-    secondaryCta: { label: 'Meet Our Mentors', actionType: 'scroll', target: 'scene-07' },
+    primaryCta: { label: 'Understand ILG', actionType: 'scroll', target: 'individual-learning', homeHref: '/individual-learning-goals' },
+    secondaryCta: { label: 'Meet Our Mentors', actionType: 'scroll', target: 'section-09', homeHref: '/community#section-09' },
   },
   {
     id: 'scene-04',
@@ -189,7 +189,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageUrl: '/images/academically-prepared-students-hd.jpg',
     imageAlt: 'Students reading, calculating, and inquiring together in a sunlit Cambridge classroom',
     theme: 'white',
-    primaryCta: { label: 'Explore Academics', actionType: 'scroll', target: 'scene-08', homeHref: '/learning#academic-excellence' },
+    primaryCta: { label: 'Explore Academics', actionType: 'scroll', target: 'scene-08', homeHref: '/learning#four-pillars' },
     secondaryCta: { label: "Find Your Child's Programme", actionType: 'modal', target: 'admissions' },
   },
   {

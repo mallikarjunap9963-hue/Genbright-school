@@ -7,8 +7,8 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: #f7f9f6;
-  color: #132c20;
+  background-color: #ffffff;
+  color: #031e3c;
   display: flex;
   flex-direction: column;
 }
@@ -25,7 +25,7 @@
 .gb-disc-hero {
   position: relative;
   width: 100%;
-  background-color: #102b32;
+  background-color: #031e3c;
   overflow: hidden;
   opacity: 0;
   transform: translateY(18px);
@@ -92,9 +92,9 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse 82% 75% at 50% 50%,
-    rgba(10, 42, 85, 0.90) 0%,
-    rgba(10, 42, 85, 0.74) 45%,
-    rgba(10, 42, 85, 0.38) 75%,
+    rgba(3, 30, 60, 0.92) 0%,
+    rgba(0, 52, 105, 0.76) 45%,
+    rgba(3, 30, 60, 0.4) 75%,
     transparent 100%
   );
   filter: blur(28px);
@@ -121,9 +121,9 @@
   display: inline-block;
   padding: 0.35rem 1.45rem;
   border-radius: 9999px;
-  background: rgba(14, 56, 110, 0.72);
-  border: 1.5px solid #FFB800;
-  color: #FFB800;
+  background: rgba(3, 30, 60, 0.78);
+  border: 1.5px solid #FFC548;
+  color: #FFC548;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(0.78rem, 0.9vw, 0.85rem);
   font-weight: 800;
@@ -379,7 +379,7 @@
   font-size: clamp(2.5rem, 4.5vw, 3.8rem);
   font-weight: 900;
   line-height: 1.12;
-  color: #0e382b;
+  color: #031e3c;
   margin: 0 0 1.25rem;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -393,7 +393,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(1rem, 1.15vw, 1.12rem);
   line-height: 1.75;
-  color: #3d4d44;
+  color: #3a4f63;
   margin: 0;
   max-width: 560px;
 }
@@ -491,9 +491,9 @@
 
 .gb-disc-promise-section {
   padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
-  background-color: #0064EC;
+  background: linear-gradient(135deg, #031e3c 0%, #003469 100%);
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 197, 72, 0.22);
 }
 
 .gb-disc-promise__header {
@@ -563,22 +563,22 @@
   position: relative;
   aspect-ratio: 3 / 3.85;
   height: 100%;
-  background: #0a2246;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 14px 32px rgba(4, 24, 58, 0.24);
+  background: #031e3c;
+  border: 1.5px solid rgba(255, 197, 72, 0.32);
+  box-shadow: 0 14px 32px rgba(3, 22, 46, 0.28);
   transform: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
 .gb-disc-promise-card--elevated {
   transform: none;
-  box-shadow: 0 14px 32px rgba(4, 24, 58, 0.24);
+  box-shadow: 0 14px 32px rgba(3, 22, 46, 0.28);
 }
 
 .gb-disc-promise-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.65);
-  box-shadow: 0 22px 44px rgba(4, 24, 58, 0.36);
+  border-color: rgba(255, 197, 72, 0.78);
+  box-shadow: 0 22px 44px rgba(3, 22, 46, 0.42);
   z-index: 2;
 }
 
@@ -629,20 +629,20 @@
 }
 
 .gb-disc-promise-card__icon--gold {
-  background: linear-gradient(135deg, #FFC548 0%, #EA9A1A 100%);
-  color: #0a2246;
+  background: linear-gradient(135deg, #FFC548 0%, #F3A837 100%);
+  color: #031e3c;
 }
 
 .gb-disc-promise-card__icon--coral {
-  background: linear-gradient(135deg, #FF8A65 0%, #E65100 100%);
+  background: linear-gradient(135deg, #EA5930 0%, #D44720 100%);
 }
 
 .gb-disc-promise-card__icon--mint {
-  background: linear-gradient(135deg, #4ADE80 0%, #15803D 100%);
+  background: linear-gradient(135deg, #00A362 0%, #007C4B 100%);
 }
 
 .gb-disc-promise-card__icon--sky {
-  background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #003469 0%, #031E3C 100%);
 }
 
 .gb-disc-promise-card__meta {
@@ -1212,7 +1212,7 @@
    ========================================================================== */
 .gb-disc-founders-section {
   background: #ffffff;
-  padding: clamp(3.25rem, 5.5vw, 5rem) 0 clamp(1.25rem, 2vw, 1.75rem);
+  padding: clamp(3.25rem, 5.5vw, 5rem) 0 0;
 }
 
 .gb-disc-founders-section + .gb-home-contact {
@@ -1230,7 +1230,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #125435;
+  color: #003469;
   text-transform: uppercase;
 }
 
@@ -1430,7 +1430,7 @@
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(1.3rem, 2vw, 1.55rem);
   font-weight: 800;
-  color: #0b1623;
+  color: #031e3c;
   line-height: 1.2;
 }
 
@@ -1445,7 +1445,7 @@
 .gb-disc-founder-profile__role {
   font-size: 1rem;
   font-weight: 600;
-  color: #d86a43;
+  color: #003469;
 }
 
 .gb-disc-founder-profile__more {
@@ -1472,9 +1472,9 @@
 
 /* OUR ADVISORS SECTION (CIRCULAR PORTRAIT GRID) */
 .gb-disc-advisors-section {
-  background: #f8fafc;
-  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2rem, 3.5vw, 3rem);
-  border-top: 1px solid #e6edf5;
+  background: #ffffff;
+  padding: 0.75rem 0 clamp(2rem, 3.5vw, 3rem);
+  border-top: 0;
 }
 
 .gb-disc-advisors-section + .gb-home-contact {
@@ -1603,9 +1603,9 @@
   display: inline-block;
   padding: 0.24rem 0.72rem;
   border-radius: 999px;
-  background: #fff5e0;
-  border: 1px solid #f0cf7b;
-  color: #9e6b0c;
+  background: #fff6df;
+  border: 1px solid #f4d686;
+  color: #031e3c;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1648,7 +1648,7 @@
 }
 
 .gb-founder-modal__highlights li::marker {
-  color: #c5a55b;
+  color: #ffc548;
 }
 
 @media (max-width: 560px) {

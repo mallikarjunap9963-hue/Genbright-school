@@ -1,0 +1,237 @@
+.gb-aday-section {
+  --aday-navy: #031e3c;
+  --aday-blue: #003469;
+  --aday-gold: #ffc548;
+  --aday-muted: #475569;
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: var(--aday-navy);
+  padding: clamp(2.25rem, 3.5vw, 3.25rem) 0;
+  overflow: clip;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-aday-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.25rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* LEFT STICKY EDITORIAL COLUMN */
+.gb-aday-sticky {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+}
+
+.gb-aday-title {
+  margin: 0;
+  color: var(--aday-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.gb-aday-title span {
+  color: var(--aday-gold);
+}
+
+.gb-aday-lead {
+  margin: 0;
+  max-width: 420px;
+  color: var(--aday-muted);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  line-height: 1.68;
+}
+
+.gb-aday-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+  padding: 0.88rem 1.65rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--aday-gold);
+  color: var(--aday-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 197, 72, 0.28);
+  transition: background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.gb-aday-cta:hover {
+  background: #ffd36e;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(255, 197, 72, 0.38);
+}
+
+/* RIGHT SCROLLING STACK: 3 SCHOOL PHOTO CARDS WITH HOVER REVEAL */
+.gb-aday-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.gb-aday-card {
+  position: relative;
+  min-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--aday-navy);
+  border: 1px solid rgba(3, 30, 60, 0.12);
+  box-shadow: none;
+  scroll-margin-top: 104px;
+  cursor: pointer;
+}
+
+.gb-aday-card:focus-visible {
+  outline: 3px solid var(--aday-gold);
+  outline-offset: 3px;
+}
+
+.gb-aday-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-aday-card:hover .gb-aday-card__img,
+.gb-aday-card:focus-within .gb-aday-card__img,
+.gb-aday-card.is-open .gb-aday-card__img {
+  transform: scale(1.06);
+}
+
+/* DEFAULT MINIMAL BOTTOM TITLE BAR OVER PHOTO */
+.gb-aday-card__bottom-bar {
+  position: absolute;
+  inset: 42% 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  background: linear-gradient(180deg, transparent 0%, rgba(3, 30, 60, 0.84) 100%);
+  transition: opacity 0.3s ease;
+}
+
+.gb-aday-card:hover .gb-aday-card__bottom-bar,
+.gb-aday-card:focus-within .gb-aday-card__bottom-bar,
+.gb-aday-card.is-open .gb-aday-card__bottom-bar {
+  opacity: 0;
+}
+
+.gb-aday-card__pill {
+  display: inline-block;
+  padding: 0.3rem 0.82rem;
+  border-radius: 999px;
+  background: rgba(255, 197, 72, 0.2);
+  border: 1px solid rgba(255, 197, 72, 0.65);
+  color: var(--aday-gold);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.gb-aday-card__heading {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* HOVER OVERLAY REVEALING TEXT ONLY ON HOVER / FOCUS / TAP */
+.gb-aday-card__hover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  background: rgba(3, 30, 60, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-aday-card:hover .gb-aday-card__hover-overlay,
+.gb-aday-card:focus-within .gb-aday-card__hover-overlay,
+.gb-aday-card.is-open .gb-aday-card__hover-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.gb-aday-card__copy {
+  margin: 0.1rem 0 0.2rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.gb-aday-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gb-aday-tags li {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 197, 72, 0.42);
+  color: #ffffff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .gb-aday-layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .gb-aday-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .gb-aday-card {
+    min-height: 390px;
+  }
+}

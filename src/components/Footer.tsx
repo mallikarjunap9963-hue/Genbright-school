@@ -1,13 +1,17 @@
 import React from 'react'
 import { BRAND_INFO } from '../data/storyScenes'
+import { HomeContactSection } from './HomeContactSection'
 
 interface FooterProps {
   onScrollTo: (id: string) => void
   onOpenModal: (modalId: string) => void
+  showContactSection?: boolean
 }
 
-export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: FooterProps) {
+export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, showContactSection = true }: FooterProps) {
   return (
+    <>
+    {showContactSection && <HomeContactSection />}
     <footer className="gb-ref-footer" role="contentinfo">
       <div className="gb-ref-footer__container">
         {/* BRAND HEADER: LOGO, TAGLINE, SOCIALS & ADMISSIONS CTA */}
@@ -230,17 +234,18 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
 
               {/* DIRECTIONS BUTTON */}
               <div className="gb-ref-footer__visit-row gb-ref-footer__visit-row--cta">
-                <button
-                  type="button"
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=GenBright%20World%20School%2C%20Mokila%2C%20Hyderabad%2C%20Telangana%20501203%2017.431263%2C78.2155151"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="gb-ref-footer__directions-action"
-                  onClick={() => onOpenModal('admissions')}
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <polygon points="3 11 22 2 13 21 11 13 3 11" />
                   </svg>
                   <span>Directions</span>
                   <span className="gb-ref-footer__link-arrow" aria-hidden="true">↗</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -263,5 +268,6 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal }: Fo
         </div>
       </div>
     </footer>
+    </>
   )
 })

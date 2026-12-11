@@ -1,0 +1,280 @@
+export interface StageStoryBlock {
+  num: string
+  eyebrow: string
+  heading: string
+  lead?: string
+  body: string
+  imageUrl: string
+  imageAlt: string
+  imageCaption: string
+}
+
+export interface ProgramStageStoryData {
+  slug: 'seed' | 'sprout' | 'sapling' | 'bloom' | 'flourish'
+  subtitle: string
+  heroLead: string
+  blocks: StageStoryBlock[]
+}
+
+export const PROGRAM_STAGE_STORIES: Record<ProgramStageStoryData['slug'], ProgramStageStoryData> = {
+  seed: {
+    slug: 'seed',
+    subtitle: 'Early Years · Ages 2–3',
+    heroLead: 'Feel at home and find something new to explore.',
+    blocks: [
+      {
+        num: '01',
+        eyebrow: 'BELONGING & TRUST',
+        heading: 'Feel at home and find something new to explore.',
+        body: 'Seed begins with relationships and familiar routines. A greeting from a trusted adult, a favourite song, or a story can help a child settle. Families and educators can share what helps at goodbyes and what makes a child feel comfortable enough to explore.',
+        imageUrl: '/images/scene-02-happy-blocks-hd.jpg',
+        imageAlt: 'Seed stage learners settling happily with wooden blocks in an early years classroom',
+        imageCaption: 'FAMILIAR ROUTINES & WARM GREETINGS',
+      },
+      {
+        num: '02',
+        eyebrow: 'SENSORY & LANGUAGE',
+        heading: 'What children learn',
+        body: 'Children learn through touch, sound, movement, and conversation. They might scoop and pour water, feel different textures, listen to a song, or use words and gestures to name what they notice. A shared story gives them a chance to point, listen, and join in.',
+        imageUrl: '/images/scene-02-happy-craft-hd.jpg',
+        imageAlt: 'Young GenBright students collaborating through touch and creative play',
+        imageCaption: 'TOUCH, SOUND, MOVEMENT & STORIES',
+      },
+      {
+        num: '03',
+        eyebrow: 'EVERYDAY DISCOVERY',
+        heading: 'What it looks like in practice',
+        body: 'At a water tray, a child might watch someone fill a cup, try pouring, and gesture or ask for more water. An educator can name what the child is doing and give them time to try again. Everyday tasks, such as choosing a material or putting it away, offer other chances to practise independence.',
+        imageUrl: '/images/scene-11-students-boardgame-hd.jpg',
+        imageAlt: 'Early years learners practising calm independence with classroom materials',
+        imageCaption: 'UNHURRIED GUIDED INDEPENDENCE',
+      },
+      {
+        num: '04',
+        eyebrow: 'GROWING COMFORT',
+        heading: 'How progress shows up',
+        body: 'Progress might look like settling more readily after goodbye, returning to a material with a new idea, expressing a need, or trying a familiar task with less help. Educators can share these observations with families and use them to choose a next step.',
+        imageUrl: '/images/scene-04-sandbox-inquiry-hd.jpg',
+        imageAlt: 'Seed learners engaged outdoors with educators observing their discoveries',
+        imageCaption: 'OBSERVATIONS SHARED WITH FAMILIES',
+      },
+      {
+        num: '05',
+        eyebrow: 'THINK · FEEL · MOVE · PAUSE',
+        heading: 'The GenBright philosophy in Seed',
+        body: 'Children look within as they begin to express what they need, and look around as they notice familiar people, materials, and places. Songs, movement, quiet stories, and time to explore give them ways to think, feel, move, and pause.',
+        imageUrl: '/images/scene-06-circle-assembly-hd.jpg',
+        imageAlt: 'GenBright community gathered warmly in an outdoor circle',
+        imageCaption: 'LOOKING WITHIN & AROUND',
+      },
+    ],
+  },
+  sprout: {
+    slug: 'sprout',
+    subtitle: 'Pre-Primary · Ages 4–5',
+    heroLead: 'Play with ideas and learn how to share them.',
+    blocks: [
+      {
+        num: '01',
+        eyebrow: 'IMAGINATION & CHOICE',
+        heading: 'Play with ideas and learn how to share them.',
+        body: 'Sprout builds on the security and language of the early years. Children use stories, pretend play, and practical tasks to develop early literacy and number sense. As they make more choices for themselves, they also learn how to listen and play with others.',
+        imageUrl: '/images/sprout-child-exploring-clay.png',
+        imageAlt: 'A GenBright Sprout learner exploring clay outdoors',
+        imageCaption: 'CURIOSITY & IMAGINATIVE PLAY',
+      },
+      {
+        num: '02',
+        eyebrow: 'PATTERNS & LANGUAGE',
+        heading: 'What children learn',
+        body: 'Rhymes, songs, and stories help children hear patterns in language. They can retell a story by drawing it or acting it out. Blocks, shells, and everyday objects give them reasons to sort, count, compare quantities, and notice patterns.',
+        imageUrl: '/images/scene-06-classroom-puzzle-hd.jpg',
+        imageAlt: 'Children sorting shapes and solving collaborative puzzles in a Pre-Primary room',
+        imageCaption: 'EARLY LITERACY & NUMBER SENSE',
+      },
+      {
+        num: '03',
+        eyebrow: 'SHARED ROLES & PLAY',
+        heading: 'What it looks like in practice',
+        body: 'In a pretend shop, children can set out goods, draw signs, count items for a customer, and agree on who plays each role. If two children want the same role, an adult can help them say what they want, listen to each other, and find a way to take turns.',
+        imageUrl: '/images/scene-06-outdoor-craft-hd.jpg',
+        imageAlt: 'Students working side by side on outdoor craft and pretend play activities',
+        imageCaption: 'NEGOTIATING ROLES & TAKING TURNS',
+      },
+      {
+        num: '04',
+        eyebrow: 'GROWING VOICE',
+        heading: 'How progress shows up',
+        body: 'A child might retell a story in sequence, count objects to fill an order, explain how they sorted a collection, or invite a classmate into a game. Drawings, conversations, and observations help show what the child can do and where more practice would help.',
+        imageUrl: '/images/scene-11-montessori-map-table-hd.jpg',
+        imageAlt: 'Pre-Primary students explaining patterns and stories around a tactile table',
+        imageCaption: 'STORYTELLING, SORTING & CONFIDENCE',
+      },
+      {
+        num: '05',
+        eyebrow: 'WITHIN · AROUND · BEYOND',
+        heading: 'The GenBright philosophy in Sprout',
+        body: 'Children look within when they find words for their feelings and look around when they consider a playmate’s ideas. They look beyond the familiar when they imagine a different ending to a story or invent a new way to use shared materials.',
+        imageUrl: '/images/scene-08-centre-mixed-age-hd.jpg',
+        imageAlt: 'Pre-Primary learners collaborating around shared tables with their mentor',
+        imageCaption: 'IMAGINING NEW POSSIBILITIES',
+      },
+    ],
+  },
+  sapling: {
+    slug: 'sapling',
+    subtitle: 'Primary · Grades 1–3',
+    heroLead: 'Ask a question and find evidence for your answer.',
+    blocks: [
+      {
+        num: '01',
+        eyebrow: 'CAMBRIDGE PRIMARY FOUNDATIONS',
+        heading: 'Ask a question and find evidence for your answer.',
+        body: 'Cambridge Primary gives Sapling learners a foundation in reading, writing, mathematics, and scientific investigation. Direct teaching, hands-on materials, and inquiry help children use those skills to answer questions they can see and test for themselves.',
+        imageUrl: '/images/scene-03-learner-reading-hd.jpg',
+        imageAlt: 'Sapling student reading thoughtfully in the GenBright library',
+        imageCaption: 'SKILLS ROOTED IN CURIOSITY',
+      },
+      {
+        num: '02',
+        eyebrow: 'OBSERVATION & REASONING',
+        heading: 'What children learn',
+        body: 'Learners read and talk about ideas, write down observations, and use numbers to compare and explain. They practise making a prediction, recording what happens, and using their evidence to decide whether to change their explanation.',
+        imageUrl: '/images/scene-09-motion-science-inquiry-hd.jpg',
+        imageAlt: 'Primary learners recording scientific observations together',
+        imageCaption: 'PREDICTING, RECORDING & EXPLAINING',
+      },
+      {
+        num: '03',
+        eyebrow: 'TESTING IDEAS OUTDOORS',
+        heading: 'What it looks like in practice',
+        body: 'A class might trace the same shadow at different times, compare its length and direction, and use drawings or measurements to explain what changed. Learners can share their observations and discuss whether they need to check again before drawing a conclusion.',
+        imageUrl: '/images/scene-03-learner-hands-on-hd.jpg',
+        imageAlt: 'Students investigating and comparing measurements collaboratively',
+        imageCaption: 'LEARNING THROUGH EVIDENCE',
+      },
+      {
+        num: '04',
+        eyebrow: 'VISIBLE UNDERSTANDING',
+        heading: 'How progress shows up',
+        body: 'Children begin to explain how they solved a problem, point to a detail that supports an answer, or show an idea through a drawing, note, or model. Classroom work and conversations help a mentor see what the learner understands and what to revisit.',
+        imageUrl: '/images/scene-09-motion-student-work-hd.jpg',
+        imageAlt: 'Sapling student sharing notes, drawings, and problem-solving work',
+        imageCaption: 'EXPLAINING THINKING WITH CLARITY',
+      },
+      {
+        num: '05',
+        eyebrow: 'REFLECTIVE INQUIRY',
+        heading: 'The GenBright philosophy in Sapling',
+        body: 'Children look around to find questions in their surroundings. They practise looking within when they notice where they feel confident or need help. A pause to compare what they expected with what happened helps them decide what to try next.',
+        imageUrl: '/images/scene-04-whole-child-inquiry-hd.jpg',
+        imageAlt: 'Students pausing to reflect and discuss findings outdoors on campus',
+        imageCaption: 'PAUSE, COMPARE & DECIDE NEXT STEPS',
+      },
+    ],
+  },
+  bloom: {
+    slug: 'bloom',
+    subtitle: 'Primary · Grades 4–5',
+    heroLead: 'Connect ideas and improve them together.',
+    blocks: [
+      {
+        num: '01',
+        eyebrow: 'CONNECTED UNDERSTANDING',
+        heading: 'Connect ideas and improve them together.',
+        body: 'Bloom gives learners time to follow a question across subjects and return to it over several lessons. They deepen their academic understanding while taking more responsibility for planning, testing, and explaining decisions in a team.',
+        imageUrl: '/images/scene-09-motion-paper-globe-hd.jpg',
+        imageAlt: 'Bloom stage learners collaborating on interdisciplinary globe design work',
+        imageCaption: 'DEPTH ACROSS SUBJECTS',
+      },
+      {
+        num: '02',
+        eyebrow: 'CROSS-SUBJECT PROJECTS',
+        heading: 'What children learn',
+        body: 'Learners combine subject skills in projects. They might use science to investigate a question, maths to compare measurements, and writing or art to explain a finding. Group work gives them practice in sharing responsibility and keeping a record others can follow.',
+        imageUrl: '/images/scene-11-paper-globe-craft-hd.jpg',
+        imageAlt: 'Upper Primary students combining science, maths, and design in team projects',
+        imageCaption: 'SCIENCE, MATHS, WRITING & DESIGN',
+      },
+      {
+        num: '03',
+        eyebrow: 'COLLABORATIVE TESTING',
+        heading: 'What it looks like in practice',
+        body: 'In a project about growing food, groups could compare growing conditions, track changes, and present what the evidence suggests. A classmate’s question might point out a missing measurement or offer a reason to test a new explanation.',
+        imageUrl: '/images/scene-08-centre-making-hd.jpg',
+        imageAlt: 'Students comparing measurements and testing project prototypes with a mentor',
+        imageCaption: 'PEER FEEDBACK & ITERATION',
+      },
+      {
+        num: '04',
+        eyebrow: 'OWNERSHIP & EVIDENCE',
+        heading: 'How progress shows up',
+        body: 'A learner can explain their contribution, give a reason for a group decision, and show what changed between two versions. Earlier and later sketches, project notes, and presentations give learners concrete evidence of what they improved.',
+        imageUrl: '/images/handson-classroom-desks.jpg',
+        imageAlt: 'Upper Primary students documenting project iterations and notes',
+        imageCaption: 'TRACING GROWTH ACROSS VERSIONS',
+      },
+      {
+        num: '05',
+        eyebrow: 'OWNERSHIP & COMMUNITY',
+        heading: 'The GenBright philosophy in Bloom',
+        body: 'Learners look within as they notice what kind of work interests them, and look around when they consider others’ contributions or the needs of their community. They look beyond their first idea when they revise a design or explore a new use for what they learned.',
+        imageUrl: '/images/scene-12-community-partners-hd.jpg',
+        imageAlt: 'GenBright educators and Bloom students sharing ideas outdoors',
+        imageCaption: 'LOOKING BEYOND THE FIRST IDEA',
+      },
+    ],
+  },
+  flourish: {
+    slug: 'flourish',
+    subtitle: 'Middle School · Grades 6–8',
+    heroLead: 'Think independently and give your ideas a real audience.',
+    blocks: [
+      {
+        num: '01',
+        eyebrow: 'PURPOSEFUL INQUIRY',
+        heading: 'Think independently and give your ideas a real audience.',
+        body: 'Flourish combines structured academic learning with research, workshops, and real-world projects. Learners work with more complex concepts, compare explanations, use technology responsibly, and practise taking a position they can support with evidence.',
+        imageUrl: '/images/academically-prepared-students-hd.jpg',
+        imageAlt: 'Middle school students reading, researching, and preparing structured ideas',
+        imageCaption: 'ACADEMIC RIGOUR & VOICE',
+      },
+      {
+        num: '02',
+        eyebrow: 'GLIP & GENBRIGHT MY SPACE',
+        heading: 'How core learning works',
+        body: 'The two-hour core session is organised into three 40-minute blocks. Each block pairs 20 minutes of adaptive digital learning in the GenBright Learning Intelligence Program (GLIP) with 20 minutes of real-time mentor learning. In GenBright My Space, learners and mentors review the work, clarify understanding, and decide what to try next.',
+        imageUrl: '/images/scene-08-centre-ai-hd.jpg',
+        imageAlt: 'Middle school learners using adaptive digital learning tools alongside mentors',
+        imageCaption: 'THREE 40-MINUTE ADAPTIVE + MENTOR BLOCKS',
+      },
+      {
+        num: '03',
+        eyebrow: 'REAL-WORLD PROJECTS & PITCHES',
+        heading: 'What it looks like in practice',
+        body: 'Later in the day, a team might investigate a problem, test a prototype, and pitch it to an audience. Learners explain who it is for, what they tested, and what the results suggest. Where relevant, projects can draw on GenBright’s links with industry, higher education, technology, or the community.',
+        imageUrl: '/images/scene-08-centre-industry-hd.jpg',
+        imageAlt: 'Middle school students prototyping and presenting solutions to real-world challenges',
+        imageCaption: 'INDUSTRY, COMMUNITY & REAL AUDIENCES',
+      },
+      {
+        num: '04',
+        eyebrow: 'INDIVIDUAL LEARNER GOALS (ILG)',
+        heading: 'How progress shows up',
+        body: 'Progress can be seen when a learner explains a complex concept, compares evidence, responds to a question, or makes a revision based on feedback. Project work and mentor conversations can help the learner decide on a next step or pursue an Individual Learner Goal (ILG).',
+        imageUrl: '/images/cambridge-student-reading-library.jpg',
+        imageAlt: 'Middle school learner refining work through research and Individual Learner Goals',
+        imageCaption: 'EVIDENCE, REVISION & PERSONAL GOALS',
+      },
+      {
+        num: '05',
+        eyebrow: 'INDEPENDENT REFLECTION',
+        heading: 'The GenBright philosophy in Flourish',
+        body: 'Learners look within to understand their strengths and interests, look around to consider the people affected by their choices, and look beyond to explore what they can contribute. Reflection helps them decide what to keep, change, or investigate next.',
+        imageUrl: '/images/personal-progression-students.jpg',
+        imageAlt: 'GenBright middle school students collaborating and reflecting on their journey',
+        imageCaption: 'STRENGTHS, CHOICES & CONTRIBUTION',
+      },
+    ],
+  },
+}

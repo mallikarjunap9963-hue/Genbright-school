@@ -225,7 +225,6 @@ export function AdmissionsPage({
   }
 
   useEffect(() => {
-    document.title = 'Admissions at GenBright | GenBright World School'
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 

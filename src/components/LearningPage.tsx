@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { IlgShowcaseSection } from './IlgShowcaseSection'
+import { GlipDimensionsSection } from './GlipDimensionsSection'
+import { ADayAtGenbrightSection } from './ADayAtGenbrightSection'
 import './LearningPage.css'
 
 interface LearningPillarItem {
@@ -509,142 +512,7 @@ export function LearningPage({
         </section>
 
         {/* ===================================================================
-            SECTION 1: ACADEMIC EXCELLENCE & CAMBRIDGE FRAMEWORK
-            =================================================================== */}
-        <section className="gb-learn-section gb-learn-section--white" id="academic-excellence">
-          <div className="gb-container">
-            <div className="gb-cambridge-layout">
-              {/* Content on Left */}
-              <div className="gb-cambridge-content">
-                <div className="gb-learn-section__header gb-cambridge-header">
-                  <h2 className="gb-learn-section__title gb-cambridge-title">
-                    <span className="gb-cambridge-title__line1">Academic excellence begins</span>
-                    <span className="gb-cambridge-title__line2">with understanding.</span>
-                  </h2>
-                </div>
-
-                <p className="gb-cambridge-lead">
-                  As a parent, you want your child to read confidently, communicate clearly, work with numbers and understand science. But you also want more than memorised answers. You want your child to understand why.
-                </p>
-                <p className="gb-cambridge-prose">
-                  At GenBright, Cambridge International provides the framework for academic learning, with an emphasis on knowledge, conceptual understanding, skills and progression. English builds communication and expression; Mathematics strengthens reasoning and problem-solving; Science encourages observation, investigation and evidence-based explanation.
-                </p>
-
-                <p className="gb-cambridge-prose">
-                  A lesson on measurement may begin in the garden. Fractions may become a practical activity. Science may start with a question a child asks outdoors. The concept matters—and the experience helps make it meaningful.
-                </p>
-              </div>
-
-              {/* 3-Image Collage on Right */}
-              <div className="gb-cambridge-collage">
-                <div className="gb-cambridge-collage__col">
-                  <div className="gb-cambridge-collage__img-wrap gb-cambridge-collage__img-wrap--small">
-                    <img
-                      src="/images/cambridge-boy-reading-book.jpg"
-                      alt="Student engaged in reading books in GenBright classroom"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="gb-cambridge-collage__img-wrap gb-cambridge-collage__img-wrap--small">
-                    <img
-                      src="/images/scene-09-motion-science-inquiry-hd.jpg"
-                      alt="Students conducting science inquiry"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-
-                <div className="gb-cambridge-collage__col">
-                  <div className="gb-cambridge-collage__img-wrap gb-cambridge-collage__img-wrap--tall">
-                    <img
-                      src="/images/academically-prepared-students-hd.jpg"
-                      alt="Confident GenBright students"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 2: INDIVIDUAL LEARNING GOAL (ILG)
-            =================================================================== */}
-        <section className="gb-learn-section gb-learn-section--forest gb-ilg-section" id="individual-learning">
-          <div className="gb-container">
-            <div className="gb-ilg-header">
-              <div className="gb-ilg-header__left">
-                <h2 className="gb-ilg-header__title">
-                  <span className="gb-ilg-header__title-dark">Your child is not</span>{' '}
-                  <span className="gb-ilg-header__title-accent">an average.</span>
-                </h2>
-              </div>
-            </div>
-
-            <div className="gb-ilg-grid">
-              {/* Card 1: Vibrant Lime Green Card */}
-              <article className="gb-ilg-card gb-ilg-card--lime">
-                <div className="gb-ilg-card__media">
-                  <img
-                    src="/images/different-ways-learning-guitar.jpg"
-                    alt="Different Ways of Learning - Student exploring music and acoustic guitar"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-ilg-card__body">
-                  <h3 className="gb-ilg-card__title">Different Ways of Learning</h3>
-                  <p className="gb-ilg-card__copy">
-                    Some children learn through conversation; others need to see, touch, repeat or experience a concept. One child may be confident with numbers but hesitant to speak. Another may communicate beautifully while needing support with writing.
-                  </p>
-                </div>
-              </article>
-
-              {/* Card 2: Logo Golden Yellow Card */}
-              <article className="gb-ilg-card gb-ilg-card--yellow">
-                <div className="gb-ilg-card__media">
-                  <img
-                    src="/images/personal-progression-students.jpg"
-                    alt="Students and mentor exploring paper mache globes at GenBright"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-ilg-card__body">
-                  <h3 className="gb-ilg-card__title">Personal Progression</h3>
-                  <p className="gb-ilg-card__copy">
-                    Our Individual Learning Goal (ILG) approach helps mentors identify meaningful next steps through observations, classroom work, assessments and conversations. Goals may address academic understanding, communication, independence, collaboration and confidence.
-                  </p>
-                </div>
-              </article>
-
-              {/* Card 3: Logo Emerald Green Card */}
-              <article className="gb-ilg-card gb-ilg-card--green">
-                <div className="gb-ilg-card__media">
-                  <img
-                    src="/images/scene-11-students-boardgame-hd.jpg"
-                    alt="Encouragement Without Comparison"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-ilg-card__body">
-                  <h3 className="gb-ilg-card__title">Encouragement Without Comparison</h3>
-                  <p className="gb-ilg-card__copy">
-                    You should understand not only what your child studied, but where they are making progress and what encouragement will help next. We seek to make learning personal without making children feel compared.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 3: FOUR DIMENSIONS OF LEARNING (WHOLE-CHILD PHILOSOPHY)
+            SECTION 1: FOUR DIMENSIONS OF LEARNING (WHOLE-CHILD PHILOSOPHY)
             Matches Scene 04 reference template from Homepage
             =================================================================== */}
         <section className="gb-learn-section gb-learn-section--white gb-learn-pillars-section" id="four-pillars">
@@ -711,83 +579,12 @@ export function LearningPage({
         </section>
 
         {/* ===================================================================
-            SECTION 4: HANDS-ON DISCOVERY (EXPERIENTIAL LEARNING 2x2 GRID DESIGN)
+            SECTION 2: INDIVIDUAL LEARNERS GOALS (ILG) AT GENBRIGHT
             =================================================================== */}
-        <section className="gb-learn-section gb-learn-section--purple" id="experiential-learning">
-          <div className="gb-container">
-            <div className="gb-handson-layout">
-              {/* Left Column: 2x2 Image Grid with Central Brand Logo Badge matching reference design */}
-              <div className="gb-handson-grid">
-                <div className="gb-handson-grid__item">
-                  <img
-                    src="/images/handson-students-courtyard.jpg"
-                    alt="Students playing and collaborating in GenBright campus courtyard"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-handson-grid__item">
-                  <img
-                    src="/images/scene-03-learner-hands-on-hd.jpg"
-                    alt="Students actively exploring and building projects"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-handson-grid__item">
-                  <img
-                    src="/images/handson-classroom-desks.jpg"
-                    alt="Students engaged in collaborative hands-on learning at desks"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-handson-grid__item">
-                  <img
-                    src="/images/handson-sports-court.jpg"
-                    alt="Students playing basketball on GenBright outdoor sports court"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                {/* Central GenBright Brand Logo Badge in the middle of the 4 images */}
-                <div className="gb-handson-grid__center-badge" aria-hidden="true">
-                  <img
-                    src="/images/genbright-logo-official.png"
-                    alt="GenBright World School"
-                    className="gb-handson-grid__badge-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-
-              {/* Right Column: Editorial Typography & Content */}
-              <div className="gb-handson-content">
-                <h2 className="gb-handson-title">
-                  Some lessons are too important <br />
-                  <span className="gb-learn-highlight gb-learn-highlight--gold">to remain on a page.</span>
-                </h2>
-
-                <p className="gb-handson-text">
-                  Imagine your child learning about plants: they could memorise a diagram—or plant a seed, care for it, compare growing conditions, measure changes and ask new questions.
-                </p>
-
-                <p className="gb-handson-text">
-                  At GenBright, we connect academic ideas with farming, art, making, technology, community, sport, culture and real-world exploration. Children observe, investigate, build, test, communicate and reflect.
-                </p>
-
-                <p className="gb-handson-text">
-                  Experiential learning is not activity for its own sake. It is carefully connected to understanding, application and reflection.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <IlgShowcaseSection headingLevel="h2" onOpenModal={onOpenModal} />
 
         {/* ===================================================================
-            SECTION 5: WHAT WILL MY CHILD'S DAY ACTUALLY FEEL LIKE?
+            SECTION 3: WHAT WILL MY CHILD'S DAY ACTUALLY FEEL LIKE?
             =================================================================== */}
         <section className="gb-learn-section gb-learn-section--white" id="daily-life">
           <div className="gb-container">
@@ -943,96 +740,17 @@ export function LearningPage({
         </section>
 
         {/* ===================================================================
-            SECTION 6: INDEPENDENCE IS SOMETHING CHILDREN PRACTISE
-            (50/50 Split Layout matching reference design)
+            SECTION 4: A DAY AT GENBRIGHT (STICKY LEFT + 3 SCHOOL CARDS)
             =================================================================== */}
-        <section className="gb-life-skills-split" id="life-skills">
-          {/* Left Column: Full-Bleed Edge-to-Edge Image */}
-          <div className="gb-life-skills-split__media">
-            <img
-              src="/images/lifeskills-smartboard-students.jpg"
-              alt="GenBright students collaborating and developing life and digital skills"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          {/* Right Column: Editorial Typography & Dual Pill Action Buttons */}
-          <div className="gb-life-skills-split__content">
-            <div className="gb-life-skills-split__inner">
-              <h2 className="gb-life-skills-split__title">
-                INDEPENDENCE IS SOMETHING <br />
-                <span className="gb-learn-highlight--gold">CHILDREN PRACTISE.</span>
-              </h2>
-
-              <p className="gb-life-skills-split__lead">
-                One day, your child will need to make decisions without you beside them. We hope they will know how to communicate needs, organise responsibilities, care for themselves, collaborate and approach unfamiliar problems.
-              </p>
-
-              <p className="gb-life-skills-split__copy">
-                Life skills are intentionally woven into age-appropriate experiences. A younger learner might organise belongings or care for a plant; an older learner might plan a project, manage responsibilities or contribute to a community initiative.
-              </p>
-
-              <p className="gb-life-skills-split__copy">
-                Independence grows through repeated opportunities to try, reflect and take responsibility.
-              </p>
-            </div>
-          </div>
-        </section>
+        <ADayAtGenbrightSection onOpenModal={onOpenModal} />
 
         {/* ===================================================================
-            SECTION 7: HOW WILL I KNOW MY CHILD IS LEARNING? (ASSESSMENT)
-            Cathedral Arch + Overlapping Quote Layout matching media_1795690449823_6ea9e1b1.jpg
+            SECTION 5: THE FIVE DIMENSIONS OF GLIP
             =================================================================== */}
-        <section className="gb-learn-section gb-assess-section" id="assessment">
-          <div className="gb-container">
-            <div className="gb-assess-split">
-              {/* Left Column: Editorial Content with Exact Document Text Only */}
-              <div className="gb-assess-content">
-                <h2 className="gb-assess-title">
-                  HOW WILL I KNOW MY <br />
-                  <span className="gb-assess-title__accent">CHILD IS LEARNING?</span>
-                </h2>
-
-                <p className="gb-assess-copy">
-                  Assessment should tell us what children know, what they can do, how their understanding is developing and what support may help next.
-                </p>
-
-                <p className="gb-assess-copy">
-                  Mentors gather evidence through classroom work, projects, conversations, demonstrations and observations. Can the child explain an idea? Apply it? Notice an error? Collaborate? Improve?
-                </p>
-
-                <p className="gb-assess-copy">
-                  Through Flip Assessment and Individual Learning Goals, feedback is intended to encourage reflection and progress rather than unnecessary comparison. Your child is more than a mark.
-                </p>
-              </div>
-
-              {/* Right Column: Cathedral Arch Photo + Overlapping Dark Green Quote Card */}
-              <div className="gb-assess-visuals">
-                {/* Visual 1: Cathedral Arch Window Photo */}
-                <div className="gb-assess-arch-card gb-assess-photo-card">
-                  <img
-                    src="/images/assessment-flip-mentor-students.jpg"
-                    alt="Mentor observing and engaging with students at GenBright"
-                    className="gb-assess-arch-img gb-assess-photo-card__img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                {/* Visual 2: Overlapping Dark Green Quote Card */}
-                <div className="gb-assess-quote-card">
-                  <blockquote className="gb-assess-quote-card__quote">
-                    “Through <span className="gb-assess-quote-card__accent">Flip Assessment</span> and Individual Learning Goals, feedback is intended to encourage reflection and progress rather than unnecessary comparison. <span className="gb-assess-quote-card__accent">Your child is more than a mark.</span>”
-                  </blockquote>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <GlipDimensionsSection onOpenModal={onOpenModal} />
 
         {/* ===================================================================
-            SECTION 8: 13 LEARNING CENTRES (LEARNING ECOSYSTEM CAROUSEL)
+            SECTION 6: 13 LEARNING CENTRES (LEARNING ECOSYSTEM CAROUSEL)
             =================================================================== */}
         <section className="gb-learn-section gb-learn-ecosystem-section" id="learning-centres">
           <div className="gb-container">
@@ -1142,118 +860,6 @@ export function LearningPage({
             </div>
           </div>
         </section>
-
-        {/* ===================================================================
-            SECTION 9: PARENT PARTNERSHIP (GENBRIGHT FIX)
-            Layout matching reference design media_1795676244303_aeb8f11f.png
-            =================================================================== */}
-        <section className="gb-learn-section gb-learn-section--fix" id="parent-partnership">
-          <div className="gb-container">
-            <div className="gb-fix-split">
-              {/* Left Column: Large Feature Image with Rounded Corners */}
-              <div className="gb-fix-split__media">
-                <img
-                  src="/images/scene-13-educator-mentorship-hd.jpg"
-                  alt="Mentor and parent-student collaboration at GenBright"
-                  className="gb-fix-split__img"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              {/* Right Column: Content + Badges + Thumbnail Row */}
-              <div className="gb-fix-split__content">
-                <h2 className="gb-fix-main-title">
-                  You should never have to guess what your child is learning.{' '}
-                  <span className="gb-fix-main-title__accent">Two Perspectives. One Child.</span>
-                </h2>
-
-                <div className="gb-fix-paragraphs">
-                  <p className="gb-fix-para">
-                    You know your child in ways no school ever fully can. You know their habits, fears, humour and interests. Our mentors see another part of that child: how they learn, interact, question and respond to challenges in school.
-                  </p>
-                  <p className="gb-fix-para">
-                    Through GenBright Fix, we seek to bring these perspectives together through meaningful communication, learning observations and collaborative support. The strongest learning journey is one in which home and school are moving in the same direction.
-                  </p>
-                </div>
-
-                {/* 3 Thumbnail Images Row */}
-                <div className="gb-fix-thumbs-row">
-                  <div className="gb-fix-thumb">
-                    <img
-                      src="/images/scene-13-educator-guidance-hd.jpg"
-                      alt="Personalised mentorship session"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="gb-fix-thumb">
-                    <img
-                      src="/images/scene-09-motion-classroom-hd.jpg"
-                      alt="Classroom learning observation"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="gb-fix-thumb">
-                    <img
-                      src="/images/scene-06-classroom-puzzle-hd.jpg"
-                      alt="Collaborative student work"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 10: WHAT WILL YOUR CHILD BRING HOME FROM GENBRIGHT?
-            =================================================================== */}
-        <section className="gb-learn-section gb-learn-section--blue gb-learn-section--outcome" id="outcome">
-          {/* Background Image with Opacity & Logo Blue Shade Overlay */}
-          <img
-            src="/images/growth-memories-pavilion.jpg"
-            alt="Growth and memories at GenBright campus pavilion"
-            className="gb-learn-section--outcome__bg"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="gb-learn-section--outcome__overlay" aria-hidden="true" />
-
-          <div className="gb-container gb-learn-section--outcome__container">
-            <div className="gb-learn-section__header gb-learn-section__header--center gb-learn-section__header--light">
-              <h2 className="gb-learn-section__title gb-learn-section__title--light">
-                WHAT WILL YOUR CHILD <br />
-                <span className="gb-learn-highlight--gold">BRING HOME FROM GENBRIGHT?</span>
-              </h2>
-            </div>
-
-            <div className="gb-learn-outcome-content">
-              <p className="gb-learn-outcome-discoveries">
-                Perhaps a new word. A problem they finally understood. A friendship. A handmade creation. A question about the universe. A seed they are excited to see grow.
-              </p>
-
-              <p className="gb-learn-outcome-prose">
-                Some days the learning will be visible. On others, it will be quietly taking root. Over time, we hope you see a child growing more confident in who they are and more curious about what they can become.
-              </p>
-
-              <p className="gb-learn-outcome-vision">
-                <span className="gb-outcome-vision__part">
-                  <span className="gb-outcome-vision__white">A WORLD OF</span>{' '}
-                  <span className="gb-outcome-vision__gold">LEARNING.</span>
-                </span>{' '}
-                <span className="gb-outcome-vision__part">
-                  <span className="gb-outcome-vision__white">A CHILDHOOD OF</span>{' '}
-                  <span className="gb-outcome-vision__cyan">POSSIBILITIES.</span>
-                </span>
-              </p>
-            </div>
-          </div>
-        </section>
-
 
       </main>
 

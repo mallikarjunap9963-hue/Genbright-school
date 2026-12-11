@@ -8,9 +8,11 @@ import { InteractiveModal } from './components/InteractiveModal'
 import { BrandLoader } from './components/BrandLoader'
 import { Discover2Page } from './components/Discover2Page'
 import { LearningPage } from './components/LearningPage'
+import { IndividualLearningGoalsPage } from './components/IndividualLearningGoalsPage'
 import { LifePage } from './components/LifePage'
 import { DiscoverPage } from './components/DiscoverPage'
-import { JourneyPage } from './components/JourneyPage'
+import { JourneyPage, STAGE_COMMUNITIES } from './components/JourneyPage'
+import { ProgramStagePage } from './components/ProgramStagePage'
 import { CommunityPage } from './components/CommunityPage'
 import { AdmissionsPage } from './components/AdmissionsPage'
 import { StoriesPage } from './components/StoriesPage'
@@ -18,11 +20,15 @@ import { ExplorePage } from './components/ExplorePage'
 import { EventsNewsPage } from './components/EventsNewsPage'
 import { EventDetailPage } from './components/EventDetailPage'
 import { CalendarPage } from './components/CalendarPage'
-import { HomeContactSection } from './components/HomeContactSection'
+import { TestimonialsSection } from './components/TestimonialsSection'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, STORY_SCENES, type ExplorePath } from './data/storyScenes'
 import './App.css'
 import './PageLayout.css'
 import './ActionButtons.css'
+
+const PROGRAM_STAGE_SLUGS = ['seed', 'sprout', 'sapling', 'bloom', 'flourish'] as const
+type ProgramStageSlug = (typeof PROGRAM_STAGE_SLUGS)[number]
+type ProgramStageView = `program-stage:${ProgramStageSlug}`
 
 type ActiveView =
   | 'home'
@@ -30,6 +36,7 @@ type ActiveView =
   | 'discover2'
   | 'discover3'
   | 'learning'
+  | 'ilg'
   | 'life'
   | 'journey'
   | 'community'
@@ -37,12 +44,16 @@ type ActiveView =
   | 'stories'
   | 'calendar'
   | 'events'
+  | ProgramStageView
   | `event:${string}`
   | ExplorePath
 
 function getInitialView(): ActiveView {
   if (typeof window === 'undefined') return 'home'
   const pathname = window.location.pathname.replace(/\/$/, '')
+  const stageSlug = pathname.match(/^\/program\/(seed|sprout|sapling|bloom|flourish)$/)?.[1]
+  if (stageSlug) return `program-stage:${stageSlug as ProgramStageSlug}`
+  if (pathname === '/individual-learning-goals' || pathname === '/ilg') return 'ilg'
   if (pathname === '/events' || pathname === '/news') return 'events'
   if (pathname.startsWith('/events/')) {
     const slug = pathname.slice('/events/'.length).trim()
@@ -71,6 +82,7 @@ function getInitialView(): ActiveView {
     return 'community'
   }
   if (
+    pathname === '/program' ||
     window.location.pathname === '/journey' ||
     window.location.pathname === '/your-childs-journey' ||
     window.location.hash === '#journey' ||
@@ -81,6 +93,7 @@ function getInitialView(): ActiveView {
   }
   if (
     window.location.pathname === '/discover' ||
+    window.location.pathname === '/about-us' ||
     window.location.hash === '#discover' ||
     window.location.hash.startsWith('#discover?')
   ) {
@@ -125,8 +138,11 @@ function getInitialView(): ActiveView {
 export function App() {
   const [activeView, setActiveView] = useState<ActiveView>(getInitialView)
   const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === activeView)
+  const activeProgramStage = activeView.startsWith('program-stage:')
+    ? STAGE_COMMUNITIES.find(({ id }) => id === `stage-${activeView.slice('program-stage:'.length)}`)
+    : undefined
   const [activeScene, setActiveScene] = useState<string>('scene-01')
-  const [activeModal, setActiveModal] = useState<string | null>(null)
+  const [activeModal, setActiveModal] = useState<string | null>('campus-visit')
   const [chatOpen, setChatOpen] = useState(false)
   const [showLoader, setShowLoader] = useState(
     () =>
@@ -134,11 +150,43 @@ export function App() {
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 
+  useEffect(() => {
+    const pageNames: Partial<Record<ActiveView, string>> = {
+      home: 'Home',
+      discover: 'About Us',
+      discover2: 'Discover GenBright',
+      discover3: 'Our Approach',
+      learning: 'Learning at GenBright',
+      ilg: 'Individual Learners Goals (ILG)',
+      life: 'Life at GenBright',
+      journey: 'Program',
+      community: 'The GenBright Community',
+      admissions: 'Admissions',
+      stories: 'Gallery & Stories',
+      calendar: 'Academic Calendar',
+      events: 'News & Events',
+    }
+    const eventName = activeView.startsWith('event:')
+      ? activeView.slice('event:'.length).split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
+      : undefined
+    const programStageName = activeProgramStage
+      ? `${activeProgramStage.name.charAt(0)}${activeProgramStage.name.slice(1).toLowerCase()} | Program`
+      : undefined
+    const pageName = programStageName ?? pageNames[activeView] ?? explorePage?.label ?? eventName ?? 'Home'
+    document.title = `${pageName} | GenBright World School`
+  }, [activeView, activeProgramStage, explorePage])
+
   const handleLoaderComplete = useCallback(() => {
     setShowLoader(false)
   }, [])
 
   useEffect(() => {
+    if (window.location.pathname.replace(/\/$/, '') === '/discover') {
+      window.history.replaceState(null, '', `/about-us${window.location.hash}`)
+    }
+    if (['/journey', '/your-childs-journey'].includes(window.location.pathname.replace(/\/$/, ''))) {
+      window.history.replaceState(null, '', `/program${window.location.hash}`)
+    }
     AOS.init({
       duration: 2200,
       easing: 'ease-out-cubic',
@@ -328,7 +376,7 @@ export function App() {
     const scrollToLinkedSection = () => {
       const hash = window.location.hash.slice(1)
       const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
-      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'academic-excellence', 'our-story', 'scene-07', 'our-advisors', 'social-media']
+      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'scene-07', 'our-advisors', 'social-media']
       const isJourneyStage = activeView === 'journey' && id.startsWith('stage-')
       if (!id || (!explorePage && activeView !== 'learning' && activeView !== 'life' && activeView !== 'community' && activeView !== 'admissions' && !isJourneyStage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
@@ -349,8 +397,8 @@ export function App() {
     setActiveView('discover')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/discover' || window.location.hash) {
-      window.history.pushState(null, '', '/discover')
+    if (window.location.pathname !== '/about-us' || window.location.hash) {
+      window.history.pushState(null, '', '/about-us')
     }
   }, [])
 
@@ -372,12 +420,22 @@ export function App() {
     }
   }, [])
 
-  const handleOpenLearning = useCallback(() => {
+  const handleOpenLearning = useCallback((sectionId?: string) => {
     setActiveView('learning')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/learning' || window.location.hash) {
-      window.history.pushState(null, '', '/learning')
+    const learningUrl = sectionId ? `/learning#${encodeURIComponent(sectionId)}` : '/learning'
+    if (window.location.pathname !== '/learning' || window.location.hash !== (sectionId ? `#${encodeURIComponent(sectionId)}` : '')) {
+      window.history.pushState(null, '', learningUrl)
+    }
+  }, [])
+
+  const handleOpenILG = useCallback(() => {
+    setActiveView('ilg')
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (window.location.pathname !== '/individual-learning-goals' || window.location.hash) {
+      window.history.pushState(null, '', '/individual-learning-goals')
     }
   }, [])
 
@@ -394,8 +452,18 @@ export function App() {
     setActiveView('journey')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/journey' || window.location.hash) {
-      window.history.pushState(null, '', '/journey')
+    if (window.location.pathname !== '/program' || window.location.hash) {
+      window.history.pushState(null, '', '/program')
+    }
+  }, [])
+
+  const handleOpenProgramStage = useCallback((slug: ProgramStageSlug) => {
+    setActiveView(`program-stage:${slug}`)
+    setChatOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    const stagePath = `/program/${slug}`
+    if (window.location.pathname !== stagePath || window.location.hash) {
+      window.history.pushState(null, '', stagePath)
     }
   }, [])
 
@@ -528,7 +596,13 @@ export function App() {
 
         if (cleanHref === '/learning') {
           e.preventDefault()
-          handleOpenLearning()
+          handleOpenLearning(anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined)
+          return
+        }
+
+        if (cleanHref === '/individual-learning-goals' || cleanHref === '/ilg') {
+          e.preventDefault()
+          handleOpenILG()
           return
         }
 
@@ -538,7 +612,14 @@ export function App() {
           return
         }
 
-        if (cleanHref === '/journey' || cleanHref === '/your-childs-journey') {
+        const programStageSlug = cleanHref.match(/^\/program\/(seed|sprout|sapling|bloom|flourish)$/)?.[1]
+        if (programStageSlug) {
+          e.preventDefault()
+          handleOpenProgramStage(programStageSlug as ProgramStageSlug)
+          return
+        }
+
+        if (cleanHref === '/program' || cleanHref === '/journey' || cleanHref === '/your-childs-journey') {
           e.preventDefault()
           handleOpenJourney()
           return
@@ -550,7 +631,7 @@ export function App() {
           return
         }
 
-        if (cleanHref === '/discover') {
+        if (cleanHref === '/discover' || cleanHref === '/about-us') {
           e.preventDefault()
           handleOpenDiscover()
           return
@@ -594,8 +675,10 @@ export function App() {
     handleOpenStories,
     handleOpenAdmissions,
     handleOpenLearning,
+    handleOpenILG,
     handleOpenLife,
     handleOpenJourney,
+    handleOpenProgramStage,
     handleOpenCommunity,
     handleOpenDiscover,
     handleOpenDiscover2,
@@ -717,8 +800,36 @@ export function App() {
           onOpenCommunity={handleOpenCommunity}
           onOpenAdmissions={handleOpenAdmissions}
         />
+      ) : activeView === 'ilg' ? (
+        <IndividualLearningGoalsPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
       ) : activeView === 'life' ? (
         <LifePage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+        />
+      ) : activeProgramStage ? (
+        <ProgramStagePage
+          stage={activeProgramStage}
+          stageIndex={STAGE_COMMUNITIES.indexOf(activeProgramStage)}
           onBackHome={handleBackHome}
           onOpenModal={handleOpenModal}
           onOpenDiscover2={handleOpenDiscover2}
@@ -789,10 +900,11 @@ export function App() {
           <StoryScenesList
             onScrollTo={scrollToScene}
             onOpenModal={handleOpenModal}
+            onOpenLearning={handleOpenLearning}
+            onOpenILG={handleOpenILG}
           />
 
-          <HomeContactSection />
-
+          <TestimonialsSection />
           <Footer
             onScrollTo={scrollToScene}
             onOpenModal={handleOpenModal}

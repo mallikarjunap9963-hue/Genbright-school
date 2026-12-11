@@ -146,6 +146,8 @@ const FOUNDERS_AND_LEADERS = [
 interface StoryScenesListProps {
   onScrollTo: (id: string) => void
   onOpenModal: (modalId: string) => void
+  onOpenLearning?: (sectionId?: string) => void
+  onOpenILG?: () => void
   excludeHero?: boolean
 }
 
@@ -342,6 +344,8 @@ function renderCentreIcon(name: string) {
 export const StoryScenesList = React.memo(function StoryScenesList({
   onScrollTo,
   onOpenModal,
+  onOpenLearning,
+  onOpenILG,
   excludeHero = false,
 }: StoryScenesListProps) {
   const mainRef = useRef<HTMLElement | null>(null)
@@ -350,7 +354,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   const centresCarouselRef = useRef<HTMLDivElement | null>(null)
   const [canScrollCentresBack, setCanScrollCentresBack] = useState(false)
   const [canScrollCentresForward, setCanScrollCentresForward] = useState(true)
-  const [tourInteractive, setTourInteractive] = useState(false)
 
   useEffect(() => {
     const stage = heroStageRef.current
@@ -458,7 +461,14 @@ export const StoryScenesList = React.memo(function StoryScenesList({
 
   const handleCta = (cta: SceneCTA) => {
     if (!excludeHero && cta.homeHref) {
-      window.location.assign(cta.homeHref)
+      const [path, hash] = cta.homeHref.split('#')
+      if (path === '/individual-learning-goals' && onOpenILG) {
+        onOpenILG()
+      } else if (path === '/learning' && onOpenLearning) {
+        onOpenLearning(hash ? decodeURIComponent(hash) : undefined)
+      } else {
+        window.location.assign(cta.homeHref)
+      }
     } else if (cta.actionType === 'scroll') {
       onScrollTo(cta.target)
     } else {
@@ -503,7 +513,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                   ref={videoRef}
                   key={currentHeroReel.id}
                   className="gb-hero-fullvideo__media"
-                  poster={currentHeroReel.poster}
                   autoPlay
                   loop
                   muted
@@ -863,20 +872,11 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                       <div className="gb-cta-group gb-scene05-dark-split__ctas">
                         <button
                           type="button"
-                          className="gb-btn gb-btn--primary-forest"
-                          onClick={() => handleCta(scene.primaryCta)}
+                          className="gb-btn gb-btn--primary-gold"
+                          onClick={() => handleCta(scene.secondaryCta)}
                         >
-                          {scene.primaryCta.label}
+                          {scene.secondaryCta.label}
                         </button>
-                        {excludeHero && (
-                          <button
-                            type="button"
-                            className="gb-btn gb-btn--outline-white"
-                            onClick={() => handleCta(scene.secondaryCta)}
-                          >
-                            {scene.secondaryCta.label}
-                          </button>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -926,10 +926,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                             Full View ↗
                           </a>
                         </div>
-                        <div
-                          className={`gb-scene06-tour-stage${tourInteractive ? ' is-interactive' : ''}`}
-                          onMouseLeave={() => setTourInteractive(false)}
-                        >
+                        <div className="gb-scene06-tour-stage">
                           <iframe
                             id="campus-aerial-tour"
                             className="gb-scene06-tour"
@@ -937,21 +934,11 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                             title="360° aerial tour of GenBright World School"
                             loading="lazy"
                             scrolling="no"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation"
+                            allow="fullscreen; accelerometer; gyroscope; magnetometer; xr-spatial-tracking"
                             allowFullScreen
                             referrerPolicy="no-referrer-when-downgrade"
                           />
-                          {!tourInteractive && (
-                            <button
-                              type="button"
-                              className="gb-scene06-tour-overlay"
-                              onClick={() => setTourInteractive(true)}
-                              aria-label="Activate interactive 360 degree campus tour"
-                            >
-                              <span className="gb-scene06-tour-overlay__pill">
-                                Click to explore 360° campus
-                              </span>
-                            </button>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -1015,22 +1002,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                         </div>
                       </div>
 
-                      <div className="gb-cta-group gb-scene07-clean-ctas">
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--primary-forest"
-                          onClick={() => handleCta(scene.primaryCta)}
-                        >
-                          {scene.primaryCta.label}
-                        </button>
-                        <button
-                          type="button"
-                          className="gb-btn gb-btn--outline-dark"
-                          onClick={() => handleCta(scene.secondaryCta)}
-                        >
-                          {scene.secondaryCta.label}
-                        </button>
-                      </div>
                     </div>
                   </div>
                 ) : scene.number === '13' ? (

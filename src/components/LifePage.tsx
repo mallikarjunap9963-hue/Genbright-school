@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import AOS from 'aos'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { AcademicCalendarSection } from './AcademicCalendarSection'
 import './LifePage.css'
 
 interface LifePageProps {
@@ -601,183 +602,13 @@ export function LifePage({
         </section>
 
         {/* ===================================================================
-            SCENE 02: EMOTIONAL ARRIVAL (FULL-BLEED 50/50 SPLIT MATCHING 2ND REFERENCE IMAGE)
+            SCENE 02: ACADEMIC CALENDAR & SCHOOL HOLIDAYS (2026-27)
             =================================================================== */}
-        <section className="gb-scene02-section" id="life-scene-02" aria-label="Emotional Arrival">
-          <div className="gb-scene02-grid">
-            {/* Left Column: Full-Bleed Edge-to-Edge Image (50% width) */}
-            <div className="gb-scene02-visual-wrapper">
-              <img
-                src="/images/scene-02-happy-craft-hd.jpg"
-                alt="Mentor offering gentle reassurance and creative welcome to student"
-                className="gb-scene02-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            {/* Right Column: 50% Editorial Content */}
-            <div className="gb-scene02-content">
-              <div className="gb-scene02-inner">
-                <span className="gb-scene02-kicker">EMOTIONAL ARRIVAL</span>
-                <h2 className="gb-scene02-title">
-                  <span className="gb-life-title-dark">EVERY CHILD DESERVES<br />TO </span>
-                  <span className="gb-life-title-accent">BE NOTICED</span>
-                </h2>
-                <div className="gb-scene02-body">
-                  <p className="gb-scene02-paragraph">
-                    Some children run towards their friends. Others need a little time. Our mentors seek to recognise how children are settling in, help them feel included and support their transition into learning.
-                  </p>
-                  <p className="gb-scene02-paragraph">
-                    A warm greeting, a familiar routine, a quiet conversation or an invitation to join an activity can make a meaningful difference.
-                  </p>
-                  <p className="gb-scene02-paragraph">
-                    Every feeling deserves understanding. Every child deserves respect.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SCENE 03: ACADEMIC LEARNING (3-PHOTO EDITORIAL GALLERY)
-            Matching reference media_1795758372137_3761d46b.png
-            - Centered title & description
-            - 3 tall rounded-corner photos side by side
-            =================================================================== */}
-        <section className="gb-scene03-section" id="life-scene-03" aria-label="Academic Learning">
-          <div className="gb-container gb-scene03-container">
-            {/* Centered Header */}
-            <div className="gb-scene03-header">
-              <span className="gb-scene03-kicker">ACADEMIC LEARNING</span>
-              <h2 className="gb-scene03-title">
-                {renderTwoToneTitle('A classroom that feels alive')}
-              </h2>
-              <div className="gb-scene03-lead-wrap">
-                <p className="gb-scene03-lead-desc">
-                  Will my child enjoy learning? We believe a classroom should welcome questions, celebrate curiosity and treat mistakes as part of understanding. Cambridge International foundations meet inquiry, conversation, experimentation and meaningful practice.
-                </p>
-                <p className="gb-scene03-sub-desc">
-                  The best learning does not end when the lesson ends. It continues in the questions children carry home.
-                </p>
-              </div>
-            </div>
-
-            {/* 4-Column Photo Gallery */}
-            <div className="gb-scene03-gallery-grid">
-              <div className="gb-scene03-gallery-item">
-                <img
-                  src="/images/cambridge-boy-reading-book.jpg"
-                  alt="Student engaged in active reading and Cambridge academic inquiry"
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-scene03-gallery-img"
-                />
-              </div>
-
-              <div className="gb-scene03-gallery-item">
-                <img
-                  src="/images/handson-classroom-desks.jpg"
-                  alt="Students collaborating and investigating in dynamic learning environment"
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-scene03-gallery-img"
-                />
-              </div>
-
-              <div className="gb-scene03-gallery-item">
-                <img
-                  src="/images/scene-03-learner-reading-hd.jpg"
-                  alt="Independent study, questions, and thoughtful reflection"
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-scene03-gallery-img"
-                />
-              </div>
-
-              <div className="gb-scene03-gallery-item">
-                <img
-                  src="/images/scene-09-motion-science-inquiry-hd.jpg"
-                  alt="Active classroom science inquiry, curiosity and discovery"
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-scene03-gallery-img"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SCENE 04: EXPERIENTIAL DISCOVERY
-            Matching reference media_1795757880195_f61b436b.png
-            - White background, accent block beside title
-            - 2-Column staggered layout:
-              Left: Image 1 (top) + Text 1 (bottom)
-              Right: Script Quote + Text 2 (top) + Image 2 (bottom)
-            - No buttons, only specified text
-            =================================================================== */}
-        <section className="gb-scene04-editorial-section" id="life-scene-04" aria-label="Experiential Discovery">
-          <div className="gb-container gb-scene04-editorial-container">
-            {/* Top Header */}
-            <div className="gb-scene04-header">
-              <span className="gb-scene04-kicker">EXPERIENTIAL DISCOVERY</span>
-              <h2 className="gb-scene04-title">
-                {renderTwoToneTitle('The world beyond the classroom')}
-              </h2>
-            </div>
-
-            {/* 2-Column Staggered Grid */}
-            <div className="gb-scene04-staggered-grid">
-              {/* Left Column: Top Image 1 + Bottom Text 1 */}
-              <div className="gb-scene04-col gb-scene04-col--left">
-                <div className="gb-scene04-img-frame">
-                  <img
-                    src="/images/handson-students-courtyard.jpg"
-                    alt="Students exploring outdoor discovery and hands-on bridge building in campus courtyard"
-                    className="gb-scene04-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="gb-scene04-text-block">
-                  <p className="gb-scene04-paragraph">
-                    Imagine your child learning about nature with soil on their hands, understanding measurement while building something or discovering teamwork on a sports field.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Column: Top Quote & Text 2 + Bottom Image 2 */}
-              <div className="gb-scene04-col gb-scene04-col--right">
-                <div className="gb-scene04-text-block gb-scene04-text-block--top">
-                  <p className="gb-scene04-script-quote">
-                    &ldquo;The world becomes more interesting when children are encouraged to explore it.&rdquo;
-                  </p>
-                  <p className="gb-scene04-paragraph">
-                    Our 13 Learning Centres connect classroom knowledge with practical experiences, creativity, nature, technology, relationships and real-world discovery.
-                  </p>
-                </div>
-                <div className="gb-scene04-img-frame">
-                  <img
-                    src="/images/scene-08-centre-making-hd.jpg"
-                    alt="Hands-on making, creative problem-solving and mentor collaboration"
-                    className="gb-scene04-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <AcademicCalendarSection headingLevel="h2" id="life-scene-02" />
 
         {/* ===================================================================
             SCENE 05: MEALTIMES (EDITORIAL 3-COLUMN / 2-ROW GRID)
-            Matching reference media_1795758907464_f94fa721.png
-            - Yellow pill badge kicker
-            - Stacked bold title: "FOOD, NOURISHMENT AND INDEPENDENCE"
-            - Exact user content without extra tags or buttons
+            Placed directly below Academic Calendar; keeps #life-scene-05 anchor
             =================================================================== */}
         <section className="gb-scene05-editorial-section" id="life-scene-05" aria-label="Mealtimes">
           <div className="gb-container gb-scene05-editorial-grid">
@@ -848,6 +679,69 @@ export function LifePage({
                   loading="lazy"
                   decoding="async"
                 />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            SCENE 04: EXPERIENTIAL DISCOVERY
+            Matching reference media_1795757880195_f61b436b.png
+            - White background, accent block beside title
+            - 2-Column staggered layout:
+              Left: Image 1 (top) + Text 1 (bottom)
+              Right: Script Quote + Text 2 (top) + Image 2 (bottom)
+            - No buttons, only specified text
+            =================================================================== */}
+        <section className="gb-scene04-editorial-section" id="life-scene-04" aria-label="Experiential Discovery">
+          <div className="gb-container gb-scene04-editorial-container">
+            {/* Top Header */}
+            <div className="gb-scene04-header">
+              <span className="gb-scene04-kicker">EXPERIENTIAL DISCOVERY</span>
+              <h2 className="gb-scene04-title">
+                {renderTwoToneTitle('The world beyond the classroom')}
+              </h2>
+            </div>
+
+            {/* 2-Column Staggered Grid */}
+            <div className="gb-scene04-staggered-grid">
+              {/* Left Column: Top Image 1 + Bottom Text 1 */}
+              <div className="gb-scene04-col gb-scene04-col--left">
+                <div className="gb-scene04-img-frame">
+                  <img
+                    src="/images/handson-students-courtyard.jpg"
+                    alt="Students exploring outdoor discovery and hands-on bridge building in campus courtyard"
+                    className="gb-scene04-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="gb-scene04-text-block">
+                  <p className="gb-scene04-paragraph">
+                    Imagine your child learning about nature with soil on their hands, understanding measurement while building something or discovering teamwork on a sports field.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Column: Top Quote & Text 2 + Bottom Image 2 */}
+              <div className="gb-scene04-col gb-scene04-col--right">
+                <div className="gb-scene04-text-block gb-scene04-text-block--top">
+                  <p className="gb-scene04-script-quote">
+                    &ldquo;The world becomes more interesting when children are encouraged to explore it.&rdquo;
+                  </p>
+                  <p className="gb-scene04-paragraph">
+                    Our 13 Learning Centres connect classroom knowledge with practical experiences, creativity, nature, technology, relationships and real-world discovery.
+                  </p>
+                </div>
+                <div className="gb-scene04-img-frame">
+                  <img
+                    src="/images/scene-08-centre-making-hd.jpg"
+                    alt="Hands-on making, creative problem-solving and mentor collaboration"
+                    className="gb-scene04-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
             </div>
           </div>
