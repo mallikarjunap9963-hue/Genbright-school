@@ -722,6 +722,8 @@ export function App() {
               onBackHome={() => handleBackHome()}
               onBackToEvents={handleOpenEvents}
               onSelectEvent={handleOpenEventDetail}
+              onOpenModal={handleOpenModal}
+              onOpenAdmissions={handleOpenAdmissions}
             />
           )}
           <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
