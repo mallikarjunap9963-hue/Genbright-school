@@ -2875,12 +2875,22 @@
   margin-bottom: clamp(1.5rem, 3vw, 2.1rem) !important;
 }
 
-/* Give clean white breathing space below the blue 13 Learning Centres band before Contact Us */
+/* Keep a modest gap above Contact Us after the 13 Learning Centres band. */
 #root .gb-app .gb-learning-page .gb-home-contact {
-  padding-top: clamp(4.5rem, 6.5vw, 6rem) !important;
+  padding-top: clamp(1.5rem, 2vw, 2rem) !important;
+  border-top-width: clamp(1rem, 1.5vw, 1.25rem) !important;
   background: #ffffff !important;
 }
 
 #root .gb-app .gb-learning-page .gb-home-contact .gb-hc-d2 {
   padding-top: 0.75rem !important;
+}
+
+#root .gb-app .gb-learning-page #four-pillars .gb-glass-pillar-card,
+#root .gb-app .gb-learning-page #four-pillars .gb-glass-pillar-card:hover {
+  box-shadow: none !important;
+}
+
+#root .gb-app .gb-learning-page #four-pillars {
+  padding-bottom: calc(clamp(1.5rem, 3vw, 2.1rem) + 0.5rem) !important;
 }

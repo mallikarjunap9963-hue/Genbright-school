@@ -697,7 +697,6 @@ export function LifePage({
           <div className="gb-container gb-scene04-editorial-container">
             {/* Top Header */}
             <div className="gb-scene04-header">
-              <span className="gb-scene04-kicker">EXPERIENTIAL DISCOVERY</span>
               <h2 className="gb-scene04-title">
                 {renderTwoToneTitle('The world beyond the classroom')}
               </h2>

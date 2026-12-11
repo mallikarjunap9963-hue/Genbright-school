@@ -48,7 +48,7 @@ export function CalendarPage({
       />
 
       <main className="gb-cal-main">
-        <AcademicCalendarSection headingLevel="h1" id="school-holidays-2026-27" />
+        <AcademicCalendarSection headingLevel="h1" id="academic-calendar-2026-27" />
       </main>
 
       <Footer
