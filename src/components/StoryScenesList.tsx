@@ -917,14 +917,16 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                             <span className="gb-scene06-tour-bar__dot" aria-hidden="true" />
                             <span>360° Aerial Campus Tour</span>
                           </div>
-                          <a
-                            href={CAMPUS_TOUR_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="gb-scene06-tour-bar__link"
-                          >
-                            Full View ↗
-                          </a>
+                          <div className="gb-scene06-tour-bar__actions">
+                            <a
+                              href={CAMPUS_TOUR_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="gb-scene06-tour-bar__link"
+                            >
+                              Full View ↗
+                            </a>
+                          </div>
                         </div>
                         <div className="gb-scene06-tour-stage">
                           <iframe
@@ -932,12 +934,21 @@ export const StoryScenesList = React.memo(function StoryScenesList({
                             className="gb-scene06-tour"
                             src={CAMPUS_TOUR_URL}
                             title="360° aerial tour of GenBright World School"
+                            tabIndex={-1}
+                            aria-hidden="true"
                             loading="lazy"
                             scrolling="no"
                             sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation"
                             allow="fullscreen; accelerometer; gyroscope; magnetometer; xr-spatial-tracking"
                             allowFullScreen
                             referrerPolicy="no-referrer-when-downgrade"
+                          />
+                          <a
+                            className="gb-scene06-tour-preview-link"
+                            href={CAMPUS_TOUR_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Open the full interactive campus tour in a new tab"
                           />
                         </div>
                       </div>

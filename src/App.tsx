@@ -142,7 +142,7 @@ export function App() {
     ? STAGE_COMMUNITIES.find(({ id }) => id === `stage-${activeView.slice('program-stage:'.length)}`)
     : undefined
   const [activeScene, setActiveScene] = useState<string>('scene-01')
-  const [activeModal, setActiveModal] = useState<string | null>('campus-visit')
+  const [activeModal, setActiveModal] = useState<string | null>('campus-welcome')
   const [chatOpen, setChatOpen] = useState(false)
   const [showLoader, setShowLoader] = useState(
     () =>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SchoolForm } from './SchoolForm'
 import { getSchoolForm } from '../data/schoolForms'
-import { BRAND_FILM_VOICEOVER, BRAND_INFO } from '../data/storyScenes'
+import { BRAND_FILM_VOICEOVER } from '../data/storyScenes'
 
 interface InteractiveModalProps {
   modalId: string | null
@@ -11,12 +11,24 @@ interface InteractiveModalProps {
 export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
   const [loginAttempted, setLoginAttempted] = useState(false)
   const closeButton = useRef<HTMLButtonElement>(null)
+  const continueButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!modalId) return
     const previousFocus = document.activeElement
     closeButton.current?.focus()
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (modalId === 'campus-welcome' && event.key === 'Tab') {
+        const first = closeButton.current
+        const last = continueButton.current
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last?.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first?.focus()
+        }
+      }
       if (event.key === 'Escape') {
         setLoginAttempted(false)
         onClose()
@@ -31,7 +43,8 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
 
   if (!modalId) return null
 
-  const route = getSchoolForm(modalId)
+  const isCampusWelcome = modalId === 'campus-welcome'
+  const route = getSchoolForm(isCampusWelcome ? 'campus-visit' : modalId)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -44,8 +57,15 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
   }
 
   return (
-    <div className="gb-modal-backdrop" onClick={handleClose} role="dialog" aria-modal="true" aria-label="GenBright information and forms">
-      <div className={route ? `gb-modal-card gb-modal-card--school-form${modalId === 'campus-visit' ? ' gb-modal-card--campus-visit' : ''}` : 'gb-modal-card'} onClick={(e) => e.stopPropagation()}>
+    <div
+      className="gb-modal-backdrop"
+      onClick={handleClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={isCampusWelcome ? 'gb-campus-welcome-title' : undefined}
+      aria-label={isCampusWelcome ? undefined : 'GenBright information and forms'}
+    >
+      <div className={isCampusWelcome ? 'gb-modal-card gb-campus-welcome' : route ? 'gb-modal-card gb-modal-card--school-form' : 'gb-modal-card'} onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
           className="gb-modal-close"
@@ -56,26 +76,25 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
           ✕
         </button>
 
-        {route ? modalId === 'campus-visit' ? (
-          <div className="gb-campus-visit-popup">
-            <aside className="gb-campus-visit-popup__visual">
-              <img className="gb-campus-visit-popup__visual-img" src="/images/gbws-campus-building.jpg" alt="GenBright World School campus building in Mokila, Hyderabad" />
-              <div className="gb-campus-visit-popup__top-badge">
-                <span aria-hidden="true" />
-                <span>Admissions 2027–28 · Nursery to Grade 8</span>
+        {isCampusWelcome && route ? (
+          <>
+            <div className="gb-campus-welcome__photo">
+              <img className="gb-campus-welcome__image" src="/images/gbws-campus-building.jpg" alt="GenBright World School campus in Mokila, Hyderabad" />
+              <div className="gb-campus-welcome__brand">
+                <img src="/genbright-logo.png" alt="GenBright World School" />
               </div>
-              <div className="gb-campus-visit-popup__school-name">
-                <small>BOOK A GUIDED CAMPUS TOUR</small>
-                <strong>{BRAND_INFO.schoolName}</strong>
-                <span>Mokila, Hyderabad · {BRAND_INFO.phone}</span>
-              </div>
-            </aside>
-            <div className="gb-campus-visit-popup__form">
-              <span className="gb-campus-visit-popup__pill">Book a Campus Visit</span>
-              <SchoolForm key={modalId} route={route} />
             </div>
-          </div>
-        ) : <SchoolForm key={modalId} route={route} /> : (
+            <div className="gb-campus-welcome__content">
+              <p className="gb-campus-welcome__admissions">Admissions 2027–28 · Nursery to Grade 8</p>
+              <h2 id="gb-campus-welcome-title">Plan your campus visit</h2>
+              <p>Meet our team and explore the school on a guided family visit.</p>
+              <SchoolForm key={modalId} route={route} showHeading={false} showVisitMessage={false} />
+              <button className="gb-campus-welcome__continue" type="button" ref={continueButton} onClick={handleClose}>
+                Continue to website
+              </button>
+            </div>
+          </>
+        ) : route ? <SchoolForm key={modalId} route={route} /> : (
           <>
             {loginAttempted && <p role="alert">Online portal sign-in is unavailable. Please contact the school for access.</p>}
             {modalId === 'parent-portal' && (

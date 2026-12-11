@@ -139,7 +139,15 @@ function UploadCard({ name, label, hint, accept, maxBytes, maxLabel, imageOnly =
   )
 }
 
-export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRoute; showHeading?: boolean }) {
+export function SchoolForm({
+  route,
+  showHeading = true,
+  showVisitMessage = true,
+}: {
+  route: SchoolFormRoute
+  showHeading?: boolean
+  showVisitMessage?: boolean
+}) {
   const { kind, role, interest, subject } = route
   const isApplication = kind === 'student-application'
   const isVisit = kind === 'campus-visit'
@@ -314,6 +322,7 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             <Field name="visitDate" label="Preferred visit date" type="date" required />
             <Field name="phone" label="Phone" type="tel" placeholder="+91 98XXX XXXXX" required />
             <Field name="email" label="Email" type="email" placeholder="name@example.com" required />
+            {showVisitMessage && <Field name="message" label="Message (optional)" type="textarea" placeholder="Any questions about your visit?" fullWidth />}
           </div>
         </>
       ) : (
@@ -340,8 +349,13 @@ export function SchoolForm({ route, showHeading = true }: { route: SchoolFormRou
             ))}
           </fieldset>
           <Field name="message" label="Message or questions" type="textarea" />
-          <label className="gb-checkbox"><input type="checkbox" name="contactConsent" value="yes" required /> <span>I agree to be contacted about this enquiry.<span className="gb-required-mark" aria-hidden="true"> *</span></span></label>
         </>
+      )}
+      {!isApplication && (
+        <label className="gb-checkbox">
+          <input type="checkbox" name="contactConsent" value="yes" required />
+          <span>I agree to be contacted about this enquiry.<span className="gb-required-mark" aria-hidden="true"> *</span></span>
+        </label>
       )}
       {privacyUrl && <p><a href={privacyUrl} target="_blank" rel="noopener noreferrer">Read the school’s privacy notice</a></p>}
       {status === 'unavailable' && <p className="gb-school-form__error" role="alert">Your details could not be sent because the form is not connected yet.</p>}
