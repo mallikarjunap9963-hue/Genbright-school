@@ -38,35 +38,36 @@ function ContactForm({
     <form className={`gb-hc-form gb-hc-form--${variant}`} onSubmit={handleSubmit}>
       <label className="gb-hc-field">
         <span>First Name</span>
-        <input type="text" name="firstName" required />
+        <input type="text" name="firstName" autoComplete="given-name" required />
       </label>
 
       <label className="gb-hc-field">
         <span>Last Name</span>
-        <input type="text" name="lastName" required />
+        <input type="text" name="lastName" autoComplete="family-name" required />
       </label>
 
       <label className="gb-hc-field">
         <span>Email Address</span>
-        <input type="email" name="email" required />
+        <input type="email" name="email" autoComplete="email" required />
       </label>
 
       <label className="gb-hc-field">
         <span>Phone Number</span>
-        <input type="tel" name="phone" required />
+        <input type="tel" name="phone" autoComplete="tel" required />
       </label>
 
       <label className="gb-hc-field gb-hc-field--wide">
         <span>Your Message</span>
         <textarea
           name="message"
-          rows={2}
+          rows={3}
+          placeholder="What would you like to know about GenBright?"
           required
         />
       </label>
 
       <button type="submit" className={`gb-hc-submit gb-hc-submit--${variant}`}>
-        <span>Send Message</span>
+        <span>Send message</span><span className="gb-hc-send-arrow" aria-hidden="true">↗</span>
       </button>
     </form>
   )
@@ -117,9 +118,19 @@ function SlideDesignTwo() {
         {/* RIGHT: UNIFIED CONTACT US FORM */}
         <div className="gb-hc-d2__form-col">
           <div className="gb-hc-d2__form-card">
-            <h2 className="gb-hc-d2__heading">
-              CONTACT <span className="gb-hc-d2__heading-accent">US</span>
-            </h2>
+            <div className="gb-hc-form-header">
+              <div>
+                <h2 className="gb-hc-d2__heading">Contact admissions</h2>
+                <p>All fields are required.</p>
+              </div>
+              <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <circle cx="22" cy="22" r="22" fill="#f9e9ba" />
+                <g stroke="#19394a" strokeWidth="1.6" strokeLinejoin="round">
+                  <rect x="11" y="15" width="22" height="15" rx="2" />
+                  <path d="m12 16 10 8 10-8" />
+                </g>
+              </svg>
+            </div>
             <ContactForm variant="coral" />
           </div>
         </div>

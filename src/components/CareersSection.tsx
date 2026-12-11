@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import './CareersSection.css'
 
 export type CareerTrack = 'Academic' | 'Non-Academic' | 'Internship'
@@ -173,21 +174,18 @@ export function CareersSection({
     name: string
     position: string
   } | null>(null)
+  const applicationDialog = useRef<HTMLDialogElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!isModalOpen) return undefined
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsModalOpen(false)
-      }
-    }
+    const dialog = applicationDialog.current
+    dialog?.showModal()
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
     return () => {
+      dialog?.close()
       document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isModalOpen])
 
@@ -198,6 +196,7 @@ export function CareersSection({
   const handleApplyForRole = (role: CareerRole) => {
     setSubmittedApplicant(null)
     setCvError('')
+    setCvFileName('')
     onSelectRole(role.title, role.track)
     setIsModalOpen(true)
   }
@@ -237,18 +236,18 @@ export function CareersSection({
           =================================================================== */}
       <section id="careers-openings" className="gb-car-openings" aria-labelledby="gb-car-openings-title">
         <div className="gb-container">
-          <div className="gb-car-header">
-            <span className="gb-car-pill">CURRENT OPENINGS</span>
-            <h2 id="gb-car-openings-title" className="gb-car-heading">
-              <span>FIND YOUR PLACE IN </span>
-              <span className="gb-car-heading__gold">OUR ECOSYSTEM</span>
-            </h2>
-            <p className="gb-car-sublead">
-              Explore Academic Leadership, Middle School &amp; Mentor openings alongside Non-Academic Operations &amp; Support roles.
-            </p>
-
+          <div className="gb-car-banner">
+            <div className="gb-car-intro">
+              <span className="gb-car-kicker">Careers at GenBright</span>
+              <h2 id="gb-car-openings-title">Find your place <em>at GenBright.</em></h2>
+              <p>Explore opportunities in teaching, school leadership and campus operations.</p>
+            </div>
+            <img src="/images/scene-13-educator-mentorship-hd.jpg" alt="" loading="lazy" />
+          </div>
+          <div className="gb-car-toolbar">
+            <h3>Current openings</h3>
             {/* Filter Tabs */}
-            <div className="gb-car-tabs" role="tablist" aria-label="Filter open roles by category">
+            <div className="gb-car-tabs" role="group" aria-label="Filter open roles by category">
               {(
                 [
                   { id: 'All', label: `All Roles (${ACADEMIC_ROLES.length + NON_ACADEMIC_ROLES.length})` },
@@ -259,8 +258,8 @@ export function CareersSection({
                 <button
                   key={tab.id}
                   type="button"
-                  role="tab"
-                  aria-selected={activeFilter === tab.id}
+                  
+                  aria-pressed={activeFilter === tab.id}
                   className={`gb-car-tab${activeFilter === tab.id ? ' is-active' : ''}`}
                   onClick={() => setActiveFilter(tab.id)}
                 >
@@ -275,7 +274,7 @@ export function CareersSection({
               <div className="gb-car-group__head">
                 <div>
                   <span className="gb-car-group__eyebrow">ACADEMIC TEAM</span>
-                  <h3 className="gb-car-group__title">Academic Roles · Shape Learning Experiences</h3>
+                  <h3 className="gb-car-group__title">Teaching &amp; leadership</h3>
                 </div>
                 <span className="gb-car-group__count">{ACADEMIC_ROLES.length} Open Positions</span>
               </div>
@@ -326,7 +325,7 @@ export function CareersSection({
               <div className="gb-car-group__head">
                 <div>
                   <span className="gb-car-group__eyebrow">SUPPORT &amp; OPERATIONS TEAM</span>
-                  <h3 className="gb-car-group__title">Non-Academic Roles · Enable Exceptional Learning</h3>
+                  <h3 className="gb-car-group__title">Campus &amp; operations</h3>
                 </div>
                 <span className="gb-car-group__count">{NON_ACADEMIC_ROLES.length} Open Positions</span>
               </div>
@@ -377,16 +376,20 @@ export function CareersSection({
       {/* ===================================================================
           2. APPLY NOW POPUP MODAL (ONLY SHOWN WHEN CLICKING APPLY NOW)
           =================================================================== */}
-      {isModalOpen && (
-        <div
+      {isModalOpen && createPortal(
+        <dialog
+          ref={applicationDialog}
           id="careers-apply-form"
-          className="gb-car-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
+          className="gb-car-wrap gb-car-modal-card"
           aria-labelledby="gb-car-apply-title"
-          onClick={handleCloseModal}
+          onCancel={handleCloseModal}
+          onClick={event => {
+            if (event.target !== event.currentTarget) return
+            const rect = event.currentTarget.getBoundingClientRect()
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) handleCloseModal()
+          }}
         >
-          <div className="gb-car-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="gb-car-modal-close"
@@ -397,12 +400,12 @@ export function CareersSection({
             </button>
 
             <div className="gb-car-modal-head">
-              <span className="gb-car-modal-pill">APPLY NOW · {selectedTrack.toUpperCase()}</span>
+              <span className="gb-car-modal-pill">Career application · {selectedTrack}</span>
               <h2 id="gb-car-apply-title" className="gb-car-modal-title">
-                Apply for <span className="gb-car-modal-title__accent">{selectedRole || 'Open Role'}</span>
+                {selectedRole || 'Open role'}
               </h2>
               <p className="gb-car-modal-sub">
-                Share your details and CV below. Fields marked with * are required.
+                Fields marked with * are required.
               </p>
             </div>
 
@@ -442,6 +445,7 @@ export function CareersSection({
                       <button
                         key={track}
                         type="button"
+                        aria-pressed={selectedTrack === track}
                         className={`gb-car-track-btn${selectedTrack === track ? ' is-selected' : ''}`}
                         onClick={() => {
                           if (track === 'Internship') {
@@ -570,8 +574,7 @@ export function CareersSection({
                   </button>
               </form>
             )}
-          </div>
-        </div>
+        </dialog>, document.body
       )}
     </div>
   )
