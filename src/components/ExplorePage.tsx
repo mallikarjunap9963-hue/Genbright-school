@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { SchoolForm } from './SchoolForm'
+import { CareersSection, type CareerTrack } from './CareersSection'
 import { EXPLORE_PAGES, WEEKEND_CLUBS } from '../data/explorePages'
 import { newsGroups, newsStories } from '../data/newsStories'
 import { BRAND_INFO, EXPLORE_NAV_ITEMS, type ExplorePath } from '../data/storyScenes'
@@ -632,6 +634,8 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
   const isWeekend = path === '/weekend-club'
   const isLittleCircle = path === '/little-circle'
   const isCareers = path === '/careers'
+  const [selectedCareerRole, setSelectedCareerRole] = useState<string>('Head of School')
+  const [selectedCareerTrack, setSelectedCareerTrack] = useState<CareerTrack>('Academic')
   return (
     <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}${path === '/news' ? ' gb-explore-page--news' : ''}`}>
       <section className={`gb-disc-hero__banner gb-explore-page__hero${isCampus ? ' gb-explore-page__hero--campus' : ''}`} aria-labelledby="explore-page-title">
@@ -655,18 +659,14 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
         </div>
       </section>
 
-      {path !== '/news' && path !== '/contact' && !isCampus && (
+      {path !== '/news' && path !== '/contact' && !isCampus && !isCareers && (
         <section
           className={
-            isCampus
-              ? 'gb-explore-page__campus-topics'
-              : isWeekend
-                ? 'gb-weekend-clubs-section'
-                : isLittleCircle
-                  ? 'gb-lc-partners-section'
-                  : isCareers
-                    ? 'gb-careers-showcase'
-                    : undefined
+            isWeekend
+              ? 'gb-weekend-clubs-section'
+              : isLittleCircle
+                ? 'gb-lc-partners-section'
+                : undefined
           }
           id={isWeekend ? 'weekend-activities' : undefined}
           aria-labelledby={isWeekend ? 'weekend-activities-title' : topicSections[path]}
@@ -679,7 +679,7 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
                   <span className="gb-explore-page__title-accent">Forward To</span>
                 </h2>
               </div>
-            ) : !isLittleCircle && !isCareers ? (
+            ) : !isLittleCircle ? (
               <h2 id={topicSections[path]}>{page.sectionTitle}</h2>
             ) : null}
 
@@ -742,78 +742,6 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
                   />
                 </div>
               </article>
-            ) : isCareers ? (
-              <div className="gb-careers-layout">
-                <div className="gb-careers-split">
-                  <div className="gb-careers-content">
-                    <div className="gb-careers-kicker">
-                      <span>CAREERS &amp; GROWTH</span>
-                      <span className="gb-careers-kicker-line" aria-hidden="true" />
-                    </div>
-                    <h2 id={topicSections[path]} className="gb-careers-title">
-                      <span className="gb-careers-title-base">Grow while helping</span>{' '}
-                      <span className="gb-careers-title-accent">children grow</span>
-                    </h2>
-                    <p className="gb-careers-copy">
-                      What kind of people will guide your child? We seek thoughtful educators and professionals who remain curious, reflective and committed to learning themselves. A culture of collaboration, professional development and care shapes the experience children receive every day.
-                    </p>
-                  </div>
-
-                  <div className="gb-careers-media">
-                    <img
-                      src="/images/scene-13-educator-mentoring-hd.jpg"
-                      alt="GenBright educator guiding students at an outdoor learning table"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-
-                <nav className="gb-careers-actions" aria-label="Explore Careers and Growth">
-                  <span className="gb-careers-explore-pill">
-                    <span>EXPLORE</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-
-                  <span className="gb-careers-actions-divider" aria-hidden="true" />
-
-                  <div className="gb-careers-pills">
-                    <button type="button" className="gb-careers-pill-btn" onClick={() => onOpenModal('careers')}>
-                      <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                      </svg>
-                      <span>Explore Open Roles</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className="gb-careers-pill-btn"
-                      onClick={() => onOpenModal('careers')}
-                    >
-                      <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <circle cx="10" cy="13" r="2" />
-                        <path d="M7.5 18a3.5 3.5 0 0 1 5 0" />
-                        <line x1="14" y1="13" x2="17" y2="13" />
-                        <line x1="14" y1="16" x2="17" y2="16" />
-                      </svg>
-                      <span>Send a Careers Enquiry</span>
-                    </button>
-
-                    <button type="button" className="gb-careers-pill-btn" onClick={() => onOpenModal('careers')}>
-                      <svg className="gb-careers-pill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                      </svg>
-                      <span>Explore Internships</span>
-                    </button>
-                  </div>
-                </nav>
-              </div>
             ) : (
               <div className="gb-explore-page__grid">
                 {page.topics?.map(({ title, copy, photo, link }) => (
@@ -834,6 +762,16 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
       {path === '/weekend-club' && <WeekendTimetable onOpenModal={onOpenModal} />}
       {path === '/news' && <NewsSections onOpenModal={onOpenModal} />}
       {path === '/contact' && <VisitEnquiry onOpenModal={onOpenModal} />}
+      {isCareers && (
+        <CareersSection
+          selectedRole={selectedCareerRole}
+          selectedTrack={selectedCareerTrack}
+          onSelectRole={(roleTitle, track) => {
+            setSelectedCareerRole(roleTitle)
+            setSelectedCareerTrack(track)
+          }}
+        />
+      )}
     </main>
   )
 }

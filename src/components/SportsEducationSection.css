@@ -1,0 +1,243 @@
+.gb-sports-edu-section {
+  --sports-navy: #031e3c;
+  --sports-blue: #003469;
+  --sports-gold: #ffc548;
+  --sports-ink: #334155;
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: var(--sports-navy);
+  overflow: hidden;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-sports-edu-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* 2-COLUMN SPLIT: 2x2 PHOTO GRID (LEFT) + EDITORIAL CONTENT (RIGHT) */
+.gb-sports-edu__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+/* LEFT: 2x2 IMAGE GRID WITH CENTERED CREST */
+.gb-sports-edu__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.gb-sports-edu__tile {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid rgba(3, 30, 60, 0.12);
+  background: #edf4fb;
+}
+
+.gb-sports-edu__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gb-sports-edu__tile:hover img {
+  transform: scale(1.06);
+}
+
+.gb-sports-edu__center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(148px, 34%, 198px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.52) 55%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px rgba(3, 30, 60, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 18px);
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gb-sports-edu__badge-img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(3, 30, 60, 0.18));
+}
+
+/* RIGHT: EXISTING SPORTS CONTENT */
+.gb-sports-edu__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.05rem;
+}
+
+.gb-sports-edu__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.36rem 1.05rem;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 197, 72, 0.7);
+  color: var(--sports-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gb-sports-edu__title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--sports-navy);
+  text-transform: uppercase;
+}
+
+.gb-sports-edu__title-gold {
+  color: var(--sports-gold);
+}
+
+.gb-sports-edu__lead {
+  margin: 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.98rem, 1.08vw, 1.06rem);
+  line-height: 1.74;
+  color: var(--sports-ink);
+}
+
+.gb-sports-edu__features {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.gb-sports-edu__feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 132px;
+  padding: 1.15rem 1rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(3, 30, 60, 0.12);
+  border-radius: 18px;
+  text-align: center;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.gb-sports-edu__feature:hover {
+  transform: translateY(-3px);
+  border-color: var(--sports-gold);
+}
+
+.gb-sports-edu__feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sports-blue);
+  border: 1.5px solid var(--sports-blue);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.gb-sports-edu__tone--teal {
+  background: #00a86b;
+  border-color: #00a86b;
+  color: #ffffff;
+}
+
+.gb-sports-edu__tone--coral {
+  background: #ea5930;
+  border-color: #ea5930;
+  color: #ffffff;
+}
+
+.gb-sports-edu__tone--blue {
+  background: #0064ec;
+  border-color: #0064ec;
+  color: #ffffff;
+}
+
+.gb-sports-edu__tone--amber {
+  background: var(--sports-gold);
+  border-color: var(--sports-gold);
+  color: var(--sports-navy);
+}
+
+.gb-sports-edu__feature:hover .gb-sports-edu__feature-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.gb-sports-edu__feature-text {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sports-navy);
+}
+
+@media (max-width: 960px) {
+  .gb-sports-edu__layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .gb-sports-edu__grid {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .gb-sports-edu__features {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-sports-edu__grid {
+    gap: 0.75rem;
+  }
+
+  .gb-sports-edu__center-badge {
+    width: 120px;
+  }
+}

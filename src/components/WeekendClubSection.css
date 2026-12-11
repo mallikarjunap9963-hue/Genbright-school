@@ -1,0 +1,413 @@
+.gb-wc-section {
+  --wc-navy: #031e3c;
+  --wc-blue: #003469;
+  --wc-gold: #ffc548;
+  --wc-ink: #334155;
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: var(--wc-navy);
+  overflow: clip;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-wc-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.gb-wc-layout {
+  display: block;
+}
+
+/* WEEKEND CLUB INTRODUCTION */
+.gb-wc-sticky {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.gb-wc-lead-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.gb-wc-timings {
+  max-width: 680px;
+  margin: 0.2rem auto 0;
+}
+
+.gb-wc-title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--wc-navy);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.gb-wc-title__gold {
+  color: var(--wc-gold);
+}
+
+.gb-wc-lead {
+  max-width: 860px;
+  margin: 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.96rem, 1.08vw, 1.04rem);
+  line-height: 1.68;
+  color: var(--wc-ink);
+  text-align: center;
+}
+
+/* SESSION TIMINGS */
+.gb-wc-timings {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.gb-wc-timing-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid rgba(3, 30, 60, 0.12);
+  text-align: left;
+}
+
+.gb-wc-timing-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: var(--wc-blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gb-wc-timing-chip strong {
+  display: block;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--wc-navy);
+  line-height: 1.2;
+}
+
+.gb-wc-timing-chip > div > span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--wc-ink);
+  margin-top: 0.12rem;
+}
+
+.gb-wc-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 1.5px solid var(--wc-navy);
+  border-radius: 999px;
+  background: var(--wc-navy);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.gb-wc-download:hover {
+  background: var(--wc-gold);
+  border-color: var(--wc-gold);
+  color: var(--wc-navy);
+  transform: translateY(-1px);
+}
+
+.gb-wc-download:focus-visible {
+  outline: 3px solid var(--wc-gold);
+  outline-offset: 3px;
+}
+
+/* IMAGE-LED WEEKEND PACKAGE CARDS */
+.gb-wc-cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.15rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gb-wc-card {
+  grid-column: span 2;
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 295px;
+  aspect-ratio: 1 / 1.02;
+  border: 1.5px solid rgba(3, 30, 60, 0.14);
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+  scroll-margin-top: 108px;
+  isolation: isolate;
+  transition: transform 0.24s ease, border-color 0.24s ease;
+  box-shadow: none;
+}
+
+.gb-wc-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.gb-wc-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.gb-wc-card:hover,
+.gb-wc-card.is-active {
+  transform: translateY(-4px);
+  border-color: var(--wc-gold);
+  box-shadow: none;
+}
+
+.gb-wc-card::before {
+  display: none;
+}
+
+.gb-wc-card__body {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.gb-wc-card__num {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--wc-navy);
+  flex-shrink: 0;
+  background: var(--wc-gold);
+  border: 2px solid #ffffff;
+}
+
+.gb-wc-card__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 2rem 1rem 0.95rem;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.52) 32%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+.gb-wc-card__heading-wrap {
+  min-width: 0;
+  text-align: center;
+}
+
+.gb-wc-card__title {
+  margin: 0 0 0.28rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.02rem, 1.22vw, 1.24rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.gb-wc-card__star {
+  color: var(--wc-gold);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.gb-wc-card__meta {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gb-wc-card__meta strong {
+  color: #ffffff;
+}
+
+.gb-wc-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.gb-wc-price-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wc-gold);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 1.7vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.gb-wc-price-pill small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.gb-wc-enroll-link {
+  width: fit-content;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.48rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--wc-gold);
+  background: var(--wc-gold);
+  color: var(--wc-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.gb-wc-enroll-link:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--wc-navy);
+  transform: translateY(-1px);
+}
+
+.gb-wc-card__media {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #edf4fb;
+}
+
+.gb-wc-card__media::after {
+  display: none;
+}
+
+.gb-wc-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gb-wc-card:hover .gb-wc-card__media img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 980px) {
+  .gb-wc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gb-wc-card,
+  .gb-wc-card:nth-child(4),
+  .gb-wc-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .gb-wc-card {
+    min-height: 270px;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .gb-wc-timings {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-wc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .gb-wc-card:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .gb-wc-card {
+    min-height: 260px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gb-wc-card__bottom {
+    padding: 1.5rem 0.8rem 0.85rem;
+  }
+
+  .gb-wc-card__num {
+    top: 0.85rem;
+    left: 0.85rem;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gb-wc-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-wc-card:last-child {
+    grid-column: auto;
+    width: auto;
+  }
+}

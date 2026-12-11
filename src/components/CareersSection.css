@@ -1,0 +1,636 @@
+.gb-car-wrap {
+  --car-navy: #031e3c;
+  --car-blue: #003469;
+  --car-gold: #ffc548;
+  --car-ink: #334155;
+  background: #ffffff;
+  color: var(--car-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-car-openings {
+  padding: clamp(2.25rem, 3.8vw, 3.25rem) 0;
+  border-top: 1px solid rgba(3, 30, 60, 0.08);
+  background: #f8fafc;
+}
+
+/* SECTION HEADER */
+.gb-car-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(1.85rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gb-car-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 1rem;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 197, 72, 0.75);
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gb-car-heading {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3.4vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--car-navy);
+  text-transform: uppercase;
+}
+
+.gb-car-heading__gold {
+  color: var(--car-gold);
+}
+
+.gb-car-sublead {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.06vw, 1.04rem);
+  line-height: 1.68;
+  color: var(--car-ink);
+}
+
+/* ROLE FILTER TABS */
+.gb-car-tabs {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.gb-car-tab {
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(3, 30, 60, 0.16);
+  background: #ffffff;
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.gb-car-tab:hover {
+  border-color: var(--car-navy);
+}
+
+.gb-car-tab.is-active {
+  background: var(--car-navy);
+  border-color: var(--car-navy);
+  color: var(--car-gold);
+}
+
+/* ROLE GROUPS */
+.gb-car-group + .gb-car-group {
+  margin-top: clamp(2.25rem, 3.8vw, 3rem);
+}
+
+.gb-car-group__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(3, 30, 60, 0.1);
+}
+
+.gb-car-group__eyebrow {
+  display: block;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--car-blue);
+  margin-bottom: 0.2rem;
+}
+
+.gb-car-group__title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--car-navy);
+}
+
+.gb-car-group__count {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 30, 60, 0.14);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--car-navy);
+}
+
+/* ROLE CARDS GRID */
+.gb-car-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.gb-car-role-card {
+  padding: 1.35rem 1.25rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(3, 30, 60, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.gb-car-role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--car-gold);
+}
+
+.gb-car-role-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gb-car-role-card__track {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.gb-car-role-card__exp {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--car-blue);
+}
+
+.gb-car-role-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.gb-car-role-card__title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--car-navy);
+  line-height: 1.25;
+}
+
+.gb-car-role-card__subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--car-blue);
+}
+
+.gb-car-role-card__desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--car-ink);
+}
+
+.gb-car-role-card__skills {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gb-car-role-card__skills li {
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid rgba(3, 30, 60, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--car-navy);
+}
+
+.gb-car-role-card__footer {
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(3, 30, 60, 0.08);
+}
+
+.gb-car-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--car-gold);
+  background: var(--car-gold);
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.gb-car-apply-btn:hover {
+  background: var(--car-navy);
+  border-color: var(--car-navy);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* SHARED SOLID THEME TONES */
+.gb-car-tone--teal {
+  background: #00a86b;
+}
+
+.gb-car-tone--amber {
+  background: var(--car-gold);
+  color: var(--car-navy);
+}
+
+.gb-car-tone--blue {
+  background: #0064ec;
+}
+
+.gb-car-tone--coral {
+  background: #ea5930;
+}
+
+.gb-car-tone--navy {
+  background: var(--car-navy);
+}
+
+.gb-car-tone--purple {
+  background: #711ac6;
+}
+
+/* APPLY NOW POPUP MODAL */
+.gb-car-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: rgba(3, 30, 60, 0.56);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.gb-car-modal-card {
+  position: relative;
+  width: min(700px, 100%);
+  max-height: min(90vh, 860px);
+  overflow-y: auto;
+  margin: auto;
+  background: #ffffff;
+  border: 1.5px solid rgba(3, 30, 60, 0.14);
+  border-radius: 22px;
+  padding: clamp(1.45rem, 3vw, 2.2rem);
+  box-shadow: 0 24px 60px rgba(3, 30, 60, 0.28);
+  animation: gb-car-modal-in 0.2s ease-out;
+}
+
+@keyframes gb-car-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gb-car-modal-close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(3, 30, 60, 0.16);
+  background: #f8fafd;
+  color: var(--car-navy);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.gb-car-modal-close:hover {
+  background: var(--car-navy);
+  border-color: var(--car-navy);
+  color: #ffffff;
+}
+
+.gb-car-modal-head {
+  padding-right: 2.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.gb-car-modal-pill {
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: #fff7e2;
+  border: 1px solid rgba(255, 197, 72, 0.72);
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.65rem;
+}
+
+.gb-car-modal-card .gb-car-modal-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--car-navy);
+}
+
+.gb-car-modal-title__accent {
+  color: var(--car-blue);
+}
+
+.gb-car-modal-card .gb-car-modal-sub {
+  margin: 0;
+  max-width: none;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--car-ink);
+}
+
+.gb-car-form-thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.gb-car-modal-close-text {
+  min-height: 46px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(3, 30, 60, 0.2);
+  background: #ffffff;
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gb-car-modal-close-text:hover {
+  border-color: var(--car-navy);
+  background: #f4f7fb;
+}
+
+.gb-car-form__head {
+  margin-bottom: 1.15rem;
+}
+
+.gb-car-form__head h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: var(--car-navy);
+}
+
+.gb-car-form__head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #64748b;
+}
+
+.gb-car-form__tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.gb-car-track-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(3, 30, 60, 0.18);
+  background: #f8fafc;
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.gb-car-track-btn.is-selected {
+  background: var(--car-navy);
+  border-color: var(--car-navy);
+  color: var(--car-gold);
+}
+
+.gb-car-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1.05rem;
+}
+
+.gb-car-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.gb-car-field--wide {
+  grid-column: 1 / -1;
+}
+
+.gb-car-field > span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--car-navy);
+}
+
+.gb-car-field input[type='text'],
+.gb-car-field input[type='email'],
+.gb-car-field input[type='tel'],
+.gb-car-field select,
+.gb-car-field textarea {
+  width: 100%;
+  padding: 0.68rem 0.88rem;
+  border: 1.5px solid #d5dfe9;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  color: var(--car-navy);
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gb-car-field input:focus,
+.gb-car-field select:focus,
+.gb-car-field textarea:focus {
+  border-color: var(--car-blue);
+  background: #ffffff;
+}
+
+.gb-car-upload-box {
+  position: relative;
+  border: 1.5px dashed rgba(0, 52, 105, 0.35);
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 0.68rem 0.88rem;
+  cursor: pointer;
+}
+
+.gb-car-upload-box input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gb-car-upload-box__text {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--car-blue);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gb-car-field__error {
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.gb-car-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 1rem 0 1.2rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--car-ink);
+  cursor: pointer;
+}
+
+.gb-car-consent input {
+  margin-top: 0.2rem;
+}
+
+.gb-car-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.75rem 1.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--car-gold);
+  background: var(--car-gold);
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.gb-car-submit-btn:hover {
+  background: var(--car-navy);
+  border-color: var(--car-navy);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.gb-car-form-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 280px;
+}
+
+.gb-car-form-thanks__badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e6f8f1;
+  color: #00a86b;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.gb-car-modal-card .gb-car-form-thanks h3 {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.32rem;
+  font-weight: 800;
+  text-transform: none;
+  color: var(--car-navy);
+}
+
+.gb-car-modal-card .gb-car-form-thanks p {
+  margin: 0;
+  max-width: none;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--car-ink);
+}
+
+@media (max-width: 1080px) {
+  .gb-car-roles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gb-car-roles-grid,
+  .gb-car-form__fields {
+    grid-template-columns: 1fr;
+  }
+}

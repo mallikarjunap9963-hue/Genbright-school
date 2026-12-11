@@ -652,7 +652,7 @@
 
 .gb-life-page .gb-cal-holidays-section {
   background: #ffffff;
-  padding: clamp(2.5rem, 4.2vw, 3.75rem) 0;
+  padding: clamp(1.35rem, 2.1vw, 1.85rem) 0 !important;
 }
 
 .gb-cal-holidays-card {
