@@ -55,15 +55,19 @@ function getInitialView(): ActiveView {
   const stageSlug = pathname.match(/^\/program\/(seed|sprout|sapling|bloom|flourish)$/)?.[1]
   if (stageSlug) return `program-stage:${stageSlug as ProgramStageSlug}`
   if (pathname === '/individual-learning-goals' || pathname === '/ilg') return 'ilg'
-  if (pathname === '/news' && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/news'
-  if (pathname === '/events' || pathname === '/news') return 'events'
+  if ((pathname === '/news' || pathname === '/media') && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/media'
+  if (pathname === '/events' || pathname === '/news' || pathname === '/social-media' || pathname === '/media') return 'events'
+  if (pathname.startsWith('/media/')) {
+    const slug = pathname.slice('/media/'.length).trim()
+    if (slug) return `event:${slug}`
+  }
   if (pathname.startsWith('/events/')) {
     const slug = pathname.slice('/events/'.length).trim()
     if (slug) return `event:${slug}`
   }
   const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === pathname)
   if (explorePage) return explorePage.href
-  if (pathname === '/stories') return 'stories'
+  if (pathname === '/stories' || pathname === '/gallery') return 'stories'
   if (pathname === '/calendar') return 'calendar'
   if (
     window.location.pathname === '/admissions' ||
@@ -180,7 +184,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       admissions: 'Admissions',
       stories: 'Gallery & Stories',
       calendar: 'Academic Calendar',
-      events: 'News & Events',
+      events: 'Media',
     }
     const eventName = activeView.startsWith('event:')
       ? activeView.slice('event:'.length).split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
@@ -392,7 +396,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     const scrollToLinkedSection = () => {
       const hash = window.location.hash.slice(1)
       const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
-      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'our-founders', 'scene-07', 'our-advisors', 'social-media']
+      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'our-founders', 'scene-07', 'our-advisors', 'social-media', 'follow-hashtags']
       const isJourneyStage = activeView === 'journey' && id.startsWith('stage-')
       if (!id || (!explorePage && activeView !== 'learning' && activeView !== 'life' && activeView !== 'community' && activeView !== 'admissions' && !isJourneyStage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
@@ -537,12 +541,33 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     }
   }, [])
 
-  const handleOpenEvents = useCallback(() => {
-    setActiveView('events')
+  const handleOpenEvents = useCallback(
+    (sectionId?: string) => {
+      const cleanSectionId = typeof sectionId === 'string' && sectionId.length > 0 ? sectionId : undefined
+      setActiveView('events')
+      setChatOpen(false)
+      if (!cleanSectionId) {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      }
+      const nextUrl = cleanSectionId ? `/media#${encodeURIComponent(cleanSectionId)}` : '/media'
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState(null, '', nextUrl)
+      }
+      if (cleanSectionId) {
+        window.requestAnimationFrame(() => {
+          if (document.getElementById(cleanSectionId)) scrollToScene(cleanSectionId)
+        })
+      }
+    },
+    [scrollToScene],
+  )
+
+  const handleOpenCalendar = useCallback(() => {
+    setActiveView('calendar')
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/events') {
-      window.history.pushState(null, '', '/events')
+    if (window.location.pathname !== '/calendar') {
+      window.history.pushState(null, '', '/calendar')
     }
   }, [])
 
@@ -551,7 +576,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     setActiveView(`event:${cleanSlug}`)
     setChatOpen(false)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    const targetPath = `/events/${cleanSlug}`
+    const targetPath = `/media/${cleanSlug}`
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath)
     }
@@ -586,10 +611,25 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       if (href.startsWith('/')) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
 
-        if (cleanHref === '/events' || cleanHref === '/news') {
+        if (cleanHref === '/media' || cleanHref === '/events' || cleanHref === '/news') {
           e.preventDefault()
-          handleOpenEvents()
+          handleOpenEvents(anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined)
           return
+        }
+
+        if (cleanHref === '/social-media') {
+          e.preventDefault()
+          handleOpenEvents('follow-hashtags')
+          return
+        }
+
+        if (cleanHref.startsWith('/media/')) {
+          const slug = cleanHref.slice('/media/'.length)
+          if (slug) {
+            e.preventDefault()
+            handleOpenEventDetail(slug)
+            return
+          }
         }
 
         if (cleanHref.startsWith('/events/')) {
@@ -601,9 +641,15 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           }
         }
 
-        if (cleanHref === '/stories') {
+        if (cleanHref === '/stories' || cleanHref === '/gallery') {
           e.preventDefault()
           handleOpenStories()
+          return
+        }
+
+        if (cleanHref === '/calendar') {
+          e.preventDefault()
+          handleOpenCalendar()
           return
         }
 
@@ -690,6 +736,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     return () => document.removeEventListener('click', handleDocumentClick)
   }, [
     handleOpenEvents,
+    handleOpenCalendar,
     handleOpenEventDetail,
     handleOpenStories,
     handleOpenAdmissions,
@@ -734,7 +781,10 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenStories={handleOpenStories}
           />
           {activeView === 'events' ? (
-            <EventsNewsPage onSelectEvent={handleOpenEventDetail} />
+            <EventsNewsPage
+              onSelectEvent={handleOpenEventDetail}
+              onOpenStories={handleOpenStories}
+            />
           ) : (
             <EventDetailPage
               slug={activeView.slice('event:'.length)}
@@ -746,7 +796,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           <Footer
             onScrollTo={handleBackHome}
             onOpenModal={handleOpenModal}
-            showContactSection={!activeView.startsWith('event:')}
+            showContactSection={false}
           />
         </>
       ) : activeView === 'stories' || explorePage ? (

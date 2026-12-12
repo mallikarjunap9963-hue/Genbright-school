@@ -38,21 +38,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'A summer filled with creativity, exploration and joyful learning! From art and drama to calligraphy, writing and hands-on money activities, our young learners discovered new interests and explored their creativity. What began as a summer of fun became the beginning of many lifelong learning journeys at GenBright.',
     image: {
-      src: '/images/scene-02-happy-craft-hd.jpg',
-      alt: 'Summer Camp 2026 – A Summer of Discovery at GenBright World School',
+      src: '/images/gallery/summer-camp-05.jpg',
+      alt: 'Summer Camp 2026 – Learners and mentors gathered in the courtyard circle at GenBright World School',
     },
     gallery: [
       {
-        src: '/images/gallery-motion-arts.jpg',
-        alt: 'Learners exploring creative art activities',
+        src: '/images/gallery/summer-camp-16.jpg',
+        alt: 'Learners creating watercolor artwork under the GenBright campus canopy',
       },
       {
-        src: '/images/news-events/table-activity.webp',
-        alt: 'Hands-on creative table activities during camp',
+        src: '/images/gallery/summer-camp-19.jpg',
+        alt: 'Drama, music and joyful group movement in the GenBright courtyard',
       },
       {
-        src: '/images/gallery-motion-play.jpg',
-        alt: 'Joyful exploration and play at GenBright',
+        src: '/images/gallery/summer-camp-07.jpg',
+        alt: 'Hands-on culinary and creative table activities during summer camp',
       },
     ],
   },
@@ -122,8 +122,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/table-activity.webp',
-        alt: 'Learners preparing handmade creations for their stalls',
+        src: '/images/gallery/summer-camp-03.jpg',
+        alt: 'Clay modelling and handmade creations crafted by young makers',
       },
       {
         src: '/images/scene-08-centre-art-hd.jpg',
@@ -308,8 +308,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
         alt: 'Caring guidance and calm interactions with learners',
       },
       {
-        src: '/images/news-events/classroom-gathering.webp',
-        alt: 'Interactive conversations about nutrition and well-being',
+        src: '/images/gallery/summer-camp-09.jpg',
+        alt: 'Children and educators sharing nutritious meals together outdoors',
       },
       {
         src: '/images/scene-13-educator-guidance-hd.jpg',
@@ -408,12 +408,12 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/gallery-motion-play.jpg',
-        alt: 'Outdoor play and hands-on challenges',
+        src: '/images/gallery/summer-camp-03.jpg',
+        alt: 'Hands-on clay sculpting and joyful sensory play',
       },
       {
-        src: '/images/news-events/outdoor-activity.webp',
-        alt: 'Learners and families participating in playful activities',
+        src: '/images/gallery/summer-camp-14.jpg',
+        alt: 'Learners exploring creative table activities outdoors under the trees',
       },
       {
         src: '/images/section-04-nature-play.jpg',
@@ -485,16 +485,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
+        src: '/images/gallery/summer-camp-19.jpg',
+        alt: 'Learners dancing together in a joyful circle on campus',
+      },
+      {
+        src: '/images/gallery/summer-camp-20.jpg',
+        alt: 'Expressive movement and collaborative celebration with mentors',
+      },
+      {
         src: '/images/news-events/stage-gathering.webp',
         alt: 'Learners hosting and coordinating together',
-      },
-      {
-        src: '/images/gallery-motion-sports.jpg',
-        alt: 'Teamwork, rhythm and energetic celebration',
-      },
-      {
-        src: '/images/news-events/school-community.webp',
-        alt: 'Joyful student-led celebration on campus',
       },
     ],
   },

@@ -39,8 +39,9 @@ const MENU_GROUPS = {
     NAV_DESTINATIONS.Careers,
   ],
   Media: [
-    { label: 'News', href: '/news' },
-    { label: 'Social Media', href: '/#social-media' },
+    { label: 'News', href: '/media' },
+    { label: 'Social Media', href: '/media#follow-hashtags' },
+    { label: 'Gallery', href: '/gallery' },
   ],
   Admissions: [
     { label: 'Admission Journey', href: '/admissions#admission-process' },

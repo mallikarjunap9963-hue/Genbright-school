@@ -637,7 +637,7 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
   const [selectedCareerRole, setSelectedCareerRole] = useState<string>('Head of School')
   const [selectedCareerTrack, setSelectedCareerTrack] = useState<CareerTrack>('Academic')
   return (
-    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}${path === '/news' ? ' gb-explore-page--news' : ''}`}>
+    <main className={`gb-explore-page${isWeekend ? ' gb-explore-page--weekend' : ''}${isLittleCircle ? ' gb-explore-page--little-circle' : ''}${isCareers ? ' gb-explore-page--careers' : ''}${path === '/contact' ? ' gb-explore-page--contact' : ''}${path === '/media' ? ' gb-explore-page--news' : ''}`}>
       <section className={`gb-disc-hero__banner gb-explore-page__hero${isCampus ? ' gb-explore-page__hero--campus' : ''}`} aria-labelledby="explore-page-title">
         <div className="gb-container gb-disc-hero__container">
           <div className="gb-disc-hero__content">
@@ -659,7 +659,7 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
         </div>
       </section>
 
-      {path !== '/news' && path !== '/contact' && !isCampus && !isCareers && (
+      {path !== '/media' && path !== '/contact' && !isCampus && !isCareers && (
         <section
           className={
             isWeekend
@@ -760,7 +760,7 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
       )}
       {path === '/campus' && <CampusHighlights />}
       {path === '/weekend-club' && <WeekendTimetable onOpenModal={onOpenModal} />}
-      {path === '/news' && <NewsSections onOpenModal={onOpenModal} />}
+      {path === '/media' && <NewsSections onOpenModal={onOpenModal} />}
       {path === '/contact' && <VisitEnquiry onOpenModal={onOpenModal} />}
       {isCareers && (
         <CareersSection

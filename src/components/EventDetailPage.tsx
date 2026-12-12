@@ -239,7 +239,7 @@ export function EventDetailPage({
           </p>
           <button type="button" className="gb-nd-back-btn" onClick={onBackToEvents}>
             <span className="gb-nd-back-btn__arrow" aria-hidden="true">←</span>
-            <span>Back to News &amp; Events</span>
+            <span>Back to Media</span>
           </button>
         </div>
       </main>
@@ -317,11 +317,11 @@ export function EventDetailPage({
                 </li>
                 <li>
                   <a
-                    href="/events"
+                    href="/media"
                     className="gb-nd-breadcrumbs__link gb-nd-underline"
                     onClick={(e) => handleLinkClick(e, onBackToEvents)}
                   >
-                    News &amp; Events
+                    Media
                   </a>
                 </li>
                 <li aria-hidden="true" className="gb-nd-breadcrumbs__sep">
@@ -334,12 +334,12 @@ export function EventDetailPage({
             </nav>
 
             <a
-              href="/events"
+              href="/media"
               className="gb-nd-back-pill"
               onClick={(e) => handleLinkClick(e, onBackToEvents)}
             >
               <span className="gb-nd-back-pill__arrow" aria-hidden="true">←</span>
-              <span>All News &amp; Events</span>
+              <span>All Media</span>
             </a>
           </div>
 
@@ -514,29 +514,45 @@ export function EventDetailPage({
                   </p>
                 </div>
 
-                <div className="gb-nd-sticky-moments" role="list" aria-label="Story photo moments">
-                  {storyPhotos.map((photo, idx) => {
-                    const isActive = activeGalleryIndex === idx
+                <div className="gb-nd-sticky-moments" aria-live="polite" aria-label="Active story moment">
+                  {(() => {
+                    const activePhoto = storyPhotos[activeGalleryIndex] ?? storyPhotos[0]
                     return (
-                      <button
-                        key={`${event.slug}-moment-${idx}`}
-                        type="button"
-                        className={`gb-nd-sticky-moment${isActive ? ' is-active' : ''}`}
-                        onClick={() => scrollToGalleryMoment(idx)}
+                      <div
+                        key={`${event.slug}-active-moment-${activeGalleryIndex}`}
+                        className="gb-nd-sticky-active-moment"
                       >
                         <span className="gb-nd-sticky-moment__eyebrow">
-                          Moment {String(idx + 1).padStart(2, '0')}
+                          Moment {String(activeGalleryIndex + 1).padStart(2, '0')} /{' '}
+                          {String(storyPhotos.length).padStart(2, '0')}
                         </span>
-                        <span className="gb-nd-sticky-moment__heading">
-                          {photo.alt}
-                        </span>
-                        <span
-                          className="gb-nd-sticky-moment__dot"
-                          aria-hidden="true"
-                        />
-                      </button>
+                        <h3 className="gb-nd-sticky-moment__heading">
+                          {activePhoto.alt}
+                        </h3>
+                      </div>
                     )
-                  })}
+                  })()}
+
+                  {storyPhotos.length > 1 && (
+                    <div className="gb-nd-sticky-steps" role="tablist" aria-label="Select photo moment">
+                      {storyPhotos.map((photo, idx) => {
+                        const isActive = activeGalleryIndex === idx
+                        return (
+                          <button
+                            key={`${event.slug}-step-${idx}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-label={`Moment ${idx + 1}: ${photo.alt}`}
+                            className={`gb-nd-sticky-step${isActive ? ' is-active' : ''}`}
+                            onClick={() => scrollToGalleryMoment(idx)}
+                          >
+                            {String(idx + 1).padStart(2, '0')}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -611,7 +627,7 @@ export function EventDetailPage({
               </button>
 
               <a
-                href={`/events/${activeRelated.slug}`}
+                href={`/media/${activeRelated.slug}`}
                 className="gb-nd-carousel-feature"
                 onClick={(e) =>
                   handleLinkClick(e, () => onSelectEvent(activeRelated.slug))
@@ -693,7 +709,7 @@ export function EventDetailPage({
 
                 <div className="gb-nd-carousel-links">
                   <a
-                    href={`/events/${activeRelated.slug}`}
+                    href={`/media/${activeRelated.slug}`}
                     className="gb-nd-carousel-discover"
                     onClick={(e) =>
                       handleLinkClick(e, () => onSelectEvent(activeRelated.slug))
@@ -704,7 +720,7 @@ export function EventDetailPage({
                   </a>
 
                   <a
-                    href="/events"
+                    href="/media"
                     className="gb-nd-carousel-all gb-nd-underline"
                     onClick={(e) => handleLinkClick(e, onBackToEvents)}
                   >
@@ -730,7 +746,7 @@ export function EventDetailPage({
         {relatedStories.slice(0, 7).map((story, idx) => (
           <a
             key={`${event.slug}-orb-${story.slug}`}
-            href={`/events/${story.slug}`}
+            href={`/media/${story.slug}`}
             className={`gb-nd-orbit-orb gb-nd-orbit-orb--${idx + 1}`}
             onClick={(e) => handleLinkClick(e, () => onSelectEvent(story.slug))}
             aria-label={`Read story: ${story.title}`}
@@ -769,7 +785,7 @@ export function EventDetailPage({
           <nav className="gb-nd-orbit-nav" aria-label="Previous and next articles">
             {prevEvent && (
               <a
-                href={`/events/${prevEvent.slug}`}
+                href={`/media/${prevEvent.slug}`}
                 className="gb-nd-orbit-nav__btn"
                 title={prevEvent.title}
                 onClick={(e) => handleLinkClick(e, () => onSelectEvent(prevEvent.slug))}
@@ -780,16 +796,16 @@ export function EventDetailPage({
             )}
 
             <a
-              href="/events"
+              href="/media"
               className="gb-nd-back-btn"
               onClick={(e) => handleLinkClick(e, onBackToEvents)}
             >
-              <span>All News &amp; Events</span>
+              <span>All Media</span>
             </a>
 
             {nextEvent && (
               <a
-                href={`/events/${nextEvent.slug}`}
+                href={`/media/${nextEvent.slug}`}
                 className="gb-nd-orbit-nav__btn"
                 title={nextEvent.title}
                 onClick={(e) => handleLinkClick(e, () => onSelectEvent(nextEvent.slug))}

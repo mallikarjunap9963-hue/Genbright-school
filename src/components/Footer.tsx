@@ -132,11 +132,11 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/events">News &amp; Events</a>
+                <a href="/media">Media</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/news#news-archives">Archives</a>
+                <a href="/media#news-archives">Archives</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -167,7 +167,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/news#bright-times">Bright Times</a>
+                <a href="/media#bright-times">Bright Times</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>

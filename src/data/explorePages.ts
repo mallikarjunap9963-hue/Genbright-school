@@ -76,7 +76,7 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     sectionTitle: 'Find something they’ll look forward to',
     topics: WEEKEND_CLUBS,
   },
-  '/news': {
+  '/media': {
     title: 'There is always',
     accent: 'something growing.',
     intro: 'Every celebration, field experience, project and milestone adds a chapter to our story. Follow the questions children are asking, the things they are making and the ways our community is growing together.',
