@@ -878,3 +878,288 @@
     font-size: clamp(1.7rem, 7.8vw, 2.2rem);
   }
 }
+
+/* ==========================================================================
+   SUMMER CAMP GALLERY SECTION & LIGHTBOX
+   ========================================================================== */
+.gb-stories-album {
+  background: #ffffff;
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.gb-stories-album__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  margin-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.gb-stories-album__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 1.05rem;
+  border-radius: 999px;
+  background: #ffc548;
+  color: #0a2246;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gb-stories .gb-stories-album__title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0a2246;
+}
+
+.gb-stories-album__title-accent {
+  color: #d99b18;
+}
+
+.gb-stories .gb-stories-album__meta {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  color: #475569;
+}
+
+.gb-stories-album__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.gb-stories-album__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(10, 34, 70, 0.16);
+  background: #ffffff;
+  color: #0a2246;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.gb-stories-album__tab:hover {
+  border-color: #0a2246;
+  transform: translateY(-1px);
+}
+
+.gb-stories-album__tab.is-active {
+  background: #ffc548;
+  border-color: #ffc548;
+  color: #0a2246;
+}
+
+.gb-stories-album__tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: rgba(10, 34, 70, 0.08);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.gb-stories-album__tab.is-active .gb-stories-album__tab-count {
+  background: #0a2246;
+  color: #ffc548;
+}
+
+.gb-stories-album__masonry {
+  column-count: 4;
+  column-gap: 1.15rem;
+}
+
+.gb-stories-album__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 1px solid rgba(10, 34, 70, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3efe6;
+  cursor: zoom-in;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+
+.gb-stories-album__item:hover {
+  transform: translateY(-4px);
+  border-color: #ffc548;
+}
+
+.gb-stories-album__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-stories-album__item:hover .gb-stories-album__img {
+  transform: scale(1.04);
+}
+
+.gb-stories-album__hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(10, 34, 70, 0.58) 0%, transparent 45%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.gb-stories-album__item:hover .gb-stories-album__hover,
+.gb-stories-album__item:focus-visible .gb-stories-album__hover {
+  opacity: 1;
+}
+
+.gb-stories-album__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: #ffc548;
+  color: #0a2246;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.gb-stories-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(6, 22, 48, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.gb-stories-lightbox__inner {
+  max-width: min(960px, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.gb-stories-lightbox__img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.gb-stories-lightbox__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.gb-stories-lightbox__meta strong {
+  color: #ffc548;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.02rem;
+}
+
+.gb-stories-lightbox__meta span {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.gb-stories-lightbox__close,
+.gb-stories-lightbox__nav {
+  position: fixed;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(10, 34, 70, 0.9);
+  color: #ffc548;
+  font-size: 1.45rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gb-stories-lightbox__close {
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.gb-stories-lightbox__nav--prev {
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gb-stories-lightbox__nav--next {
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gb-stories-lightbox__close:hover,
+.gb-stories-lightbox__nav:hover {
+  background: #ffc548;
+  border-color: #ffc548;
+  color: #0a2246;
+}
+
+@media (max-width: 1100px) {
+  .gb-stories-album__masonry {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .gb-stories-album__masonry {
+    column-count: 2;
+    column-gap: 0.85rem;
+  }
+
+  .gb-stories-album__item {
+    margin-bottom: 0.85rem;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gb-stories-album__masonry {
+    column-count: 1;
+  }
+}

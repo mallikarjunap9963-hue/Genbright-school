@@ -1,87 +1,78 @@
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './StoriesPage.css'
 
-interface MosaicPhoto {
-  category: string
-  title: string
-  image: string
+type AlbumKey = 'All' | 'Summer Camp' | 'Dussehra Ustav'
+
+interface GalleryPhoto {
+  id: string
+  album: Exclude<AlbumKey, 'All'>
+  src: string
   alt: string
-  copy: string
+  indexLabel: string
 }
 
-const mosaicPhotos: MosaicPhoto[] = [
-  // Column 1: 2 Tall Photos
-  {
-    category: 'Arts and making',
-    title: 'Two smiling students happily crafting paper-mâché globes',
-    image: '/images/scene-09-motion-paper-globe-hd.jpg',
-    alt: 'Students crafting paper-mâché globes together outdoors',
-    copy: 'Working with their hands gives children another way to express what they imagine.',
-  },
-  {
-    category: 'Classrooms and inquiry',
-    title: 'Student scientific discovery & hands-on laboratory inquiry',
-    image: '/images/scene-09-motion-science-inquiry-hd.jpg',
-    alt: 'Students and mentor conducting science inquiry activity',
-    copy: 'A question can turn a classroom into a place of discovery.',
-  },
-  // Column 2: 1 Tall Photo + 2 Medium Photos
-  {
-    category: 'Farm and nature',
-    title: 'Children exploring the natural world and campus greenery',
-    image: '/images/gallery-motion-nature.jpg',
-    alt: 'Children exploring nature and planting outdoors',
-    copy: 'Time outdoors gives children room to notice, wonder and get their hands dirty.',
-  },
-  {
-    category: 'Sports and movement',
-    title: 'Teamwork, coordination and active play on the football turf',
-    image: '/images/scene-09-motion-football-hd.jpg',
-    alt: 'Children playing football together on campus turf',
-    copy: 'On the field, children practise courage, coordination and playing as a team.',
-  },
-  {
-    category: 'Field experiences',
-    title: 'Active learning, sports and exploration on the open campus field',
-    image: '/images/scene-10-campus-field-hd.jpg',
-    alt: 'Open sports field on the GenBright campus',
-    copy: 'Taking learning outside gives children space to observe, move and explore.',
-  },
-  // Column 3: 4 Stacked Photos
-  {
-    category: 'Classrooms and inquiry',
-    title: 'Montessori puzzle mapping and tactile geography inquiry',
-    image: '/images/scene-09-motion-montessori-map-hd.jpg',
-    alt: 'Students examining Montessori geographical puzzle maps',
-    copy: 'Interactive learning tools bridge conceptual theory with tangible practice.',
-  },
-  {
-    category: 'Celebrations and student projects',
-    title: 'A celebration of creative student artwork and milestones',
-    image: '/images/scene-09-motion-student-work-hd.jpg',
-    alt: 'A vibrant showcase of student artwork and projects',
-    copy: 'Sharing what they make gives children a chance to celebrate their ideas and each other.',
-  },
-  {
-    category: 'Farm and nature',
-    title: 'Joyful sensory discovery in outdoor open sand play spaces',
-    image: '/images/scene-09-motion-outdoor-sand-hd.jpg',
-    alt: 'Children engaging in hands-on sand play outdoors',
-    copy: 'Unstructured natural play nurtures tactile creativity and social collaboration.',
-  },
-  {
-    category: 'Sports and movement',
-    title: 'Coordination, agility and fast-paced fun on the pickleball courts',
-    image: '/images/scene-09-motion-pickleball-hd.jpg',
-    alt: 'Students practicing pickleball strokes on campus courts',
-    copy: 'Dynamic racquets and athletic play build lifelong agility and sporting joy.',
-  },
-]
+const SUMMER_CAMP_PHOTOS: GalleryPhoto[] = Array.from({ length: 21 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, '0')
+  return {
+    id: `summer-camp-${num}`,
+    album: 'Summer Camp',
+    src: `/images/gallery/summer-camp-${num}.jpg`,
+    alt: `GenBright World School Summer Camp memory ${num}`,
+    indexLabel: num,
+  }
+})
+
+const DUSSEHRA_USTAV_PHOTOS: GalleryPhoto[] = Array.from({ length: 8 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, '0')
+  return {
+    id: `dussehra-ustav-${num}`,
+    album: 'Dussehra Ustav',
+    src: `/images/gallery/dussehra-ustav-${num}.jpg`,
+    alt: `GenBright World School Dussehra Ustav celebration ${num}`,
+    indexLabel: num,
+  }
+})
+
+const ALL_GALLERY_PHOTOS: GalleryPhoto[] = [...SUMMER_CAMP_PHOTOS, ...DUSSEHRA_USTAV_PHOTOS]
+
+const ALBUM_FILTERS: AlbumKey[] = ['All', 'Summer Camp', 'Dussehra Ustav']
 
 export function StoriesPage() {
-  const [selected, setSelected] = useState<MosaicPhoto | null>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
+  const [selectedAlbum, setSelectedAlbum] = useState<AlbumKey>('All')
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
+  const visiblePhotos = useMemo(() => {
+    if (selectedAlbum === 'All') return ALL_GALLERY_PHOTOS
+    return ALL_GALLERY_PHOTOS.filter((photo) => photo.album === selectedAlbum)
+  }, [selectedAlbum])
+
+  useEffect(() => {
+    if (lightboxIndex === null || visiblePhotos.length === 0) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null)
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev !== null ? (prev + 1) % visiblePhotos.length : null,
+        )
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev !== null
+            ? (prev - 1 + visiblePhotos.length) % visiblePhotos.length
+            : null,
+        )
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [lightboxIndex, visiblePhotos.length])
+
+  const activePhoto = lightboxIndex !== null ? visiblePhotos[lightboxIndex] ?? null : null
   return (
     <main className="gb-stories">
       {/* ===================================================================
@@ -123,208 +114,140 @@ export function StoriesPage() {
       </section>
 
       {/* ===================================================================
-          SECTION BELOW HERO: EXPLORE BY EXPERIENCE (MATCHING REFERENCE DESIGN)
+          CAMPUS PHOTO GALLERY GRID + LIGHTBOX
           =================================================================== */}
-      <section className="gb-stories-explore" aria-label="Explore by Experience">
-        <div className="gb-container gb-stories-explore__container">
-          {/* Top Row: EXPLORE / Browse Gallery • Watch School Films • Visit Our Campus */}
-          <nav className="gb-stories-explore__actions" aria-label="Explore Gallery and Stories">
-            <span className="gb-stories-explore__actions-label">
-              EXPLORE <span className="gb-stories-explore__slash">/</span>
-            </span>
-            <a className="gb-stories-explore__action gb-stories-explore__action--primary" href="#stories-mosaic">
-              Browse Gallery
-            </a>
-            <a
-              className="gb-stories-explore__action"
-              href="/discover-2"
-            >
-              Watch School Films
-            </a>
-            <a className="gb-stories-explore__action" href="/contact">
-              Visit Our Campus
-            </a>
-          </nav>
-
-          {/* Main Heading: EXPLORE BY EXPERIENCE */}
-          <h2 id="stories-title" className="gb-stories-explore__heading">
-            <span className="gb-stories-explore__heading-white">EXPLORE BY </span>
-            <span className="gb-stories-explore__heading-gold">EXPERIENCE</span>
-          </h2>
-
-        </div>
-      </section>
-
-      {/* ===================================================================
-          MOSAIC GALLERY SECTION: 3-COLUMN EDITORIAL COLLAGE
-          =================================================================== */}
-      <section id="stories-mosaic" className="gb-stories__mosaic-section" aria-label="Explore by experience gallery">
+      <section id="summer-camp-gallery" className="gb-stories-album" aria-labelledby="gb-stories-album-title">
         <div className="gb-container">
-          {/* 3-Column Editorial Mosaic Gallery (Matching User Reference Image) */}
-          <div className="gb-stories__mosaic-grid">
-            {/* Column 1: 2 Tall Photos */}
-            <div className="gb-stories__mosaic-col gb-stories__mosaic-col--1">
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[0])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[0].title}`}
-              >
-                <img src={mosaicPhotos[0].image} alt={mosaicPhotos[0].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[0].category}</span>
-                </div>
-              </button>
+          <header className="gb-stories-album__header">
+            <span className="gb-stories-album__pill">CAMPUS GALLERY</span>
+            <h2 id="gb-stories-album-title" className="gb-stories-album__title">
+              <span>MOMENTS AT</span>{' '}
+              <span className="gb-stories-album__title-accent">GENBRIGHT</span>
+            </h2>
+            <p className="gb-stories-album__meta">
+              {visiblePhotos.length} captured moments · Click any photograph to enlarge
+            </p>
 
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[1])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[1].title}`}
-              >
-                <img src={mosaicPhotos[1].image} alt={mosaicPhotos[1].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[1].category}</span>
-                </div>
-              </button>
+            <div className="gb-stories-album__tabs" role="tablist" aria-label="Gallery albums">
+              {ALBUM_FILTERS.map((album) => {
+                const count =
+                  album === 'All'
+                    ? ALL_GALLERY_PHOTOS.length
+                    : album === 'Summer Camp'
+                      ? SUMMER_CAMP_PHOTOS.length
+                      : DUSSEHRA_USTAV_PHOTOS.length
+                const isActive = selectedAlbum === album
+                return (
+                  <button
+                    key={album}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`gb-stories-album__tab${isActive ? ' is-active' : ''}`}
+                    onClick={() => {
+                      setSelectedAlbum(album)
+                      setLightboxIndex(null)
+                    }}
+                  >
+                    <span>{album}</span>
+                    <span className="gb-stories-album__tab-count">{count}</span>
+                  </button>
+                )
+              })}
             </div>
+          </header>
 
-            {/* Column 2: 1 Tall Photo + 2 Medium Photos */}
-            <div className="gb-stories__mosaic-col gb-stories__mosaic-col--2">
+          <div className="gb-stories-album__masonry">
+            {visiblePhotos.map((photo, idx) => (
               <button
+                key={photo.id}
                 type="button"
-                className="gb-stories__mosaic-item gb-stories__mosaic-item--tall"
-                onClick={() => {
-                  setSelected(mosaicPhotos[2])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[2].title}`}
+                className="gb-stories-album__item"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`View ${photo.album} photo ${photo.indexLabel}`}
               >
-                <img src={mosaicPhotos[2].image} alt={mosaicPhotos[2].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[2].category}</span>
-                </div>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading={idx < 8 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="gb-stories-album__img"
+                />
+                <span className="gb-stories-album__hover" aria-hidden="true">
+                  <span className="gb-stories-album__zoom">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    <span>{photo.album}</span>
+                  </span>
+                </span>
               </button>
-
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[3])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[3].title}`}
-              >
-                <img src={mosaicPhotos[3].image} alt={mosaicPhotos[3].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[3].category}</span>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[4])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[4].title}`}
-              >
-                <img src={mosaicPhotos[4].image} alt={mosaicPhotos[4].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[4].category}</span>
-                </div>
-              </button>
-            </div>
-
-            {/* Column 3: 4 Stacked Photos */}
-            <div className="gb-stories__mosaic-col gb-stories__mosaic-col--3">
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[5])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[5].title}`}
-              >
-                <img src={mosaicPhotos[5].image} alt={mosaicPhotos[5].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[5].category}</span>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[6])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[6].title}`}
-              >
-                <img src={mosaicPhotos[6].image} alt={mosaicPhotos[6].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[6].category}</span>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[7])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[7].title}`}
-              >
-                <img src={mosaicPhotos[7].image} alt={mosaicPhotos[7].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[7].category}</span>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className="gb-stories__mosaic-item"
-                onClick={() => {
-                  setSelected(mosaicPhotos[8])
-                  dialog.current?.showModal()
-                }}
-                aria-label={`View ${mosaicPhotos[8].title}`}
-              >
-                <img src={mosaicPhotos[8].image} alt={mosaicPhotos[8].alt} loading="lazy" />
-                <div className="gb-stories__mosaic-hover">
-                  <span className="gb-stories__mosaic-badge">{mosaicPhotos[8].category}</span>
-                </div>
-              </button>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* High-Resolution Photo Lightbox Dialog */}
-      <dialog className="gb-stories__dialog" ref={dialog} aria-labelledby="stories-photo-title">
-        <form method="dialog">
-          <button type="submit" aria-label="Close photo">×</button>
-        </form>
-        {selected && (
-          <figure>
-            <img src={selected.image} alt={selected.alt} />
-            <figcaption>
-              <span className="gb-stories__eyebrow">{selected.category}</span>
-              <h2 id="stories-photo-title">{selected.title}</h2>
-              <p>{selected.copy}</p>
-            </figcaption>
-          </figure>
-        )}
-      </dialog>
+      {activePhoto && lightboxIndex !== null && (
+        <div
+          className="gb-stories-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.alt}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            className="gb-stories-lightbox__close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close photo preview"
+          >
+            ×
+          </button>
+
+          <button
+            type="button"
+            className="gb-stories-lightbox__nav gb-stories-lightbox__nav--prev"
+            onClick={(e) => {
+              e.stopPropagation()
+              setLightboxIndex(
+                (prev) => ((prev ?? 0) - 1 + visiblePhotos.length) % visiblePhotos.length,
+              )
+            }}
+            aria-label="Previous photo"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            className="gb-stories-lightbox__nav gb-stories-lightbox__nav--next"
+            onClick={(e) => {
+              e.stopPropagation()
+              setLightboxIndex((prev) => ((prev ?? 0) + 1) % visiblePhotos.length)
+            }}
+            aria-label="Next photo"
+          >
+            ›
+          </button>
+
+          <div className="gb-stories-lightbox__inner" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              className="gb-stories-lightbox__img"
+            />
+            <div className="gb-stories-lightbox__meta">
+              <strong>{activePhoto.album}</strong>
+              <span>
+                Photo {lightboxIndex + 1} / {visiblePhotos.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   )
 }

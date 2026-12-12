@@ -93,7 +93,7 @@ export const NAV_DESTINATIONS = {
   Life: { label: 'Life at GenBright', href: '/life-at-genbright' },
   Community: { label: 'The GenBright Community', href: '/community' },
   Stories: { label: 'Gallery & Stories', href: '/stories' },
-  Media: { label: 'Media', href: '/news' },
+  Media: { label: 'Media', href: '/media' },
   Careers: { label: 'Careers', href: '/careers' },
   Admissions: { label: 'Admissions 2027–28', href: '/admissions' },
 } as const
@@ -101,7 +101,7 @@ export const NAV_DESTINATIONS = {
 export const EXPLORE_NAV_ITEMS = [
   { label: 'Campus & Experiences', href: '/campus' },
   { label: 'Weekend Club', href: '/weekend-club' },
-  { label: 'News & Events', href: '/news' },
+  { label: 'Media', href: '/media' },
   { label: 'Little Circle & Partnerships', href: '/little-circle' },
   { label: 'Careers & Growth', href: '/careers' },
   { label: 'Contact & Campus Visits', href: '/contact' },
@@ -376,11 +376,11 @@ export const GALLERY_SLIDES = [
 
 export const NEWS_CARDS = [
   {
-    category: '01 · NEWS & EVENTS',
+    category: '01 · MEDIA',
     date: 'GenBright',
-    title: 'School News & Upcoming Events',
+    title: 'School Media & Campus Highlights',
     excerpt: 'Every celebration, field visit, project and milestone adds a chapter to our story.',
-    tag: 'News & Events',
+    tag: 'Media',
   },
   {
     category: '02 · ACHIEVEMENTS',

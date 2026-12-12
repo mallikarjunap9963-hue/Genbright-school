@@ -74,16 +74,16 @@ export function HomeNewsCarousel() {
         <div className="gb-home-news__heading">
           <div className="gb-ref-header gb-ref-header--amber">
             <h2 id="gb-home-news-heading" className="gb-ref-title">
-              <span className="gb-ref-title__dark">Events &amp; </span>
-              <span className="gb-ref-title__grey">News</span>
+              <span className="gb-ref-title__dark">GenBright </span>
+              <span className="gb-ref-title__grey">Media</span>
             </h2>
           </div>
-          <a className="gb-btn gb-btn--primary-gold" href="/news">View all news</a>
+          <a className="gb-btn gb-btn--primary-gold" href="/media">Explore media</a>
         </div>
         <ul id="gb-home-news-track" className="gb-home-news__track" aria-label="Stories from GenBright">
           {stories.map(({ slug, title, image, category }) => (
             <li key={slug} className="gb-home-news__slide">
-              <a href={`/events/${slug}`} className="gb-home-news__card" aria-labelledby={`gb-home-news-${slug}`}>
+              <a href={`/media/${slug}`} className="gb-home-news__card" aria-labelledby={`gb-home-news-${slug}`}>
                 <img src={image.src} alt={image.alt} loading="lazy" decoding="async" width="480" height="288" />
                 <div className="gb-home-news__body">
                   {category && <span className="gb-home-news__category">{category}</span>}
