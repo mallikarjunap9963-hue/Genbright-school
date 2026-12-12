@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './DiscoverPage.css'
 
 interface DiscoverPageProps {
@@ -226,6 +227,8 @@ export function DiscoverPage({
                 </div>
               </div>
             </div>
+
+            <HeroBreadcrumb currentLabel="About Us" onBackHome={onBackHome} />
           </div>
         </section>
 

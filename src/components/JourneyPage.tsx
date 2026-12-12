@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './JourneyPage.css'
 
 interface JourneyPageProps {
@@ -509,6 +510,7 @@ export function JourneyPage({
                 </div>
               </div>
             </div>
+            <HeroBreadcrumb currentLabel="Program" onBackHome={onBackHome} />
           </div>
         </section>
 

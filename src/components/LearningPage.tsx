@@ -4,6 +4,7 @@ import { Footer } from './Footer'
 import { IlgShowcaseSection } from './IlgShowcaseSection'
 import { GlipDimensionsSection } from './GlipDimensionsSection'
 import { ADayAtGenbrightSection } from './ADayAtGenbrightSection'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './LearningPage.css'
 
 interface LearningPillarItem {
@@ -508,6 +509,7 @@ export function LearningPage({
                 </div>
               </div>
             </div>
+            <HeroBreadcrumb currentLabel="Learning" onBackHome={onBackHome} />
           </div>
         </section>
 

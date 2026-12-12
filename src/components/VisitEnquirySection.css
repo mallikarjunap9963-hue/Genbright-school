@@ -1,0 +1,365 @@
+/* ==========================================================================
+   SHARED PLAN YOUR VISIT / CONTACT CAMPUS ENQUIRY SECTION
+   ========================================================================== */
+
+.gb-visit-enquiry-section {
+  padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
+  position: relative;
+}
+
+.gb-visit-enquiry__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  background-color: #FFFFFF;
+  border-radius: 26px;
+  border: 1.5px solid rgba(19, 44, 32, 0.12);
+  box-shadow: 0 14px 36px rgba(19, 44, 32, 0.08);
+  overflow: hidden;
+}
+
+.gb-contact-campus-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  gap: 1.35rem;
+  padding: clamp(1.4rem, 2.5vw, 2.15rem);
+  background-color: #FFFFFF;
+  border: 0;
+  border-right: 1px solid rgba(19, 44, 32, 0.1);
+  border-radius: 0;
+  box-shadow: none;
+  font-style: normal;
+}
+
+.gb-contact-campus-card__media {
+  flex: 1 1 auto;
+  min-height: 240px;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.gb-contact-campus-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.gb-contact-campus-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.25rem 0.35rem 0;
+}
+
+.gb-contact-campus-card__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.gb-contact-campus-card__icon {
+  color: #1f8a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.gb-contact-campus-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.gb-contact-campus-card__name {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #132C20;
+  line-height: 1.25;
+}
+
+.gb-contact-campus-card__address {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.02rem;
+  color: #2d4536;
+  line-height: 1.45;
+}
+
+.gb-contact-campus-card__info-link {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #132C20;
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.gb-contact-campus-card__info-link:hover {
+  color: #1f8a1a;
+  text-decoration: underline;
+}
+
+.gb-contact-campus-card__divider {
+  border: 0;
+  height: 1px;
+  background-color: rgba(19, 44, 32, 0.12);
+  margin: auto 0 0.15rem;
+}
+
+.gb-contact-campus-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.gb-contact-campus-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: 9999px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-contact-campus-card__btn--primary {
+  background-color: #FFC548;
+  border: 1.5px solid #FFC548;
+  color: #132C20;
+  box-shadow: 0 4px 14px rgba(255, 197, 72, 0.3);
+}
+
+.gb-contact-campus-card__btn--primary:hover {
+  background-color: #ffd269;
+  border-color: #ffd269;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 197, 72, 0.42);
+}
+
+.gb-contact-campus-card__btn--outline {
+  background-color: #f7f5ee;
+  border: 1.5px solid rgba(19, 44, 32, 0.22);
+  color: #132C20;
+}
+
+.gb-contact-campus-card__btn--outline svg {
+  stroke: #1f8a1a;
+}
+
+.gb-contact-campus-card__btn--outline:hover {
+  background-color: #132C20;
+  border-color: #132C20;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(19, 44, 32, 0.16);
+}
+
+.gb-contact-campus-card__btn--outline:hover svg {
+  stroke: #FFC548;
+}
+
+.gb-contact-form-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  background: linear-gradient(180deg, #f7f5ee 0%, #FFFFFF 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.gb-contact-form-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.gb-contact-form-card__header-icon {
+  color: #1f8a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.gb-contact-form-card__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#root .gb-app .gb-contact-form-card__title {
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.1rem, 3.35vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+  color: #132C20 !important;
+}
+
+.gb-contact-form-card__title-base {
+  color: #132C20;
+}
+
+.gb-contact-form-card__title-accent {
+  color: #FFC548;
+}
+
+.gb-contact-form-card__subtitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.05rem;
+  color: #2d4536 !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+
+.gb-contact-form-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.gb-contact-form-card__field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.gb-contact-form-card__field-icon {
+  color: #132C20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 1.85rem;
+}
+
+.gb-contact-form-card__field-icon--green {
+  color: #1f8a1a;
+}
+
+.gb-contact-form-card__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #132C20;
+}
+
+.gb-contact-form-card__req {
+  color: #d93829;
+  font-weight: 800;
+}
+
+.gb-contact-form-card__label input {
+  width: 100%;
+  padding: 0.72rem 1.15rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(19, 44, 32, 0.22);
+  background-color: #FFFFFF;
+  color: #132C20;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gb-contact-form-card__label input::placeholder {
+  color: #6b7d72;
+}
+
+.gb-contact-form-card__label input:focus {
+  outline: none;
+  border-color: #FFC548;
+  box-shadow: 0 0 0 3px rgba(255, 197, 72, 0.28);
+}
+
+.gb-contact-form-card__submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.gb-contact-form-card__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  padding: 0.65rem 0.7rem 0.65rem 1.85rem;
+  border-radius: 9999px;
+  border: none;
+  background-color: #FFC548;
+  color: #132C20;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 197, 72, 0.36);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-contact-form-card__submit:hover {
+  background-color: #132C20;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(19, 44, 32, 0.24);
+}
+
+.gb-contact-form-card__submit-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #132C20;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.gb-contact-form-card__submit:hover .gb-contact-form-card__submit-circle {
+  background-color: #FFC548;
+  color: #132C20;
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .gb-visit-enquiry__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gb-contact-campus-card {
+    border-right: 0;
+    border-bottom: 1px solid rgba(19, 44, 32, 0.1);
+  }
+}
+
+@media (max-width: 560px) {
+  .gb-contact-campus-card__actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -53,30 +53,6 @@
   line-height: 1.68;
 }
 
-.gb-aday-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.4rem;
-  padding: 0.88rem 1.65rem;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--aday-gold);
-  color: var(--aday-navy);
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.94rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(255, 197, 72, 0.28);
-  transition: background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
-}
-
-.gb-aday-cta:hover {
-  background: #ffd36e;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(255, 197, 72, 0.38);
-}
-
 /* RIGHT SCROLLING STACK: 3 SCHOOL PHOTO CARDS WITH HOVER REVEAL */
 .gb-aday-cards {
   display: flex;
@@ -141,13 +117,13 @@
 
 .gb-aday-card__pill {
   display: inline-block;
-  padding: 0.3rem 0.82rem;
+  padding: 0.34rem 0.9rem;
   border-radius: 999px;
-  background: rgba(255, 197, 72, 0.2);
-  border: 1px solid rgba(255, 197, 72, 0.65);
-  color: var(--aday-gold);
+  background: rgba(3, 30, 60, 0.92);
+  border: 1.5px solid #ffc548;
+  color: #ffc548;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.05em;
 }

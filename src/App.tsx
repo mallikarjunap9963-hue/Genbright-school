@@ -392,16 +392,19 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
   }, [])
 
   useEffect(() => {
-    let frame: number
+    let frame = 0
+    let nestedFrame = 0
     const scrollToLinkedSection = () => {
-      const hash = window.location.hash.slice(1)
-      const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
-      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'our-founders', 'scene-07', 'our-advisors', 'social-media', 'follow-hashtags']
-      const isJourneyStage = activeView === 'journey' && id.startsWith('stage-')
-      if (!id || (!explorePage && activeView !== 'learning' && activeView !== 'life' && activeView !== 'community' && activeView !== 'admissions' && !isJourneyStage && !targets.includes(id))) return
+      const rawHash = window.location.hash.slice(1)
+      const decodedHash = rawHash ? decodeURIComponent(rawHash) : ''
+      const id = activeView === 'home' && decodedHash === 'scene-10' ? 'gb-home-news-heading' : decodedHash
+      if (!id) return
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(nestedFrame)
       frame = requestAnimationFrame(() => {
-        if (document.getElementById(id)) scrollToScene(id)
+        nestedFrame = requestAnimationFrame(() => {
+          if (document.getElementById(id)) scrollToScene(id)
+        })
       })
     }
 
@@ -409,110 +412,92 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     window.addEventListener('hashchange', scrollToLinkedSection)
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(nestedFrame)
       window.removeEventListener('hashchange', scrollToLinkedSection)
     }
   }, [activeView, explorePage, scrollToScene])
 
-  const handleOpenDiscover = useCallback(() => {
-    setActiveView('discover')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/about-us' || window.location.hash) {
-      window.history.pushState(null, '', '/about-us')
-    }
-  }, [])
+  const navigateWithSection = useCallback(
+    (view: ActiveView, basePath: string, sectionId?: string) => {
+      const cleanSectionId = typeof sectionId === 'string' && sectionId.length > 0 ? sectionId : undefined
+      setActiveView(view)
+      setChatOpen(false)
+      if (!cleanSectionId) {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      }
+      const nextUrl = cleanSectionId ? `${basePath}#${encodeURIComponent(cleanSectionId)}` : basePath
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState(null, '', nextUrl)
+      }
+      if (cleanSectionId) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (document.getElementById(cleanSectionId)) scrollToScene(cleanSectionId)
+          })
+        })
+      }
+    },
+    [scrollToScene],
+  )
+
+  const handleOpenDiscover = useCallback(
+    (sectionId?: string) => navigateWithSection('discover', '/about-us', sectionId),
+    [navigateWithSection],
+  )
 
   const handleOpenDiscover2 = useCallback(() => {
-    setActiveView('discover2')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/discover-2' || window.location.hash) {
-      window.history.pushState(null, '', '/discover-2')
-    }
-  }, [])
+    navigateWithSection('discover2', '/discover-2')
+  }, [navigateWithSection])
 
   const handleOpenDiscover3 = useCallback(() => {
-    setActiveView('discover3')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/discover-3' || window.location.hash) {
-      window.history.pushState(null, '', '/discover-3')
-    }
-  }, [])
+    navigateWithSection('discover3', '/discover-3')
+  }, [navigateWithSection])
 
-  const handleOpenLearning = useCallback((sectionId?: string) => {
-    setActiveView('learning')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    const learningUrl = sectionId ? `/learning#${encodeURIComponent(sectionId)}` : '/learning'
-    if (window.location.pathname !== '/learning' || window.location.hash !== (sectionId ? `#${encodeURIComponent(sectionId)}` : '')) {
-      window.history.pushState(null, '', learningUrl)
-    }
-  }, [])
+  const handleOpenLearning = useCallback(
+    (sectionId?: string) => navigateWithSection('learning', '/learning', sectionId),
+    [navigateWithSection],
+  )
 
-  const handleOpenILG = useCallback(() => {
-    setActiveView('ilg')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/individual-learning-goals' || window.location.hash) {
-      window.history.pushState(null, '', '/individual-learning-goals')
-    }
-  }, [])
+  const handleOpenILG = useCallback(
+    (sectionId?: string) => navigateWithSection('ilg', '/individual-learning-goals', sectionId),
+    [navigateWithSection],
+  )
 
-  const handleOpenLife = useCallback(() => {
-    setActiveView('life')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/life-at-genbright' || window.location.hash) {
-      window.history.pushState(null, '', '/life-at-genbright')
-    }
-  }, [])
+  const handleOpenLife = useCallback(
+    (sectionId?: string) => navigateWithSection('life', '/life-at-genbright', sectionId),
+    [navigateWithSection],
+  )
 
-  const handleOpenJourney = useCallback(() => {
-    setActiveView('journey')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/program' || window.location.hash) {
-      window.history.pushState(null, '', '/program')
-    }
-  }, [])
+  const handleOpenJourney = useCallback(
+    (sectionId?: string) => navigateWithSection('journey', '/program', sectionId),
+    [navigateWithSection],
+  )
 
-  const handleOpenProgramStage = useCallback((slug: ProgramStageSlug) => {
-    setActiveView(`program-stage:${slug}`)
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    const stagePath = `/program/${slug}`
-    if (window.location.pathname !== stagePath || window.location.hash) {
-      window.history.pushState(null, '', stagePath)
-    }
-  }, [])
+  const handleOpenProgramStage = useCallback(
+    (slug: ProgramStageSlug) => navigateWithSection(`program-stage:${slug}`, `/program/${slug}`),
+    [navigateWithSection],
+  )
 
-  const handleOpenCommunity = useCallback(() => {
-    setActiveView('community')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/community' || window.location.hash) {
-      window.history.pushState(null, '', '/community')
-    }
-  }, [])
+  const handleOpenCommunity = useCallback(
+    (sectionId?: string) => navigateWithSection('community', '/community', sectionId),
+    [navigateWithSection],
+  )
 
-  const handleOpenAdmissions = useCallback(() => {
-    setActiveView('admissions')
-    setChatOpen(false)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    if (window.location.pathname !== '/admissions' || window.location.hash) {
-      window.history.pushState(null, '', '/admissions')
-    }
-  }, [])
+  const handleOpenAdmissions = useCallback(
+    (sectionId?: string) => navigateWithSection('admissions', '/admissions', sectionId),
+    [navigateWithSection],
+  )
 
   const handleBackHome = useCallback(
     (targetScene?: string) => {
+      const cleanSectionId = typeof targetScene === 'string' && targetScene.length > 0 ? targetScene : undefined
       setActiveView('home')
-      if (window.location.pathname !== '/' || window.location.hash) {
-        window.history.pushState(null, '', '/')
+      const nextUrl = cleanSectionId && cleanSectionId !== 'scene-01' ? `/#${encodeURIComponent(cleanSectionId)}` : '/'
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState(null, '', nextUrl)
       }
-      if (targetScene && targetScene !== 'scene-01') {
-        window.setTimeout(() => scrollToScene(targetScene), 60)
+      if (cleanSectionId && cleanSectionId !== 'scene-01') {
+        window.setTimeout(() => scrollToScene(cleanSectionId), 60)
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }
@@ -596,6 +581,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         href.startsWith('http://') ||
         href.startsWith('https://') ||
         anchor.target === '_blank' ||
+        anchor.hasAttribute('download') ||
+        href.toLowerCase().endsWith('.pdf') ||
         e.ctrlKey ||
         e.metaKey ||
         e.shiftKey ||
@@ -610,10 +597,11 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
 
       if (href.startsWith('/')) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
+        const hashId = anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined
 
         if (cleanHref === '/media' || cleanHref === '/events' || cleanHref === '/news') {
           e.preventDefault()
-          handleOpenEvents(anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined)
+          handleOpenEvents(hashId)
           return
         }
 
@@ -655,25 +643,25 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
 
         if (cleanHref === '/admissions' || cleanHref === '/admissions-at-genbright') {
           e.preventDefault()
-          handleOpenAdmissions()
+          handleOpenAdmissions(hashId)
           return
         }
 
         if (cleanHref === '/learning') {
           e.preventDefault()
-          handleOpenLearning(anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined)
+          handleOpenLearning(hashId)
           return
         }
 
         if (cleanHref === '/individual-learning-goals' || cleanHref === '/ilg') {
           e.preventDefault()
-          handleOpenILG()
+          handleOpenILG(hashId)
           return
         }
 
         if (cleanHref === '/life' || cleanHref === '/life-at-genbright') {
           e.preventDefault()
-          handleOpenLife()
+          handleOpenLife(hashId)
           return
         }
 
@@ -686,19 +674,19 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
 
         if (cleanHref === '/program' || cleanHref === '/journey' || cleanHref === '/your-childs-journey') {
           e.preventDefault()
-          handleOpenJourney()
+          handleOpenJourney(hashId)
           return
         }
 
         if (cleanHref === '/community' || cleanHref === '/the-genbright-community') {
           e.preventDefault()
-          handleOpenCommunity()
+          handleOpenCommunity(hashId)
           return
         }
 
         if (cleanHref === '/discover' || cleanHref === '/about-us') {
           e.preventDefault()
-          handleOpenDiscover()
+          handleOpenDiscover(hashId)
           return
         }
         if (cleanHref === '/discover-2') {
@@ -715,18 +703,13 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         const exploreItem = EXPLORE_NAV_ITEMS.find((item) => item.href === cleanHref)
         if (exploreItem) {
           e.preventDefault()
-          setActiveView(exploreItem.href)
-          setChatOpen(false)
-          window.scrollTo({ top: 0, behavior: 'auto' })
-          if (window.location.pathname !== exploreItem.href) {
-            window.history.pushState(null, '', exploreItem.href)
-          }
+          navigateWithSection(exploreItem.href, exploreItem.href, hashId)
           return
         }
 
         if (cleanHref === '' || cleanHref === '/') {
           e.preventDefault()
-          handleBackHome()
+          handleBackHome(hashId)
           return
         }
       }
@@ -749,6 +732,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     handleOpenDiscover,
     handleOpenDiscover2,
     handleOpenDiscover3,
+    navigateWithSection,
     handleBackHome,
   ])
 
@@ -975,6 +959,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenModal={handleOpenModal}
             onOpenLearning={handleOpenLearning}
             onOpenILG={handleOpenILG}
+            onOpenStories={handleOpenStories}
+            onOpenAdmissions={handleOpenAdmissions}
           />
 
           <TestimonialsSection />

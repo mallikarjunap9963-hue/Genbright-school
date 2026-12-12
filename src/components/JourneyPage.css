@@ -1690,30 +1690,22 @@
 
   /* Hero mobile responsiveness */
   .gb-journey-hero__banner {
-    padding: 2.75rem 0 2.75rem !important;
-    min-height: auto !important;
+    padding: 2.75rem 0 1.35rem;
+    min-height: auto;
   }
 
   .gb-journey-hero__container {
-    padding-left: 1.15rem !important;
-    padding-right: 1.15rem !important;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
   }
 
   .gb-journey-hero__title {
-    font-size: clamp(1.85rem, 7.8vw, 2.6rem) !important;
-    line-height: 1.12 !important;
-    white-space: normal !important;
+    white-space: normal;
   }
 
   .gb-journey-hero__kicker-pill {
-    white-space: normal !important;
-    text-align: center !important;
-  }
-
-  .gb-journey-hero__text,
-  .gb-journey-hero__lead {
-    font-size: 0.94rem !important;
-    line-height: 1.6 !important;
+    white-space: normal;
+    text-align: center;
   }
 
   /* Uniform compact section spacing & centered text on mobile */

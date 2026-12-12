@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ACADEMIC_ROLES, NON_ACADEMIC_ROLES } from './CareersSection'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './CommunityPage.css'
 
 interface CommunityPageProps {
@@ -50,7 +51,7 @@ const COMMUNITY_MENTORS: MentorMember[] = [
     name: 'ABINAYA P',
     role: 'LEAD MENTOR',
     sectionTag: 'Our Mentors',
-    image: '/images/mentor-abinaya.png',
+    image: '/images/mentor-abinaya.jpg',
     objectPosition: '50% 15%',
     description:
       'Guides mentoring practices across learning spaces, supporting educators and learners in cultivating curiosity, whole-child growth, and thoughtful inquiry at GenBright World School.',
@@ -65,7 +66,7 @@ const COMMUNITY_MENTORS: MentorMember[] = [
     name: 'Neelima Goel',
     role: 'Downtime Lead | AI Learning Lead',
     sectionTag: 'Our Mentors',
-    image: '/images/mentor-neelima.png',
+    image: '/images/mentor-neelima.jpg',
     objectPosition: '50% 15%',
     description:
       'Leads mindful downtime experiences and AI Learning initiatives at GenBright, balancing restorative reflection with responsible, future-ready exploration across learning stages.',
@@ -113,8 +114,8 @@ const SUPPORTIVE_TEAM: MentorMember[] = [
     name: 'Admissions & Parent Coordination',
     role: 'Administration & Family Care',
     sectionTag: 'Supportive Team',
-    image: '/images/scene-07-leader-05-hd.jpg',
-    objectPosition: '50% 18%',
+    image: '/images/supportive-team-admissions.jpg',
+    objectPosition: '50% 15%',
     description:
       'Supports families through campus visits, admissions conversations, records coordination, and everyday school-home communication with clarity and warmth.',
     focusAreas: [
@@ -128,8 +129,8 @@ const SUPPORTIVE_TEAM: MentorMember[] = [
     name: 'Child Care & Activity Support',
     role: 'Daily Wellbeing & Guidance',
     sectionTag: 'Supportive Team',
-    image: '/images/scene-13-educator-guidance-hd.jpg',
-    objectPosition: '28% 20%',
+    image: '/images/supportive-team-wellbeing.jpg',
+    objectPosition: '50% 15%',
     description:
       'Nurtures children during hands-on studio blocks, outdoor activity time, and shared campus routines with attentive care and encouragement.',
     focusAreas: [
@@ -307,6 +308,7 @@ export function CommunityPage({
                 </div>
               </div>
             </div>
+            <HeroBreadcrumb currentLabel="Community" onBackHome={onBackHome} />
           </div>
         </section>
 
@@ -568,7 +570,6 @@ export function CommunityPage({
                     </div>
                     <h3 className="gb-comm-mentor-name">{mentor.name}</h3>
                     <p className="gb-comm-mentor-role">{mentor.role}</p>
-                    <span className="gb-comm-mentor-hint">View Profile →</span>
                   </button>
                 ))}
               </div>
@@ -617,7 +618,6 @@ export function CommunityPage({
                     </div>
                     <h3 className="gb-comm-mentor-name">{member.name}</h3>
                     <p className="gb-comm-mentor-role">{member.role}</p>
-                    <span className="gb-comm-mentor-hint">View Details →</span>
                   </button>
                 ))}
               </div>
@@ -671,39 +671,37 @@ export function CommunityPage({
                       </a>
                     </article>
                   ))}
-
-                  <div className="gb-comm-careers-explore-wrap">
-                    <a href="/careers" className="gb-comm-careers-explore-btn">
-                      <span>Explore More</span>
-                      <span className="gb-comm-careers-explore-btn__arrow" aria-hidden="true">→</span>
-                    </a>
-                  </div>
                 </div>
 
-                {/* Right Column: Spotlight Card */}
-                <aside className="gb-comm-career-spotlight" aria-label="General career enquiries">
-                  <div className="gb-comm-career-spotlight__icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                {/* Right Column: Careers Campus Image */}
+                <div className="gb-comm-career-media">
+                  <img
+                    src="/images/scene-12-community-educators-hd.jpg"
+                    alt="GenBright World School educators and community collaborating on campus"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <div className="gb-comm-careers-actions">
+                <a href="/careers" className="gb-comm-careers-explore-btn">
+                  <span>Explore Careers</span>
+                  <span className="gb-comm-careers-explore-circle" aria-hidden="true">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7 M7 7h10v10" />
                     </svg>
-                  </div>
-
-                  <h3 className="gb-comm-career-spotlight__title">
-                    Don&rsquo;t See the Right Role?
-                  </h3>
-
-                  <span className="gb-comm-career-spotlight__diamond" aria-hidden="true">◇</span>
-
-                  <p className="gb-comm-career-spotlight__copy">
-                    We&rsquo;re always looking for passionate educators, mentors and campus operations professionals. Submit your resume and we&rsquo;ll keep you in mind for future roles at GenBright.
-                  </p>
-
-                  <a href="/careers" className="gb-comm-career-spotlight__btn">
-                    <span>Submit Your Resume</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </aside>
+                  </span>
+                </a>
               </div>
             </div>
           </div>

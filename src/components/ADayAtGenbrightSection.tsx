@@ -67,7 +67,7 @@ interface ADayAtGenbrightSectionProps {
  * Sticky left editorial column + 3 school-photo cards (Pre-Primary, Primary, Middle School)
  * whose narrative rhythm text reveals smoothly on hover (or tap/focus).
  */
-export function ADayAtGenbrightSection({ onOpenModal }: ADayAtGenbrightSectionProps) {
+export function ADayAtGenbrightSection(_props: ADayAtGenbrightSectionProps) {
   const [openCardId, setOpenCardId] = useState<string | null>(null)
 
   return (
@@ -86,15 +86,6 @@ export function ADayAtGenbrightSection({ onOpenModal }: ADayAtGenbrightSectionPr
             <p className="gb-aday-lead">
               A familiar rhythm helps children settle in, explore, and grow in independence across Pre-Primary, Primary, and Middle School.
             </p>
-
-            <button
-              type="button"
-              className="gb-aday-cta"
-              onClick={() => onOpenModal?.('campus-visit')}
-            >
-              <span>Experience a School Day</span>
-              <span aria-hidden="true">↗</span>
-            </button>
           </div>
 
           <div className="gb-aday-cards">

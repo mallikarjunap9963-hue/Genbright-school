@@ -4,6 +4,7 @@ import { Footer } from './Footer'
 import { HERO_VIDEO_REELS } from '../data/storyScenes'
 import { PROGRAM_STAGE_STORIES, type StageStoryBlock } from '../data/programStageDetails'
 import type { StageCommunity } from './JourneyPage'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './ProgramStagePage.css'
 
 interface ProgramStagePageProps {
@@ -435,6 +436,13 @@ export function ProgramStagePage({
               <p className="gb-gs-hero__tagline">{story.heroLead}</p>
             </div>
           </div>
+
+          <HeroBreadcrumb
+            parentItem={{ label: 'Program', href: '/program' }}
+            currentLabel={stageName}
+            onBackHome={onBackHome}
+            className="gb-gs-hero__breadcrumb"
+          />
         </section>
 
         {/* CONTINUOUS ALTERNATING LEFT-RIGHT PIPELINE (BLOCKS 01 & 02) */}
@@ -487,17 +495,6 @@ export function ProgramStagePage({
                 <p className="gb-gs-quote-banner__body">
                   {practiceBlock.body}
                 </p>
-
-                <button
-                  type="button"
-                  className="gb-gs-emblem-btn gb-gs-emblem-btn--gold-accent"
-                  onClick={() => onOpenModal('campus-visit')}
-                >
-                  <span className="gb-gs-emblem-btn__crest" aria-hidden="true">
-                    <img src="/images/genbright-badge-clear.png" alt="" />
-                  </span>
-                  <span>Visit {stageName}</span>
-                </button>
               </div>
             </div>
           </section>
@@ -568,16 +565,6 @@ export function ProgramStagePage({
                 <p className="gb-gs-spotlight-body">
                   Across our seven-acre campus in Mokila, Hyderabad, spaces are designed so children learn both indoors and outdoors with mentors who know them well.
                 </p>
-                <button
-                  type="button"
-                  className="gb-gs-emblem-btn"
-                  onClick={() => onOpenModal('campus-visit')}
-                >
-                  <span className="gb-gs-emblem-btn__crest" aria-hidden="true">
-                    <img src="/images/genbright-badge-clear.png" alt="" />
-                  </span>
-                  <span>Visit GenBright</span>
-                </button>
               </div>
             </article>
           </div>
@@ -607,17 +594,6 @@ export function ProgramStagePage({
               <blockquote className="gb-gs-quote-banner__text">
                 “{stage.parentQuestion.replace(/^[“"]|[”"]$/g, '')}”
               </blockquote>
-
-              <button
-                type="button"
-                className="gb-gs-emblem-btn gb-gs-emblem-btn--gold-accent"
-                onClick={() => onOpenModal('campus-visit')}
-              >
-                <span className="gb-gs-emblem-btn__crest" aria-hidden="true">
-                  <img src="/images/genbright-badge-clear.png" alt="" />
-                </span>
-                <span>Explore {stageName}</span>
-              </button>
             </div>
           </div>
         </section>

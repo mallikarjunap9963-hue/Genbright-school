@@ -197,7 +197,7 @@ interface GlipDimensionsSectionProps {
  * dimension selector grid, center detail stage with wireframe backdrop, and
  * right stacked campus photo pair.
  */
-export function GlipDimensionsSection({ onOpenModal }: GlipDimensionsSectionProps) {
+export function GlipDimensionsSection(_props: GlipDimensionsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const active = GLIP_DIMENSIONS[activeIndex] ?? GLIP_DIMENSIONS[0]
   const nextIndex = (activeIndex + 1) % GLIP_DIMENSIONS.length
@@ -267,14 +267,6 @@ export function GlipDimensionsSection({ onOpenModal }: GlipDimensionsSectionProp
               </ul>
 
               <div className="gb-glip-actions">
-                <button
-                  type="button"
-                  className="gb-glip-btn-primary"
-                  onClick={() => onOpenModal?.('campus-visit')}
-                >
-                  Experience GLIP
-                </button>
-
                 <button
                   type="button"
                   className="gb-glip-btn-next"

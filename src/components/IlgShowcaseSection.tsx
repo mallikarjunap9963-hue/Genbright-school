@@ -2,53 +2,45 @@ import './IlgShowcaseSection.css'
 
 interface IlgCardItem {
   id: 'mastery' | 'confidence' | 'passion'
-  kicker: string
   titlePrefix: string
   titleAccent: string
   image: string
   alt: string
   description: string
-  ctaLabel: string
   example: string
 }
 
 const ILG_CARDS: IlgCardItem[] = [
   {
     id: 'mastery',
-    kicker: 'ILG PILLAR 01 · ACADEMICS & HABITS',
     titlePrefix: 'ILG –',
     titleAccent: 'Learning Mastery',
     image: '/images/scene-03-learner-reading-hd.jpg',
     alt: 'A learner practising reading and study mastery at GenBright',
     description:
       'Strengthen a school skill, make sense of a tricky topic, or build a study habit that helps you learn. Your goal could be to explain your maths reasoning, understand what you read, or organise your ideas before writing.',
-    ctaLabel: 'Explore Learning Mastery',
     example:
       'For the next three weeks, I’ll solve two maths word problems each week and explain why I chose each operation.',
   },
   {
     id: 'confidence',
-    kicker: 'ILG PILLAR 02 · VOICE & COLLABORATION',
     titlePrefix: 'ILG –',
     titleAccent: 'Confident Growth',
     image: '/images/scene-03-learner-project-hd.jpg',
     alt: 'Learners collaborating and sharing ideas confidently together',
     description:
       'Practise the skills that help you express yourself and work with others. Your goal could be to speak up in a group, ask for help when you’re stuck, or listen closely to a teammate’s ideas.',
-    ctaLabel: 'Explore Confident Growth',
     example:
       'For the next four weeks, I’ll share one idea or ask one question in a group discussion each week.',
   },
   {
     id: 'passion',
-    kicker: 'ILG PILLAR 03 · CURIOSITY & CREATION',
     titlePrefix: 'ILG –',
     titleAccent: 'Passion Projects',
     image: '/images/scene-03-learner-digital.webp',
     alt: 'A learner exploring a creative personal passion project',
     description:
       'Explore something you’re curious about and create something that shows what you’ve learned. You might try photography, grow a plant from seed, compose a piece of music, or build a simple game.',
-    ctaLabel: 'Explore Passion Projects',
     example:
       'Over four weeks, I’ll photograph the same subject in different lighting and choose five photos that show how light changes the image.',
   },
@@ -88,7 +80,6 @@ export function IlgShowcaseSection({
   headingLevel = 'h2',
   sectionClassName = 'gb-learn-section',
   id = 'individual-learning',
-  onOpenModal,
 }: IlgShowcaseSectionProps) {
   const HeadingTag = headingLevel
 
@@ -122,7 +113,6 @@ export function IlgShowcaseSection({
                 </div>
 
                 <div className="gb-ilg-fade-card__content">
-                  <span className="gb-ilg-fade-card__kicker">{card.kicker}</span>
                   <h3 className="gb-ilg-fade-card__title">
                     <span className="gb-ilg-fade-card__title-prefix">{card.titlePrefix}</span>
                     <span className="gb-ilg-fade-card__title-main">{card.titleAccent}</span>
@@ -131,14 +121,6 @@ export function IlgShowcaseSection({
                   <p className="gb-ilg-fade-card__example">
                     <strong>Example goal:</strong> {card.example}
                   </p>
-                  <button
-                    type="button"
-                    className="gb-ilg-fade-card__cta"
-                    onClick={() => onOpenModal?.('campus-visit')}
-                  >
-                    <span>{card.ctaLabel}</span>
-                    <span aria-hidden="true">›</span>
-                  </button>
                 </div>
               </div>
             </article>
@@ -147,7 +129,6 @@ export function IlgShowcaseSection({
           {/* 4th Symmetrical Card: "How to set an ILG" matching the same card design */}
           <article className="gb-ilg-fade-card gb-ilg-fade-card--steps" aria-labelledby="gb-ilg-steps-title">
             <div className="gb-ilg-steps-card__head">
-              <span className="gb-ilg-fade-card__kicker">LEARNER ACTION GUIDE · 4 STEPS</span>
               <h3 id="gb-ilg-steps-title" className="gb-ilg-fade-card__title">
                 <span className="gb-ilg-fade-card__title-prefix">ILG GUIDE ·</span>
                 <span className="gb-ilg-fade-card__title-main">How to set an ILG</span>
@@ -167,17 +148,6 @@ export function IlgShowcaseSection({
                 </li>
               ))}
             </ol>
-
-            <div className="gb-ilg-steps-card__footer">
-              <button
-                type="button"
-                className="gb-ilg-fade-card__cta"
-                onClick={() => onOpenModal?.('campus-visit')}
-              >
-                <span>Talk to Mentors</span>
-                <span aria-hidden="true">›</span>
-              </button>
-            </div>
           </article>
         </div>
       </div>

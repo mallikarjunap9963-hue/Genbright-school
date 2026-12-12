@@ -74,11 +74,77 @@ const WEEKEND_PLANS = [
 ] as const
 
 /**
- * Weekend Club overview with five image-led package cards.
+ * Reusable 5-card Weekend Club monthly package grid with overlay photos and modal trigger.
  */
-export function WeekendClubSection({ onOpenModal }: WeekendClubSectionProps) {
+export function WeekendPackagesGrid({ onOpenModal }: WeekendClubSectionProps) {
   const [activeId, setActiveId] = useState<string>(WEEKEND_PLANS[0].id)
 
+  return (
+    <div className="gb-wc-cards">
+      {WEEKEND_PLANS.map((plan) => (
+        <article
+          key={plan.id}
+          id={plan.id}
+          className={`gb-wc-card${activeId === plan.id ? ' is-active' : ''}`}
+          onMouseEnter={() => setActiveId(plan.id)}
+        >
+          <div className="gb-wc-card__body">
+            <span className="gb-wc-card__num">{plan.num}</span>
+
+            <div className="gb-wc-card__bottom">
+              <div className="gb-wc-card__heading-wrap">
+                <h3 className="gb-wc-card__title">
+                  {plan.title}
+                  {plan.featured && (
+                    <span className="gb-wc-card__star" aria-label="Popular package" title="Popular package">
+                      ★
+                    </span>
+                  )}
+                </h3>
+                <p className="gb-wc-card__meta">
+                  <strong>{plan.sessions}</strong> · {plan.details}
+                </p>
+              </div>
+
+              <div className="gb-wc-card__footer">
+                <div className="gb-wc-price-pill">
+                  <span>{plan.price}</span>
+                  <small>{plan.unit}</small>
+                </div>
+
+                <button
+                  type="button"
+                  className="gb-wc-enroll-link"
+                  onClick={() => onOpenModal('weekend-club')}
+                >
+                  <span>Register</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="gb-wc-card__media">
+            <img
+              src={plan.image}
+              alt={plan.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Weekend Club overview section shown on the Life page (links to the full Weekend Club page).
+ */
+export function WeekendClubSection() {
   return (
     <section
       id="life-weekend-club"
@@ -138,77 +204,17 @@ export function WeekendClubSection({ onOpenModal }: WeekendClubSectionProps) {
 
             <a
               className="gb-wc-download"
-              href="/weekend-club-packages.pdf"
-              download="GenBright-Weekend-Club-Packages.pdf"
+              href="/weekend-club"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M12 15V3" />
-              </svg>
-              <span>Download Weekend Club Flyer (PDF)</span>
+              <span>Explore Weekend Club</span>
+              <span className="gb-wc-download__circle" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </span>
             </a>
           </aside>
-
-          {/* WEEKEND CLUB PACKAGE CARDS */}
-          <div className="gb-wc-cards">
-            {WEEKEND_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                id={plan.id}
-                className={`gb-wc-card${activeId === plan.id ? ' is-active' : ''}`}
-                onMouseEnter={() => setActiveId(plan.id)}
-              >
-                <div className="gb-wc-card__body">
-                  <span className="gb-wc-card__num">{plan.num}</span>
-
-                  <div className="gb-wc-card__bottom">
-                    <div className="gb-wc-card__heading-wrap">
-                      <h3 className="gb-wc-card__title">
-                        {plan.title}
-                        {plan.featured && (
-                          <span className="gb-wc-card__star" aria-label="Popular package" title="Popular package">
-                            ★
-                          </span>
-                        )}
-                      </h3>
-                      <p className="gb-wc-card__meta">
-                        <strong>{plan.sessions}</strong> · {plan.details}
-                      </p>
-                    </div>
-
-                    <div className="gb-wc-card__footer">
-                      <div className="gb-wc-price-pill">
-                        <span>{plan.price}</span>
-                        <small>{plan.unit}</small>
-                      </div>
-
-                      <button
-                        type="button"
-                        className="gb-wc-enroll-link"
-                        onClick={() => onOpenModal('weekend-club')}
-                      >
-                        <span>Register</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="gb-wc-card__media">
-                  <img
-                    src={plan.image}
-                    alt={plan.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

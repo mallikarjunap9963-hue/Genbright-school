@@ -42,15 +42,30 @@
   width: 100%;
   min-height: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-image: url('/images/about-us-hero-campus.jpg');
   background-size: cover;
-  background-position: center 30%;
+  background-position: center 45%;
   background-repeat: no-repeat;
-  padding: clamp(3.25rem, 5vw, 4.5rem) 0;
+  padding: clamp(3.25rem, 5vw, 4.5rem) 0 clamp(1.35rem, 2.5vw, 2rem);
   overflow: hidden;
   border-bottom: 1px solid rgba(19, 44, 32, 0.1);
+}
+
+.gb-disc-hero__banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 42, 85, 0.24) 0%,
+    rgba(3, 30, 60, 0.18) 52%,
+    rgba(3, 30, 60, 0.34) 100%
+  );
 }
 
 .gb-disc-hero__container {
@@ -80,24 +95,24 @@
   box-shadow: none;
 }
 
-/* Atmospheric soft blue radial glow behind complete hero text (NO boxes, NO harsh borders) */
+/* Atmospheric soft blue shade behind hero text matching other pages */
 .gb-disc-hero__content::before {
   content: '';
   position: absolute;
-  top: -14%;
-  bottom: -12%;
-  left: -18%;
-  right: -18%;
+  top: -10%;
+  bottom: -8%;
+  left: -12%;
+  right: -12%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
     ellipse 82% 75% at 50% 50%,
-    rgba(3, 30, 60, 0.92) 0%,
-    rgba(0, 52, 105, 0.76) 45%,
-    rgba(3, 30, 60, 0.4) 75%,
+    rgba(10, 42, 85, 0.82) 0%,
+    rgba(10, 42, 85, 0.62) 45%,
+    rgba(10, 42, 85, 0.28) 76%,
     transparent 100%
   );
-  filter: blur(28px);
+  filter: blur(26px);
 }
 
 /* Flanked Capsule Kicker Pill */
@@ -202,6 +217,68 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.98);
   margin: 0;
   text-align: center;
+}
+
+.gb-disc-hero__breadcrumb {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.gb-disc-hero__breadcrumb-list {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  list-style: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.98);
+}
+
+.gb-disc-hero__breadcrumb-list::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -0.65rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 50%,
+    rgba(3, 30, 60, 0.72) 0%,
+    rgba(3, 30, 60, 0.35) 58%,
+    transparent 100%
+  );
+  filter: blur(12px);
+}
+
+.gb-disc-hero__breadcrumb-link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.gb-disc-hero__breadcrumb-link:hover {
+  color: #ffc548;
+}
+
+.gb-disc-hero__breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.gb-disc-hero__breadcrumb-current {
+  color: #ffc548;
+  font-weight: 700;
 }
 
 /* Pill CTA Buttons */
@@ -969,14 +1046,12 @@
 .gb-disc-closing__gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    92deg,
-    rgba(0, 52, 105, 0.96) 0%,
-    rgba(0, 52, 105, 0.90) 38%,
-    rgba(0, 52, 105, 0.65) 60%,
-    rgba(0, 52, 105, 0.22) 85%,
-    rgba(0, 52, 105, 0.08) 100%
-  );
+  background: linear-gradient(92deg,
+      rgba(0, 52, 105, 0.96) 0%,
+      rgba(0, 52, 105, 0.90) 38%,
+      rgba(0, 52, 105, 0.65) 60%,
+      rgba(0, 52, 105, 0.22) 85%,
+      rgba(0, 52, 105, 0.08) 100%);
   pointer-events: none;
 }
 
@@ -1146,12 +1221,10 @@
 
 @media (max-width: 768px) {
   .gb-disc-closing__gradient {
-    background: linear-gradient(
-      180deg,
-      rgba(0, 52, 105, 0.95) 0%,
-      rgba(0, 52, 105, 0.92) 55%,
-      rgba(0, 52, 105, 0.75) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(0, 52, 105, 0.95) 0%,
+        rgba(0, 52, 105, 0.92) 55%,
+        rgba(0, 52, 105, 0.75) 100%);
   }
 
   .gb-disc-closing__line1,
@@ -1215,7 +1288,7 @@
   padding: clamp(3.25rem, 5.5vw, 5rem) 0 0;
 }
 
-.gb-disc-founders-section + .gb-home-contact {
+.gb-disc-founders-section+.gb-home-contact {
   border-top-width: 1.25rem;
 }
 
@@ -1477,7 +1550,7 @@
   border-top: 0;
 }
 
-.gb-disc-advisors-section + .gb-home-contact {
+.gb-disc-advisors-section+.gb-home-contact {
   border-top-width: 1.5rem;
 }
 
@@ -1694,12 +1767,10 @@
 .gb-disc-founder-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(3, 22, 46, 0) 44%,
-    rgba(3, 22, 46, 0.68) 76%,
-    rgba(3, 22, 46, 0.92) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(3, 22, 46, 0) 44%,
+      rgba(3, 22, 46, 0.68) 76%,
+      rgba(3, 22, 46, 0.92) 100%);
   pointer-events: none;
 }
 

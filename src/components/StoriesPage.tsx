@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './StoriesPage.css'
 
 type AlbumKey = 'All' | 'Summer Camp' | 'Dussehra Ustav'
@@ -110,6 +111,7 @@ export function StoriesPage() {
               </div>
             </div>
           </div>
+          <HeroBreadcrumb currentLabel="Gallery" />
         </div>
       </section>
 

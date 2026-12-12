@@ -25,17 +25,17 @@ const MENU_GROUPS = {
   ],
   Life: [
     { label: 'Campus', href: '/campus' },
-    { label: 'Academic Calendar', href: '/events' },
+    { label: 'Academic Calendar', href: '/life#life-scene-02' },
     { label: 'Food and Nutrition', href: '/life#life-scene-05' },
-    { label: 'Sports', href: '/life#life-scene-06' },
-    { label: 'Experiences and Experiments', href: '/life#life-scene-04' },
+    { label: 'Sports', href: '/life#life-sports-education' },
+    { label: 'Experiences and Experiments', href: '/life#life-experiences' },
     { label: 'Weekend Club', href: '/weekend-club' },
   ],
   Community: [
     { label: 'Parents', href: '/community#section-01' },
     { label: 'Little Circle', href: '/little-circle' },
-    { label: 'Mentors', href: '/community#section-09' },
-    { label: 'Support Teams', href: '/community#section-09' },
+    { label: 'Mentors', href: '/community#mentors' },
+    { label: 'Support Teams', href: '/community#supportive-team' },
     NAV_DESTINATIONS.Careers,
   ],
   Media: [
@@ -46,7 +46,7 @@ const MENU_GROUPS = {
   Admissions: [
     { label: 'Admission Journey', href: '/admissions#admission-process' },
     { label: 'Enquiry', href: '/contact#visit-enquiry' },
-    { label: 'Visit', href: '/admissions#admission-experience' },
+    { label: 'Visit', href: '/admissions#admission-invitation' },
     { label: 'Parent Questions', href: '/admissions#admission-faqs' },
   ],
 }
@@ -123,14 +123,20 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
         className="gb-menu-overlay__item"
         key={group}
         onPointerEnter={(event) => {
-          if (event.pointerType === 'mouse') setMenuGroup(group)
+          if (event.pointerType === 'mouse') {
+            setPreviewHome(false)
+            setMenuGroup(group)
+          }
         }}
       >
         <a
           className={!previewHome && menuGroup === group ? 'gb-nav__link active' : 'gb-nav__link'}
           href={NAV_DESTINATIONS[group].href}
           aria-current={isActive ? 'page' : undefined}
-          onFocus={() => setMenuGroup(group)}
+          onFocus={() => {
+            setPreviewHome(false)
+            setMenuGroup(group)
+          }}
           onClick={(event) => {
             if (!navigate || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
             event.preventDefault()
@@ -186,8 +192,8 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
             >
               <svg
                 className="gb-portal-btn__icon"
-                width="15"
-                height="15"
+                width="19"
+                height="19"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -211,8 +217,8 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
             >
               <svg
                 className="gb-portal-btn__icon"
-                width="16"
-                height="16"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -226,7 +232,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
               href={NAV_DESTINATIONS.Careers.href}
               aria-current={activeScene === NAV_DESTINATIONS.Careers.href ? 'page' : undefined}
             >
-              {NAV_DESTINATIONS.Careers.label}
+              <span className="gb-portal-btn__text">{NAV_DESTINATIONS.Careers.label}</span>
             </a>
           </div>
 
@@ -293,7 +299,10 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
               className="gb-menu-overlay__navigation"
               aria-label="Main navigation"
               onClick={(event) => {
-                if ((event.target as Element).closest('button:not([data-menu-group]), a')) setMenuOpen(false)
+                if ((event.target as Element).closest('button:not([data-menu-group]), a')) {
+                  if (menuRef.current?.open) menuRef.current.close()
+                  setMenuOpen(false)
+                }
               }}
             >
               <div className="gb-menu-overlay__primary">
@@ -326,7 +335,11 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
                 })}
               </div>
               <div className="gb-menu-overlay__explore" id="gb-menu-submenu" ref={submenuRef}>
-                <div className="gb-menu-overlay__submenu" key={menuGroup}>
+                <div
+                  className={previewHome ? 'gb-menu-overlay__submenu gb-menu-overlay__submenu--hidden' : 'gb-menu-overlay__submenu'}
+                  key={menuGroup}
+                  aria-hidden={previewHome || undefined}
+                >
                   <ul>
                     {MENU_GROUPS[menuGroup].map(({ href, label }) => (
                       <li key={label}>

@@ -30,6 +30,33 @@ export interface EventNewsItem {
 
 export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
   {
+    id: 21,
+    slug: 'inauguration-ceremony',
+    title: 'Inauguration Ceremony – GenBright World School, Mokila',
+    date: '6 July 2026',
+    category: 'Celebrations & Special Events',
+    description:
+      'GenBright World School celebrated the inauguration of its seven-acre Mokila campus on 6 July 2026 in the presence of Shri M. Venkaiah Naidu, founders, educators, learners and families. From a ceremonial student band welcome and tree plantation to floral tributes, lamp lighting and plaque unveiling, the day marked a memorable beginning for our school community.',
+    image: {
+      src: '/images/gallery/campus/photo-21.jpg',
+      alt: 'Floral tribute and ceremonial lamp lighting during the GenBright World School Inauguration Ceremony',
+    },
+    gallery: [
+      {
+        src: '/images/gallery/campus/photo-20.jpg',
+        alt: 'Unveiling the GenBright World School inauguration plaque with dignitaries and founders',
+      },
+      {
+        src: '/images/gallery/campus/photo-17.jpg',
+        alt: 'Ceremonial tree plantation on the Mokila campus during inauguration day',
+      },
+      {
+        src: '/images/gallery/campus/photo-22.jpg',
+        alt: 'Founders, chief guests and student marching band on the inauguration stage',
+      },
+    ],
+  },
+  {
     id: 1,
     slug: 'summer-camp-2026',
     title: 'Summer Camp 2026 – A Summer of Discovery',
@@ -47,8 +74,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
         alt: 'Learners creating watercolor artwork under the GenBright campus canopy',
       },
       {
-        src: '/images/gallery/summer-camp-19.jpg',
-        alt: 'Drama, music and joyful group movement in the GenBright courtyard',
+        src: '/images/gallery/campus/photo-09.jpg',
+        alt: 'Children drawing and exploring crafts together at the outdoor canopy table',
       },
       {
         src: '/images/gallery/summer-camp-07.jpg',
@@ -64,13 +91,13 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'An exciting day of adventure, imagination and discovery! Our learners joined the children of SVGS, Chennai, for an unforgettable excursion to Ramoji Film City. From exploring iconic film sets to experiencing the magic of cinema, the trip brought storytelling, creativity and friendship to life.',
     image: {
-      src: '/images/news-events/stage-gathering.webp',
-      alt: 'Ramoji Film City – Learning Beyond the Classroom',
+      src: '/images/scene-15-next-chapter-buses-hd.jpg',
+      alt: 'GenBright World School buses ready for the Ramoji Film City educational excursion',
     },
     gallery: [
       {
-        src: '/images/news-events/field-group.webp',
-        alt: 'GenBright learners on an outdoor excursion',
+        src: '/images/handson-students-courtyard.jpg',
+        alt: 'GenBright learners preparing for collaborative field exploration',
       },
       {
         src: '/images/news-events/school-gathering.webp',
@@ -95,12 +122,12 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/school-community.webp',
-        alt: 'Learners celebrating friendship and community',
+        src: '/images/gallery/campus/photo-43.jpg',
+        alt: 'Community members and learners sharing traditional cultural celebrations',
       },
       {
-        src: '/images/news-events/garden-learning.webp',
-        alt: 'Nature-based interactive experiences outdoors',
+        src: '/images/gallery/campus/photo-39.jpg',
+        alt: 'Learners enjoying nature-based harvesting and outdoor experiences together',
       },
       {
         src: '/images/news-events/outdoor-activity.webp',
@@ -122,16 +149,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/gallery/summer-camp-03.jpg',
-        alt: 'Clay modelling and handmade creations crafted by young makers',
+        src: '/images/gallery/campus/photo-60.jpg',
+        alt: 'Young learner displaying handmade clay sculptures and creations',
       },
       {
-        src: '/images/scene-08-centre-art-hd.jpg',
-        alt: 'Creative artwork and pottery crafted by learners',
+        src: '/images/gallery/campus/photo-59.jpg',
+        alt: 'Children and parents shaping handmade clay artwork together',
       },
       {
-        src: '/images/news-events/outdoor-activity.webp',
-        alt: 'Interactive stalls and hands-on learning',
+        src: '/images/gallery/campus/photo-02.jpg',
+        alt: 'Handmade clay craft crafted by a GenBright learner',
       },
     ],
   },
@@ -174,16 +201,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/classroom-gathering.webp',
-        alt: 'Learners listening and sharing stories in the classroom',
+        src: '/images/gallery/campus/photo-35.jpg',
+        alt: 'Student speaking into the microphone at the GenBright podium',
       },
       {
-        src: '/images/academically-prepared-students-hd.jpg',
-        alt: 'Children expressing thoughts and discussing ideas',
+        src: '/images/gallery/campus/photo-44.jpg',
+        alt: 'Learners listening and sharing thoughts around the classroom table',
       },
       {
-        src: '/images/handson-classroom-desks.jpg',
-        alt: 'Classroom presentation and collaborative dialogue',
+        src: '/images/gallery/campus/photo-45.jpg',
+        alt: 'Child presenting a handmade creation and explaining its story to peers',
       },
     ],
   },
@@ -221,21 +248,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'A day filled with pride, patriotism and reflection! Our learners celebrated Independence Day through a march past, inspiring role plays as freedom fighters and patriotic songs. The celebration encouraged children to understand the values of freedom, courage and responsibility.',
     image: {
-      src: '/images/news-events/school-gathering.webp',
-      alt: 'Independence Day – Celebrating Freedom and Courage!',
+      src: '/images/gallery/campus/photo-01.jpg',
+      alt: 'Independence Day – Learners and educators with Indian national flags at GenBright',
     },
     gallery: [
       {
+        src: '/images/gallery/campus/photo-54.jpg',
+        alt: 'Learners and educators gathered on campus for the Independence Day celebration',
+      },
+      {
+        src: '/images/gallery/campus/photo-50.jpg',
+        alt: 'Children and families taking part in the patriotic Independence Day gathering',
+      },
+      {
         src: '/images/news-events/track-activity.webp',
         alt: 'Learners participating in outdoor march past',
-      },
-      {
-        src: '/images/news-events/stage-gathering.webp',
-        alt: 'Role plays and patriotic performances on stage',
-      },
-      {
-        src: '/images/handson-students-courtyard.jpg',
-        alt: 'Students gathered together on campus',
       },
     ],
   },
@@ -247,21 +274,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       "Building stronger connections between parents and educators! Our first Parent-Teacher Meeting explored the impact of rewards and punishments on children's learning and behaviour. Interactive Science, Mathematics and English activities gave parents a glimpse into our learning approach, followed by joyful sports activities.",
     image: {
-      src: '/images/scene-12-community-partners-hd.jpg',
-      alt: 'Our First Parent-Teacher Meeting – Learning Together',
+      src: '/images/gallery/campus/photo-27.jpg',
+      alt: 'Our First Parent-Teacher Meeting – Interactive Mathematics session with parents',
     },
     gallery: [
       {
-        src: '/images/news-events/classroom-gathering.webp',
-        alt: 'Parents and educators collaborating in the classroom',
+        src: '/images/gallery/campus/photo-24.jpg',
+        alt: 'Parents and educators collaborating in the classroom circle',
       },
       {
-        src: '/images/news-events/sports-practice.webp',
-        alt: 'Joyful sports activities shared with families',
+        src: '/images/gallery/campus/photo-29.jpg',
+        alt: 'Joyful sports and movement activities on the campus track',
       },
       {
-        src: '/images/community-mentors-collaboration.jpg',
-        alt: 'Interactive discussions with GenBright educators',
+        src: '/images/gallery/campus/photo-51.jpg',
+        alt: 'Families and learners sharing outdoor sports activities together',
       },
     ],
   },
@@ -278,16 +305,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/school-community.webp',
-        alt: 'Families and community celebrating together',
+        src: '/images/gallery/campus/photo-40.jpg',
+        alt: 'Classical music exploration with traditional Veena at GenBright',
+      },
+      {
+        src: '/images/gallery/campus/photo-43.jpg',
+        alt: 'Families and community gathering for traditional festival celebrations',
       },
       {
         src: '/images/news-events/creative-movement.webp',
         alt: 'Vibrant dance and joyful movement',
-      },
-      {
-        src: '/images/scene-06-circle-assembly-hd.jpg',
-        alt: 'Community gathering in celebration',
       },
     ],
   },
@@ -299,8 +326,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'Making healthcare a familiar and positive experience! Our medical camp encouraged children to explore basic health check-ups at their own pace. Through interactions with the doctor and conversations about nutrition and well-being, learners discovered the importance of caring for their health.',
     image: {
-      src: '/images/scene-08-centre-wellbeing-hd.jpg',
-      alt: 'Medical Camp – Building Healthy Habits Through Experience',
+      src: '/images/gallery/campus/photo-55.jpg',
+      alt: 'Medical Camp – Doctor interacting calmly with child and parent at GenBright World School',
     },
     gallery: [
       {
@@ -330,16 +357,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/stage-gathering.webp',
-        alt: 'Cultural expressions celebrated together on campus',
+        src: '/images/gallery/campus/photo-28.jpg',
+        alt: 'Learners and educators dressed in colourful traditional attire on campus',
       },
       {
-        src: '/images/news-events/music-practice.webp',
-        alt: 'Exploring traditional Indian culture and heritage',
+        src: '/images/gallery/campus/photo-40.jpg',
+        alt: 'Exploring traditional Indian music and heritage together',
       },
       {
-        src: '/images/news-events/school-gathering.webp',
-        alt: 'Learners and families celebrating diversity together',
+        src: '/images/gallery/campus/photo-43.jpg',
+        alt: 'Learners and families celebrating cultural traditions together',
       },
     ],
   },
@@ -356,12 +383,12 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/news-events/table-activity.webp',
-        alt: 'Colouring and decorating hands-on map projects',
+        src: '/images/gallery/campus/photo-31.jpg',
+        alt: 'Learners colouring and decorating map and craft projects at classroom tables',
       },
       {
-        src: '/images/scene-02-happy-craft-hd.jpg',
-        alt: 'Creative geography exploration in the classroom',
+        src: '/images/gallery/campus/photo-53.jpg',
+        alt: 'Mentor guiding creative geography and writing work in the classroom',
       },
       {
         src: '/images/handson-classroom-desks.jpg',
@@ -377,21 +404,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       "What happens when children take the lead in the classroom? This Teachers' Day, our learners stepped into the role of teachers, experiencing the responsibilities of guiding, listening and leading. A meaningful role reversal that encouraged independence, ownership and responsibility.",
     image: {
-      src: '/images/news-events/classroom-gathering.webp',
-      alt: "Teachers' Day – When Learners Became Teachers!",
+      src: '/images/gallery/campus/photo-44.jpg',
+      alt: "Teachers' Day – Learners leading and sharing classroom dialogue",
     },
     gallery: [
       {
+        src: '/images/gallery/campus/photo-53.jpg',
+        alt: 'Guiding and mentoring peers in classroom activities',
+      },
+      {
+        src: '/images/gallery/campus/photo-52.jpg',
+        alt: 'GenBright mentors collaborating and preparing reflections together',
+      },
+      {
         src: '/images/scene-12-community-educators-hd.jpg',
         alt: 'Celebrating GenBright mentors and educators',
-      },
-      {
-        src: '/images/assessment-flip-mentor-students.jpg',
-        alt: 'Mentors and learners sharing classroom leadership',
-      },
-      {
-        src: '/images/handson-classroom-desks.jpg',
-        alt: 'Learners guiding and listening in the classroom',
       },
     ],
   },
@@ -403,21 +430,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'Messy Fun Day was all about laughter, participation and togetherness! Our young learners took the lead by introducing games and inviting parents to participate. Through playful challenges and shared experiences, families discovered the joy of learning through play.',
     image: {
-      src: '/images/scene-04-sandbox-inquiry-hd.jpg',
-      alt: 'Messy Fun Day – Where Play Meets Learning!',
+      src: '/images/gallery/campus/photo-61.jpg',
+      alt: 'Messy Fun Day – Joyful learners gathered at the GenBright Messy Fun Day backdrop',
     },
     gallery: [
       {
-        src: '/images/gallery/summer-camp-03.jpg',
-        alt: 'Hands-on clay sculpting and joyful sensory play',
+        src: '/images/gallery/campus/photo-23.jpg',
+        alt: 'Children laughing and playing together after outdoor messy fun challenges',
       },
       {
-        src: '/images/gallery/summer-camp-14.jpg',
-        alt: 'Learners exploring creative table activities outdoors under the trees',
+        src: '/images/gallery/campus/photo-62.jpg',
+        alt: 'Group celebration at GenBright World School Messy Fun Day',
       },
       {
-        src: '/images/section-04-nature-play.jpg',
-        alt: 'Joyful sensory play in the GenBright outdoor space',
+        src: '/images/gallery/campus/photo-48.jpg',
+        alt: 'Hands-on outdoor sensory water and mud play',
       },
     ],
   },
@@ -429,20 +456,20 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'A meaningful conversation about nurturing confident and independent learners! Our second Parent-Teacher Meeting explored the shift from Criticism, Control and Comparison to Acknowledgement, Appreciation and Allowing. Through interactive activities and conversations with mentors, parents reflected on building stronger, more empathetic connections with children.',
     image: {
-      src: '/images/scene-13-educator-mentoring-hd.jpg',
-      alt: 'Second Parent-Teacher Meeting – From Criticism to Appreciation',
+      src: '/images/gallery/campus/photo-25.jpg',
+      alt: 'Second Parent-Teacher Meeting – Parents and mentors in a reflective discussion circle',
     },
     gallery: [
       {
-        src: '/images/scene-13-educator-mentorship-hd.jpg',
-        alt: 'Reflective conversations with mentors',
+        src: '/images/gallery/campus/photo-26.jpg',
+        alt: 'Parents sharing perspectives in an open circle with GenBright mentors',
+      },
+      {
+        src: '/images/gallery/campus/photo-34.jpg',
+        alt: 'Round-table discussions between parents and educators',
       },
       {
         src: '/images/community-mentors-collaboration.jpg',
-        alt: 'Parents and educators collaborating together',
-      },
-      {
-        src: '/images/scene-12-community-partners-hd.jpg',
         alt: 'Building empathetic partnerships between home and school',
       },
     ],
@@ -463,8 +490,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
         alt: 'Learners gathered in a circle sharing reflections',
       },
       {
-        src: '/images/news-events/classroom-gathering.webp',
-        alt: 'Active discussion and listening in the circle',
+        src: '/images/gallery/campus/photo-44.jpg',
+        alt: 'Active discussion and mindful listening in the circle',
       },
       {
         src: '/images/educator-journey-collab.jpg',
@@ -480,10 +507,14 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'From choosing favourite songs and coordinating with adults to shuffling playlists and hosting as MCs, our learners took charge of their first student-led event! A celebration of dance, teamwork, leadership and ownership, where learners turned their ideas into an unforgettable experience.',
     image: {
-      src: '/images/news-events/creative-movement.webp',
-      alt: 'Dancing Day – Learners Lead the Way!',
+      src: '/images/gallery/campus/photo-32.jpg',
+      alt: 'Dancing Day – Learners dancing together with joy in the studio',
     },
     gallery: [
+      {
+        src: '/images/gallery/campus/photo-33.jpg',
+        alt: 'Rhythmic group dance and movement led by GenBright students',
+      },
       {
         src: '/images/gallery/summer-camp-19.jpg',
         alt: 'Learners dancing together in a joyful circle on campus',
@@ -491,10 +522,6 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
       {
         src: '/images/gallery/summer-camp-20.jpg',
         alt: 'Expressive movement and collaborative celebration with mentors',
-      },
-      {
-        src: '/images/news-events/stage-gathering.webp',
-        alt: 'Learners hosting and coordinating together',
       },
     ],
   },
@@ -511,16 +538,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/gallery-motion-nature.jpg',
-        alt: 'Observing nature and ecosystems outdoors',
+        src: '/images/gallery/campus/photo-48.jpg',
+        alt: 'Learners wading into shallow water and observing wetland ecology firsthand',
       },
       {
-        src: '/images/news-events/garden-learning.webp',
-        alt: 'Real-world environmental learning',
+        src: '/images/gallery/campus/photo-37.jpg',
+        alt: 'Hands-on observation of leaves, soil and plant ecosystems',
       },
       {
-        src: '/images/news-events/field-group.webp',
-        alt: 'Learners exploring water bodies on a field trip',
+        src: '/images/gallery/campus/photo-41.jpg',
+        alt: 'Guided outdoor exploration walk connecting nature and science',
       },
     ],
   },
@@ -537,16 +564,16 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/scene-08-centre-making-hd.jpg',
-        alt: 'Young makers showcasing handmade creations',
+        src: '/images/gallery/campus/photo-58.jpg',
+        alt: 'Young makers shaping handmade clay pieces around studio tables',
       },
       {
-        src: '/images/news-events/table-activity.webp',
-        alt: 'Setting up stalls with crafts, artwork and pottery',
+        src: '/images/gallery/campus/photo-60.jpg',
+        alt: 'Handcrafted clay figures created and displayed by students',
       },
       {
-        src: '/images/scene-08-centre-community-hd.jpg',
-        alt: 'GenBright and SVGS learners collaborating together',
+        src: '/images/gallery/campus/photo-59.jpg',
+        alt: 'Families and young makers crafting together for the flea market',
       },
     ],
   },

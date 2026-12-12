@@ -12,7 +12,7 @@ const HERO_QUICK_LINKS = [
   { label: 'Learning', icon: 'book', action: 'route:/learning' },
   { label: "Let's Talk", icon: 'chat', action: 'external:https://wa.me/919884335050' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
-  { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
+  { label: 'Admissions', icon: 'admissions', action: 'route:/admissions' },
 ]
 
 interface Discover2PageProps {

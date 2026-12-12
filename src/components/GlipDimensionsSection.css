@@ -209,27 +209,6 @@
   margin-top: 0.35rem;
 }
 
-.gb-glip-btn-primary {
-  padding: 0.85rem 1.65rem;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--glip-gold);
-  color: var(--glip-navy);
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(255, 197, 72, 0.36);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
-}
-
-.gb-glip-btn-primary:hover {
-  background: var(--glip-navy);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(3, 30, 60, 0.26);
-  transform: translateY(-2px);
-}
-
 .gb-glip-btn-next {
   display: inline-flex;
   align-items: center;

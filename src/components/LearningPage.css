@@ -2429,9 +2429,9 @@
 
   .gb-learn-hero__banner {
     min-height: auto;
-    background-image: url('/images/learning-hero-campus-building.jpg');
-    background-position: center;
-    padding: 3.5rem 0 3.5rem;
+    background-image: url('/images/about-us-hero-campus.jpg');
+    background-position: center 45%;
+    padding: 2.75rem 0 1.35rem;
   }
 
   .gb-learn-hero__content::before {

@@ -92,7 +92,6 @@ export function TestimonialsSection() {
     <section className="gb-testimonials" aria-labelledby="gb-testimonials-title">
       <div className="gb-testimonials__inner">
         <div className="gb-testimonials__heading">
-          <span className="gb-testimonials__eyebrow">PARENT VOICES</span>
           <h2 id="gb-testimonials-title">
             Voices from <span>GenBright families.</span>
           </h2>

@@ -186,11 +186,13 @@ html:has(.gb-menu-overlay[open]) {
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
+  margin: 0;
   padding: clamp(0.22rem, 0.7dvh, 0.4rem) 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: #fff;
+  font-family: inherit;
   font-size: clamp(1.125rem, min(3.1vw, 5dvh), 2.375rem);
   line-height: 1.15;
   text-align: left;
@@ -201,12 +203,14 @@ html:has(.gb-menu-overlay[open]) {
 .gb-header .gb-menu-overlay__navigation .gb-nav__link.active::after {
   content: '';
   position: absolute;
-  inset: auto -0.5rem 0 0;
+  inset: auto 0 0;
   height: 3px;
+  border-radius: 0;
   background: #ffc548;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 220ms ease;
+  pointer-events: none;
 }
 
 .gb-header .gb-menu-overlay__navigation .gb-nav__link:is(:hover, :focus-visible, .active, [aria-pressed="true"])::after {
@@ -225,6 +229,13 @@ html:has(.gb-menu-overlay[open]) {
 
 .gb-menu-overlay__submenu {
   animation: gb-menu-submenu-in 180ms ease both;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.gb-menu-overlay__submenu--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 @keyframes gb-menu-submenu-in {
@@ -246,6 +257,11 @@ html:has(.gb-menu-overlay[open]) {
   color: #fff;
   font-size: 1rem;
   text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.gb-menu-overlay__explore a:is(:hover, :focus-visible) {
+  color: #ffc548;
 }
 
 .gb-menu-overlay__navigation :is(a, button) {

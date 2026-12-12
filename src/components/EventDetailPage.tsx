@@ -81,25 +81,16 @@ export function EventDetailPage({
     let rafId = 0
     const syncActiveCard = () => {
       rafId = 0
-      const firstCard = galleryRefs.current[0]
-      if (!firstCard) return
-
-      const styles = window.getComputedStyle(rightCol)
-      const parsedPaddingTop = parseFloat(styles.paddingTop)
-      const paddingTop = Number.isFinite(parsedPaddingTop) ? parsedPaddingTop : 0
-      const parsedGap = parseFloat(styles.rowGap)
-      const rowGap = Number.isFinite(parsedGap) ? parsedGap : 0
-      const cardHeight = firstCard.getBoundingClientRect().height
-      const step = cardHeight + rowGap
-      if (step <= 0) return
-
-      const stickyTop = 84
-      const rightTop = rightCol.getBoundingClientRect().top + paddingTop
-      const offsetIntoStack = stickyTop - rightTop
-      const nextIdx = Math.max(
-        0,
-        Math.min(storyPhotos.length - 1, Math.floor((offsetIntoStack + step * 0.45) / step)),
-      )
+      let nextIdx = 0
+      let bestDist = Infinity
+      galleryRefs.current.forEach((card, idx) => {
+        if (!card) return
+        const dist = Math.abs(card.getBoundingClientRect().top - 110)
+        if (dist < bestDist) {
+          bestDist = dist
+          nextIdx = idx
+        }
+      })
       setActiveGalleryIndex((prev) => (prev === nextIdx ? prev : nextIdx))
     }
 
@@ -119,22 +110,9 @@ export function EventDetailPage({
 
   const scrollToGalleryMoment = (idx: number) => {
     setActiveGalleryIndex(idx)
-    const rightCol = stickyRightRef.current
-    const firstCard = galleryRefs.current[0]
-    if (!rightCol || !firstCard || typeof window === 'undefined') {
-      galleryRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      return
-    }
-
-    const styles = window.getComputedStyle(rightCol)
-    const parsedPaddingTop = parseFloat(styles.paddingTop)
-    const paddingTop = Number.isFinite(parsedPaddingTop) ? parsedPaddingTop : 0
-    const parsedGap = parseFloat(styles.rowGap)
-    const rowGap = Number.isFinite(parsedGap) ? parsedGap : 0
-    const step = firstCard.getBoundingClientRect().height + rowGap
-    const rightTopDoc = rightCol.getBoundingClientRect().top + window.scrollY + paddingTop
-    const stickyTop = 84
-    const targetY = Math.max(0, rightTopDoc + idx * step - stickyTop)
+    const targetCard = galleryRefs.current[idx]
+    if (!targetCard || typeof window === 'undefined') return
+    const targetY = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - 96)
     window.scrollTo({ top: targetY, behavior: 'smooth' })
   }
 
@@ -254,15 +232,14 @@ export function EventDetailPage({
 
   const { headline, subtitle } = splitStoryTitle(event.title)
 
-  // Partition existing event.description sentences cleanly without inventing text
+  // Split sentences carefully while keeping initials like "M." intact
   const sentences = event.description
-    .split(/(?<=[.!])\s+/)
+    .split(/(?<!\b[A-Z]\.)(?<=[.!])\s+/)
     .map((s) => s.trim())
     .filter(Boolean)
 
   const heroIntro = sentences[0] ?? event.description
-  const bodySentences =
-    sentences.length > 1 ? sentences.slice(1) : event.description ? [event.description] : []
+  const bodySentences = sentences.length > 0 ? sentences : event.description ? [event.description] : []
 
   const storyTriptych = event.gallery.slice(0, 3)
   const activeLightboxPhoto =
@@ -529,6 +506,9 @@ export function EventDetailPage({
                         <h3 className="gb-nd-sticky-moment__heading">
                           {activePhoto.alt}
                         </h3>
+                        <p className="gb-nd-sticky-moment__copy">
+                          {bodySentences[activeGalleryIndex % Math.max(1, bodySentences.length)] ?? event.description}
+                        </p>
                       </div>
                     )
                   })()}

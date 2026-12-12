@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react'
-import { BRAND_INFO } from '../data/storyScenes'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { VisitEnquirySection } from './VisitEnquirySection'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './AdmissionsPage.css'
 
 interface AdmissionsPageProps {
@@ -215,21 +216,9 @@ export function AdmissionsPage({
 }: AdmissionsPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [enquirySubmitted, setEnquirySubmitted] = useState<{
-    parentName: string
-    grade: string
-  } | null>(null)
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(openFaq === idx ? null : idx)
-  }
-
-  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const parentName = String(formData.get('parentName') ?? '').trim() || 'Parent'
-    const grade = String(formData.get('grade') ?? '').trim() || 'your selected grade'
-    setEnquirySubmitted({ parentName, grade })
   }
 
   useEffect(() => {
@@ -328,6 +317,7 @@ export function AdmissionsPage({
                 </p>
               </div>
             </div>
+            <HeroBreadcrumb currentLabel="Admissions" onBackHome={onBackHome} />
           </div>
         </section>
 
@@ -434,189 +424,9 @@ export function AdmissionsPage({
         </section>
 
         {/* ===================================================================
-            ADMISSION ENQUIRY SECTION (THEME EDITORIAL 2-COLUMN ENQUIRY)
+            PLAN YOUR VISIT / ENQUIRY SECTION
             =================================================================== */}
-        <section
-          id="admission-enquiry"
-          className="gb-adm-section gb-adm-enquiry-section"
-          aria-labelledby="gb-adm-enquiry-heading"
-        >
-          <div className="gb-container">
-            <div className="gb-adm-enquiry-grid">
-              {/* Left Column: Forest Green Info Panel */}
-              <div className="gb-adm-enq-info">
-                <div className="gb-adm-enq-pill-wrap">
-                  <span className="gb-adm-enq-pill">Admissions 2027–28</span>
-                </div>
-
-                <h2 id="gb-adm-enquiry-heading" className="gb-adm-enq-title">
-                  <span className="gb-adm-title-white">ADMISSION </span>
-                  <span className="gb-adm-title-accent">ENQUIRY</span>
-                </h2>
-
-                <p className="gb-adm-enq-lead">
-                  Begin a conversation with our admissions team. Share your child&rsquo;s details and preferred grade from Nursery to Grade 8, and we will guide you through campus visits and next steps.
-                </p>
-
-                <ul className="gb-adm-enq-highlights">
-                  <li className="gb-adm-enq-highlight">
-                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                      </svg>
-                    </span>
-                    <div>
-                      <strong>Programmes Open</strong>
-                      <span>Nursery, LKG, UKG &amp; Grades 1 to 8</span>
-                    </div>
-                  </li>
-                  <li className="gb-adm-enq-highlight">
-                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                    </span>
-                    <div>
-                      <strong>Family Campus Visits</strong>
-                      <span>Guided tours at Donthanpalle, Mokila, Hyderabad</span>
-                    </div>
-                  </li>
-                  <li className="gb-adm-enq-highlight">
-                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                      </svg>
-                    </span>
-                    <div>
-                      <strong>Direct Admissions Desk</strong>
-                      <span>{BRAND_INFO.phone} · {BRAND_INFO.email}</span>
-                    </div>
-                  </li>
-                </ul>
-
-                <div className="gb-adm-enq-info__footer">
-                  <button
-                    type="button"
-                    className="gb-adm-enq-app-link"
-                    onClick={() => onOpenModal('student-application')}
-                  >
-                    <span>Open Full Application Form</span>
-                    <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Interactive White Enquiry Card */}
-              <div className="gb-adm-enq-card">
-                {enquirySubmitted ? (
-                  <div className="gb-adm-enq-thanks" role="status">
-                    <div className="gb-adm-enq-thanks__badge" aria-hidden="true">✓</div>
-                    <h3>Thank you, {enquirySubmitted.parentName}</h3>
-                    <p>
-                      Your admission enquiry for <strong>{enquirySubmitted.grade}</strong> has been received. Our admissions team will reach out shortly to coordinate your conversation and campus visit.
-                    </p>
-                    <button
-                      type="button"
-                      className="gb-adm-enq-submit"
-                      onClick={() => setEnquirySubmitted(null)}
-                    >
-                      <span>Submit Another Enquiry</span>
-                      <span className="gb-adm-enq-submit__arrow" aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                ) : (
-                  <form className="gb-adm-enq-form" onSubmit={handleEnquirySubmit}>
-                    <div className="gb-adm-enq-form__head">
-                      <h3>Start Your Child&rsquo;s Enquiry</h3>
-                      <p>Fields marked with * are required.</p>
-                    </div>
-
-                    <div className="gb-adm-enq-fields">
-                      <label className="gb-adm-enq-field">
-                        <span>Parent / Guardian Name *</span>
-                        <input
-                          type="text"
-                          name="parentName"
-                          placeholder="Enter full name"
-                          autoComplete="name"
-                          required
-                        />
-                      </label>
-
-                      <label className="gb-adm-enq-field">
-                        <span>Child&rsquo;s Name *</span>
-                        <input
-                          type="text"
-                          name="childName"
-                          placeholder="Enter child’s name"
-                          required
-                        />
-                      </label>
-
-                      <label className="gb-adm-enq-field">
-                        <span>Grade Applying For *</span>
-                        <select name="grade" defaultValue="" required>
-                          <option value="" disabled>Select grade</option>
-                          <option value="Nursery">Nursery</option>
-                          <option value="LKG">LKG</option>
-                          <option value="UKG">UKG</option>
-                          {Array.from({ length: 8 }, (_, idx) => (
-                            <option key={`grade-${idx + 1}`} value={`Grade ${idx + 1}`}>
-                              Grade {idx + 1}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <label className="gb-adm-enq-field">
-                        <span>Preferred Campus Visit Date</span>
-                        <input type="date" name="visitDate" />
-                      </label>
-
-                      <label className="gb-adm-enq-field">
-                        <span>Phone Number *</span>
-                        <input
-                          type="tel"
-                          name="phone"
-                          placeholder="+91 98XXX XXXXX"
-                          autoComplete="tel"
-                          required
-                        />
-                      </label>
-
-                      <label className="gb-adm-enq-field">
-                        <span>Email Address *</span>
-                        <input
-                          type="email"
-                          name="email"
-                          placeholder="name@example.com"
-                          autoComplete="email"
-                          required
-                        />
-                      </label>
-
-                      <label className="gb-adm-enq-field gb-adm-enq-field--wide">
-                        <span>Questions or Learning Notes</span>
-                        <textarea
-                          name="notes"
-                          rows={3}
-                          placeholder="Tell us about your child’s interests or any questions for our team..."
-                        />
-                      </label>
-                    </div>
-
-                    <button type="submit" className="gb-adm-enq-submit">
-                      <span>Send Admission Enquiry</span>
-                      <span className="gb-adm-enq-submit__arrow" aria-hidden="true">→</span>
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+        <VisitEnquirySection id="admission-enquiry" headingId="gb-adm-enquiry-heading" onOpenModal={onOpenModal} />
 
         {/* ===================================================================
             SECTION 09: THE INVITATION (CONTAINERIZED STAGE CARD WITH GAP TO SECTION 10)
@@ -651,7 +461,7 @@ export function AdmissionsPage({
                       className="gb-adm-btn gb-adm-btn--gold"
                       onClick={() => onOpenModal('campus-visit')}
                     >
-                      <span>Visit GenBright</span>
+                      <span>Enquiry Now</span>
                       <span className="gb-adm-btn__arrow" aria-hidden="true">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
                           <line x1="7" y1="17" x2="17" y2="7" />
@@ -676,7 +486,6 @@ export function AdmissionsPage({
       <Footer
         onScrollTo={(id) => onBackHome(id)}
         onOpenModal={onOpenModal}
-        showContactSection={false}
       />
     </div>
   )

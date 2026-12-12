@@ -258,19 +258,30 @@ img {
 .gb-header__careers {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 30px;
-  padding-inline: 0.4rem;
+  padding-inline: 0.25rem;
   color: #132c20;
   font-size: 0.925rem;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-header__careers:is(:hover, :focus-visible) {
+  transform: scale(1.04);
 }
 
 .gb-header__careers:is(:hover, [aria-current="page"]) {
-  color: #805500;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  color: #132c20;
+  text-decoration: none;
+}
+
+.gb-header__careers:is(:hover, :focus-visible, [aria-current="page"]) .gb-portal-btn__text::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 .gb-header__careers:focus-visible {
@@ -317,7 +328,7 @@ img {
   text-align: center;
   color: #132c20;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
 }
 
@@ -326,14 +337,14 @@ img {
 }
 
 .gb-portal-btn__icon {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #d9a822;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
 .gb-portal-btn__text {
@@ -356,18 +367,19 @@ img {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gb-portal-btn:hover {
+.gb-portal-btn:is(:hover, :focus-visible) {
   background: transparent !important;
   border: none !important;
   color: #132c20;
+  transform: scale(1.04);
 }
 
-.gb-portal-btn:hover .gb-portal-btn__text::after {
+.gb-portal-btn:is(:hover, :focus-visible) .gb-portal-btn__text::after {
   transform: translateX(-50%) scaleX(1);
 }
 
-.gb-portal-btn:hover .gb-portal-btn__icon {
-  transform: translateY(-1px);
+.gb-portal-btn:is(:hover, :focus-visible) .gb-portal-btn__icon {
+  transform: translateY(-1px) scale(1.18);
   color: #d9a822;
 }
 
@@ -11700,7 +11712,7 @@ html:has(.gb-campus-welcome) {
 
 #scene-07 .gb-ref-title__dark,
 #scene-07 .gb-scene07-clean-heading {
-  color: #271331 !important;
+  color: #ffffff !important;
 }
 
 #scene-07 .gb-ref-title__grey {
@@ -11709,7 +11721,7 @@ html:has(.gb-campus-welcome) {
 
 #scene-07 .gb-scene07-clean-copy,
 #scene-07 .gb-scene07-clean-content p {
-  color: #17261e !important;
+  color: #ffffff !important;
 }
 
 #scene-07 .gb-scene07-clean-metric strong {
@@ -11717,7 +11729,7 @@ html:has(.gb-campus-welcome) {
 }
 
 #scene-07 .gb-scene07-clean-metric span {
-  color: #17261e !important;
+  color: #ffffff !important;
 }
 
 #scene-07 .gb-scene07-clean-metrics {
@@ -11725,7 +11737,7 @@ html:has(.gb-campus-welcome) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.5rem, 1.4vw, 1.5rem);
   margin-bottom: 0;
-  border-color: rgba(9, 43, 71, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
 }
 
 @media (max-width: 560px) {
@@ -11736,35 +11748,46 @@ html:has(.gb-campus-welcome) {
 
 /* Use the same vertical rhythm for every index-page section after the hero. */
 :root {
-  --gb-index-section-space: clamp(1rem, 1.6vw, 1.25rem);
+  --gb-index-section-space: clamp(2rem, 3.2vw, 2.75rem);
 }
 
 .gb-story-main {
   gap: 0 !important;
 }
 
-.gb-story-main > *:not(#scene-01) {
-  padding-block: var(--gb-index-section-space) !important;
-}
-
-#root .gb-app .gb-story-main > .gb-scene:not(#scene-01) {
-  margin-block: 0 !important;
-  padding-block: var(--gb-index-section-space) !important;
-}
-
-#root .gb-app .gb-story-main > #scene-01 {
-  padding-bottom: var(--gb-index-section-space) !important;
-}
-
-.gb-home-contact {
-  margin-block: 0 !important;
-  padding-block: 0 !important;
-  border-top: 0 !important;
-}
-
+.gb-story-main > *:not(#scene-01),
+#root .gb-app .gb-story-main > .gb-scene:not(#scene-01),
 #root .gb-app .gb-testimonials {
   margin-block: 0 !important;
   padding-block: var(--gb-index-section-space) !important;
+}
+
+#root .gb-app .gb-story-main > .gb-home-news {
+  padding-bottom: clamp(0.85rem, 1.5vw, 1.2rem) !important;
+}
+
+#root .gb-app .gb-story-main > #scene-04.gb-scene {
+  padding-top: clamp(0.85rem, 1.5vw, 1.2rem) !important;
+}
+
+#root .gb-app .gb-story-main > #scene-03.gb-scene {
+  padding-bottom: clamp(0.85rem, 1.5vw, 1.2rem) !important;
+}
+
+#root .gb-app .gb-testimonials {
+  padding-top: clamp(0.85rem, 1.5vw, 1.2rem) !important;
+  padding-bottom: clamp(0.85rem, 1.5vw, 1.2rem) !important;
+}
+
+#root .gb-app .gb-story-main > #scene-01 {
+  padding-bottom: 0 !important;
+}
+
+#root .gb-app .gb-home-contact {
+  margin-block: 0 !important;
+  padding-top: clamp(0.75rem, 1.3vw, 1.1rem) !important;
+  padding-bottom: 0 !important;
+  border-top: 0 !important;
 }
 
 .gb-home-contact .gb-hc-d2 {
@@ -11777,11 +11800,29 @@ html:has(.gb-campus-welcome) {
 
 @media (max-width: 760px) {
   :root {
-    --gb-index-section-space: 1rem;
+    --gb-index-section-space: clamp(1.5rem, 3vw, 2rem);
   }
 
-  .gb-story-main > *:not(#scene-01) {
+  .gb-story-main > *:not(#scene-01),
+  #root .gb-app .gb-story-main > .gb-scene:not(#scene-01),
+  #root .gb-app .gb-testimonials {
     padding-block: var(--gb-index-section-space) !important;
+  }
+
+  #root .gb-app .gb-story-main > .gb-home-news,
+  #root .gb-app .gb-story-main > #scene-03.gb-scene,
+  #root .gb-app .gb-testimonials {
+    padding-bottom: 0.9rem !important;
+  }
+
+  #root .gb-app .gb-story-main > #scene-04.gb-scene,
+  #root .gb-app .gb-testimonials,
+  #root .gb-app .gb-home-contact {
+    padding-top: 0.9rem !important;
+  }
+
+  #root .gb-app .gb-home-contact {
+    padding-bottom: 0 !important;
   }
 }
 

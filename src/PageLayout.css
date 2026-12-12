@@ -18,7 +18,7 @@ section[id] {
   line-height: var(--gb-subheading-line-height) !important;
 }
 
-.gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(section section),
+.gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(.gb-home-contact):not(section section),
 .gb-community-page section:not(.gb-community-hero):not(.gb-comm-closing-section):not(section section),
 .gb-discover-page section:not(.gb-disc-hero):not(.gb-disc-closing-section):not(section section),
 .gb-learning-page section:not(.gb-learn-hero):not(.gb-life-skills-split):not(section section),
@@ -49,7 +49,7 @@ section[id] {
 }
 
 @media (max-width: 768px) {
-  .gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(section section),
+  .gb-admissions-page section:not(.gb-admissions-hero):not(.gb-adm-community-section):not(.gb-adm-experience-section):not(.gb-adm-footer-banner-section):not(.gb-home-contact):not(section section),
   .gb-community-page section:not(.gb-community-hero):not(.gb-comm-closing-section):not(section section),
   .gb-discover-page section:not(.gb-disc-hero):not(.gb-disc-closing-section):not(section section),
   .gb-learning-page section:not(.gb-learn-hero):not(.gb-life-skills-split):not(section section),
@@ -164,5 +164,334 @@ section[id] {
     max-width: 100%;
     padding-inline: 0.35rem;
     line-height: 1.62;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED ABOUT US HERO DESIGN ACROSS INNER PAGES
+   ========================================================================== */
+#root .gb-app :is(
+  .gb-disc-hero,
+  .gb-learn-hero,
+  .gb-life-hero,
+  .gb-journey-hero,
+  .gb-community-hero,
+  .gb-admissions-hero,
+  .gb-stories-hero
+) {
+  background-color: #031e3c;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__banner,
+  .gb-learn-hero__banner,
+  .gb-life-hero__banner,
+  .gb-journey-hero__banner,
+  .gb-community-hero__banner,
+  .gb-admissions-hero__banner,
+  .gb-stories-hero__banner,
+  .gb-explore-page > .gb-explore-page__hero,
+  .gb-en-hero
+) {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #031e3c;
+  background-image: url('/images/about-us-hero-campus.jpg');
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  padding: clamp(3.25rem, 5vw, 4.5rem) 0 clamp(1.35rem, 2.5vw, 2rem);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(19, 44, 32, 0.1);
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__banner,
+  .gb-learn-hero__banner,
+  .gb-life-hero__banner,
+  .gb-journey-hero__banner,
+  .gb-community-hero__banner,
+  .gb-admissions-hero__banner,
+  .gb-stories-hero__banner,
+  .gb-explore-page > .gb-explore-page__hero,
+  .gb-en-hero
+)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 42, 85, 0.24) 0%,
+    rgba(3, 30, 60, 0.18) 52%,
+    rgba(3, 30, 60, 0.34) 100%
+  );
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__container,
+  .gb-learn-hero__container,
+  .gb-life-hero__container,
+  .gb-journey-hero__container,
+  .gb-community-hero__container,
+  .gb-admissions-hero__container,
+  .gb-stories-hero__container,
+  .gb-en-hero__inner
+) {
+  position: relative;
+  z-index: 3;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__content,
+  .gb-learn-hero__content,
+  .gb-life-hero__content,
+  .gb-journey-hero__content,
+  .gb-community-hero__content,
+  .gb-admissions-hero__content,
+  .gb-stories-hero__content,
+  .gb-en-hero__inner
+) {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__content,
+  .gb-learn-hero__content,
+  .gb-life-hero__content,
+  .gb-journey-hero__content,
+  .gb-community-hero__content,
+  .gb-admissions-hero__content,
+  .gb-stories-hero__content,
+  .gb-en-hero__inner
+)::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -8%;
+  left: -12%;
+  right: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 75% at 50% 50%,
+    rgba(10, 42, 85, 0.82) 0%,
+    rgba(10, 42, 85, 0.62) 45%,
+    rgba(10, 42, 85, 0.28) 76%,
+    transparent 100%
+  );
+  filter: blur(26px);
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__kicker-pill,
+  .gb-learn-hero__kicker-pill,
+  .gb-life-hero__kicker-pill,
+  .gb-journey-hero__kicker-pill,
+  .gb-community-hero__kicker-pill,
+  .gb-admissions-hero__kicker-pill,
+  .gb-stories-hero__kicker-pill,
+  .gb-en-hero__kicker
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 1.45rem;
+  border-radius: 9999px;
+  background: rgba(3, 30, 60, 0.78);
+  border: 1.5px solid #ffc548;
+  color: #ffc548;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__title,
+  .gb-learn-hero__title,
+  .gb-life-hero__title,
+  .gb-journey-hero__title,
+  .gb-community-hero__title,
+  .gb-admissions-hero__title,
+  .gb-stories-hero__title,
+  .gb-en-hero__title
+) {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 5px rgba(0, 0, 0, 0.98);
+  margin: 0 0 1.05rem;
+  text-align: center;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__title-accent,
+  .gb-learn-hero__title-accent,
+  .gb-life-hero__title-accent,
+  .gb-journey-hero__title-accent,
+  .gb-community-hero__title-accent,
+  .gb-admissions-hero__title-accent,
+  .gb-stories-hero__title-accent,
+  .gb-en-hero__title-accent
+) {
+  color: #ffc548;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-weight: 800;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__lead,
+  .gb-learn-hero__lead,
+  .gb-life-hero__lead,
+  .gb-journey-hero__lead,
+  .gb-community-hero__lead,
+  .gb-stories-hero__lead
+) {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.15rem, 1.55vw, 1.42rem);
+  line-height: 1.45;
+  font-weight: 700;
+  font-style: normal;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  text-align: center;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__text,
+  .gb-learn-hero__text,
+  .gb-life-hero__text,
+  .gb-journey-hero__text,
+  .gb-community-hero__text,
+  .gb-admissions-hero__text,
+  .gb-stories-hero__text,
+  .gb-en-hero__subtitle
+) {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  line-height: 1.7;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.98);
+  margin: 0;
+  text-align: center;
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex;
+  justify-content: flex-start;
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-list {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  list-style: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.98);
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-list::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -0.65rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 50%,
+    rgba(3, 30, 60, 0.72) 0%,
+    rgba(3, 30, 60, 0.35) 58%,
+    transparent 100%
+  );
+  filter: blur(12px);
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-link:hover {
+  color: #ffc548;
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+#root .gb-app .gb-disc-hero__breadcrumb-current {
+  color: #ffc548;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  #root .gb-app :is(
+    .gb-disc-hero__banner,
+    .gb-learn-hero__banner,
+    .gb-life-hero__banner,
+    .gb-journey-hero__banner,
+    .gb-community-hero__banner,
+    .gb-admissions-hero__banner,
+    .gb-stories-hero__banner,
+    .gb-explore-page > .gb-explore-page__hero,
+    .gb-en-hero
+  ) {
+    padding: 2.75rem 0 1.35rem;
+  }
+
+  #root .gb-app :is(
+    .gb-disc-hero__title,
+    .gb-learn-hero__title,
+    .gb-life-hero__title,
+    .gb-journey-hero__title,
+    .gb-community-hero__title,
+    .gb-admissions-hero__title,
+    .gb-stories-hero__title,
+    .gb-en-hero__title
+  ) {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
   }
 }

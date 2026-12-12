@@ -60,7 +60,7 @@ const HERO_QUICK_LINKS = [
   { label: 'Learning', icon: 'book', action: 'route:/learning' },
   { label: "Let's Talk", icon: 'chat', action: 'external:https://wa.me/919884335050' },
   { label: 'Campus Visit', icon: 'campus', action: 'modal:campus-visit' },
-  { label: 'Admissions', icon: 'admissions', action: 'modal:admissions' },
+  { label: 'Admissions', icon: 'admissions', action: 'route:/admissions' },
 ]
 
 function HeroQuickLinkIcon({ name }: { name: string }) {
@@ -148,6 +148,8 @@ interface StoryScenesListProps {
   onOpenModal: (modalId: string) => void
   onOpenLearning?: (sectionId?: string) => void
   onOpenILG?: () => void
+  onOpenStories?: () => void
+  onOpenAdmissions?: () => void
   excludeHero?: boolean
 }
 
@@ -346,6 +348,8 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   onOpenModal,
   onOpenLearning,
   onOpenILG,
+  onOpenStories,
+  onOpenAdmissions,
   excludeHero = false,
 }: StoryScenesListProps) {
   const mainRef = useRef<HTMLElement | null>(null)
@@ -376,7 +380,13 @@ export const StoryScenesList = React.memo(function StoryScenesList({
       return
     }
     const [type, target] = action.split(':')
-    if (type === 'route') window.location.assign(target)
+    if (type === 'route') {
+      if (target === '/admissions' && onOpenAdmissions) {
+        onOpenAdmissions()
+        return
+      }
+      window.location.assign(target)
+    }
     if (type === 'scroll') onScrollTo(target)
     if (type === 'modal') onOpenModal(target)
   }
@@ -464,6 +474,8 @@ export const StoryScenesList = React.memo(function StoryScenesList({
       const [path, hash] = cta.homeHref.split('#')
       if (path === '/individual-learning-goals' && onOpenILG) {
         onOpenILG()
+      } else if ((path === '/gallery' || path === '/stories') && onOpenStories) {
+        onOpenStories()
       } else if (path === '/learning' && onOpenLearning) {
         onOpenLearning(hash ? decodeURIComponent(hash) : undefined)
       } else {

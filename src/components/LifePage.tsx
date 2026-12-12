@@ -6,6 +6,7 @@ import { AcademicCalendarSection } from './AcademicCalendarSection'
 import { SportsEducationSection } from './SportsEducationSection'
 import { ExperiencesSection } from './ExperiencesSection'
 import { WeekendClubSection } from './WeekendClubSection'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './LifePage.css'
 
 interface LifePageProps {
@@ -287,6 +288,7 @@ export function LifePage({
                 </div>
               </div>
             </div>
+            <HeroBreadcrumb currentLabel="Life" onBackHome={onBackHome} />
           </div>
         </section>
 
@@ -899,9 +901,9 @@ export function LifePage({
         <ExperiencesSection />
 
         {/* ===================================================================
-            SECTION: WEEKEND CLUB (STICKY LEFT + 5 SCROLLING PACKAGES)
+            SECTION: WEEKEND CLUB OVERVIEW
             =================================================================== */}
-        <WeekendClubSection onOpenModal={onOpenModal} />
+        <WeekendClubSection />
 
       </main>
 

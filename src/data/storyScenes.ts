@@ -206,7 +206,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'GenBright World School modern campus building facade with architectural wave entrance and landscaped grounds',
     theme: 'white',
     primaryCta: { label: 'Explore Campus', actionType: 'scroll', target: 'scene-08', homeHref: '/campus' },
-    secondaryCta: { label: 'View Gallery', actionType: 'scroll', target: 'campus-aerial-tour' },
+    secondaryCta: { label: 'View Gallery', actionType: 'scroll', target: 'campus-aerial-tour', homeHref: '/gallery' },
   },
   {
     id: 'scene-07',

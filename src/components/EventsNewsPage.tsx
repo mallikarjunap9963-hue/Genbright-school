@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import {
-  EVENT_CATEGORIES,
   EVENTS_NEWS_ITEMS,
   getEventPreview,
-  type EventCategoryFilter,
   type EventNewsItem,
 } from '../data/eventsNews'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './EventsNewsPage.css'
 
 interface EventsNewsPageProps {
@@ -91,23 +90,24 @@ const HASHTAG_ITEMS: SocialHashtagItem[] = [
   {
     id: 'hashtag-makers-space',
     title: 'Young Entrepreneurs’ Market',
-    caption: 'From crafting handmade goods to running stalls, learners step into real-world creative problem solving.',
+    caption: 'Handcrafted clay creations and student-run stalls bringing creative entrepreneurship to life.',
     hashtag: '#YoungEntrepreneurs',
     dateLabel: '14 November 2026',
     platform: 'facebook',
-    src: '/images/scene-08-centre-making-hd.jpg',
-    alt: 'GenBright students creating products in the Makers Space',
+    src: '/images/gallery/campus/photo-60.jpg',
+    alt: 'Young learner holding handmade clay sculptures crafted for the market',
     relatedSlug: 'young-entrepreneurs-market',
   },
   {
     id: 'hashtag-sports-turf',
-    title: 'Movement & Team Sports',
-    caption: 'Building agility, teamwork, and joyful movement on the campus football turf and courts.',
-    hashtag: '#MoveAtGenBright',
-    dateLabel: 'Sports & Play',
+    title: 'Messy Fun Day Play',
+    caption: 'Joyful outdoor play, teamwork, and colorful painted challenges shared across campus.',
+    hashtag: '#MessyFunDay',
+    dateLabel: 'Campus Play',
     platform: 'instagram',
-    src: '/images/scene-09-motion-football-hd.jpg',
-    alt: 'Children playing football together on GenBright campus turf',
+    src: '/images/gallery/campus/photo-61.jpg',
+    alt: 'Children smiling together at the GenBright World School Messy Fun Day banner',
+    relatedSlug: 'messy-fun-day',
   },
   {
     id: 'hashtag-traditional-day',
@@ -116,9 +116,9 @@ const HASHTAG_ITEMS: SocialHashtagItem[] = [
     hashtag: '#RootsAndWings',
     dateLabel: 'Cultural Day',
     platform: 'facebook',
-    src: '/images/news-events/school-community.webp',
-    alt: 'Children and educators dressed in traditional attire on campus',
-    relatedSlug: 'traditional-day',
+    src: '/images/gallery/campus/photo-01.jpg',
+    alt: 'Children and educators dressed with tricolor stoles and flags on campus',
+    relatedSlug: 'independence-day',
   },
   {
     id: 'hashtag-montessori-map',
@@ -143,6 +143,57 @@ const HASHTAG_ITEMS: SocialHashtagItem[] = [
     relatedSlug: 'summer-camp-2026',
   },
 ]
+
+const MEDIA_GALLERY_PREVIEWS = [
+  {
+    id: 'mg-1',
+    src: '/images/gallery/summer-camp-01.jpg',
+    alt: 'GenBright Summer Camp creative session',
+    album: 'Summer Camp',
+  },
+  {
+    id: 'mg-2',
+    src: '/images/gallery/campus/photo-25.jpg',
+    alt: 'GenBright educators and community circle inside Seed Studio',
+    album: 'Campus Life',
+  },
+  {
+    id: 'mg-3',
+    src: '/images/gallery/summer-camp-04.jpg',
+    alt: 'Learners collaborating in the courtyard at GenBright',
+    album: 'Summer Camp',
+  },
+  {
+    id: 'mg-4',
+    src: '/images/gallery/campus/photo-35.jpg',
+    alt: 'GenBright student speaking on stage during Parents Circle',
+    album: 'Parents Circle',
+  },
+  {
+    id: 'mg-5',
+    src: '/images/gallery/summer-camp-08.jpg',
+    alt: 'Hands-on exploration during Summer Camp at GenBright',
+    album: 'Summer Camp',
+  },
+  {
+    id: 'mg-6',
+    src: '/images/gallery/campus/photo-45.jpg',
+    alt: 'Learners observing nature outdoors on the GenBright playground',
+    album: 'Discovery',
+  },
+  {
+    id: 'mg-7',
+    src: '/images/gallery/summer-camp-15.jpg',
+    alt: 'Art and painting session under the GenBright lawn canopy',
+    album: 'Summer Camp',
+  },
+  {
+    id: 'mg-8',
+    src: '/images/gallery/campus/photo-55.jpg',
+    alt: 'Campus wellness checkup with GenBright families and care team',
+    album: 'Campus Care',
+  },
+] as const
 
 function renderSocialPlatformIcon(platform: 'instagram' | 'facebook' | 'youtube', size = 24) {
   if (platform === 'instagram') {
@@ -169,44 +220,18 @@ function renderSocialPlatformIcon(platform: 'instagram' | 'facebook' | 'youtube'
   )
 }
 
-function renderCategoryIcon(category: EventCategoryFilter) {
-  if (category === 'All') {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-    )
-  }
-  if (category === 'Learning & Exploration') {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-      </svg>
-    )
-  }
-  if (category === 'Celebrations & Special Events') {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-      </svg>
-    )
-  }
+function renderAllMediaIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
     </svg>
   )
 }
 
 export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<EventCategoryFilter>('All')
   const [currentPage, setCurrentPage] = useState(1)
   const [hashtagIndex, setHashtagIndex] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -261,24 +286,7 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
 
   const activeHashtagItem = lightboxIndex !== null ? HASHTAG_ITEMS[lightboxIndex] ?? null : null
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<EventCategoryFilter, number> = {
-      All: EVENTS_NEWS_ITEMS.length,
-      'Learning & Exploration': 0,
-      'Celebrations & Special Events': 0,
-      'Community & Connections': 0,
-    }
-    EVENTS_NEWS_ITEMS.forEach((item) => {
-      if (item.category) {
-        counts[item.category] += 1
-      }
-    })
-    return counts
-  }, [])
-
-  const gridEvents = selectedCategory === 'All'
-    ? EVENTS_NEWS_ITEMS
-    : EVENTS_NEWS_ITEMS.filter((item) => item.category === selectedCategory)
+  const gridEvents = EVENTS_NEWS_ITEMS
 
   const totalPages = Math.max(1, Math.ceil(gridEvents.length / ITEMS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
@@ -287,11 +295,6 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
     const start = (safePage - 1) * ITEMS_PER_PAGE
     return gridEvents.slice(start, start + ITEMS_PER_PAGE)
   }, [gridEvents, safePage])
-
-  const handleCategoryChange = (category: EventCategoryFilter) => {
-    setSelectedCategory(category)
-    setCurrentPage(1)
-  }
 
   const handleCardNavigation = (e: MouseEvent<HTMLAnchorElement>, slug: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -344,20 +347,20 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
             </p>
             <span className="gb-en-card__cta">
               <span>Read More</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <span className="gb-en-card__cta-circle" aria-hidden="true">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M7 17 17 7 M7 7h10v10" />
+                </svg>
+              </span>
             </span>
           </div>
         </a>
@@ -379,33 +382,7 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
             Stay updated with the latest happenings, celebrations and milestones at GenBright.
           </p>
         </div>
-      </section>
-
-      {/* Category Filters Bar */}
-      <section className="gb-en-filters-section" aria-label="Filter events by category">
-        <div className="gb-container">
-          <div className="gb-en-filters" role="tablist" aria-label="Event categories">
-            {EVENT_CATEGORIES.map((category) => {
-              const isActive = selectedCategory === category
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`gb-en-filter-btn${isActive ? ' is-active' : ''}`}
-                  onClick={() => handleCategoryChange(category)}
-                >
-                  <span className="gb-en-filter-btn__icon">
-                    {renderCategoryIcon(category)}
-                  </span>
-                  <span>{category}</span>
-                  <span className="gb-en-filter-btn__count">{categoryCounts[category]}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
+        <HeroBreadcrumb currentLabel="Media" />
       </section>
 
       {/* Editorial Media Cards Grid + Pagination */}
@@ -414,11 +391,9 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
           <div className="gb-en-grid-header">
             <h2 className="gb-en-grid-header__title">
               <span className="gb-en-grid-header__icon" aria-hidden="true">
-                {renderCategoryIcon(selectedCategory)}
+                {renderAllMediaIcon()}
               </span>
-              <span>
-                {selectedCategory === 'All' ? 'All Media' : selectedCategory}
-              </span>
+              <span>All Media</span>
             </h2>
             <p className="gb-en-grid-header__meta">
               Showing {paginatedEvents.length} of {gridEvents.length}{' '}
@@ -558,55 +533,62 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
         </div>
       </section>
 
-      {/* News Gallery Banner Callout (Navigates to Gallery Page) */}
-      <section className="gb-en-gallery-banner-sec" aria-labelledby="gb-en-gallery-banner-title">
+      {/* Media Gallery Preview Section (Navigates to Gallery Page) */}
+      <section id="media-gallery" className="gb-en-gallery-sec" aria-labelledby="gb-en-gallery-title">
         <div className="gb-container">
-          <div className="gb-en-gallery-banner">
-            <div className="gb-en-gallery-banner__left">
-              <div className="gb-en-gallery-banner__icon" aria-hidden="true">
+          <div className="gb-en-gallery-header">
+            <span className="gb-en-gallery-kicker">GALLERY</span>
+            <h2 id="gb-en-gallery-title" className="gb-en-gallery-title">
+              GENBRIGHT <span className="gb-en-gallery-title__accent">GALLERY</span>
+            </h2>
+            <p className="gb-en-gallery-subtitle">
+              Real photographs of curiosity, celebrations, creativity, and everyday discovery across our campus.
+            </p>
+          </div>
+
+          <div className="gb-en-gallery-grid">
+            {MEDIA_GALLERY_PREVIEWS.map((photo) => (
+              <a
+                key={photo.id}
+                href="/gallery"
+                className="gb-en-gallery-card"
+                onClick={handleGalleryNavigation}
+                aria-label={`View ${photo.album} photos in Gallery`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="gb-en-gallery-card__img"
+                />
+                <span className="gb-en-gallery-card__badge">{photo.album}</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="gb-en-gallery-footer">
+            <a
+              href="/gallery"
+              className="gb-en-gallery-viewmore-btn"
+              onClick={handleGalleryNavigation}
+            >
+              <span>View More</span>
+              <span className="gb-en-gallery-viewmore-icon" aria-hidden="true">
                 <svg
-                  width="24"
-                  height="24"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.9"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                  <path d="M18 14h-8" />
-                  <path d="M15 18h-5" />
-                  <path d="M10 6h8v4h-8V6Z" />
+                  <path d="M7 17 17 7 M7 7h10v10" />
                 </svg>
-              </div>
-
-              <div className="gb-en-gallery-banner__text">
-                <span className="gb-en-gallery-banner__kicker">GALLERY &amp; MEDIA</span>
-                <span className="gb-en-gallery-banner__sub">Stay Connected With</span>
-                <h2 id="gb-en-gallery-banner-title" className="gb-en-gallery-banner__title">
-                  GenBright Gallery &amp; Media
-                </h2>
-              </div>
-            </div>
-
-            <div className="gb-en-gallery-banner__actions">
-              <a
-                href="/gallery"
-                className="gb-en-gallery-banner__btn gb-en-gallery-banner__btn--primary"
-                onClick={handleGalleryNavigation}
-              >
-                <span>View Gallery</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href="/calendar"
-                className="gb-en-gallery-banner__btn gb-en-gallery-banner__btn--secondary"
-              >
-                <span>School Events</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+              </span>
+            </a>
           </div>
         </div>
       </section>
