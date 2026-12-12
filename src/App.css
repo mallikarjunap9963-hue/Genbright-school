@@ -11804,3 +11804,63 @@ html:has(.gb-campus-welcome) {
 .gb-school-chat input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: .5rem .65rem; font: inherit; }
 .gb-school-chat form button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #102f4c; color: white; font-size: 1.4rem; cursor: pointer; }
 .gb-school-chat form button:disabled { opacity: .5; }
+.gb-chat-widget .gb-school-chat__follow-up {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .8rem;
+}
+.gb-chat-widget .gb-school-chat__follow-up > p {
+  flex: 1 0 100%;
+  margin: 0 0 .1rem;
+  color: #5d7166;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.gb-chat-widget .gb-school-chat__follow-up > button,
+.gb-chat-widget .gb-school-chat__contact-options {
+  appearance: none;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd8cf;
+  border-radius: 999px;
+  padding: .55rem .9rem;
+  background: #fff;
+  color: #245b4e;
+  cursor: pointer;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.gb-chat-widget .gb-school-chat__follow-up > button:first-of-type {
+  border-color: #245b4e;
+  background: #245b4e;
+  color: #fff;
+}
+.gb-chat-widget .gb-school-chat__follow-up > button:hover,
+.gb-chat-widget .gb-school-chat__contact-options:hover {
+  transform: translateY(-1px);
+  border-color: #91aa98;
+  background: #f4f8f4;
+  color: #173b32;
+}
+.gb-chat-widget .gb-school-chat__follow-up > button:first-of-type:hover {
+  border-color: #173b32;
+  background: #173b32;
+  color: #fff;
+}
+.gb-chat-widget .gb-school-chat__follow-up > button:focus-visible,
+.gb-chat-widget .gb-school-chat__contact-options:focus-visible {
+  outline: 2px solid #34705e;
+  outline-offset: 2px;
+}
+.gb-chat-widget .gb-school-chat__contact-options {
+  width: 100%;
+}
