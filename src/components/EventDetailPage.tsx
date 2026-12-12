@@ -19,8 +19,6 @@ interface EventDetailPageProps {
   onBackHome: () => void
   onBackToEvents: () => void
   onSelectEvent: (slug: string) => void
-  onOpenModal?: (modalId: string) => void
-  onOpenAdmissions?: () => void
 }
 
 function splitStoryTitle(fullTitle: string) {
@@ -31,25 +29,20 @@ function splitStoryTitle(fullTitle: string) {
   }
 }
 
-function getMosaicVariant(index: number): string {
-  // Alternating magazine grid rhythm across any photo count (wide / tall)
-  return index % 4 === 0 || index % 4 === 3
-    ? 'gb-nd-mosaic__tile gb-nd-mosaic__tile--wide'
-    : 'gb-nd-mosaic__tile gb-nd-mosaic__tile--tall'
-}
-
 export function EventDetailPage({
   slug,
   onBackHome,
   onBackToEvents,
   onSelectEvent,
-  onOpenModal,
-  onOpenAdmissions,
 }: EventDetailPageProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0)
+  const [carouselIndex, setCarouselIndex] = useState(0)
   const [copiedLink, setCopiedLink] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
   const heroFrameRef = useRef<HTMLButtonElement>(null)
+  const stickyRightRef = useRef<HTMLDivElement>(null)
+  const galleryRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const currentIndex = EVENTS_NEWS_ITEMS.findIndex((item) => item.slug === slug)
   const event = getEventBySlug(slug)
@@ -69,14 +62,81 @@ export function EventDetailPage({
     const others = EVENTS_NEWS_ITEMS.filter((item) => item.slug !== event.slug)
     const sameCategory = others.filter((item) => item.category === event.category)
     const fallback = others.filter((item) => item.category !== event.category)
-    return [...sameCategory, ...fallback].slice(0, 3)
+    return [...sameCategory, ...fallback]
   }, [event])
 
   // Reset transient state on route/article change
   useEffect(() => {
     setCopiedLink(false)
     setLightboxIndex(null)
+    setActiveGalleryIndex(0)
+    setCarouselIndex(0)
   }, [slug])
+
+  // Sync sticky gallery indicator with active overlapping photo on scroll
+  useEffect(() => {
+    const rightCol = stickyRightRef.current
+    if (!rightCol || storyPhotos.length === 0 || typeof window === 'undefined') return
+
+    let rafId = 0
+    const syncActiveCard = () => {
+      rafId = 0
+      const firstCard = galleryRefs.current[0]
+      if (!firstCard) return
+
+      const styles = window.getComputedStyle(rightCol)
+      const parsedPaddingTop = parseFloat(styles.paddingTop)
+      const paddingTop = Number.isFinite(parsedPaddingTop) ? parsedPaddingTop : 0
+      const parsedGap = parseFloat(styles.rowGap)
+      const rowGap = Number.isFinite(parsedGap) ? parsedGap : 0
+      const cardHeight = firstCard.getBoundingClientRect().height
+      const step = cardHeight + rowGap
+      if (step <= 0) return
+
+      const stickyTop = 84
+      const rightTop = rightCol.getBoundingClientRect().top + paddingTop
+      const offsetIntoStack = stickyTop - rightTop
+      const nextIdx = Math.max(
+        0,
+        Math.min(storyPhotos.length - 1, Math.floor((offsetIntoStack + step * 0.45) / step)),
+      )
+      setActiveGalleryIndex((prev) => (prev === nextIdx ? prev : nextIdx))
+    }
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncActiveCard)
+    }
+
+    syncActiveCard()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [slug, storyPhotos.length])
+
+  const scrollToGalleryMoment = (idx: number) => {
+    setActiveGalleryIndex(idx)
+    const rightCol = stickyRightRef.current
+    const firstCard = galleryRefs.current[0]
+    if (!rightCol || !firstCard || typeof window === 'undefined') {
+      galleryRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      return
+    }
+
+    const styles = window.getComputedStyle(rightCol)
+    const parsedPaddingTop = parseFloat(styles.paddingTop)
+    const paddingTop = Number.isFinite(parsedPaddingTop) ? parsedPaddingTop : 0
+    const parsedGap = parseFloat(styles.rowGap)
+    const rowGap = Number.isFinite(parsedGap) ? parsedGap : 0
+    const step = firstCard.getBoundingClientRect().height + rowGap
+    const rightTopDoc = rightCol.getBoundingClientRect().top + window.scrollY + paddingTop
+    const stickyTop = 84
+    const targetY = Math.max(0, rightTopDoc + idx * step - stickyTop)
+    window.scrollTo({ top: targetY, behavior: 'smooth' })
+  }
 
   // Scroll-triggered reveals via IntersectionObserver (respects reduced motion)
   useEffect(() => {
@@ -201,8 +261,8 @@ export function EventDetailPage({
     .filter(Boolean)
 
   const heroIntro = sentences[0] ?? event.description
-  const middleSentences = sentences.length > 2 ? sentences.slice(1, -1) : sentences.slice(1)
-  const closingHighlight = sentences.length > 2 ? sentences[sentences.length - 1] : null
+  const bodySentences =
+    sentences.length > 1 ? sentences.slice(1) : event.description ? [event.description] : []
 
   const storyTriptych = event.gallery.slice(0, 3)
   const activeLightboxPhoto =
@@ -354,7 +414,7 @@ export function EventDetailPage({
       {/* =====================================================================
           SECTION 2 – NEWS ARTICLE CONTENT (Brandeis Marin 3-Photo Strip + Hover)
           ===================================================================== */}
-      {(middleSentences.length > 0 || closingHighlight || storyTriptych.length > 0) && (
+      {(bodySentences.length > 0 || storyTriptych.length > 0) && (
         <section className="gb-nd-article" aria-labelledby="gb-nd-article-heading">
           <div className="gb-container">
             <div className="gb-nd-article__header gb-nd-reveal">
@@ -374,34 +434,18 @@ export function EventDetailPage({
               </button>
             </div>
 
-            {/* Editorial Left-Aligned Story Copy + Story Highlight */}
-            <div className="gb-nd-story-editorial gb-nd-reveal">
-              {(middleSentences.length > 0 || !closingHighlight) && (
+            {/* Editorial Left-Aligned Story Copy */}
+            {bodySentences.length > 0 && (
+              <div className="gb-nd-story-editorial gb-nd-reveal">
                 <div className="gb-nd-story-editorial__prose">
-                  {(middleSentences.length > 0 ? middleSentences : [event.description]).map(
-                    (sentence, idx) => (
-                      <p key={`${event.slug}-s1-${idx}`} className="gb-nd-prose-p">
-                        {sentence}
-                      </p>
-                    ),
-                  )}
+                  {bodySentences.map((sentence, idx) => (
+                    <p key={`${event.slug}-s1-${idx}`} className="gb-nd-prose-p">
+                      {sentence}
+                    </p>
+                  ))}
                 </div>
-              )}
-
-              {closingHighlight && (
-                <blockquote
-                  className="gb-nd-highlight-block gb-nd-reveal"
-                  style={{ '--nd-delay': '80ms' } as CSSProperties}
-                >
-                  <span className="gb-nd-highlight-block__label">
-                    Story Highlight
-                  </span>
-                  <p className="gb-nd-highlight-block__text">
-                    {closingHighlight}
-                  </p>
-                </blockquote>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* 3-Column Supporting Photo Strip with Smooth Hover Effects */}
             {storyTriptych.length > 0 && (
@@ -425,12 +469,21 @@ export function EventDetailPage({
                       decoding="async"
                       className="gb-nd-story-triptych__img"
                     />
+                    <span className="gb-nd-story-triptych__rest-label" aria-hidden="true">
+                      moment {String(idx + 1).padStart(2, '0')}
+                    </span>
                     <span className="gb-nd-story-triptych__caption">
+                      <span className="gb-nd-story-triptych__caption-title">
+                        moment {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="gb-nd-story-triptych__caption-sub">
+                        {event.category ?? 'Campus Story'}
+                      </span>
                       <span className="gb-nd-story-triptych__caption-text">
                         {photo.alt}
                       </span>
                       <span className="gb-nd-story-triptych__caption-pill">
-                        View Photo ↗
+                        VIEW PHOTO
                       </span>
                     </span>
                   </button>
@@ -442,30 +495,64 @@ export function EventDetailPage({
       )}
 
       {/* =====================================================================
-          SECTION 3 – PHOTO GALLERY (Varied Editorial Mosaic + Lightbox)
+          SECTION 3 – PHOTO GALLERY (Sticky Editorial Moments + Edge-to-Edge Photos)
           ===================================================================== */}
       {storyPhotos.length > 0 && (
         <section className="gb-nd-gallery-sec" aria-labelledby="gb-nd-gallery-heading">
-          <div className="gb-container">
-            <div className="gb-nd-gallery-head gb-nd-reveal">
-              <div>
-                <span className="gb-nd-eyebrow">IN PICTURES</span>
-                <h2 id="gb-nd-gallery-heading" className="gb-nd-section-heading">
-                  Photo <em>Gallery</em>
-                </h2>
+          <div className="gb-nd-sticky-gallery">
+            {/* Sticky Left Column */}
+            <div className="gb-nd-sticky-left">
+              <div className="gb-nd-sticky-panel">
+                <div className="gb-nd-sticky-header gb-nd-reveal">
+                  <span className="gb-nd-eyebrow">IN PICTURES</span>
+                  <h2 id="gb-nd-gallery-heading" className="gb-nd-sticky-title">
+                    <span className="gb-nd-sticky-title__lead">Photo</span>
+                    <span className="gb-nd-sticky-title__accent">GALLERY</span>
+                  </h2>
+                  <p className="gb-nd-sticky-sub">
+                    {storyPhotos.length} captured moments · Click any moment to view or enlarge
+                  </p>
+                </div>
+
+                <div className="gb-nd-sticky-moments" role="list" aria-label="Story photo moments">
+                  {storyPhotos.map((photo, idx) => {
+                    const isActive = activeGalleryIndex === idx
+                    return (
+                      <button
+                        key={`${event.slug}-moment-${idx}`}
+                        type="button"
+                        className={`gb-nd-sticky-moment${isActive ? ' is-active' : ''}`}
+                        onClick={() => scrollToGalleryMoment(idx)}
+                      >
+                        <span className="gb-nd-sticky-moment__eyebrow">
+                          Moment {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="gb-nd-sticky-moment__heading">
+                          {photo.alt}
+                        </span>
+                        <span
+                          className="gb-nd-sticky-moment__dot"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-              <span className="gb-nd-gallery-hint">
-                {storyPhotos.length} photographs · Select any frame to enlarge
-              </span>
             </div>
 
-            <div className="gb-nd-mosaic">
+            {/* Scrolling Right Column: Sticky Stacking / Scroll Overlap Photos */}
+            <div className="gb-nd-sticky-right" ref={stickyRightRef}>
               {storyPhotos.map((photo, idx) => (
                 <button
-                  key={`${event.slug}-mosaic-${idx}`}
+                  key={`${event.slug}-sticky-photo-${idx}`}
+                  ref={(el) => {
+                    galleryRefs.current[idx] = el
+                  }}
+                  data-gallery-index={idx}
                   type="button"
-                  className={`${getMosaicVariant(idx)} gb-nd-clip-reveal`}
-                  style={{ '--nd-delay': `${idx * 75}ms` } as CSSProperties}
+                  className="gb-nd-sticky-photo-btn"
+                  style={{ '--stack-idx': idx } as CSSProperties}
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`View larger image: ${photo.alt}`}
                 >
@@ -474,9 +561,15 @@ export function EventDetailPage({
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"
-                    className="gb-nd-mosaic__img"
+                    className="gb-nd-sticky-photo-img"
                   />
-                  <span className="gb-nd-mosaic__overlay">{photo.alt}</span>
+                  <span className="gb-nd-sticky-photo-num" aria-hidden="true">
+                    {String(idx + 1).padStart(2, '0')} /{' '}
+                    {String(storyPhotos.length).padStart(2, '0')}
+                  </span>
+                  <span className="gb-nd-sticky-photo-badge">
+                    View Photo ↗
+                  </span>
                 </button>
               ))}
             </div>
@@ -485,183 +578,227 @@ export function EventDetailPage({
       )}
 
       {/* =====================================================================
-          SECTION 4 – MORE FROM GENBRIGHT
+          SECTION 4 – MORE FROM GENBRIGHT (Editorial Carousel with Grayscale Peeks)
           ===================================================================== */}
-      {relatedStories.length > 0 && (
-        <section className="gb-nd-related" aria-labelledby="gb-nd-related-heading">
-          <div className="gb-container">
-            <div className="gb-nd-related__head gb-nd-reveal">
-              <div>
-                <span className="gb-nd-eyebrow">CONTINUE READING</span>
-                <h2 id="gb-nd-related-heading" className="gb-nd-section-heading">
-                  More From <em>GenBright</em>
+      {relatedStories.length > 0 && (() => {
+        const totalRelated = relatedStories.length
+        const safeCarouselIdx = carouselIndex % totalRelated
+        const activeRelated = relatedStories[safeCarouselIdx]
+        const prevPeek =
+          relatedStories[(safeCarouselIdx - 1 + totalRelated) % totalRelated]
+        const nextPeek = relatedStories[(safeCarouselIdx + 1) % totalRelated]
+        const activeShort = splitStoryTitle(activeRelated.title).headline
+
+        return (
+          <section className="gb-nd-related" aria-labelledby="gb-nd-related-heading">
+            {/* Top 3-Panel Visual Strip: Left Grayscale Peek · Center Color Feature · Right Grayscale Peek */}
+            <div className="gb-nd-carousel-stage">
+              <button
+                type="button"
+                className="gb-nd-carousel-peek gb-nd-carousel-peek--left"
+                onClick={() =>
+                  setCarouselIndex((safeCarouselIdx - 1 + totalRelated) % totalRelated)
+                }
+                aria-label={`Previous story: ${prevPeek.title}`}
+              >
+                <img
+                  src={prevPeek.image.src}
+                  alt={prevPeek.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="gb-nd-carousel-peek__img"
+                />
+              </button>
+
+              <a
+                href={`/events/${activeRelated.slug}`}
+                className="gb-nd-carousel-feature"
+                onClick={(e) =>
+                  handleLinkClick(e, () => onSelectEvent(activeRelated.slug))
+                }
+                aria-label={`Read story: ${activeRelated.title}`}
+              >
+                <img
+                  key={activeRelated.slug}
+                  src={activeRelated.image.src}
+                  alt={activeRelated.image.alt}
+                  className="gb-nd-carousel-feature__img"
+                />
+              </a>
+
+              <button
+                type="button"
+                className="gb-nd-carousel-peek gb-nd-carousel-peek--right"
+                onClick={() => setCarouselIndex((safeCarouselIdx + 1) % totalRelated)}
+                aria-label={`Next story: ${nextPeek.title}`}
+              >
+                <img
+                  src={nextPeek.image.src}
+                  alt={nextPeek.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="gb-nd-carousel-peek__img"
+                />
+              </button>
+            </div>
+
+            {/* Bottom Split Editorial Info + Circular Controls */}
+            <div className="gb-nd-carousel-footer">
+              <div className="gb-nd-carousel-footer__left">
+                <h2 id="gb-nd-related-heading" className="gb-nd-carousel-heading">
+                  <span className="gb-nd-carousel-heading__lead">More From</span>
+                  <span className="gb-nd-carousel-heading__accent">GENBRIGHT</span>
                 </h2>
+
+                <div className="gb-nd-carousel-arrows">
+                  <button
+                    type="button"
+                    className="gb-nd-carousel-arrow-btn"
+                    onClick={() =>
+                      setCarouselIndex(
+                        (safeCarouselIdx - 1 + totalRelated) % totalRelated,
+                      )
+                    }
+                    aria-label="Previous related story"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className="gb-nd-carousel-arrow-btn"
+                    onClick={() =>
+                      setCarouselIndex((safeCarouselIdx + 1) % totalRelated)
+                    }
+                    aria-label="Next related story"
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
 
-              <a
-                href="/events"
-                className="gb-nd-related__all-link gb-nd-underline"
-                onClick={(e) => handleLinkClick(e, onBackToEvents)}
-              >
-                <span>View All Stories</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+              <div className="gb-nd-carousel-footer__main">
+                <div className="gb-nd-carousel-meta">
+                  <span>{activeRelated.category ?? 'Campus Story'}</span>
+                  {activeRelated.date && (
+                    <time className="gb-nd-carousel-meta__date">
+                      {activeRelated.date}
+                    </time>
+                  )}
+                </div>
 
-            <div className="gb-nd-related__grid">
-              {relatedStories.map((story, idx) => (
-                <article
-                  key={story.slug}
-                  className="gb-nd-card gb-nd-reveal"
-                  style={{ '--nd-delay': `${idx * 90}ms` } as CSSProperties}
-                >
+                <h3 className="gb-nd-carousel-story-title">{activeRelated.title}</h3>
+                <p className="gb-nd-carousel-story-copy">
+                  {getEventPreview(activeRelated.description, 175)}
+                </p>
+
+                <div className="gb-nd-carousel-links">
                   <a
-                    href={`/events/${story.slug}`}
-                    className="gb-nd-card__link"
-                    onClick={(e) => handleLinkClick(e, () => onSelectEvent(story.slug))}
+                    href={`/events/${activeRelated.slug}`}
+                    className="gb-nd-carousel-discover"
+                    onClick={(e) =>
+                      handleLinkClick(e, () => onSelectEvent(activeRelated.slug))
+                    }
                   >
-                    <div className="gb-nd-card__media">
-                      <img
-                        src={story.image.src}
-                        alt={story.image.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="gb-nd-card__img"
-                      />
-                    </div>
-                    <div className="gb-nd-card__body">
-                      <div className="gb-nd-card__meta">
-                        <span>{story.category ?? 'Campus Story'}</span>
-                        {story.date && (
-                          <time className="gb-nd-card__date">{story.date}</time>
-                        )}
-                      </div>
-                      <h3 className="gb-nd-card__title">{story.title}</h3>
-                      <p className="gb-nd-card__excerpt">
-                        {getEventPreview(story.description, 118)}
-                      </p>
-                      <span className="gb-nd-card__read">
-                        <span className="gb-nd-underline">Read More</span>
-                        <span className="gb-nd-card__arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </span>
-                    </div>
+                    <span>Read {activeShort}</span>
+                    <span aria-hidden="true">&rsaquo;</span>
                   </a>
-                </article>
-              ))}
+
+                  <a
+                    href="/events"
+                    className="gb-nd-carousel-all gb-nd-underline"
+                    onClick={(e) => handleLinkClick(e, onBackToEvents)}
+                  >
+                    <span>View All Stories</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="gb-nd-carousel-footer__spacer" aria-hidden="true" />
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )
+      })()}
 
       {/* =====================================================================
-          SECTION 5 – NEWS NAVIGATION (Prev / Next + Back to News & Events)
+          SECTION 5 – ORBITAL CIRCLE SHOWCASE & ARTICLE NAVIGATION
           ===================================================================== */}
-      <section className="gb-nd-nav-sec" aria-label="Article navigation">
-        <div className="gb-container">
-          <nav className="gb-nd-pager" aria-label="Previous and next articles">
-            {prevEvent ? (
+      <section className="gb-nd-nav-sec" aria-label="Continue exploring and article navigation">
+        <span className="gb-nd-orbit-dot--blue" aria-hidden="true" />
+        <span className="gb-nd-orbit-dot--coral" aria-hidden="true" />
+        <span className="gb-nd-orbit-dot--navy" aria-hidden="true" />
+        {relatedStories.slice(0, 7).map((story, idx) => (
+          <a
+            key={`${event.slug}-orb-${story.slug}`}
+            href={`/events/${story.slug}`}
+            className={`gb-nd-orbit-orb gb-nd-orbit-orb--${idx + 1}`}
+            onClick={(e) => handleLinkClick(e, () => onSelectEvent(story.slug))}
+            aria-label={`Read story: ${story.title}`}
+          >
+            <img
+              src={story.image.src}
+              alt={story.image.alt}
+              loading="lazy"
+              decoding="async"
+              className="gb-nd-orbit-orb__img"
+            />
+            <span className="gb-nd-orbit-orb__hover">
+              <span className="gb-nd-orbit-orb__cat">
+                {story.category ?? 'Campus Story'}
+              </span>
+              <strong className="gb-nd-orbit-orb__title">
+                {splitStoryTitle(story.title).headline}
+              </strong>
+              <span className="gb-nd-orbit-orb__pill">Read Story →</span>
+            </span>
+          </a>
+        ))}
+
+        <div className="gb-nd-orbit-center">
+          <span className="gb-nd-orbit-dot" aria-hidden="true" />
+
+          <h2 className="gb-nd-orbit-heading">
+            <span className="gb-nd-orbit-heading__lead">where possibilities</span>
+            <span className="gb-nd-orbit-heading__accent">CONTINUE</span>
+          </h2>
+
+          <p className="gb-nd-orbit-copy">
+            GenBright’s joyful, child-centred journey nurtures curiosity, confidence and meaningful connections across every learning stage.
+          </p>
+
+          <nav className="gb-nd-orbit-nav" aria-label="Previous and next articles">
+            {prevEvent && (
               <a
                 href={`/events/${prevEvent.slug}`}
-                className="gb-nd-pager__card gb-nd-pager__card--prev gb-nd-reveal"
+                className="gb-nd-orbit-nav__btn"
+                title={prevEvent.title}
                 onClick={(e) => handleLinkClick(e, () => onSelectEvent(prevEvent.slug))}
               >
-                <span className="gb-nd-pager__label">
-                  <span className="gb-nd-pager__arrow" aria-hidden="true">
-                    ←
-                  </span>
-                  <span>Previous Article</span>
-                </span>
-                <strong className="gb-nd-pager__title">{prevEvent.title}</strong>
+                <span className="gb-nd-pager__arrow" aria-hidden="true">←</span>
+                <span>Previous</span>
               </a>
-            ) : (
-              <div aria-hidden="true" />
             )}
 
-            {nextEvent ? (
-              <a
-                href={`/events/${nextEvent.slug}`}
-                className="gb-nd-pager__card gb-nd-pager__card--next gb-nd-reveal"
-                style={{ '--nd-delay': '80ms' } as CSSProperties}
-                onClick={(e) => handleLinkClick(e, () => onSelectEvent(nextEvent.slug))}
-              >
-                <span className="gb-nd-pager__label">
-                  <span>Next Article</span>
-                  <span className="gb-nd-pager__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </span>
-                <strong className="gb-nd-pager__title">{nextEvent.title}</strong>
-              </a>
-            ) : (
-              <div aria-hidden="true" />
-            )}
-          </nav>
-
-          <div className="gb-nd-back-wrap gb-nd-reveal">
             <a
               href="/events"
               className="gb-nd-back-btn"
               onClick={(e) => handleLinkClick(e, onBackToEvents)}
             >
-              <span className="gb-nd-back-btn__arrow" aria-hidden="true">
-                ←
-              </span>
-              <span>Back to News &amp; Events</span>
+              <span>All News &amp; Events</span>
             </a>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          SECTION 6 – ADMISSIONS CTA (Paired with existing GenBright Footer)
-          ===================================================================== */}
-      <section className="gb-nd-cta-sec" aria-labelledby="gb-nd-cta-title">
-        <div className="gb-container">
-          <div className="gb-nd-cta-box gb-nd-reveal">
-            <div>
-              <span className="gb-nd-cta__kicker">ADMISSIONS 2027–28</span>
-              <h2 id="gb-nd-cta-title" className="gb-nd-cta__title">
-                Experience Learning at <em>GenBright</em>
-              </h2>
-              <p className="gb-nd-cta__copy">
-                Rooted in Childhood. Ready for the World. Visit our campus to see how Seed, Sprout, Sapling, Bloom and Flourish learners grow every day.
-              </p>
-            </div>
-
-            <div className="gb-nd-cta__actions">
-              {onOpenModal ? (
-                <button
-                  type="button"
-                  className="gb-nd-cta__primary"
-                  onClick={() => onOpenModal('campus-visit')}
-                >
-                  <span>Book a Campus Visit</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              ) : (
-                <a href="/contact" className="gb-nd-cta__primary">
-                  <span>Book a Campus Visit</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              )}
-
-              {onOpenAdmissions ? (
-                <a
-                  href="/admissions"
-                  className="gb-nd-cta__secondary"
-                  onClick={(e) => handleLinkClick(e, onOpenAdmissions)}
-                >
-                  <span>Explore Admissions</span>
-                </a>
-              ) : (
-                <a href="/admissions" className="gb-nd-cta__secondary">
-                  <span>Explore Admissions</span>
-                </a>
-              )}
-            </div>
-          </div>
+            {nextEvent && (
+              <a
+                href={`/events/${nextEvent.slug}`}
+                className="gb-nd-orbit-nav__btn"
+                title={nextEvent.title}
+                onClick={(e) => handleLinkClick(e, () => onSelectEvent(nextEvent.slug))}
+              >
+                <span>Next</span>
+                <span className="gb-nd-pager__arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+          </nav>
         </div>
       </section>
 

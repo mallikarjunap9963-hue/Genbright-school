@@ -722,11 +722,13 @@ export function App() {
               onBackHome={() => handleBackHome()}
               onBackToEvents={handleOpenEvents}
               onSelectEvent={handleOpenEventDetail}
-              onOpenModal={handleOpenModal}
-              onOpenAdmissions={handleOpenAdmissions}
             />
           )}
-          <Footer onScrollTo={handleBackHome} onOpenModal={handleOpenModal} />
+          <Footer
+            onScrollTo={handleBackHome}
+            onOpenModal={handleOpenModal}
+            showContactSection={!activeView.startsWith('event:')}
+          />
         </>
       ) : activeView === 'stories' || explorePage ? (
         <>

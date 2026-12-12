@@ -1599,13 +1599,325 @@
 }
 
 /* ==========================================================================
+   ADMISSION ENQUIRY SECTION (2-COLUMN EDITORIAL ENQUIRY PANEL)
+   ========================================================================== */
+
+.gb-adm-enquiry-section {
+  background-color: #faf7f2;
+  padding: clamp(3.5rem, 5.5vw, 5rem) 0;
+  border-top: 1px solid rgba(19, 44, 32, 0.08);
+  position: relative;
+}
+
+.gb-adm-enquiry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.gb-adm-enq-info {
+  background: #132C20;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: clamp(2rem, 3.4vw, 2.85rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 20px 48px rgba(19, 44, 32, 0.16);
+}
+
+.gb-adm-enq-pill-wrap {
+  display: flex;
+}
+
+.gb-adm-enq-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: #FFC548;
+  color: #132C20;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#root .gb-app .gb-adm-enq-title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.gb-adm-enq-lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.05vw, 1.04rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gb-adm-enq-highlights {
+  list-style: none;
+  margin: 0.25rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gb-adm-enq-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.gb-adm-enq-highlight__icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 197, 72, 0.16);
+  border: 1px solid rgba(255, 197, 72, 0.45);
+  color: #FFC548;
+  display: grid;
+  place-items: center;
+}
+
+.gb-adm-enq-highlight div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.gb-adm-enq-highlight strong {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gb-adm-enq-highlight span {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.gb-adm-enq-info__footer {
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gb-adm-enq-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 197, 72, 0.65);
+  background: transparent;
+  color: #FFC548;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.gb-adm-enq-app-link:hover {
+  background: #FFC548;
+  border-color: #FFC548;
+  color: #132C20;
+}
+
+.gb-adm-enq-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(19, 44, 32, 0.13);
+  border-radius: 24px;
+  padding: clamp(1.85rem, 3.2vw, 2.65rem);
+  box-shadow: 0 18px 44px rgba(19, 44, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gb-adm-enq-form__head {
+  margin-bottom: 1.35rem;
+}
+
+#root .gb-app .gb-adm-enq-form__head h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  text-transform: none;
+  color: #132C20;
+}
+
+.gb-adm-enq-form__head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #546a5d;
+}
+
+.gb-adm-enq-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.15rem;
+  margin-bottom: 1.45rem;
+}
+
+.gb-adm-enq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.gb-adm-enq-field--wide {
+  grid-column: 1 / -1;
+}
+
+.gb-adm-enq-field span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #132C20;
+}
+
+.gb-adm-enq-field input,
+.gb-adm-enq-field select,
+.gb-adm-enq-field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(19, 44, 32, 0.16);
+  background: #fdfcf9;
+  color: #132C20;
+  font-size: 0.93rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.gb-adm-enq-field input:focus,
+.gb-adm-enq-field select:focus,
+.gb-adm-enq-field textarea:focus {
+  outline: none;
+  border-color: #132C20;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 197, 72, 0.32);
+}
+
+.gb-adm-enq-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid #132C20;
+  background: #132C20;
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.gb-adm-enq-submit:hover {
+  background: #FFC548;
+  border-color: #FFC548;
+  color: #132C20;
+  transform: translateY(-2px);
+}
+
+.gb-adm-enq-submit__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFC548;
+  color: #132C20;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.gb-adm-enq-submit:hover .gb-adm-enq-submit__arrow {
+  background: #132C20;
+  color: #FFC548;
+  transform: translateX(3px);
+}
+
+.gb-adm-enq-thanks {
+  text-align: center;
+  padding: 1.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.gb-adm-enq-thanks__badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #FFC548;
+  color: #132C20;
+  font-size: 1.6rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+#root .gb-app .gb-adm-enq-thanks h3 {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: none;
+  color: #132C20;
+}
+
+.gb-adm-enq-thanks p {
+  margin: 0 0 0.5rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #435b4d;
+  max-width: 44ch;
+}
+
+@media (max-width: 960px) {
+  .gb-adm-enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gb-adm-enq-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    SECTION 09: THE INVITATION (FULL PANORAMIC STAGE WITH BACKGROUND IMAGE)
    ========================================================================== */
 
 .gb-adm-invitation-section {
   position: relative;
   width: 100%;
-  padding-top: clamp(1.25rem, 2vw, 1.75rem);
+  padding-top: clamp(3.25rem, 5vw, 4.5rem);
   padding-bottom: clamp(4rem, 6.5vw, 6.5rem);
   background-color: #FFFFFF;
 }

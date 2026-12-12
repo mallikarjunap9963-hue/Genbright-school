@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react'
+import { BRAND_INFO } from '../data/storyScenes'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import './AdmissionsPage.css'
@@ -200,11 +201,6 @@ const ADMISSION_STEPS: AdmissionStep[] = [
   },
 ]
 
-const LEARNER_IMAGE = {
-  image: '/images/assessment-flip-mentor-students.jpg',
-  caption: 'Mentors and students in thoughtful dialogue',
-}
-
 export function AdmissionsPage({
   onBackHome,
   onOpenModal,
@@ -219,9 +215,21 @@ export function AdmissionsPage({
 }: AdmissionsPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [enquirySubmitted, setEnquirySubmitted] = useState<{
+    parentName: string
+    grade: string
+  } | null>(null)
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(openFaq === idx ? null : idx)
+  }
+
+  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const parentName = String(formData.get('parentName') ?? '').trim() || 'Parent'
+    const grade = String(formData.get('grade') ?? '').trim() || 'your selected grade'
+    setEnquirySubmitted({ parentName, grade })
   }
 
   useEffect(() => {
@@ -324,186 +332,7 @@ export function AdmissionsPage({
         </section>
 
         {/* ===================================================================
-            SECTION 01: THE FIRST STEP (MATCHING 2ND IMAGE 2x2 GRID DESIGN)
-            =================================================================== */}
-        <section id="admission-first-step" className="gb-adm-section gb-adm-first-step-section" aria-label="The First Step">
-          <div className="gb-container">
-            <div className="gb-adm-first-step-layout">
-              {/* Left Column: Big Two-Tone Title, Paragraphs & CTAs */}
-              <div className="gb-adm-first-step__content">
-                <h2 className="gb-adm-first-step__title">
-                  <span className="gb-adm-title-dark">THE </span>
-                  <span className="gb-adm-title-accent">FIRST STEP</span>
-                </h2>
-
-                <p className="gb-adm-first-step__lead">
-                  You are not simply choosing classrooms. You are choosing people who will become part of your child’s everyday life.
-                </p>
-
-                <p className="gb-adm-first-step__text">
-                  Perhaps you have been looking for a school where your child will be understood. A place where academic learning is meaningful, curiosity is encouraged and childhood is respected. Perhaps your child is entering school for the first time, or perhaps you are looking for an environment that better reflects the learner they are becoming.
-                </p>
-
-                <p className="gb-adm-first-step__text">
-                  Whatever brings you here, we know choosing a school is a significant decision. At GenBright, we want your admissions journey to be thoughtful, welcoming and personal. Ask questions. Explore our learning spaces. Meet the people behind our philosophy. Tell us about your child.
-                </p>
-              </div>
-
-              {/* Right Column: 2x2 Photo Grid matching the Reference Design */}
-              <div className="gb-adm-first-step__gallery" role="region" aria-label="GenBright Learning Environments">
-                {/* Grid Item 01 */}
-                <div className="gb-adm-gallery-card">
-                  <div className="gb-adm-gallery-card__media">
-                    <img
-                      src="/images/cambridge-student-reading-library.jpg"
-                      alt="Thoughtful Classrooms at GenBright World School"
-                      className="gb-adm-gallery-card__img"
-                      loading="lazy"
-                    />
-                    <div className="gb-adm-gallery-card__overlay" />
-                    <span className="gb-adm-gallery-card__num">01</span>
-                    <div className="gb-adm-gallery-card__info">
-                      <h3 className="gb-adm-gallery-card__title">Thoughtful Classrooms</h3>
-                      <p className="gb-adm-gallery-card__sub">Meaningful Academic Discovery</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Grid Item 02 */}
-                <div className="gb-adm-gallery-card">
-                  <div className="gb-adm-gallery-card__media">
-                    <img
-                      src="/images/assessment-flip-mentor-students.jpg"
-                      alt="GenBright students learning with their teacher on campus"
-                      className="gb-adm-gallery-card__img"
-                      loading="lazy"
-                    />
-                    <div className="gb-adm-gallery-card__overlay" />
-                    <span className="gb-adm-gallery-card__num">02</span>
-                    <div className="gb-adm-gallery-card__info">
-                      <h3 className="gb-adm-gallery-card__title">Nurturing Mentors</h3>
-                      <p className="gb-adm-gallery-card__sub">Everyday Guiding Relationships</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Grid Item 03 */}
-                <div className="gb-adm-gallery-card">
-                  <div className="gb-adm-gallery-card__media">
-                    <img
-                      src="/images/handson-students-courtyard.jpg"
-                      alt="Creative Spaces at GenBright World School"
-                      className="gb-adm-gallery-card__img"
-                      loading="lazy"
-                    />
-                    <div className="gb-adm-gallery-card__overlay" />
-                    <span className="gb-adm-gallery-card__num">03</span>
-                    <div className="gb-adm-gallery-card__info">
-                      <h3 className="gb-adm-gallery-card__title">Creative Spaces</h3>
-                      <p className="gb-adm-gallery-card__sub">Curiosity & Active Expression</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Grid Item 04 */}
-                <div className="gb-adm-gallery-card">
-                  <div className="gb-adm-gallery-card__media">
-                    <img
-                      src="/images/growth-memories-pavilion.jpg"
-                      alt="Campus Community at GenBright World School"
-                      className="gb-adm-gallery-card__img"
-                      loading="lazy"
-                    />
-                    <div className="gb-adm-gallery-card__overlay" />
-                    <span className="gb-adm-gallery-card__num">04</span>
-                    <div className="gb-adm-gallery-card__info">
-                      <h3 className="gb-adm-gallery-card__title">Campus Community</h3>
-                      <p className="gb-adm-gallery-card__sub">Where Learners Belong & Flourish</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="gb-adm-cta-group">
-                <button
-                  type="button"
-                  className="gb-adm-btn gb-adm-btn--primary"
-                  onClick={() => onOpenModal('admissions')}
-                >
-                  <span>Begin Your Enquiry</span>
-                  <span className="gb-adm-btn__arrow" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className="gb-adm-btn gb-adm-btn--outline"
-                  onClick={() => onOpenModal('campus-visit')}
-                >
-                  <span>Book a Campus Visit</span>
-                  <span className="gb-adm-btn__arrow" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg>
-                  </span>
-                </button>
-                {onOpenLearning && (
-                  <button
-                    type="button"
-                    className="gb-adm-btn gb-adm-btn--outline"
-                    onClick={onOpenLearning}
-                  >
-                    <span>Explore Our Philosophy</span>
-                    <span className="gb-adm-btn__arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 02: FIND YOUR CHILD'S LEARNING COMMUNITY (FULL BACKGROUND STAGE)
-            =================================================================== */}
-        <section id="admission-community" className="gb-adm-section gb-adm-community-section" aria-label="Learning Community Eligibility">
-          <div className="gb-adm-community-stage">
-            {/* Background Image: Students and Mentor on Campus */}
-            <div className="gb-adm-community__bg" aria-hidden="true">
-              <img
-                src="/images/personal-progression-students.jpg"
-                alt="GenBright students and mentor learning together"
-                className="gb-adm-community__bg-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="gb-adm-community__gradient" />
-            </div>
-
-            <div className="gb-container gb-adm-community__inner">
-              <div className="gb-adm-community-content">
-                <h3 className="gb-adm-community-title">
-                  <span className="gb-adm-title-white">FIND YOUR CHILD’S </span>
-                  <span className="gb-adm-title-accent">LEARNING COMMUNITY</span>
-                </h3>
-                <p className="gb-adm-community-text">
-                  Intentional pathways for every age &amp; stage. Our admissions team will help identify the appropriate learning community using the school’s age cut-off rules, previous schooling and individual learning needs. Age ranges are indicative, not a substitute for the published eligibility policy.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 03: YOUR ADMISSIONS JOURNEY (OFFSET LAYERED CARDS)
+            YOUR ADMISSIONS JOURNEY (OFFSET LAYERED CARDS)
             =================================================================== */}
         <section id="admission-process" className="gb-adm-section gb-adm-journey-section" aria-label="Your Admissions Journey">
           <div className="gb-container">
@@ -542,209 +371,7 @@ export function AdmissionsPage({
         </section>
 
         {/* ===================================================================
-            SECTION 04: COME EXPERIENCE THE CAMPUS (ARCHITECTURAL PURPLE STAGE)
-            =================================================================== */}
-        <section id="admission-experience" className="gb-adm-section gb-adm-experience-section" aria-label="Come Experience the Campus">
-          <div className="gb-adm-experience-card">
-            {/* Background Architectural Golden Ratio Lines & Ambient Glow */}
-            <div className="gb-adm-exp__bg-glow" aria-hidden="true" />
-            <svg className="gb-adm-exp__spiral" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M600 400C600 179.086 420.914 0 200 0C79.086 0 0 79.086 0 200C0 274.609 60.391 335 135 335C187.467 335 230 292.467 230 240C230 204.101 200.899 175 165 175C140.147 175 120 195.147 120 220C120 231.046 128.954 240 140 240" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-              <rect x="0" y="0" width="600" height="400" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-              <line x1="200" y1="0" x2="200" y2="400" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-              <line x1="200" y1="200" x2="600" y2="200" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-            </svg>
-
-            <div className="gb-container">
-              <div className="gb-adm-experience-inner">
-                {/* Left: Notched / Chamfered Framed Photo with Overlapping Tour Clock Badge */}
-                <div className="gb-adm-exp__media-wrap">
-                  <div className="gb-adm-exp__photo-frame">
-                    <img
-                      src="/images/gbws-campus-building.jpg"
-                      alt="GenBright World School campus grounds and modern learning architecture"
-                      className="gb-adm-exp__photo-img"
-                      loading="lazy"
-                    />
-                    <div className="gb-adm-exp__photo-tint" />
-                  </div>
-
-                  {/* Overlapping Floating Tour Clock Badge (Matching Reference Design) */}
-                  <div className="gb-adm-exp__clock-badge" title="Book a Family Campus Tour">
-                    <svg className="gb-adm-exp__clock-svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                      <circle cx="30" cy="30" r="28" fill="#ffffff" stroke="#132C20" strokeWidth="2.5" />
-                      <circle cx="30" cy="30" r="3" fill="#721bc7" />
-                      <line x1="30" y1="30" x2="30" y2="14" stroke="#132C20" strokeWidth="2.5" strokeLinecap="round" />
-                      <line x1="30" y1="30" x2="41" y2="25" stroke="#721bc7" strokeWidth="2.2" strokeLinecap="round" />
-                      {/* Hour notch points */}
-                      <circle cx="30" cy="7" r="1.5" fill="#132C20" />
-                      <circle cx="53" cy="30" r="1.5" fill="#132C20" />
-                      <circle cx="30" cy="53" r="1.5" fill="#132C20" />
-                      <circle cx="7" cy="30" r="1.5" fill="#132C20" />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Right: Editorial Typography, Highlight Metrics & Motto */}
-                <div className="gb-adm-exp__content">
-                  <h2 className="gb-adm-exp__title">
-                    Come experience <span className="gb-adm-title-accent">the campus</span>
-                  </h2>
-
-                  <p className="gb-adm-exp__desc">
-                    Some things are best understood by being here. Walk through the spaces, meet our team, ask the questions that matter to your family and bring your child to experience the environment. We want you to leave with a genuine sense of whether your child could belong here.
-                  </p>
-
-                  {/* Motto Tag (Matching Exact User Text) */}
-                  <div className="gb-adm-exp__motto">
-                    <span className="gb-adm-exp__motto-icon" aria-hidden="true">★</span>
-                    <span className="gb-adm-exp__motto-text">
-                      COME WITH YOUR{' '}
-                      <span className="gb-adm-exp__motto-word gb-adm-exp__motto-word--gold">QUESTIONS</span>. LEAVE WITH A{' '}
-                      <span className="gb-adm-exp__motto-word gb-adm-exp__motto-word--mint">CLEARER</span>{' '}
-                      <span className="gb-adm-exp__motto-word gb-adm-exp__motto-word--white">PICTURE.</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 06: PREPARING FOR THE FIRST DAY
-            (ARCHITECTURAL ASYMMETRICAL CURVED LAYOUT MATCHING REFERENCE DESIGN)
-            =================================================================== */}
-        <section id="admission-prep" className="gb-adm-section gb-adm-prep-section" aria-label="Preparing for the First Day">
-          <div className="gb-adm-prep__grid-bg" aria-hidden="true" />
-          <div className="gb-container gb-adm-prep-container">
-            <div className="gb-adm-prep-layout">
-              {/* Left Column: Heading, Checklist, Contact & Action */}
-              <div className="gb-adm-prep-content">
-                <h2 className="gb-adm-prep-title">
-                  <span className="gb-adm-title-dark">PREPARING FOR </span>
-                  <span className="gb-adm-title-accent">THE FIRST DAY</span>
-                </h2>
-                <p className="gb-adm-prep-lead">
-                  A smooth start for every child. A new school brings new routines, people and experiences. Some children settle quickly; others need more time. We support families through relevant joining information, communication arrangements and age-appropriate guidance.
-                </p>
-
-                {/* 2-Column Transition Checklist */}
-                <div className="gb-adm-prep-checklist">
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Confirm joining date and school calendar</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Confirm food and transport options</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Submit required records</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Review parent communication channels</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Review uniform and stationery arrangements</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Prepare your child through reassuring conversations</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Discuss health and dietary information</span>
-                  </div>
-                  <div className="gb-adm-check-item">
-                    <span className="gb-adm-check-icon" aria-hidden="true">✓</span>
-                    <span>Establish calm morning and evening routines early</span>
-                  </div>
-                </div>
-
-                <div className="gb-adm-prep-actions">
-                  <div className="gb-adm-prep-contact-row">
-                    <div className="gb-adm-prep-phone-badge" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                      </svg>
-                    </div>
-                    <span className="gb-adm-prep-phone-sub">Admissions & Transition Support</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="gb-adm-btn"
-                    onClick={() => onOpenModal('admissions')}
-                  >
-                    Admissions Guidance
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Architectural Asymmetrical Arched Photo Frame (Matching Reference Image) */}
-              <div className="gb-adm-prep-media">
-                <div className="gb-adm-prep-photo-frame">
-                  <img
-                    src="/images/handson-classroom-desks.jpg"
-                    alt="Thoughtful modern learning spaces designed for an inspiring start at GenBright World School"
-                    className="gb-adm-prep-img"
-                    loading="lazy"
-                  />
-                  <div className="gb-adm-prep-photo-overlay" />
-                  <div className="gb-adm-prep-photo-tag">
-                    <span>Thoughtful Learning Spaces</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 07: A SCHOOL THAT LISTENS — UNDERSTANDING THE LEARNER
-            (OVERLAPPING SLATE CARD & SLIDER LAYOUT MATCHING REFERENCE IMAGE)
-            =================================================================== */}
-        <section id="admission-learner" className="gb-adm-section gb-adm-learner-section" aria-label="Understanding the Learner">
-          <div className="gb-container">
-            <div className="gb-adm-learner-stage">
-              {/* Media Section: Large Landscape Image with Wireframe & Controls */}
-              <div className="gb-adm-learner-media-wrap">
-                {/* Offset Outline Box at Bottom-Left (Matching Reference Design) */}
-                <div className="gb-adm-learner-wireframe" aria-hidden="true" />
-
-                {/* Main Landscape Photo Container */}
-                <div className="gb-adm-learner-photo-container">
-                  <img
-                    src={LEARNER_IMAGE.image}
-                    alt={LEARNER_IMAGE.caption}
-                    className="gb-adm-learner-img"
-                  />
-                  <div className="gb-adm-learner-img-overlay" />
-                  <div className="gb-adm-learner-caption-tag">
-                    {LEARNER_IMAGE.caption}
-                  </div>
-                </div>
-              </div>
-
-              {/* Overlapping Floating Slate Card on the Left (Matching Reference Design) */}
-              <div className="gb-adm-learner-floating-card">
-                <h3 className="gb-adm-learner-card-title">
-                  <span className="gb-adm-title-white">A SCHOOL </span>
-                  <span className="gb-adm-title-accent">THAT LISTENS</span>
-                </h3>
-                <p className="gb-adm-learner-card-text">
-                  Understanding the learner. What makes your child laugh? What do they love doing? What worries them? What are they proud of? What has their learning journey been like so far? These conversations matter. Admissions should help us understand the learner—not only collect information.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            SECTION 08: PARENT QUESTIONS (FULL FAQS ACCORDION SECTION)
+            PARENT QUESTIONS (FULL FAQS ACCORDION SECTION)
             =================================================================== */}
         <section id="admission-faqs" className="gb-adm-section gb-adm-faqs-section" aria-label="Frequently Asked Questions">
           <div className="gb-container">
@@ -807,6 +434,191 @@ export function AdmissionsPage({
         </section>
 
         {/* ===================================================================
+            ADMISSION ENQUIRY SECTION (THEME EDITORIAL 2-COLUMN ENQUIRY)
+            =================================================================== */}
+        <section
+          id="admission-enquiry"
+          className="gb-adm-section gb-adm-enquiry-section"
+          aria-labelledby="gb-adm-enquiry-heading"
+        >
+          <div className="gb-container">
+            <div className="gb-adm-enquiry-grid">
+              {/* Left Column: Forest Green Info Panel */}
+              <div className="gb-adm-enq-info">
+                <div className="gb-adm-enq-pill-wrap">
+                  <span className="gb-adm-enq-pill">Admissions 2027–28</span>
+                </div>
+
+                <h2 id="gb-adm-enquiry-heading" className="gb-adm-enq-title">
+                  <span className="gb-adm-title-white">ADMISSION </span>
+                  <span className="gb-adm-title-accent">ENQUIRY</span>
+                </h2>
+
+                <p className="gb-adm-enq-lead">
+                  Begin a conversation with our admissions team. Share your child&rsquo;s details and preferred grade from Nursery to Grade 8, and we will guide you through campus visits and next steps.
+                </p>
+
+                <ul className="gb-adm-enq-highlights">
+                  <li className="gb-adm-enq-highlight">
+                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Programmes Open</strong>
+                      <span>Nursery, LKG, UKG &amp; Grades 1 to 8</span>
+                    </div>
+                  </li>
+                  <li className="gb-adm-enq-highlight">
+                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Family Campus Visits</strong>
+                      <span>Guided tours at Donthanpalle, Mokila, Hyderabad</span>
+                    </div>
+                  </li>
+                  <li className="gb-adm-enq-highlight">
+                    <span className="gb-adm-enq-highlight__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Direct Admissions Desk</strong>
+                      <span>{BRAND_INFO.phone} · {BRAND_INFO.email}</span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div className="gb-adm-enq-info__footer">
+                  <button
+                    type="button"
+                    className="gb-adm-enq-app-link"
+                    onClick={() => onOpenModal('student-application')}
+                  >
+                    <span>Open Full Application Form</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive White Enquiry Card */}
+              <div className="gb-adm-enq-card">
+                {enquirySubmitted ? (
+                  <div className="gb-adm-enq-thanks" role="status">
+                    <div className="gb-adm-enq-thanks__badge" aria-hidden="true">✓</div>
+                    <h3>Thank you, {enquirySubmitted.parentName}</h3>
+                    <p>
+                      Your admission enquiry for <strong>{enquirySubmitted.grade}</strong> has been received. Our admissions team will reach out shortly to coordinate your conversation and campus visit.
+                    </p>
+                    <button
+                      type="button"
+                      className="gb-adm-enq-submit"
+                      onClick={() => setEnquirySubmitted(null)}
+                    >
+                      <span>Submit Another Enquiry</span>
+                      <span className="gb-adm-enq-submit__arrow" aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                ) : (
+                  <form className="gb-adm-enq-form" onSubmit={handleEnquirySubmit}>
+                    <div className="gb-adm-enq-form__head">
+                      <h3>Start Your Child&rsquo;s Enquiry</h3>
+                      <p>Fields marked with * are required.</p>
+                    </div>
+
+                    <div className="gb-adm-enq-fields">
+                      <label className="gb-adm-enq-field">
+                        <span>Parent / Guardian Name *</span>
+                        <input
+                          type="text"
+                          name="parentName"
+                          placeholder="Enter full name"
+                          autoComplete="name"
+                          required
+                        />
+                      </label>
+
+                      <label className="gb-adm-enq-field">
+                        <span>Child&rsquo;s Name *</span>
+                        <input
+                          type="text"
+                          name="childName"
+                          placeholder="Enter child’s name"
+                          required
+                        />
+                      </label>
+
+                      <label className="gb-adm-enq-field">
+                        <span>Grade Applying For *</span>
+                        <select name="grade" defaultValue="" required>
+                          <option value="" disabled>Select grade</option>
+                          <option value="Nursery">Nursery</option>
+                          <option value="LKG">LKG</option>
+                          <option value="UKG">UKG</option>
+                          {Array.from({ length: 8 }, (_, idx) => (
+                            <option key={`grade-${idx + 1}`} value={`Grade ${idx + 1}`}>
+                              Grade {idx + 1}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="gb-adm-enq-field">
+                        <span>Preferred Campus Visit Date</span>
+                        <input type="date" name="visitDate" />
+                      </label>
+
+                      <label className="gb-adm-enq-field">
+                        <span>Phone Number *</span>
+                        <input
+                          type="tel"
+                          name="phone"
+                          placeholder="+91 98XXX XXXXX"
+                          autoComplete="tel"
+                          required
+                        />
+                      </label>
+
+                      <label className="gb-adm-enq-field">
+                        <span>Email Address *</span>
+                        <input
+                          type="email"
+                          name="email"
+                          placeholder="name@example.com"
+                          autoComplete="email"
+                          required
+                        />
+                      </label>
+
+                      <label className="gb-adm-enq-field gb-adm-enq-field--wide">
+                        <span>Questions or Learning Notes</span>
+                        <textarea
+                          name="notes"
+                          rows={3}
+                          placeholder="Tell us about your child’s interests or any questions for our team..."
+                        />
+                      </label>
+                    </div>
+
+                    <button type="submit" className="gb-adm-enq-submit">
+                      <span>Send Admission Enquiry</span>
+                      <span className="gb-adm-enq-submit__arrow" aria-hidden="true">→</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
             SECTION 09: THE INVITATION (CONTAINERIZED STAGE CARD WITH GAP TO SECTION 10)
             =================================================================== */}
         <section id="admission-invitation" className="gb-adm-invitation-section" aria-label="The Campus Invitation">
@@ -858,87 +670,13 @@ export function AdmissionsPage({
             </div>
           </div>
         </section>
-
-        {/* ===================================================================
-            SECTION 10: BOTTOM BANNER & APPLICATION FORM DOWNLOAD (ATTACHED TO FOOTER)
-            =================================================================== */}
-        <section className="gb-adm-footer-banner-section" id="admission-download" aria-label="Student Admission Application Download">
-          <div className="gb-adm-bottom-banner">
-            {/* Background image & deep contrast gradient overlay */}
-            <div className="gb-adm-bottom-banner__bg" aria-hidden="true">
-              <img
-                src="/images/scene-15-next-chapter-buses-hd.jpg"
-                alt="GenBright World School buses and campus grounds"
-                className="gb-adm-bottom-banner__bg-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="gb-adm-bottom-banner__gradient" />
-            </div>
-
-            <div className="gb-container gb-adm-bottom-banner__inner">
-              {/* Left Column: Campus View & Contact Details */}
-              <div className="gb-adm-bottom-info">
-                <div className="gb-adm-bottom-campus-thumb">
-                  <img
-                    src="/images/gbws-campus-building.jpg"
-                    alt="GenBright World School Campus main facade"
-                    className="gb-adm-bottom-campus-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="gb-adm-bottom-tags">
-                  <span>Book your campus visit</span>
-                  <span className="gb-adm-bottom-dot" aria-hidden="true">•</span>
-                  <span>Begin an admission enquiry</span>
-                </div>
-                <div className="gb-adm-bottom-contact">
-                  <a href="mailto:admissions@genbright.in" className="gb-adm-bottom-contact-link">
-                    admissions@genbright.in
-                  </a>
-                  <span className="gb-adm-bottom-dot" aria-hidden="true">•</span>
-                  <a href="https://www.genbright.in" target="_blank" rel="noopener noreferrer" className="gb-adm-bottom-contact-link">
-                    www.genbright.in
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Download Application Card */}
-              <div className="gb-adm-download-card">
-                <h3 className="gb-adm-download-title">Student Admission Application Form</h3>
-                <p className="gb-adm-download-subtitle">Nursery to Grade 8</p>
-                <button
-                  type="button"
-                  className="gb-adm-download-btn"
-                  onClick={() => onOpenModal('student-application')}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Open Application Form</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Site-wide Footer */}
       <Footer
         onScrollTo={(id) => onBackHome(id)}
         onOpenModal={onOpenModal}
+        showContactSection={false}
       />
     </div>
   )

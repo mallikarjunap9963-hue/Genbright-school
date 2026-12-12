@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ACADEMIC_ROLES, NON_ACADEMIC_ROLES } from './CareersSection'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import './CommunityPage.css'
@@ -16,6 +18,171 @@ interface CommunityPageProps {
   onOpenAdmissions?: () => void
 }
 
+interface MentorMember {
+  id: string
+  name: string
+  role: string
+  sectionTag: string
+  image: string
+  objectPosition: string
+  description: string
+  focusAreas: string[]
+}
+
+const COMMUNITY_MENTORS: MentorMember[] = [
+  {
+    id: 'mentor-saritha',
+    name: 'SARITHA NARMETHA',
+    role: 'HOA (HEAD OF ADMINISTRATION)',
+    sectionTag: 'Our Mentors',
+    image: '/images/scene-07-leader-04-hd.jpg',
+    objectPosition: '50% 18%',
+    description:
+      'Oversees school administration, daily campus coordination, and parent-school communication at GenBright World School so families and mentors experience warm, seamless support every day.',
+    focusAreas: [
+      'School Administration & Campus Systems',
+      'Parent Communication & Family Support',
+      'Daily Operational Coordination',
+    ],
+  },
+  {
+    id: 'mentor-abinaya',
+    name: 'ABINAYA P',
+    role: 'LEAD MENTOR',
+    sectionTag: 'Our Mentors',
+    image: '/images/mentor-abinaya.png',
+    objectPosition: '50% 15%',
+    description:
+      'Guides mentoring practices across learning spaces, supporting educators and learners in cultivating curiosity, whole-child growth, and thoughtful inquiry at GenBright World School.',
+    focusAreas: [
+      'Curriculum & Inquiry Mentoring',
+      'Educator Guidance & Classroom Culture',
+      'Whole-Child Progress & Reflection',
+    ],
+  },
+  {
+    id: 'mentor-neelima',
+    name: 'Neelima Goel',
+    role: 'Downtime Lead | AI Learning Lead',
+    sectionTag: 'Our Mentors',
+    image: '/images/mentor-neelima.png',
+    objectPosition: '50% 15%',
+    description:
+      'Leads mindful downtime experiences and AI Learning initiatives at GenBright, balancing restorative reflection with responsible, future-ready exploration across learning stages.',
+    focusAreas: [
+      'Mindful Downtime & Student Wellbeing',
+      'AI Learning Integration & Exploration',
+      'Reflective Habits & Responsible Tech',
+    ],
+  },
+]
+
+const SUPPORTIVE_TEAM: MentorMember[] = [
+  {
+    id: 'support-operations',
+    name: 'Campus & Safety Operations',
+    role: 'Operations & Facility Support',
+    sectionTag: 'Supportive Team',
+    image: '/images/scene-07-leader-02-hd.jpg',
+    objectPosition: '50% 18%',
+    description:
+      'Maintains safe, clean, and welcoming learning spaces across classrooms, outdoor play zones, and our seven-acre campus so learners thrive comfortably every day.',
+    focusAreas: [
+      'Campus Safety & Daily Readiness',
+      'Classroom & Outdoor Facility Care',
+      'Healthy Learning Environment Standards',
+    ],
+  },
+  {
+    id: 'support-classroom',
+    name: 'Classroom & Learning Companion',
+    role: 'Mentor Assistant & Student Care',
+    sectionTag: 'Supportive Team',
+    image: '/images/scene-07-leader-03-hd.jpg',
+    objectPosition: '50% 15%',
+    description:
+      'Provides a steady, caring presence beside learners during everyday classroom routines, collaborative projects, and transitions across stages.',
+    focusAreas: [
+      'Daily Classroom Assistance',
+      'Small-Group & Project Support',
+      'Warm Transition & Routine Care',
+    ],
+  },
+  {
+    id: 'support-admin',
+    name: 'Admissions & Parent Coordination',
+    role: 'Administration & Family Care',
+    sectionTag: 'Supportive Team',
+    image: '/images/scene-07-leader-05-hd.jpg',
+    objectPosition: '50% 18%',
+    description:
+      'Supports families through campus visits, admissions conversations, records coordination, and everyday school-home communication with clarity and warmth.',
+    focusAreas: [
+      'Family Enquiries & Campus Tours',
+      'Admissions Records & Onboarding',
+      'Parent Desk Coordination',
+    ],
+  },
+  {
+    id: 'support-wellbeing',
+    name: 'Child Care & Activity Support',
+    role: 'Daily Wellbeing & Guidance',
+    sectionTag: 'Supportive Team',
+    image: '/images/scene-13-educator-guidance-hd.jpg',
+    objectPosition: '28% 20%',
+    description:
+      'Nurtures children during hands-on studio blocks, outdoor activity time, and shared campus routines with attentive care and encouragement.',
+    focusAreas: [
+      'Daily Child Wellbeing & Comfort',
+      'Hands-On Activity Supervision',
+      'Supportive Campus Routines',
+    ],
+  },
+]
+
+const FEATURED_CAREERS = [
+  ACADEMIC_ROLES[0],
+  ACADEMIC_ROLES[1],
+  ACADEMIC_ROLES[2],
+  NON_ACADEMIC_ROLES[0],
+]
+
+function renderCareerIcon(idx: number) {
+  switch (idx) {
+    case 0:
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+          <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+          <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+          <path d="M10 6h4" />
+          <path d="M10 10h4" />
+          <path d="M10 14h4" />
+          <path d="M10 18h4" />
+        </svg>
+      )
+    case 1:
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+        </svg>
+      )
+    case 2:
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+      )
+    default:
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      )
+  }
+}
+
 export function CommunityPage({
   onBackHome,
   onOpenModal,
@@ -29,10 +196,27 @@ export function CommunityPage({
   onOpenAdmissions,
 }: CommunityPageProps) {
   const mainRef = useRef<HTMLElement | null>(null)
+  const [selectedMember, setSelectedMember] = useState<MentorMember | null>(null)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
+
+  useEffect(() => {
+    if (!selectedMember) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedMember(null)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [selectedMember])
 
   // Section entrance animations observer
   useEffect(() => {
@@ -343,7 +527,247 @@ export function CommunityPage({
           </div>
         </section>
 
+        {/* ===================================================================
+            SECTION 03: MENTORS
+            =================================================================== */}
+        <section
+          id="mentors"
+          className="gb-comm-section gb-comm-section--white gb-comm-mentors-section"
+          aria-labelledby="gb-comm-mentors-heading"
+        >
+          <div className="gb-container">
+            <div className="gb-comm-row-card">
+              <div className="gb-comm-circle-header gb-comm-mentors-header">
+                <div className="gb-comm-pill-header">
+                  <span className="gb-comm-pill gb-comm-pill--gold">Mentorship &amp; Guidance</span>
+                </div>
+                <h2 id="gb-comm-mentors-heading" className="gb-comm-circle-title">
+                  <span className="gb-comm-title-dark">OUR </span>
+                  <span className="gb-comm-title-accent">MENTORS</span>
+                </h2>
+              </div>
+
+              <div className="gb-comm-mentors-grid">
+                {COMMUNITY_MENTORS.map((mentor) => (
+                  <button
+                    key={mentor.id}
+                    type="button"
+                    className="gb-comm-mentor-card"
+                    onClick={() => setSelectedMember(mentor)}
+                    aria-label={`View profile and description of ${mentor.name}, ${mentor.role}`}
+                  >
+                    <div className="gb-comm-mentor-photo-wrap">
+                      <img
+                        src={mentor.image}
+                        alt={`${mentor.name} — ${mentor.role}`}
+                        className="gb-comm-mentor-photo"
+                        style={{ objectPosition: mentor.objectPosition }}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <h3 className="gb-comm-mentor-name">{mentor.name}</h3>
+                    <p className="gb-comm-mentor-role">{mentor.role}</p>
+                    <span className="gb-comm-mentor-hint">View Profile →</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            SECTION 04: SUPPORTIVE TEAM (4-CARD GRID)
+            =================================================================== */}
+        <section
+          id="supportive-team"
+          className="gb-comm-section gb-comm-section--cream gb-comm-support-section"
+          aria-labelledby="gb-comm-support-heading"
+        >
+          <div className="gb-container">
+            <div className="gb-comm-row-card">
+              <div className="gb-comm-circle-header gb-comm-mentors-header">
+                <div className="gb-comm-pill-header">
+                  <span className="gb-comm-pill gb-comm-pill--gold">Everyday Campus Care</span>
+                </div>
+                <h2 id="gb-comm-support-heading" className="gb-comm-circle-title">
+                  <span className="gb-comm-title-dark">SUPPORTIVE </span>
+                  <span className="gb-comm-title-accent">TEAM</span>
+                </h2>
+              </div>
+
+              <div className="gb-comm-support-grid">
+                {SUPPORTIVE_TEAM.map((member) => (
+                  <button
+                    key={member.id}
+                    type="button"
+                    className="gb-comm-mentor-card"
+                    onClick={() => setSelectedMember(member)}
+                    aria-label={`View role and description of ${member.name}, ${member.role}`}
+                  >
+                    <div className="gb-comm-mentor-photo-wrap">
+                      <img
+                        src={member.image}
+                        alt={`${member.name} — ${member.role}`}
+                        className="gb-comm-mentor-photo"
+                        style={{ objectPosition: member.objectPosition }}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <h3 className="gb-comm-mentor-name">{member.name}</h3>
+                    <p className="gb-comm-mentor-role">{member.role}</p>
+                    <span className="gb-comm-mentor-hint">View Details →</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            SECTION 05: CAREERS AT GENBRIGHT (EXPLORE CURRENT OPPORTUNITIES)
+            =================================================================== */}
+        <section
+          id="community-careers"
+          className="gb-comm-section gb-comm-section--white gb-comm-careers-section"
+          aria-labelledby="gb-comm-careers-heading"
+        >
+          <div className="gb-container">
+            <div className="gb-comm-row-card">
+              <div className="gb-comm-circle-header gb-comm-careers-header">
+                <div className="gb-comm-pill-header">
+                  <span className="gb-comm-pill gb-comm-pill--gold">Careers at GenBright</span>
+                </div>
+                <h2 id="gb-comm-careers-heading" className="gb-comm-circle-title">
+                  <span className="gb-comm-title-dark">EXPLORE CURRENT </span>
+                  <span className="gb-comm-title-accent">OPPORTUNITIES</span>
+                </h2>
+                <p className="gb-comm-text gb-comm-careers-subtitle">
+                  Ready to take the next step in your education career? Browse our current openings and discover opportunities in teaching, school leadership and campus operations at GenBright World School.
+                </p>
+              </div>
+
+              <div className="gb-comm-careers-layout">
+                {/* Left Column: Horizontal Opportunity Rows */}
+                <div className="gb-comm-careers-list">
+                  {FEATURED_CAREERS.map((role, idx) => (
+                    <article key={role.id} className="gb-comm-career-row">
+                      <div className="gb-comm-career-row__left">
+                        <div className="gb-comm-career-row__icon" aria-hidden="true">
+                          {renderCareerIcon(idx)}
+                        </div>
+                        <div className="gb-comm-career-row__info">
+                          <h3 className="gb-comm-career-row__title">{role.title}</h3>
+                          <p className="gb-comm-career-row__meta">
+                            {role.subtitle} · Mokila, Hyderabad
+                          </p>
+                        </div>
+                      </div>
+
+                      <a href="/careers" className="gb-comm-career-row__apply">
+                        <span>Apply Now</span>
+                        <span aria-hidden="true">›</span>
+                      </a>
+                    </article>
+                  ))}
+
+                  <div className="gb-comm-careers-explore-wrap">
+                    <a href="/careers" className="gb-comm-careers-explore-btn">
+                      <span>Explore More</span>
+                      <span className="gb-comm-careers-explore-btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Column: Spotlight Card */}
+                <aside className="gb-comm-career-spotlight" aria-label="General career enquiries">
+                  <div className="gb-comm-career-spotlight__icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </div>
+
+                  <h3 className="gb-comm-career-spotlight__title">
+                    Don&rsquo;t See the Right Role?
+                  </h3>
+
+                  <span className="gb-comm-career-spotlight__diamond" aria-hidden="true">◇</span>
+
+                  <p className="gb-comm-career-spotlight__copy">
+                    We&rsquo;re always looking for passionate educators, mentors and campus operations professionals. Submit your resume and we&rsquo;ll keep you in mind for future roles at GenBright.
+                  </p>
+
+                  <a href="/careers" className="gb-comm-career-spotlight__btn">
+                    <span>Submit Your Resume</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
+
+      {/* Mentor / Supportive Team Description Popup Modal */}
+      {selectedMember &&
+        createPortal(
+          <div
+            className="gb-comm-member-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gb-comm-member-modal-title"
+            onClick={() => setSelectedMember(null)}
+          >
+            <div
+              className="gb-comm-member-modal"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="gb-comm-member-modal__close"
+                onClick={() => setSelectedMember(null)}
+                aria-label="Close member description"
+              >
+                ×
+              </button>
+
+              <div className="gb-comm-member-modal__header">
+                <div className="gb-comm-member-modal__avatar">
+                  <img
+                    src={selectedMember.image}
+                    alt={`${selectedMember.name} — ${selectedMember.role}`}
+                    style={{ objectPosition: selectedMember.objectPosition }}
+                  />
+                </div>
+                <div className="gb-comm-member-modal__heading">
+                  <span className="gb-comm-member-modal__badge">
+                    {selectedMember.sectionTag}
+                  </span>
+                  <h3 id="gb-comm-member-modal-title" className="gb-comm-member-modal__name">
+                    {selectedMember.name}
+                  </h3>
+                  <p className="gb-comm-member-modal__role">{selectedMember.role}</p>
+                </div>
+              </div>
+
+              <div className="gb-comm-member-modal__body">
+                <p className="gb-comm-member-modal__desc">{selectedMember.description}</p>
+                <div className="gb-comm-member-modal__focus">
+                  <span className="gb-comm-member-modal__focus-label">Key Responsibilities</span>
+                  <ul className="gb-comm-member-modal__list">
+                    {selectedMember.focusAreas.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
 
       {/* Site-wide Footer */}
       <Footer
