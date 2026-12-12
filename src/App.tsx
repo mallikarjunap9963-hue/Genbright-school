@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import { HelpOptions } from './components/HelpOptions'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import { Header } from './components/Header'
@@ -54,6 +55,7 @@ function getInitialView(): ActiveView {
   const stageSlug = pathname.match(/^\/program\/(seed|sprout|sapling|bloom|flourish)$/)?.[1]
   if (stageSlug) return `program-stage:${stageSlug as ProgramStageSlug}`
   if (pathname === '/individual-learning-goals' || pathname === '/ilg') return 'ilg'
+  if (pathname === '/news' && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/news'
   if (pathname === '/events' || pathname === '/news') return 'events'
   if (pathname.startsWith('/events/')) {
     const slug = pathname.slice('/events/'.length).trim()
@@ -135,20 +137,34 @@ function getInitialView(): ActiveView {
   return 'home'
 }
 
-export function App() {
+export function App({ showWelcome }: { showWelcome: boolean }) {
   const [activeView, setActiveView] = useState<ActiveView>(getInitialView)
   const explorePage = EXPLORE_NAV_ITEMS.find(({ href }) => href === activeView)
   const activeProgramStage = activeView.startsWith('program-stage:')
     ? STAGE_COMMUNITIES.find(({ id }) => id === `stage-${activeView.slice('program-stage:'.length)}`)
     : undefined
   const [activeScene, setActiveScene] = useState<string>('scene-01')
-  const [activeModal, setActiveModal] = useState<string | null>('campus-welcome')
+  const [activeModal, setActiveModal] = useState<string | null>(null)
+  const welcomePending = useRef(showWelcome)
+  const entryView = useRef(activeView)
   const [chatOpen, setChatOpen] = useState(false)
   const [showLoader, setShowLoader] = useState(
     () =>
+      showWelcome &&
       getInitialView() !== 'calendar' &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+
+  useEffect(() => {
+    if (activeView !== entryView.current || activeModal || chatOpen) welcomePending.current = false
+    if (!welcomePending.current) return
+    const timer = window.setTimeout(() => {
+      welcomePending.current = false
+      setShowLoader(false)
+      setActiveModal('campus-welcome')
+    }, 5000)
+    return () => window.clearTimeout(timer)
+  }, [activeView, activeModal, chatOpen])
 
   useEffect(() => {
     const pageNames: Partial<Record<ActiveView, string>> = {
@@ -376,7 +392,7 @@ export function App() {
     const scrollToLinkedSection = () => {
       const hash = window.location.hash.slice(1)
       const id = activeView === 'home' && hash === 'scene-10' ? 'gb-home-news-heading' : hash
-      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'scene-07', 'our-advisors', 'social-media']
+      const targets = ['scene-06', 'gb-home-news-heading', 'scene-13', 'section-03', 'section-04', 'campus-visits', 'learning-centres', 'life-skills', 'four-pillars', 'our-story', 'our-founders', 'scene-07', 'our-advisors', 'social-media']
       const isJourneyStage = activeView === 'journey' && id.startsWith('stage-')
       if (!id || (!explorePage && activeView !== 'learning' && activeView !== 'life' && activeView !== 'community' && activeView !== 'admissions' && !isJourneyStage && !targets.includes(id))) return
       cancelAnimationFrame(frame)
@@ -563,6 +579,9 @@ export function App() {
       ) {
         return
       }
+
+      // Keep footer deep links intact, including native same-page fragment navigation.
+      if (anchor.hash && anchor.closest('.gb-ref-footer')) return
 
       if (href.startsWith('/')) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
@@ -925,7 +944,7 @@ export function App() {
         <div className="gb-floating-social" aria-label="Social media quick links">
           <a
             className="gb-floating-social__btn gb-floating-social__btn--instagram"
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/genbright_worldschool/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow GenBright on Instagram"
@@ -939,7 +958,7 @@ export function App() {
           </a>
           <a
             className="gb-floating-social__btn gb-floating-social__btn--facebook"
-            href="https://www.facebook.com/"
+            href="https://www.facebook.com/p/GenBright-World-School-61587051952252/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow GenBright on Facebook"
@@ -951,7 +970,7 @@ export function App() {
           </a>
           <a
             className="gb-floating-social__btn gb-floating-social__btn--youtube"
-            href="https://www.youtube.com/"
+            href="https://www.youtube.com/@GenBrightWorldSchool-i6k"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Subscribe to GenBright on YouTube"
@@ -993,27 +1012,7 @@ export function App() {
               ×
             </button>
           </div>
-          <p>Connect with our team about admissions or a campus visit.</p>
-          <button
-            type="button"
-            className="gb-chat-widget__action"
-            onClick={() => {
-              setChatOpen(false)
-              handleOpenModal('admissions')
-            }}
-          >
-            Talk to our admissions team
-          </button>
-          <button
-            type="button"
-            className="gb-chat-widget__action gb-chat-widget__action--secondary"
-            onClick={() => {
-              setChatOpen(false)
-              handleOpenModal('parent-portal')
-            }}
-          >
-            Parent portal help
-          </button>
+          <HelpOptions />
         </section>
       )}
       <button

@@ -348,7 +348,7 @@ function NewsSections({ onOpenModal }: { onOpenModal: (id: string) => void }) {
               <div className="gb-bt-card-overlay" aria-hidden="true" />
             </button>
 
-            <button type="button" className="gb-bt-card" onClick={() => onOpenModal('archives-enquiry')} aria-label="Archives">
+            <button id="news-archives" type="button" className="gb-bt-card" onClick={() => onOpenModal('archives-enquiry')} aria-label="Archives">
               <img
                 src="/images/scene-03-learner-hands-on-hd.jpg"
                 alt="GenBright school archives"

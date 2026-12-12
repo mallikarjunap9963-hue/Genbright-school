@@ -15,6 +15,21 @@
 }
 
 /* HERO */
+.gb-cal-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-top: 1rem;
+  color: #465b69;
+  font-size: .9rem;
+}
+
+.gb-cal-breadcrumb a {
+  color: #003366;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .gb-cal-hero {
   background: transparent;
   padding: 2.25rem 0 1.25rem;

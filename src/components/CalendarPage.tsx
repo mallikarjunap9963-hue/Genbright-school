@@ -48,6 +48,15 @@ export function CalendarPage({
       />
 
       <main className="gb-cal-main">
+        <nav className="gb-cal-container gb-cal-breadcrumb" aria-label="Breadcrumb">
+          <a href="/" onClick={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            onBackHome()
+          }}>Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Calendar</span>
+        </nav>
         <AcademicCalendarSection headingLevel="h1" id="academic-calendar-2026-27" />
       </main>
 

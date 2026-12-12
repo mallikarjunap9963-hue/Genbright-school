@@ -976,9 +976,6 @@ export const StoryScenesList = React.memo(function StoryScenesList({
 
                           {/* Bottom Name & Designation Panel */}
                           <div className="gb-scene07-slide__info">
-                            <div className="gb-scene07-slide__header-row">
-                              <span className="gb-scene07-slide__kicker">PEOPLE BEHIND THIS SCHOOL</span>
-                            </div>
                             <h3 className="gb-scene07-slide__name">{FOUNDERS_AND_LEADERS[0].name}</h3>
                             <p className="gb-scene07-slide__designation">{FOUNDERS_AND_LEADERS[0].designation}</p>
                           </div>

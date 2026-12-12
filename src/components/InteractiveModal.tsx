@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SchoolForm } from './SchoolForm'
 import { getSchoolForm } from '../data/schoolForms'
-import { BRAND_FILM_VOICEOVER } from '../data/storyScenes'
+import { BRAND_FILM_VOICEOVER, BRAND_INFO } from '../data/storyScenes'
 
 interface InteractiveModalProps {
   modalId: string | null
@@ -189,6 +189,14 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
               </div>
             )}
 
+            {(modalId === 'safeguarding' || modalId === 'accessibility') && (
+              <div className="gb-modal-editorial">
+                <h3>{modalId === 'safeguarding' ? 'Child Safeguarding' : 'Accessibility and Website Policies'}</h3>
+                <p>Please contact the school to request this policy.</p>
+                <a href={`mailto:${BRAND_INFO.email}`}>Email the school</a>
+              </div>
+            )}
+
             {modalId === 'terms' && (
               <div className="gb-modal-editorial">
                 <h3>Website Terms</h3>
@@ -196,7 +204,7 @@ export function InteractiveModal({ modalId, onClose }: InteractiveModalProps) {
               </div>
             )}
 
-            {!['parent-portal', 'student-portal', 'founder-letter', 'film-voiceover', 'bright-times', 'privacy', 'terms'].includes(modalId) && (
+            {!['parent-portal', 'student-portal', 'founder-letter', 'film-voiceover', 'bright-times', 'privacy', 'safeguarding', 'accessibility', 'terms'].includes(modalId) && (
               <SchoolForm key={modalId} route={{ kind: 'community-enquiry' }} />
             )}
           </>

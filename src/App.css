@@ -4512,6 +4512,12 @@ img {
   color: #829b70;
 }
 
+.gb-ref-footer__legal-group a {
+  color: #ffc548;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .gb-ref-footer__bar-dot {
   color: rgba(255, 255, 255, 0.45);
 }
@@ -10216,6 +10222,16 @@ html:has(.gb-campus-welcome) {
   color: #ffffff !important;
 }
 
+#scene-07 .gb-scene07-clean-content {
+  min-width: 0;
+}
+
+#scene-07 .gb-scene07-clean-heading,
+#scene-07 .gb-scene07-clean-heading span {
+  text-transform: none !important;
+  text-wrap: balance;
+}
+
 #scene-07 .gb-ref-title__dark,
 #scene-07 .gb-scene07-clean-heading {
   color: #ffffff !important;
@@ -11607,8 +11623,16 @@ html:has(.gb-campus-welcome) {
   margin-bottom: 0 !important;
 }
 
-/* White homepage sections rely on .gb-story-main gap so they never double-stack white space */
-.gb-story-main > #scene-06.gb-scene,
+.gb-story-main > #scene-06.gb-scene {
+  background: #771bc8 !important;
+  padding-block: clamp(1.5rem, 3vw, 3rem) !important;
+}
+
+#scene-06 .gb-scene06-title__dark,
+#scene-06 .gb-scene06-copy {
+  color: #fff !important;
+}
+
 .gb-story-main > #scene-04.gb-scene {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
@@ -11628,8 +11652,8 @@ html:has(.gb-campus-welcome) {
   box-shadow: none !important;
 }
 
-/* Keep the index-page section surfaces consistently white; preserve the media hero. */
-#root .gb-app .gb-story-main > *:not(#scene-01),
+/* The hero, campus tour and founder sections have their own backgrounds. */
+#root .gb-app .gb-story-main > *:not(#scene-01, #scene-06, #scene-07),
 .gb-home-contact {
   background: #ffffff !important;
 }
@@ -11648,14 +11672,35 @@ html:has(.gb-campus-welcome) {
   color: #475569 !important;
 }
 
-/* Keep the Scene 07 heritage section white like the rest of the index page. */
-#scene-07.gb-scene {
-  background-color: #ffffff !important;
+/* Founder and school heritage */
+#scene-07 .gb-scene07-slide__scrim {
+  background: linear-gradient(to top, rgba(7, 27, 41, .32), transparent 45%);
+}
+
+#scene-07 .gb-scene07-slide__info {
+  background: #102d40;
+  border-top: 3px solid #ffc548;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 1.15rem;
+}
+
+#scene-07 .gb-scene07-slide__name {
+  color: #a6f2d2 !important;
+  text-transform: none !important;
+  text-shadow: none;
+}
+
+#scene-07 .gb-scene07-slide__designation {
+  color: #fff6e6 !important;
+  font-size: 1rem !important;
+}
+
+.gb-story-main > #scene-07.gb-scene {
+  background: #00aa68 !important;
 }
 
 #scene-07 .gb-ref-title__dark,
 #scene-07 .gb-scene07-clean-heading {
-  color: #092b47 !important;
+  color: #271331 !important;
 }
 
 #scene-07 .gb-ref-title__grey {
@@ -11664,19 +11709,29 @@ html:has(.gb-campus-welcome) {
 
 #scene-07 .gb-scene07-clean-copy,
 #scene-07 .gb-scene07-clean-content p {
-  color: #475569 !important;
+  color: #17261e !important;
 }
 
 #scene-07 .gb-scene07-clean-metric strong {
-  color: #092b47 !important;
+  color: #ffc548 !important;
 }
 
 #scene-07 .gb-scene07-clean-metric span {
-  color: #475569 !important;
+  color: #17261e !important;
 }
 
 #scene-07 .gb-scene07-clean-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.4vw, 1.5rem);
+  margin-bottom: 0;
   border-color: rgba(9, 43, 71, 0.2) !important;
+}
+
+@media (max-width: 560px) {
+  #scene-07 .gb-scene07-clean-metric strong {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
 }
 
 /* Use the same vertical rhythm for every index-page section after the hero. */
@@ -11729,3 +11784,23 @@ html:has(.gb-campus-welcome) {
     padding-block: var(--gb-index-section-space) !important;
   }
 }
+
+.gb-chat-widget { max-height: calc(100dvh - 105px); overflow-y: auto; }
+.gb-help-options { display: grid; grid-template-columns: 48px 48px 1fr; gap: .65rem; }
+.gb-help-options > * { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.gb-help-call { background: #fff0c9; color: #483613; }
+.gb-help-whatsapp { background: #dff5e8; color: #096b42; }
+.gb-help-ai { background: #102f4c; color: white; }
+.gb-help-options > :hover { filter: brightness(.95); }
+.gb-school-chat__back { border: 0; padding: .4rem 0; background: transparent; color: #174d43; cursor: pointer; }
+.gb-school-chat__log { display: flex; flex-direction: column; gap: .65rem; max-height: min(40dvh, 20rem); overflow: auto; padding: .85rem; margin: .5rem 0 .75rem; border-radius: 14px; background: #f5f6f3; overflow-wrap: anywhere; }
+.gb-school-chat__welcome > strong { display: block; margin-bottom: .3rem; font-size: 1.15rem; color: #102f4c; }
+.gb-school-chat__welcome button { display: block; margin: .4rem 0; border: 1px solid #cbd8cf; padding: .45rem .7rem; border-radius: 1rem; background: white; color: #174d43; cursor: pointer; font: inherit; font-size: .83rem; }
+.gb-school-chat__log .gb-chat-bubble { align-self: flex-start; max-width: 92%; margin: 0; padding: .65rem .85rem; border-radius: 12px 12px 12px 3px; color: #173748; background: white; }
+.gb-school-chat__log .gb-chat-bubble--user { align-self: flex-end; background: #102f4c; color: white; border-radius: 12px 12px 3px 12px; }
+.gb-chat-bubble strong { display: block; margin-bottom: .2rem; font-size: .72rem; }
+.gb-school-chat form { display: flex; align-items: center; gap: .4rem; border: 1px solid #a4b6ad; border-radius: 24px; padding: .25rem; background: white; }
+.gb-school-chat form:focus-within { outline: 2px solid #34705e; }
+.gb-school-chat input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: .5rem .65rem; font: inherit; }
+.gb-school-chat form button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #102f4c; color: white; font-size: 1.4rem; cursor: pointer; }
+.gb-school-chat form button:disabled { opacity: .5; }

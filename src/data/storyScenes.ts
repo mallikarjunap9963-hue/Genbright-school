@@ -190,7 +190,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'Students reading, calculating, and inquiring together in a sunlit Cambridge classroom',
     theme: 'white',
     primaryCta: { label: 'Explore Academics', actionType: 'scroll', target: 'scene-08', homeHref: '/learning#four-pillars' },
-    secondaryCta: { label: "Find Your Child's Programme", actionType: 'modal', target: 'admissions' },
+    secondaryCta: { label: "Find Your Child's Programme", actionType: 'modal', target: 'admissions', homeHref: '/program' },
   },
   {
     id: 'scene-06',

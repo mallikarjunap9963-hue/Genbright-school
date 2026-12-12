@@ -3,8 +3,9 @@ import './TestimonialsSection.css'
 
 const stories = [
   {
-    image: '/images/scene-08-centre-community-hd.jpg',
-    alt: 'GenBright learners spending time together',
+    parentName: 'Ananya Rao',
+    grade: 2,
+    image: '/images/sample-parents/ananya.jpg',
     theme: 'Learning',
     source: 'LEARNING',
     badgeChar: 'L',
@@ -13,8 +14,9 @@ const stories = [
     text: 'We love how learning encourages children to ask questions, explore ideas, and discover what interests them.',
   },
   {
-    image: '/images/scene-12-community-educators-hd.jpg',
-    alt: 'GenBright educators working with learners',
+    parentName: 'Karthik Menon',
+    grade: 4,
+    image: '/images/sample-parents/karthik.jpg',
     theme: 'Confidence',
     source: 'CONFIDENCE',
     badgeChar: 'C',
@@ -23,8 +25,9 @@ const stories = [
     text: 'It means a lot to see children grow more confident sharing their ideas and trying something new.',
   },
   {
-    image: '/images/scene-13-educator-community.jpg',
-    alt: 'A GenBright educator supporting a learner',
+    parentName: 'Meera Shah',
+    grade: 1,
+    image: '/images/sample-parents/meera.jpg',
     theme: 'Belonging',
     source: 'BELONGING',
     badgeChar: 'B',
@@ -33,8 +36,9 @@ const stories = [
     text: 'A caring community helps every child feel welcomed, supported, and comfortable being themselves.',
   },
   {
-    image: '/images/scene-12-community-partners-hd.jpg',
-    alt: 'GenBright families and community partners',
+    parentName: 'Arjun Reddy',
+    grade: 5,
+    image: '/images/sample-parents/arjun.jpg',
     theme: 'Community',
     source: 'COMMUNITY',
     badgeChar: 'G',
@@ -92,7 +96,7 @@ export function TestimonialsSection() {
           <h2 id="gb-testimonials-title">
             Voices from <span>GenBright families.</span>
           </h2>
-          <p>We’re gathering reflections from GenBright families. Their experiences will be shared here soon.</p>
+          <p>These sample stories use fictional names, example classes, and AI-generated portraits.</p>
         </div>
 
         <div className="gb-testimonials__carousel">
@@ -134,7 +138,7 @@ export function TestimonialsSection() {
                     <div className="gb-testimonial-card__footer">
                       <div className="gb-testimonial-card__footer-left">
                         <div className="gb-testimonial-card__stars" aria-hidden="true">★★★★★</div>
-                        <span className="gb-testimonial-card__label">VERIFIED FAMILY STORY</span>
+                        <span className="gb-testimonial-card__label">SAMPLE FAMILY STORY</span>
                       </div>
                       <div className="gb-testimonial-card__footer-right">
                         <strong>{story.date}</strong>
@@ -144,10 +148,10 @@ export function TestimonialsSection() {
                   </div>
 
                   <div className="gb-testimonial-card__profile">
-                    <img src={story.image} alt={story.alt} loading="lazy" decoding="async" />
+                    <img src={story.image} alt="" loading="lazy" decoding="async" />
                     <div>
-                      <strong>GenBright Family</strong>
-                      <span>{story.theme}</span>
+                      <strong>{story.parentName}</strong>
+                      <span>Parent of a Grade {story.grade} student</span>
                     </div>
                   </div>
                 </article>
