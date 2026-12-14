@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { HomeContactSection } from './HomeContactSection'
 import { HERO_VIDEO_REELS } from '../data/storyScenes'
 import { PROGRAM_STAGE_STORIES, type StageStoryBlock } from '../data/programStageDetails'
 import type { StageCommunity } from './JourneyPage'
@@ -597,6 +598,8 @@ export function ProgramStagePage({
           </nav>
         </section>
       </main>
+
+      <HomeContactSection />
 
       <div ref={footerWrapRef} className="gb-gs-footer-pipeline">
         <ScrollPipelineCurve variant="footer-end" containerRef={footerWrapRef} />

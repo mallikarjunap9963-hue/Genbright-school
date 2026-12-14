@@ -12,6 +12,7 @@ import {
   getEventPreview,
   type EventImage,
 } from '../data/eventsNews'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './EventDetailPage.css'
 
 interface EventDetailPageProps {
@@ -40,11 +41,9 @@ export function EventDetailPage({
   const [carouselIndex, setCarouselIndex] = useState(0)
   const [copiedLink, setCopiedLink] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
-  const heroFrameRef = useRef<HTMLButtonElement>(null)
   const stickyRightRef = useRef<HTMLDivElement>(null)
   const galleryRefs = useRef<(HTMLButtonElement | null)[]>([])
 
-  const currentIndex = EVENTS_NEWS_ITEMS.findIndex((item) => item.slug === slug)
   const event = getEventBySlug(slug)
 
   const storyPhotos = useMemo<EventImage[]>(() => {
@@ -81,16 +80,29 @@ export function EventDetailPage({
     let rafId = 0
     const syncActiveCard = () => {
       rafId = 0
+      const isStickyStack = window.innerWidth > 980
       let nextIdx = 0
-      let bestDist = Infinity
-      galleryRefs.current.forEach((card, idx) => {
-        if (!card) return
-        const dist = Math.abs(card.getBoundingClientRect().top - 110)
-        if (dist < bestDist) {
-          bestDist = dist
-          nextIdx = idx
-        }
-      })
+
+      if (isStickyStack) {
+        galleryRefs.current.forEach((card, idx) => {
+          if (!card) return
+          const stickyTop = 96 + idx * 14
+          if (card.getBoundingClientRect().top <= stickyTop + 48) {
+            nextIdx = idx
+          }
+        })
+      } else {
+        let bestDist = Infinity
+        galleryRefs.current.forEach((card, idx) => {
+          if (!card) return
+          const dist = Math.abs(card.getBoundingClientRect().top - 110)
+          if (dist < bestDist) {
+            bestDist = dist
+            nextIdx = idx
+          }
+        })
+      }
+
       setActiveGalleryIndex((prev) => (prev === nextIdx ? prev : nextIdx))
     }
 
@@ -111,7 +123,21 @@ export function EventDetailPage({
   const scrollToGalleryMoment = (idx: number) => {
     setActiveGalleryIndex(idx)
     const targetCard = galleryRefs.current[idx]
+    const rightCol = stickyRightRef.current
     if (!targetCard || typeof window === 'undefined') return
+
+    if (window.innerWidth > 980 && rightCol) {
+      const firstCard = galleryRefs.current[0]
+      const cardHeight = firstCard?.offsetHeight ?? targetCard.offsetHeight
+      const computedStyle = window.getComputedStyle(rightCol)
+      const gapPx = parseFloat(computedStyle.rowGap || computedStyle.gap || '32') || 32
+      const rightColTop = rightCol.getBoundingClientRect().top + window.scrollY
+      const stickyTop = 96 + idx * 14
+      const targetY = Math.max(0, rightColTop - stickyTop + idx * (cardHeight + gapPx))
+      window.scrollTo({ top: targetY, behavior: 'smooth' })
+      return
+    }
+
     const targetY = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - 96)
     window.scrollTo({ top: targetY, behavior: 'smooth' })
   }
@@ -149,33 +175,6 @@ export function EventDetailPage({
 
     targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [slug])
-
-  // Subtle scroll parallax on the hero photograph
-  useEffect(() => {
-    const frameEl = heroFrameRef.current
-    if (!frameEl || typeof window === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let rafId = 0
-    const updateParallax = () => {
-      rafId = 0
-      const rect = frameEl.getBoundingClientRect()
-      const viewportHeight = window.innerHeight || 800
-      const progress = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - viewportHeight / 2) / viewportHeight))
-      frameEl.style.setProperty('--nd-parallax-y', `${(progress * -18).toFixed(1)}px`)
-    }
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateParallax)
-    }
-
-    updateParallax()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (rafId) window.cancelAnimationFrame(rafId)
-    }
   }, [slug])
 
   // Lightbox keyboard navigation (Escape, ArrowLeft, ArrowRight)
@@ -224,12 +223,6 @@ export function EventDetailPage({
     )
   }
 
-  const prevEvent = currentIndex > 0 ? EVENTS_NEWS_ITEMS[currentIndex - 1] : null
-  const nextEvent =
-    currentIndex >= 0 && currentIndex < EVENTS_NEWS_ITEMS.length - 1
-      ? EVENTS_NEWS_ITEMS[currentIndex + 1]
-      : null
-
   const { headline, subtitle } = splitStoryTitle(event.title)
 
   // Split sentences carefully while keeping initials like "M." intact
@@ -270,56 +263,14 @@ export function EventDetailPage({
   return (
     <main className="gb-nd-page" ref={pageRef} key={slug}>
       {/* =====================================================================
-          SECTION 1 – NEWS HERO
+          SECTION 1 – NEWS HERO (Story Photo Hero Banner + Text Overlay)
           ===================================================================== */}
-      <header className="gb-nd-hero" aria-labelledby="gb-nd-hero-title">
+      <header
+        className="gb-nd-hero"
+        style={{ backgroundImage: `url("${event.image.src}")` }}
+        aria-labelledby="gb-nd-hero-title"
+      >
         <div className="gb-container">
-          <div
-            className="gb-nd-hero__topbar gb-nd-enter"
-            style={{ '--nd-delay': '40ms' } as CSSProperties}
-          >
-            <nav aria-label="Breadcrumb">
-              <ol className="gb-nd-breadcrumbs">
-                <li>
-                  <a
-                    href="/"
-                    className="gb-nd-breadcrumbs__link gb-nd-underline"
-                    onClick={(e) => handleLinkClick(e, onBackHome)}
-                  >
-                    Home
-                  </a>
-                </li>
-                <li aria-hidden="true" className="gb-nd-breadcrumbs__sep">
-                  /
-                </li>
-                <li>
-                  <a
-                    href="/media"
-                    className="gb-nd-breadcrumbs__link gb-nd-underline"
-                    onClick={(e) => handleLinkClick(e, onBackToEvents)}
-                  >
-                    Media
-                  </a>
-                </li>
-                <li aria-hidden="true" className="gb-nd-breadcrumbs__sep">
-                  /
-                </li>
-                <li aria-current="page" className="gb-nd-breadcrumbs__current">
-                  {headline}
-                </li>
-              </ol>
-            </nav>
-
-            <a
-              href="/media"
-              className="gb-nd-back-pill"
-              onClick={(e) => handleLinkClick(e, onBackToEvents)}
-            >
-              <span className="gb-nd-back-pill__arrow" aria-hidden="true">←</span>
-              <span>All Media</span>
-            </a>
-          </div>
-
           <div className="gb-nd-hero__header">
             <div
               className="gb-nd-meta-row gb-nd-enter"
@@ -367,25 +318,13 @@ export function EventDetailPage({
               {heroIntro}
             </p>
           </div>
-
-          <figure className="gb-nd-hero__media-wrap">
-            <button
-              ref={heroFrameRef}
-              type="button"
-              className="gb-nd-hero__frame"
-              onClick={() => openPhotoInLightbox(event.image.src)}
-              aria-label={`View larger photograph: ${event.image.alt}`}
-            >
-              <img
-                src={event.image.src}
-                alt={event.image.alt}
-                className="gb-nd-hero__img"
-              />
-              <span className="gb-nd-hero__zoom-tag">Click to enlarge</span>
-            </button>
-            <figcaption className="gb-nd-hero__caption">{event.image.alt}</figcaption>
-          </figure>
         </div>
+
+        <HeroBreadcrumb
+          currentLabel={headline}
+          parentItem={{ label: 'Media', href: '/media' }}
+          onBackHome={onBackHome}
+        />
       </header>
 
       {/* =====================================================================
@@ -396,7 +335,6 @@ export function EventDetailPage({
           <div className="gb-container">
             <div className="gb-nd-article__header gb-nd-reveal">
               <div>
-                <span className="gb-nd-eyebrow">CAMPUS STORY</span>
                 <h2 id="gb-nd-article-heading" className="gb-nd-section-heading">
                   Inside the <em>Experience</em>
                 </h2>
@@ -481,7 +419,6 @@ export function EventDetailPage({
             <div className="gb-nd-sticky-left">
               <div className="gb-nd-sticky-panel">
                 <div className="gb-nd-sticky-header gb-nd-reveal">
-                  <span className="gb-nd-eyebrow">IN PICTURES</span>
                   <h2 id="gb-nd-gallery-heading" className="gb-nd-sticky-title">
                     <span className="gb-nd-sticky-title__lead">Photo</span>
                     <span className="gb-nd-sticky-title__accent">GALLERY</span>
@@ -503,9 +440,9 @@ export function EventDetailPage({
                           Moment {String(activeGalleryIndex + 1).padStart(2, '0')} /{' '}
                           {String(storyPhotos.length).padStart(2, '0')}
                         </span>
-                        <h3 className="gb-nd-sticky-moment__heading">
+                        <p className="gb-nd-sticky-moment__heading">
                           {activePhoto.alt}
-                        </h3>
+                        </p>
                         <p className="gb-nd-sticky-moment__copy">
                           {bodySentences[activeGalleryIndex % Math.max(1, bodySentences.length)] ?? event.description}
                         </p>
@@ -698,15 +635,6 @@ export function EventDetailPage({
                     <span>Read {activeShort}</span>
                     <span aria-hidden="true">&rsaquo;</span>
                   </a>
-
-                  <a
-                    href="/media"
-                    className="gb-nd-carousel-all gb-nd-underline"
-                    onClick={(e) => handleLinkClick(e, onBackToEvents)}
-                  >
-                    <span>View All Stories</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
                 </div>
               </div>
 
@@ -745,7 +673,6 @@ export function EventDetailPage({
               <strong className="gb-nd-orbit-orb__title">
                 {splitStoryTitle(story.title).headline}
               </strong>
-              <span className="gb-nd-orbit-orb__pill">Read Story →</span>
             </span>
           </a>
         ))}
@@ -761,40 +688,6 @@ export function EventDetailPage({
           <p className="gb-nd-orbit-copy">
             GenBright’s joyful, child-centred journey nurtures curiosity, confidence and meaningful connections across every learning stage.
           </p>
-
-          <nav className="gb-nd-orbit-nav" aria-label="Previous and next articles">
-            {prevEvent && (
-              <a
-                href={`/media/${prevEvent.slug}`}
-                className="gb-nd-orbit-nav__btn"
-                title={prevEvent.title}
-                onClick={(e) => handleLinkClick(e, () => onSelectEvent(prevEvent.slug))}
-              >
-                <span className="gb-nd-pager__arrow" aria-hidden="true">←</span>
-                <span>Previous</span>
-              </a>
-            )}
-
-            <a
-              href="/media"
-              className="gb-nd-back-btn"
-              onClick={(e) => handleLinkClick(e, onBackToEvents)}
-            >
-              <span>All Media</span>
-            </a>
-
-            {nextEvent && (
-              <a
-                href={`/media/${nextEvent.slug}`}
-                className="gb-nd-orbit-nav__btn"
-                title={nextEvent.title}
-                onClick={(e) => handleLinkClick(e, () => onSelectEvent(nextEvent.slug))}
-              >
-                <span>Next</span>
-                <span className="gb-nd-pager__arrow" aria-hidden="true">→</span>
-              </a>
-            )}
-          </nav>
         </div>
       </section>
 

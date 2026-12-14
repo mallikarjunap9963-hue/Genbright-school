@@ -220,17 +220,6 @@ function renderSocialPlatformIcon(platform: 'instagram' | 'facebook' | 'youtube'
   )
 }
 
-function renderAllMediaIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </svg>
-  )
-}
-
 export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const [hashtagIndex, setHashtagIndex] = useState(0)
@@ -386,18 +375,15 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
       </section>
 
       {/* Editorial Media Cards Grid + Pagination */}
-      <section className="gb-en-grid-section" id="events-grid-top" aria-label="All media">
+      <section className="gb-en-grid-section" id="events-grid-top" aria-labelledby="gb-en-news-title">
         <div className="gb-container">
           <div className="gb-en-grid-header">
-            <h2 className="gb-en-grid-header__title">
-              <span className="gb-en-grid-header__icon" aria-hidden="true">
-                {renderAllMediaIcon()}
-              </span>
-              <span>All Media</span>
+            <h2 id="gb-en-news-title" className="gb-en-grid-header__title">
+              <span>LATEST</span>{' '}
+              <span className="gb-en-grid-header__accent">NEWS</span>
             </h2>
-            <p className="gb-en-grid-header__meta">
-              Showing {paginatedEvents.length} of {gridEvents.length}{' '}
-              {gridEvents.length === 1 ? 'story' : 'stories'}
+            <p className="gb-en-grid-header__subtitle">
+              Stories, campus milestones, celebrations, and everyday learning moments from across the GenBright community.
             </p>
           </div>
 

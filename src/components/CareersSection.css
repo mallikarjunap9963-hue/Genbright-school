@@ -10,8 +10,8 @@
 
 .gb-car-openings {
   padding: clamp(2.25rem, 3.8vw, 3.25rem) 0;
-  border-top: 1px solid rgba(3, 30, 60, 0.08);
-  background: #faf9f5;
+  border-top: 0;
+  background: #ffffff;
 }
 
 .gb-car-banner {
@@ -19,49 +19,48 @@
   grid-template-columns: 1fr 1.05fr;
   align-items: center;
   gap: clamp(1rem, 3vw, 3rem);
-  padding: clamp(1rem, 2vw, 2rem);
-  background: #f2eddf;
-  border: 1px solid #e3dccb;
-  border-radius: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 .gb-car-intro {
-  padding: clamp(1rem, 3vw, 3.5rem);
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0;
 }
 .gb-car-kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: .7rem;
-  color: #355749;
-  font-size: .8rem;
-  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: var(--car-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .12em;
-}
-.gb-car-kicker::before {
-  content: '';
-  width: 2rem;
-  height: 3px;
-  background: #ac7727;
+  letter-spacing: 0.14em;
 }
 #gb-car-openings-title {
-  margin: 1rem 0;
-  color: #112e37 !important;
-  font-size: clamp(2.4rem, 4.2vw, 4.8rem);
-  line-height: 1.04;
-  letter-spacing: -.045em;
-  text-transform: none !important;
+  margin: 0 0 0.85rem;
+  color: var(--car-navy) !important;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase !important;
 }
 #gb-car-openings-title em {
   display: block;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  color: #39614c;
-  text-transform: none !important;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-style: normal;
+  font-weight: 800;
+  color: var(--car-gold);
+  text-transform: uppercase !important;
 }
 .gb-car-banner p {
   margin: 0;
-  max-width: 40ch;
-  color: #344943;
+  max-width: 44ch;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  color: #000000;
   line-height: 1.65;
 }
 .gb-car-banner img {
@@ -107,7 +106,31 @@
   color: var(--car-gold);
 }
 
-/* ROLE GROUPS */
+/* TWO ROLE SECTIONS (ACADEMIC ROLES & NON-ACADEMIC ROLES) */
+.gb-car-roles-section {
+  background: #ffffff;
+  border-top: 1px solid rgba(3, 30, 60, 0.08);
+}
+
+.gb-car-roles-section--alt {
+  background: #ffffff;
+}
+
+.gb-car-wrap .gb-car-section-title {
+  margin: 0 !important;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--car-navy);
+}
+
+.gb-car-wrap .gb-car-section-title span {
+  color: var(--car-gold);
+}
+
 .gb-car-group + .gb-car-group {
   margin-top: clamp(2.25rem, 3.8vw, 3rem);
 }
@@ -207,7 +230,7 @@
   gap: 0.3rem;
 }
 
-.gb-car-role-card__title {
+.gb-car-wrap .gb-car-role-card__title {
   margin: 0;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(1.35rem, 2vw, 1.8rem);
@@ -426,7 +449,7 @@
 .gb-car-form__head p {
   margin: 0;
   font-size: 0.86rem;
-  color: #64748b;
+  color: #000000;
 }
 
 .gb-car-form__tracks {

@@ -113,7 +113,11 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/campus">Campus &amp; Experiences</a>
+                <a href="/individual-learning-goals">Individual Learning Goals</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/life">Life at GenBright</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -128,7 +132,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
             <ul className="gb-ref-footer__list">
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/stories">Gallery &amp; Stories</a>
+                <a href="/gallery">Gallery &amp; Stories</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -137,6 +141,10 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               <li>
                 <span className="gb-ref-footer__dot">•</span>
                 <a href="/media#news-archives">Archives</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/community#mentors">Mentors &amp; Community</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -155,7 +163,15 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
             <ul className="gb-ref-footer__list">
               <li>
                 <span className="gb-ref-footer__dot">•</span>
+                <a href="/campus">Campus &amp; Experiences</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
                 <a href="/weekend-club">Weekend Club</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/media#bright-times">Bright Times</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -164,10 +180,6 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               <li>
                 <span className="gb-ref-footer__dot">•</span>
                 <button type="button" onClick={() => onOpenModal('student-portal')}>Student Portal</button>
-              </li>
-              <li>
-                <span className="gb-ref-footer__dot">•</span>
-                <a href="/media#bright-times">Bright Times</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -189,6 +201,18 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
                   </svg>
                 </span>
                 <span className="gb-ref-footer__visit-text">{BRAND_INFO.address}</span>
+              </div>
+
+              {/* PHONE */}
+              <div className="gb-ref-footer__visit-row">
+                <span className="gb-ref-footer__visit-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFC548" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <a href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`} className="gb-ref-footer__visit-link">
+                  {BRAND_INFO.phone}
+                </a>
               </div>
 
               {/* EMAIL */}
@@ -247,12 +271,13 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
           <div className="gb-ref-footer__copyright">
             © 2026 {BRAND_INFO.schoolName}. All rights reserved.
           </div>
+          <div className="gb-ref-footer__credit">
+            Designed by <a href="https://sunseaz.com" target="_blank" rel="noopener noreferrer">Sunseaz</a>
+          </div>
           <div className="gb-ref-footer__legal-group">
             <button type="button" onClick={() => onOpenModal('privacy')}>Privacy Policy</button>
             <span className="gb-ref-footer__bar-dot">•</span>
             <button type="button" onClick={() => onOpenModal('terms')}>Terms</button>
-            <span className="gb-ref-footer__bar-dot">•</span>
-            <span>Designed by <a href="https://sunseaz.com" target="_blank" rel="noopener noreferrer">Sunseaz</a></span>
           </div>
         </div>
       </div>

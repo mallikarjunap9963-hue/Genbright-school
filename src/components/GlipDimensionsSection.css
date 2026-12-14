@@ -5,7 +5,7 @@
   --glip-gold-hover: #f2b735;
   --glip-bg: #ffffff;
   --glip-ink: #031e3c;
-  --glip-muted: #475569;
+  --glip-muted: #000000;
   position: relative;
   width: 100%;
   background: var(--glip-bg);

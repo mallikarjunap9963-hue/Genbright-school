@@ -146,21 +146,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       "Our first Young Entrepreneurs' Market brought creativity and business to life! Young entrepreneurs showcased handmade creations, artwork, pottery and delicious treats through their own stalls. From pricing products to handling money and interacting with customers, children experienced the exciting world of entrepreneurship firsthand.",
     image: {
-      src: '/images/scene-08-centre-making-hd.jpg',
-      alt: "Young Entrepreneurs' Market – Little Minds, Big Ideas!",
+      src: '/images/gallery/campus/photo-60.jpg',
+      alt: "Young Entrepreneurs' Market – Child proudly displaying handmade clay sculptures",
     },
     gallery: [
       {
-        src: '/images/gallery/campus/photo-60.jpg',
-        alt: 'Young learner displaying handmade clay sculptures and creations',
-      },
-      {
-        src: '/images/gallery/campus/photo-59.jpg',
-        alt: 'Children and parents shaping handmade clay artwork together',
-      },
-      {
         src: '/images/gallery/campus/photo-02.jpg',
-        alt: 'Handmade clay craft crafted by a GenBright learner',
+        alt: 'Handmade clay figure crafted by a GenBright learner',
+      },
+      {
+        src: '/images/gallery/summer-camp-07.jpg',
+        alt: 'Children preparing homemade treats together for their market stall',
+      },
+      {
+        src: '/images/gallery/summer-camp-16.jpg',
+        alt: 'Young makers creating artwork and handmade items outdoors',
       },
     ],
   },
@@ -172,21 +172,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'A little spooky, a lot of fun! Our Halloween celebration brought together creativity, curiosity and festive excitement. From pumpkin carving and mummifying games to a spooky movie experience and trick-or-treat adventures, it was a day filled with laughter and memorable moments.',
     image: {
-      src: '/images/news-events/outdoor-activity.webp',
-      alt: 'Halloween Celebration – Spooky Fun, Endless Learning!',
+      src: '/images/gallery/summer-camp-05.jpg',
+      alt: 'Halloween Celebration – Learners and mentors gathered in festive campus activities',
     },
     gallery: [
       {
-        src: '/images/news-events/table-activity.webp',
-        alt: 'Festive crafts and hands-on celebration activities',
-      },
-      {
-        src: '/images/gallery-motion-play.jpg',
-        alt: 'Laughter and memorable play moments',
-      },
-      {
         src: '/images/news-events/creative-movement.webp',
-        alt: 'Learners enjoying festive indoor activities',
+        alt: 'Festive indoor celebration games and activities',
+      },
+      {
+        src: '/images/gallery/summer-camp-07.jpg',
+        alt: 'Children sharing joyful table activities and treats together',
+      },
+      {
+        src: '/images/gallery/campus/photo-62.jpg',
+        alt: 'Learners celebrating together on campus',
       },
     ],
   },
@@ -198,8 +198,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'Every object has a story, and every child has a voice! Through our Show and Tell activity, learners shared their favourite objects, expressed their thoughts and listened to one another. An engaging experience that encouraged communication, confidence and self-expression.',
     image: {
-      src: '/images/scene-03-learner-project-hd.jpg',
-      alt: 'Show and Tell – Every Story Matters!',
+      src: '/images/gallery/campus/photo-35.jpg',
+      alt: 'Show and Tell – Student sharing stories at the GenBright microphone podium',
     },
     gallery: [
       {
@@ -229,8 +229,8 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     },
     gallery: [
       {
-        src: '/images/gallery-motion-discovery.jpg',
-        alt: 'Learners observing and discovering on location',
+        src: '/images/gallery/campus/photo-50.jpg',
+        alt: 'Learners and educators together during the outdoor heritage excursion',
       },
       {
         src: '/images/news-events/school-gathering.webp',
@@ -302,17 +302,17 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'Celebrating the spirit of Navratri through music, tradition and community! Our Dandiya Night brought children, parents, teachers and neighbours together for an evening of bhajans, music and vibrant dance. A beautiful celebration of culture and togetherness.',
     image: {
-      src: '/images/news-events/music-practice.webp',
-      alt: 'Navratri – A Night of Music, Dance and Togetherness!',
+      src: '/images/gallery/campus/photo-43.jpg',
+      alt: 'Navratri – Families and community celebrating traditional festivities on campus',
     },
     gallery: [
       {
-        src: '/images/gallery/campus/photo-40.jpg',
+        src: '/images/news-events/music-practice.webp',
         alt: 'Classical music exploration with traditional Veena at GenBright',
       },
       {
-        src: '/images/gallery/campus/photo-43.jpg',
-        alt: 'Families and community gathering for traditional festival celebrations',
+        src: '/images/gallery/campus/photo-40.jpg',
+        alt: 'Classical music and festival celebration moments at GenBright',
       },
       {
         src: '/images/news-events/creative-movement.webp',
@@ -355,7 +355,7 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
       "A celebration of colours, cultures and traditions! Our Traditional Day introduced children to India's diverse clothing styles and cultural expressions. Through dressing up and exploring traditional attire, learners celebrated individuality, cultural awareness and self-appreciation.",
     image: {
       src: '/images/news-events/school-community.webp',
-      alt: "Traditional Day – Celebrating India's Cultural Diversity!",
+      alt: "Traditional Day – Learners and educators celebrating India's cultural diversity on campus",
     },
     gallery: [
       {
@@ -483,14 +483,10 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'What does peace mean to you? Our learners came together for a meaningful Peace Circle as part of the Academic Calendar activities. Different perspectives sparked active discussions, brainstorming and thoughtful reflections, creating a space where every voice mattered and every idea was valued.',
     image: {
-      src: '/images/scene-08-centre-mixed-age-hd.jpg',
-      alt: 'Peace Circle – Every Perspective Matters!',
+      src: '/images/scene-06-circle-assembly-hd.jpg',
+      alt: 'Peace Circle – Learners and mentors seated together sharing perspectives outdoors',
     },
     gallery: [
-      {
-        src: '/images/scene-06-circle-assembly-hd.jpg',
-        alt: 'Learners gathered in a circle sharing reflections',
-      },
       {
         src: '/images/gallery/campus/photo-44.jpg',
         alt: 'Active discussion and mindful listening in the circle',
@@ -498,6 +494,10 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
       {
         src: '/images/educator-journey-collab.jpg',
         alt: 'Thoughtful dialogue where every perspective is valued',
+      },
+      {
+        src: '/images/scene-08-centre-mixed-age-hd.jpg',
+        alt: 'Mixed-age learners collaborating calmly in shared campus spaces',
       },
     ],
   },
@@ -535,14 +535,10 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       'As part of our Academic Calendar theme, Water and Water Bodies, learners explored Gandipet Lake and its surrounding ecosystem. Through real-world observations, they discovered the significance of the lake, its water storage capacity and its role in the environment. Learning about water bodies, one experience at a time!',
     image: {
-      src: '/images/scene-14-archives-nature-pavilion-hd.jpg',
-      alt: 'Gandipet Lake & Park – Exploring the World of Water!',
+      src: '/images/gallery/campus/photo-48.jpg',
+      alt: 'Gandipet Lake & Park – Learners exploring shallow water and wetland ecology firsthand',
     },
     gallery: [
-      {
-        src: '/images/gallery/campus/photo-48.jpg',
-        alt: 'Learners wading into shallow water and observing wetland ecology firsthand',
-      },
       {
         src: '/images/gallery/campus/photo-37.jpg',
         alt: 'Hands-on observation of leaves, soil and plant ecosystems',
@@ -550,6 +546,10 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
       {
         src: '/images/gallery/campus/photo-41.jpg',
         alt: 'Guided outdoor exploration walk connecting nature and science',
+      },
+      {
+        src: '/images/scene-14-archives-nature-pavilion-hd.jpg',
+        alt: 'Campus nature pavilion surrounded by greenery',
       },
     ],
   },
@@ -561,21 +561,21 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     description:
       "Our first Young Entrepreneurs' Market brought creativity, confidence and entrepreneurship to life! Learners from GenBright and SVGS showcased handmade creations, artwork, pottery and homemade treats through their own stalls. From setting prices and handling transactions to interacting with customers, our young entrepreneurs experienced the world of business through hands-on learning. A marketplace powered by little minds and big ideas!",
     image: {
-      src: '/images/scene-08-centre-art-hd.jpg',
-      alt: "Little Makers' Flea Market – Little Ideas, Big Ventures!",
+      src: '/images/gallery/campus/photo-02.jpg',
+      alt: "Little Makers' Flea Market – Child displaying handmade clay creation outdoors",
     },
     gallery: [
-      {
-        src: '/images/gallery/campus/photo-58.jpg',
-        alt: 'Young makers shaping handmade clay pieces around studio tables',
-      },
       {
         src: '/images/gallery/campus/photo-60.jpg',
         alt: 'Handcrafted clay figures created and displayed by students',
       },
       {
-        src: '/images/gallery/campus/photo-59.jpg',
-        alt: 'Families and young makers crafting together for the flea market',
+        src: '/images/gallery/summer-camp-16.jpg',
+        alt: 'Young makers painting artwork for their stalls outdoors',
+      },
+      {
+        src: '/images/gallery/summer-camp-07.jpg',
+        alt: 'Homemade treats and creative stalls crafted by learners',
       },
     ],
   },

@@ -309,24 +309,55 @@ section[id] {
   .gb-community-hero__kicker-pill,
   .gb-admissions-hero__kicker-pill,
   .gb-stories-hero__kicker-pill,
-  .gb-en-hero__kicker
+  .gb-en-hero__kicker,
+  .gb-en-detail-meta__category,
+  .gb-nd-category-badge
 ) {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 1.45rem;
-  border-radius: 9999px;
-  background: rgba(3, 30, 60, 0.78);
-  border: 1.5px solid #ffc548;
+  padding: 0.25rem 0.9rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
   color: #ffc548;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.98);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#root .gb-app :is(
+  .gb-disc-hero__kicker-pill,
+  .gb-learn-hero__kicker-pill,
+  .gb-life-hero__kicker-pill,
+  .gb-journey-hero__kicker-pill,
+  .gb-community-hero__kicker-pill,
+  .gb-admissions-hero__kicker-pill,
+  .gb-stories-hero__kicker-pill,
+  .gb-en-hero__kicker,
+  .gb-en-detail-meta__category,
+  .gb-nd-category-badge
+)::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -0.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 50%,
+    rgba(3, 30, 60, 0.72) 0%,
+    rgba(3, 30, 60, 0.36) 58%,
+    transparent 100%
+  );
+  filter: blur(12px);
 }
 
 #root .gb-app :is(
@@ -478,7 +509,8 @@ section[id] {
     .gb-admissions-hero__banner,
     .gb-stories-hero__banner,
     .gb-explore-page > .gb-explore-page__hero,
-    .gb-en-hero
+    .gb-en-hero,
+    .gb-nd-hero
   ) {
     padding: 2.75rem 0 1.35rem;
   }
@@ -491,7 +523,8 @@ section[id] {
     .gb-community-hero__title,
     .gb-admissions-hero__title,
     .gb-stories-hero__title,
-    .gb-en-hero__title
+    .gb-en-hero__title,
+    .gb-nd-hero__title
   ) {
     font-size: clamp(1.85rem, 7.5vw, 2.5rem);
   }

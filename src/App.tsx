@@ -592,16 +592,17 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         return
       }
 
-      // Keep footer deep links intact, including native same-page fragment navigation.
-      if (anchor.hash && anchor.closest('.gb-ref-footer')) return
-
       if (href.startsWith('/')) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
         const hashId = anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined
 
         if (cleanHref === '/media' || cleanHref === '/events' || cleanHref === '/news') {
           e.preventDefault()
-          handleOpenEvents(hashId)
+          if (hashId === 'bright-times' || hashId === 'news-archives') {
+            navigateWithSection('/media', '/media', hashId)
+          } else {
+            handleOpenEvents(hashId)
+          }
           return
         }
 
@@ -780,7 +781,6 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           <Footer
             onScrollTo={handleBackHome}
             onOpenModal={handleOpenModal}
-            showContactSection={false}
           />
         </>
       ) : activeView === 'stories' || explorePage ? (
@@ -960,6 +960,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenLearning={handleOpenLearning}
             onOpenILG={handleOpenILG}
             onOpenStories={handleOpenStories}
+            onOpenCommunity={handleOpenCommunity}
             onOpenAdmissions={handleOpenAdmissions}
           />
 

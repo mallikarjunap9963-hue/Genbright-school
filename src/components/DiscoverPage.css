@@ -470,7 +470,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(1rem, 1.15vw, 1.12rem);
   line-height: 1.75;
-  color: #3a4f63;
+  color: #000000;
   margin: 0;
   max-width: 560px;
 }
@@ -568,7 +568,7 @@
 
 .gb-disc-promise-section {
   padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
-  background: linear-gradient(135deg, #031e3c 0%, #003469 100%);
+  background: #6E19C4;
   position: relative;
   border-top: 1px solid rgba(255, 197, 72, 0.22);
 }
@@ -640,22 +640,22 @@
   position: relative;
   aspect-ratio: 3 / 3.85;
   height: 100%;
-  background: #031e3c;
+  background: #4e1090;
   border: 1.5px solid rgba(255, 197, 72, 0.32);
-  box-shadow: 0 14px 32px rgba(3, 22, 46, 0.28);
+  box-shadow: 0 14px 32px rgba(38, 8, 72, 0.28);
   transform: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
 .gb-disc-promise-card--elevated {
   transform: none;
-  box-shadow: 0 14px 32px rgba(3, 22, 46, 0.28);
+  box-shadow: 0 14px 32px rgba(38, 8, 72, 0.28);
 }
 
 .gb-disc-promise-card:hover {
   transform: translateY(-6px);
   border-color: rgba(255, 197, 72, 0.78);
-  box-shadow: 0 22px 44px rgba(3, 22, 46, 0.42);
+  box-shadow: 0 22px 44px rgba(38, 8, 72, 0.42);
   z-index: 2;
 }
 
@@ -764,7 +764,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.9rem, 1.05vw, 1.02rem);
   line-height: 1.62;
-  color: #2b3e34;
+  color: #000000;
   margin: 0;
   font-weight: 500;
 }
@@ -846,7 +846,7 @@
 }
 
 /* ==========================================================================
-   SECTION 3: THINK · FEEL · MOVE · PAUSE (WHOLE-CHILD FOUR PILLARS)
+   SECTION 3: THINK Â· FEEL Â· MOVE Â· PAUSE (WHOLE-CHILD FOUR PILLARS)
    ========================================================================== */
 
 .gb-disc-pillars-section {
@@ -1328,7 +1328,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: #3a4f63;
+  color: #000000;
 }
 
 /* FEATURED FOUNDER SPOTLIGHT */
@@ -1581,7 +1581,7 @@
   max-width: 250px;
   font-size: 0.84rem;
   line-height: 1.55;
-  color: #4a5d73;
+  color: #000000;
 }
 
 @media (max-width: 1024px) {
@@ -1699,14 +1699,14 @@
 .gb-founder-modal__school {
   margin: 0;
   font-size: 0.85rem;
-  color: #54687d;
+  color: #000000;
 }
 
 .gb-founder-modal__bio {
   margin: 0 0 1.15rem;
   font-size: 0.96rem;
   line-height: 1.72;
-  color: #24364a;
+  color: #000000;
 }
 
 .gb-founder-modal__highlights {

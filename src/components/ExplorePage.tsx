@@ -11,22 +11,83 @@ import './ExplorePage.css'
 const primaryButton = 'gb-btn gb-btn--primary-gold gb-hero-first-btn'
 const secondaryButton = 'gb-btn gb-btn--outline-light gb-hero-second-btn'
 
+const WEEKEND_CLUB_TRACKS = [
+  {
+    id: 'move-club',
+    title: 'Move Club',
+    accent: 'Sports & Athletics',
+    description:
+      'Active field, court, rink, and pool sessions that build coordination, stamina, and teamwork.',
+    activities: ['Football', 'Basketball', 'Pickleball', 'Skating', 'Archery', 'Swimming'],
+  },
+  {
+    id: 'create-club',
+    title: 'Create Club',
+    accent: 'Arts, Craft & STEAM',
+    description:
+      'Guided studios spanning performing arts, culinary craft, technology, and hands-on nature learning.',
+    activities: [
+      'Dance',
+      'Music',
+      'Instruments',
+      'Pottery',
+      'Art',
+      'Baking',
+      'Coding',
+      'Robotics',
+      'Farming',
+    ],
+  },
+] as const
+
 function WeekendTimetable({ onOpenModal }: { onOpenModal: (id: string) => void }) {
   return (
     <>
       <section className="gb-weekend-pricing-section" id="weekend-packages" aria-labelledby="weekend-packages-title">
         <div className="gb-container gb-weekend-pricing-container">
-          {/* Package section heading */}
+          {/* Package section heading & Weekend Club PDF overview */}
           <div className="gb-weekend-section-header">
             <h2 id="weekend-packages-title" className="gb-weekend-section-title">
               <span className="gb-explore-page__title-base">Choose a Monthly</span>{' '}
               <span className="gb-explore-page__title-accent">Package</span>
             </h2>
+            <p className="gb-weekend-section-lead">
+              Select a monthly plan tailored to your child&apos;s interests—choose sports from Move Club, creative studios from Create Club, or combine both across our Friday and Saturday sessions.
+            </p>
+            <div className="gb-weekend-schedule-row" aria-label="Weekend Club session timings">
+              <span className="gb-weekend-schedule-chip">
+                <strong>Saturday Morning:</strong> 9:00 AM to 1:00 PM
+              </span>
+              <span className="gb-weekend-schedule-chip">
+                <strong>Friday Evening:</strong> 4:00 PM to 7:00 PM
+              </span>
+            </div>
           </div>
 
           <WeekendPackagesGrid onOpenModal={onOpenModal} />
 
+          <div className="gb-weekend-club-directory" aria-label="Move Club and Create Club activities">
+            {WEEKEND_CLUB_TRACKS.map((track) => (
+              <article key={track.id} className="gb-weekend-club-guide">
+                <div className="gb-weekend-club-guide__head">
+                  <h3 className="gb-weekend-club-guide__title">{track.title}</h3>
+                  <span className="gb-weekend-club-guide__tag">{track.accent}</span>
+                </div>
+                <p className="gb-weekend-club-guide__copy">{track.description}</p>
+                <ul className="gb-weekend-club-guide__list" aria-label={`${track.title} activities`}>
+                  {track.activities.map((activity) => (
+                    <li key={activity}>{activity}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
           <div className="gb-weekend-flyer-actions">
+            <p className="gb-weekend-flyer-note">
+              Campus: <strong>Mokila, Donthanpalli</strong> · Weekend Club Enquiries:{' '}
+              <a href="tel:+919884335050">988 433 5050</a>
+            </p>
             <a
               className="gb-weekend-flyer-download"
               href="/weekend-club-packages.pdf"

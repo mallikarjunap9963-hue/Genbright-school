@@ -5,6 +5,7 @@
 .gb-visit-enquiry-section {
   padding: clamp(2.75rem, 4.5vw, 4.25rem) 0;
   position: relative;
+  background-color: #FFFFFF;
 }
 
 .gb-visit-enquiry__split {
@@ -89,7 +90,7 @@
 .gb-contact-campus-card__address {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.02rem;
-  color: #2d4536;
+  color: #000000;
   line-height: 1.45;
 }
 
@@ -179,7 +180,7 @@
   margin: 0;
   gap: 1.5rem;
   padding: clamp(1.5rem, 2.6vw, 2.25rem);
-  background: linear-gradient(180deg, #f7f5ee 0%, #FFFFFF 100%);
+  background: #FFFFFF;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -227,7 +228,7 @@
 .gb-contact-form-card__subtitle {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.05rem;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
   line-height: 1.5 !important;
 }

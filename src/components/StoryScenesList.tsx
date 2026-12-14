@@ -149,6 +149,7 @@ interface StoryScenesListProps {
   onOpenLearning?: (sectionId?: string) => void
   onOpenILG?: () => void
   onOpenStories?: () => void
+  onOpenCommunity?: (sectionId?: string) => void
   onOpenAdmissions?: () => void
   excludeHero?: boolean
 }
@@ -349,6 +350,7 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   onOpenLearning,
   onOpenILG,
   onOpenStories,
+  onOpenCommunity,
   onOpenAdmissions,
   excludeHero = false,
 }: StoryScenesListProps) {
@@ -478,6 +480,8 @@ export const StoryScenesList = React.memo(function StoryScenesList({
         onOpenStories()
       } else if (path === '/learning' && onOpenLearning) {
         onOpenLearning(hash ? decodeURIComponent(hash) : undefined)
+      } else if (path === '/community' && onOpenCommunity) {
+        onOpenCommunity(hash ? decodeURIComponent(hash) : undefined)
       } else {
         window.location.assign(cta.homeHref)
       }

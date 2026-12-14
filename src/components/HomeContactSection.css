@@ -369,7 +369,7 @@
 
 .gb-hc-thanks p {
   margin: 0;
-  color: #4a5d73;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -493,7 +493,7 @@
   margin: 0 0 1.25rem;
   font-size: 0.92rem;
   line-height: 1.58;
-  color: #4a5d73;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -580,7 +580,7 @@ a.gb-hc-d2__info-item:is(:hover, :focus-visible) strong { text-decoration: under
   margin: 0 0 1.1rem;
   font-size: 0.92rem;
   line-height: 1.58;
-  color: #4a5d73;
+  color: #000000;
 }
 
 .gb-hc-d2__form-col .gb-hc-form {
@@ -628,17 +628,8 @@ a.gb-hc-d2__info-item:is(:hover, :focus-visible) strong { text-decoration: under
 }
 .gb-hc-d2__form-card .gb-hc-submit {
   justify-self: start;
-  justify-content: center;
   width: fit-content;
-  min-height: 44px;
-  padding: .35rem .5rem .35rem 1rem;
-  color: white;
-  background: #102f4c;
-  border: 0;
-  border-radius: 10px;
-  box-shadow: none;
 }
-.gb-hc-d2__form-card .gb-hc-submit:hover { background: #1c4664; }
 .gb-hc-send-arrow {
   display: grid;
   place-items: center;

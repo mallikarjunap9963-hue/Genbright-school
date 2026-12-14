@@ -4,8 +4,8 @@
   --ilg-gold: #ffc548;
   --ilg-gold-hover: #f0b429;
   --ilg-surface: #ffffff;
-  --ilg-ink: #1e293b;
-  --ilg-muted: #475569;
+  --ilg-ink: #000000;
+  --ilg-muted: #000000;
   position: relative;
   width: 100%;
   background: var(--ilg-surface);

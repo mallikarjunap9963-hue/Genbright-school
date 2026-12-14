@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GENBRIGHT WORLD SCHOOL — LEARNING PAGE STYLES
+   GENBRIGHT WORLD SCHOOL â€” LEARNING PAGE STYLES
    Maintains 100% design fidelity with the Index Page & Discover 1 Page
    ========================================================================== */
 
@@ -157,7 +157,7 @@
 .gb-learn-section__lead-center {
   font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.68;
-  color: #475569;
+  color: #000000;
   max-width: 780px;
   margin: 0 auto;
 }
@@ -169,7 +169,7 @@
 .gb-learn-prose {
   font-size: clamp(1rem, 1.15vw, 1.12rem);
   line-height: 1.72;
-  color: #334155;
+  color: #000000;
   margin-bottom: 1.25rem;
 }
 
@@ -501,7 +501,7 @@
   font-size: clamp(0.96rem, 1.05vw, 1.05rem);
   line-height: 1.68;
   font-weight: 400;
-  color: #3d5246;
+  color: #000000;
   margin: 0;
 }
 
@@ -510,7 +510,7 @@
   font-size: clamp(0.96rem, 1.05vw, 1.05rem);
   line-height: 1.68;
   font-weight: 400;
-  color: #3d5246;
+  color: #000000;
   margin: 0;
 }
 
@@ -652,7 +652,7 @@
 .gb-learn-spotlight-card__text {
   font-size: 0.98rem;
   line-height: 1.68;
-  color: #3d5246;
+  color: #000000;
   margin: 0;
 }
 
@@ -698,7 +698,7 @@
 .gb-learn-milestone-card__list span {
   font-size: 0.92rem;
   line-height: 1.58;
-  color: #3d5246;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -1091,7 +1091,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #63786d;
+  color: #000000;
 }
 
 .gb-learn-pillar-card__title {
@@ -1122,7 +1122,7 @@
 .gb-learn-pillar-card__copy {
   font-size: 0.94rem;
   line-height: 1.62;
-  color: #2b4638;
+  color: #000000;
   margin: 0;
   flex: 1;
 }
@@ -1147,7 +1147,7 @@
 .gb-learn-callout-banner__text {
   font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.7;
-  color: #3d5246;
+  color: #000000;
   font-weight: 500;
   margin: 0;
 }
@@ -1490,7 +1490,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.88rem;
   line-height: 1.58;
-  color: #4b6055;
+  color: #000000;
   margin: 0 0 1.6rem;
   flex: 1;
 }
@@ -1562,7 +1562,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.98rem, 1.12vw, 1.1rem);
   line-height: 1.72;
-  color: #475569;
+  color: #000000;
   font-weight: 400;
   margin: 0;
   text-align: center;
@@ -1717,7 +1717,7 @@
   font-size: clamp(0.98rem, 1.08vw, 1.08rem);
   font-weight: 400;
   line-height: 1.72;
-  color: #37473e;
+  color: #000000;
   margin: 0 0 1.25rem;
 }
 
@@ -2009,7 +2009,7 @@
   font-size: 0.85rem;
   font-weight: 400;
   line-height: 1.55;
-  color: #4b6055;
+  color: #000000;
   margin: 0;
 }
 
@@ -2121,7 +2121,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.92rem, 1.05vw, 1rem);
   line-height: 1.68;
-  color: #4b6055;
+  color: #000000;
   margin: 0;
 }
 
@@ -2333,7 +2333,7 @@
 .gb-learn-table td {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid rgba(19, 44, 32, 0.08);
-  color: #3d5246;
+  color: #000000;
 }
 
 .gb-learn-table tr:last-child td {

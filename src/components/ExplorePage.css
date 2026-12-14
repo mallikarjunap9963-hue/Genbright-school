@@ -193,7 +193,7 @@
   box-shadow: none;
 }
 
-/* Atmospheric soft blue shade behind hero text — exact match to LifePage (.gb-life-hero__content::before) */
+/* Atmospheric soft blue shade behind hero text â€” exact match to LifePage (.gb-life-hero__content::before) */
 .gb-explore-page__hero .gb-disc-hero__content::before {
   content: '';
   position: absolute;
@@ -214,22 +214,40 @@
 }
 
 .gb-explore-page__hero .gb-disc-hero__kicker-pill {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 1.45rem;
-  border-radius: 9999px;
-  background-color: rgba(14, 56, 110, 0.72);
-  border: 1.5px solid #FFB800;
-  color: #FFB800;
+  padding: 0.25rem 0.9rem;
+  border-radius: 0;
+  background-color: transparent;
+  border: 0;
+  color: #ffc548;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(0.78rem, 0.9vw, 0.85rem);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(255, 197, 72, 0.35);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.98);
+  box-shadow: none;
+}
+
+.gb-explore-page__hero .gb-disc-hero__kicker-pill::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -0.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 50%,
+    rgba(3, 30, 60, 0.72) 0%,
+    rgba(3, 30, 60, 0.36) 58%,
+    transparent 100%
+  );
+  filter: blur(12px);
 }
 
 .gb-explore-page__hero .gb-disc-hero__title {
@@ -564,7 +582,7 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.9rem, 1vw, 0.98rem) !important;
   line-height: 1.62 !important;
-  color: #314438 !important;
+  color: #000000 !important;
   margin: 0 0 1.25rem !important;
   max-width: 100% !important;
 }
@@ -1395,7 +1413,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.88rem;
   line-height: 1.56;
-  color: #2d4536;
+  color: #000000;
 }
 
 @media (max-width: 1200px) {
@@ -1498,7 +1516,7 @@ p.gb-weekend-outcome-prose,
   margin-top: 0.7rem;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #2d4536;
+  color: #000000;
 }
 
 @media (max-width: 960px) {
@@ -1583,7 +1601,7 @@ p.gb-weekend-outcome-prose,
   margin: 0.5rem 0 0;
   font-size: 0.94rem;
   line-height: 1.58;
-  color: #2d4536;
+  color: #000000;
   max-width: 100%;
 }
 
@@ -1775,7 +1793,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.88rem, 0.95vw, 0.96rem) !important;
   line-height: 1.58 !important;
-  color: #43584c !important;
+  color: #000000 !important;
   margin: 0 !important;
   max-width: 580px !important;
 }
@@ -2081,7 +2099,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.98rem, 1.1vw, 1.08rem) !important;
   line-height: 1.7 !important;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
   max-width: 620px !important;
 }
@@ -2144,7 +2162,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.88rem, 0.95vw, 0.96rem) !important;
   line-height: 1.6 !important;
-  color: #385242 !important;
+  color: #000000 !important;
   margin: 0 !important;
 }
 
@@ -2330,13 +2348,13 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(1rem, 1.18vw, 1.15rem) !important;
   line-height: 1.68 !important;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
   max-width: 780px !important;
   text-align: center !important;
 }
 
-/* Action Bar: EXPLORE / Latest News • Events Calendar • Bright Times • Archives */
+/* Action Bar: EXPLORE / Latest News â€¢ Events Calendar â€¢ Bright Times â€¢ Archives */
 .gb-bt-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -2659,7 +2677,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.95rem, 1.05vw, 1.02rem) !important;
   line-height: 1.68 !important;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
 }
 
@@ -2888,7 +2906,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.98rem, 1.1vw, 1.08rem) !important;
   line-height: 1.72 !important;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
   max-width: 560px !important;
 }
@@ -3155,7 +3173,7 @@ p.gb-weekend-outcome-prose,
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.02rem;
   line-height: 1.65 !important;
-  color: #2d4536 !important;
+  color: #000000 !important;
   margin: 0 !important;
 }
 
@@ -3465,10 +3483,141 @@ p.gb-weekend-outcome-prose,
   }
 }
 
+.gb-weekend-section-lead {
+  margin: 0.45rem auto 0;
+  max-width: 680px;
+  color: #000000;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+  line-height: 1.65;
+  text-align: center;
+}
+
+.gb-weekend-schedule-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.gb-weekend-schedule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid rgba(3, 30, 60, 0.16);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.gb-weekend-schedule-chip strong {
+  color: #031e3c;
+  font-weight: 700;
+}
+
+.gb-weekend-club-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1080px;
+  margin: 2rem auto 0;
+}
+
+.gb-weekend-club-guide {
+  padding: 1.45rem 1.5rem;
+  border: 1.5px solid rgba(3, 30, 60, 0.14);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.gb-weekend-club-guide__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.gb-explore-page .gb-weekend-club-guide__title {
+  margin: 0;
+  color: #031e3c;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.48rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.gb-weekend-club-guide__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 197, 72, 0.22);
+  color: #031e3c;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gb-explore-page .gb-weekend-club-guide__copy {
+  margin: 0 0 1rem;
+  color: #000000;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.gb-weekend-club-guide__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gb-weekend-club-guide__list li {
+  padding: 0.34rem 0.78rem;
+  border: 1px solid rgba(3, 30, 60, 0.14);
+  border-radius: 999px;
+  background: #faf9f5;
+  color: #000000;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .gb-weekend-flyer-actions {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
   margin-top: 1.75rem;
+  text-align: center;
+}
+
+.gb-weekend-flyer-note {
+  margin: 0;
+  color: #000000;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.gb-weekend-flyer-note strong {
+  color: #031e3c;
+}
+
+.gb-weekend-flyer-note a {
+  color: #031e3c;
+  text-decoration: underline;
 }
 
 .gb-weekend-flyer-download {
@@ -3491,4 +3640,10 @@ p.gb-weekend-outcome-prose,
 .gb-weekend-flyer-download:focus-visible {
   outline: 3px solid #ffc548;
   outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .gb-weekend-club-directory {
+    grid-template-columns: 1fr;
+  }
 }

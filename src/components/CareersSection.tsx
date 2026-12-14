@@ -166,7 +166,6 @@ export function CareersSection({
   selectedTrack,
   onSelectRole,
 }: CareersSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<'All' | 'Academic' | 'Non-Academic'>('All')
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
   const [cvFileName, setCvFileName] = useState<string>('')
   const [cvError, setCvError] = useState<string>('')
@@ -226,13 +225,47 @@ export function CareersSection({
     setSubmittedApplicant({ name, position })
   }
 
-  const showAcademic = activeFilter === 'All' || activeFilter === 'Academic'
-  const showNonAcademic = activeFilter === 'All' || activeFilter === 'Non-Academic'
+  const renderRoleCard = (role: CareerRole) => (
+    <article key={role.id} className="gb-car-role-card">
+      <div className="gb-car-role-card__top">
+        <span className={`gb-car-role-card__track gb-car-tone--${role.tone}`}>
+          {role.badge ?? (role.track === 'Academic' ? 'Academic Role' : 'Non-Academic Role')}
+        </span>
+        <span className="gb-car-role-card__exp">{role.experience}</span>
+      </div>
+
+      <div className="gb-car-role-card__main">
+        <h3 className="gb-car-role-card__title">{role.title}</h3>
+        <p className="gb-car-role-card__subtitle">{role.subtitle}</p>
+        <p className="gb-car-role-card__desc">{role.description}</p>
+      </div>
+
+      <ul className="gb-car-role-card__skills" aria-label={`${role.title} key skills`}>
+        {role.skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+
+      <div className="gb-car-role-card__footer">
+        <button
+          type="button"
+          className="gb-car-apply-btn"
+          onClick={() => handleApplyForRole(role)}
+        >
+          <span>Apply Now</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </article>
+  )
 
   return (
     <div className="gb-car-wrap">
       {/* ===================================================================
-          1. CURRENT OPENINGS: ACADEMIC ROLES & NON-ACADEMIC ROLES
+          CAREERS OVERVIEW BANNER
           =================================================================== */}
       <section id="careers-openings" className="gb-car-openings" aria-labelledby="gb-car-openings-title">
         <div className="gb-container">
@@ -244,132 +277,48 @@ export function CareersSection({
             </div>
             <img src="/images/scene-13-educator-mentorship-hd.jpg" alt="" loading="lazy" />
           </div>
-          <div className="gb-car-toolbar">
-            <h3>Current openings</h3>
-            {/* Filter Tabs */}
-            <div className="gb-car-tabs" role="group" aria-label="Filter open roles by category">
-              {(
-                [
-                  { id: 'All', label: `All Roles (${ACADEMIC_ROLES.length + NON_ACADEMIC_ROLES.length})` },
-                  { id: 'Academic', label: `Academic Roles (${ACADEMIC_ROLES.length})` },
-                  { id: 'Non-Academic', label: `Non-Academic Roles (${NON_ACADEMIC_ROLES.length})` },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  
-                  aria-pressed={activeFilter === tab.id}
-                  className={`gb-car-tab${activeFilter === tab.id ? ' is-active' : ''}`}
-                  onClick={() => setActiveFilter(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
+        </div>
+      </section>
+
+      {/* ===================================================================
+          SECTION 1: ACADEMIC ROLES
+          =================================================================== */}
+      <section id="careers-academic-roles" className="gb-car-roles-section" aria-labelledby="gb-car-academic-title">
+        <div className="gb-container">
+          <div className="gb-car-group__head">
+            <div>
+              <span className="gb-car-group__eyebrow">TEACHING &amp; LEADERSHIP</span>
+              <h2 id="gb-car-academic-title" className="gb-car-section-title">
+                Academic <span>Roles</span>
+              </h2>
             </div>
+            <span className="gb-car-group__count">{ACADEMIC_ROLES.length} Open Positions</span>
           </div>
 
-          {showAcademic && (
-            <div className="gb-car-group" id="careers-academic-roles">
-              <div className="gb-car-group__head">
-                <div>
-                  <span className="gb-car-group__eyebrow">ACADEMIC TEAM</span>
-                  <h3 className="gb-car-group__title">Teaching &amp; leadership</h3>
-                </div>
-                <span className="gb-car-group__count">{ACADEMIC_ROLES.length} Open Positions</span>
-              </div>
+          <div className="gb-car-roles-grid">
+            {ACADEMIC_ROLES.map(renderRoleCard)}
+          </div>
+        </div>
+      </section>
 
-              <div className="gb-car-roles-grid">
-                {ACADEMIC_ROLES.map((role) => (
-                  <article key={role.id} className="gb-car-role-card">
-                    <div className="gb-car-role-card__top">
-                      <span className={`gb-car-role-card__track gb-car-tone--${role.tone}`}>
-                        {role.badge ?? 'Academic Role'}
-                      </span>
-                      <span className="gb-car-role-card__exp">{role.experience}</span>
-                    </div>
-
-                    <div className="gb-car-role-card__main">
-                      <h4 className="gb-car-role-card__title">{role.title}</h4>
-                      <p className="gb-car-role-card__subtitle">{role.subtitle}</p>
-                      <p className="gb-car-role-card__desc">{role.description}</p>
-                    </div>
-
-                    <ul className="gb-car-role-card__skills" aria-label={`${role.title} key skills`}>
-                      {role.skills.map((skill) => (
-                        <li key={skill}>{skill}</li>
-                      ))}
-                    </ul>
-
-                    <div className="gb-car-role-card__footer">
-                      <button
-                        type="button"
-                        className="gb-car-apply-btn"
-                        onClick={() => handleApplyForRole(role)}
-                      >
-                        <span>Apply Now</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M5 12h14" />
-                          <polyline points="12 5 19 12 12 19" />
-                        </svg>
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
+      {/* ===================================================================
+          SECTION 2: NON-ACADEMIC ROLES
+          =================================================================== */}
+      <section id="careers-non-academic-roles" className="gb-car-roles-section gb-car-roles-section--alt" aria-labelledby="gb-car-non-academic-title">
+        <div className="gb-container">
+          <div className="gb-car-group__head">
+            <div>
+              <span className="gb-car-group__eyebrow">CAMPUS &amp; OPERATIONS</span>
+              <h2 id="gb-car-non-academic-title" className="gb-car-section-title">
+                Non-Academic <span>Roles</span>
+              </h2>
             </div>
-          )}
+            <span className="gb-car-group__count">{NON_ACADEMIC_ROLES.length} Open Positions</span>
+          </div>
 
-          {showNonAcademic && (
-            <div className="gb-car-group" id="careers-non-academic-roles">
-              <div className="gb-car-group__head">
-                <div>
-                  <span className="gb-car-group__eyebrow">SUPPORT &amp; OPERATIONS TEAM</span>
-                  <h3 className="gb-car-group__title">Campus &amp; operations</h3>
-                </div>
-                <span className="gb-car-group__count">{NON_ACADEMIC_ROLES.length} Open Positions</span>
-              </div>
-
-              <div className="gb-car-roles-grid">
-                {NON_ACADEMIC_ROLES.map((role) => (
-                  <article key={role.id} className="gb-car-role-card">
-                    <div className="gb-car-role-card__top">
-                      <span className={`gb-car-role-card__track gb-car-tone--${role.tone}`}>
-                        Non-Academic Role
-                      </span>
-                      <span className="gb-car-role-card__exp">{role.experience}</span>
-                    </div>
-
-                    <div className="gb-car-role-card__main">
-                      <h4 className="gb-car-role-card__title">{role.title}</h4>
-                      <p className="gb-car-role-card__subtitle">{role.subtitle}</p>
-                      <p className="gb-car-role-card__desc">{role.description}</p>
-                    </div>
-
-                    <ul className="gb-car-role-card__skills" aria-label={`${role.title} key skills`}>
-                      {role.skills.map((skill) => (
-                        <li key={skill}>{skill}</li>
-                      ))}
-                    </ul>
-
-                    <div className="gb-car-role-card__footer">
-                      <button
-                        type="button"
-                        className="gb-car-apply-btn"
-                        onClick={() => handleApplyForRole(role)}
-                      >
-                        <span>Apply Now</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M5 12h14" />
-                          <polyline points="12 5 19 12 12 19" />
-                        </svg>
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
+          <div className="gb-car-roles-grid">
+            {NON_ACADEMIC_ROLES.map(renderRoleCard)}
+          </div>
         </div>
       </section>
 

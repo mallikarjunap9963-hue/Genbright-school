@@ -158,7 +158,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'What if they learn differently? - GenBright individual learner profiles',
     theme: 'white',
     primaryCta: { label: 'Understand ILG', actionType: 'scroll', target: 'individual-learning', homeHref: '/individual-learning-goals' },
-    secondaryCta: { label: 'Meet Our Mentors', actionType: 'scroll', target: 'section-09', homeHref: '/community#section-09' },
+    secondaryCta: { label: 'Meet Our Mentors', actionType: 'scroll', target: 'mentors', homeHref: '/community#mentors' },
   },
   {
     id: 'scene-04',

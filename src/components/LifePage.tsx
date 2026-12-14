@@ -105,8 +105,8 @@ const LIFE_SCENES: SceneItem[] = [
       'Mealtimes also offer opportunities for routines, conversation, self-care and growing independence. Children practise handwashing, managing belongings and communicating their needs.',
       'Families should communicate dietary needs so the school can respond within its verified food and care arrangements.',
     ],
-    imageUrl: '/images/scene-09-motion-dining-lunch-hd.jpg',
-    imageAlt: 'Healthy mealtimes, fellowship and self-care routines in GenBright dining pavilion',
+    imageUrl: '/images/life-dining-rainbow.jpg',
+    imageAlt: 'GenBright learners sharing meals in the dining hall beneath the Eat the Rainbow nutrition wall chart',
     badgeTheme: 'honey',
     timeOfDay: 'Midday Meal & Friendship · 12:15 PM',
   },
@@ -360,8 +360,8 @@ export function LifePage({
               <article className="gb-scene05-card">
                 <div className="gb-scene05-card__media">
                   <img
-                    src="/images/growth-memories-pavilion.jpg"
-                    alt="Spacious dining pavilion with natural light and orderly dining routines"
+                    src="/images/life-dining-rainbow.jpg"
+                    alt="GenBright students dining around a round table with the Eat the Rainbow nutrition mural and serving station behind them"
                     className="gb-scene05-editorial-img"
                     loading="lazy"
                     decoding="async"
@@ -388,8 +388,8 @@ export function LifePage({
               <article className="gb-scene05-card">
                 <div className="gb-scene05-card__media">
                   <img
-                    src="/images/scene-09-motion-dining-lunch-hd.jpg"
-                    alt="Healthy mealtimes, fellowship and self-care routines in GenBright dining pavilion"
+                    src="/images/life-dining-mentor-conversation.jpg"
+                    alt="GenBright mentor sitting at the dining table sharing a meal and conversation with students"
                     className="gb-scene05-editorial-img"
                     loading="lazy"
                     decoding="async"
@@ -414,8 +414,8 @@ export function LifePage({
               <article className="gb-scene05-card">
                 <div className="gb-scene05-card__media">
                   <img
-                    src="/images/scene-13-educator-mentoring-hd.jpg"
-                    alt="Attentive pastoral mentors supporting student care and wellbeing"
+                    src="/images/life-dining-independence.jpg"
+                    alt="Students smiling and eating independently from steel meal trays with water bottles"
                     className="gb-scene05-editorial-img"
                     loading="lazy"
                     decoding="async"

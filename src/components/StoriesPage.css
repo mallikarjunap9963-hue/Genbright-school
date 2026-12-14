@@ -928,13 +928,13 @@
 }
 
 .gb-stories-album__title-accent {
-  color: #d99b18;
+  color: #ffc548;
 }
 
 .gb-stories .gb-stories-album__meta {
   margin: 0;
   font-size: clamp(0.95rem, 1.08vw, 1.04rem);
-  color: #475569;
+  color: #000000;
 }
 
 .gb-stories-album__masonry {

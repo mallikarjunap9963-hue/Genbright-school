@@ -2,7 +2,7 @@
   --wc-navy: #031e3c;
   --wc-blue: #003469;
   --wc-gold: #ffc548;
-  --wc-ink: #334155;
+  --wc-ink: #000000;
   position: relative;
   width: 100%;
   background: #ffffff;
@@ -155,7 +155,7 @@
   --wc-navy: #031e3c;
   --wc-blue: #003469;
   --wc-gold: #ffc548;
-  --wc-ink: #334155;
+  --wc-ink: #000000;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.15rem;
