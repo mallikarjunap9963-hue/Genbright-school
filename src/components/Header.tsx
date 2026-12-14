@@ -10,7 +10,7 @@ const ABOUT_US_LINKS = [
 
 const PROGRAM_LINKS = ['Seed', 'Sprout', 'Sapling', 'Bloom', 'Flourish'].map((label) => ({
   label,
-  href: NAV_DESTINATIONS.Program.href + '#stage-' + label.toLowerCase(),
+  href: `${NAV_DESTINATIONS.Program.href}/${label.toLowerCase()}`,
 }))
 
 const MENU_GROUPS = {
@@ -131,7 +131,16 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
     <ul>
       {MENU_GROUPS[group].map(({ href, label }) => (
         <li key={label}>
-          <a href={href} aria-current={href === activeScene ? 'page' : undefined}>{label}</a>
+          <a
+            href={href}
+            aria-current={
+              href === activeScene || activeScene === `program-stage:${label.toLowerCase()}`
+                ? 'page'
+                : undefined
+            }
+          >
+            {label}
+          </a>
         </li>
       ))}
     </ul>
