@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   background-color: #102b32;
-  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-image: var(--gb-page-hero-image);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -356,7 +356,7 @@
   align-items: center;
   justify-content: center;
   background-color: #102b32;
-  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-image: var(--gb-page-hero-image);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;

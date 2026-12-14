@@ -1,4 +1,5 @@
 :root {
+  --gb-page-hero-image: url('/images/hero section of the pages.JPG');
   --gb-content-section-space: clamp(2.5rem, 4vw, 3.5rem);
   --gb-content-section-space-mobile: 2rem;
   --gb-title-line-height: 1;
@@ -201,7 +202,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   background-color: #031e3c;
-  background-image: url('/images/about-us-hero-campus.jpg');
+  background-image: var(--gb-page-hero-image);
   background-size: cover;
   background-position: center 45%;
   background-repeat: no-repeat;
@@ -494,4 +495,12 @@ section[id] {
   ) {
     font-size: clamp(1.85rem, 7.5vw, 2.5rem);
   }
+}
+
+/* Page titles for the standalone Calendar and Individual Learning Goals routes. */
+.gb-cal-main .gb-cal-holidays__header,
+.gb-ilg-page .gb-ilg-showcase__header {
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+  background: linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
+    var(--gb-page-hero-image) center / cover no-repeat;
 }

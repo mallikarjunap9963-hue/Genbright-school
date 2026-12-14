@@ -23,6 +23,7 @@ export interface EventNewsItem {
   title: string
   date?: string
   category?: EventCategory
+  preview?: string
   description: string
   image: EventImage
   gallery: EventImage[]
@@ -35,6 +36,7 @@ export const EVENTS_NEWS_ITEMS: EventNewsItem[] = [
     title: 'Inauguration Ceremony – GenBright World School, Mokila',
     date: '6 July 2026',
     category: 'Celebrations & Special Events',
+    preview: 'GenBright World School celebrated the inauguration of its seven-acre Mokila campus on 6 July 2026 in the presence of Shri M. Venkaiah Naidu, founders, educators, learners and families.',
     description:
       'GenBright World School celebrated the inauguration of its seven-acre Mokila campus on 6 July 2026 in the presence of Shri M. Venkaiah Naidu, founders, educators, learners and families. From a ceremonial student band welcome and tree plantation to floral tributes, lamp lighting and plaque unveiling, the day marked a memorable beginning for our school community.',
     image: {

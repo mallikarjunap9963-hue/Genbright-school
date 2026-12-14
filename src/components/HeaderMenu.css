@@ -213,8 +213,16 @@ html:has(.gb-menu-overlay[open]) {
   pointer-events: none;
 }
 
-.gb-header .gb-menu-overlay__navigation .gb-nav__link:is(:hover, :focus-visible, .active, [aria-pressed="true"])::after {
-  transform: scaleX(1);
+@media (min-width: 601px) {
+  .gb-header .gb-menu-overlay__navigation .gb-nav__link:is(:hover, :focus-visible, .active)::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .gb-header .gb-menu-overlay__navigation .gb-nav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
 }
 
 .gb-menu-overlay :is(button, a, summary):focus-visible {
@@ -243,13 +251,13 @@ html:has(.gb-menu-overlay[open]) {
   to { opacity: 1; transform: translateX(0); }
 }
 
-.gb-menu-overlay__explore ul {
+.gb-menu-overlay :is(.gb-menu-overlay__explore, .gb-menu-overlay__mobile-submenu) ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.gb-menu-overlay__explore a {
+.gb-menu-overlay :is(.gb-menu-overlay__explore, .gb-menu-overlay__mobile-submenu) a {
   position: relative;
   display: inline-block;
   max-width: 100%;
@@ -293,14 +301,58 @@ html:has(.gb-menu-overlay[open]) {
   }
 }
 
-@media (max-width: 480px) {
+.gb-menu-overlay__mobile-toggle,
+.gb-menu-overlay__mobile-submenu {
+  display: none;
+}
+
+@media (max-width: 600px) {
   .gb-menu-overlay__navigation {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
+  .gb-menu-overlay__primary {
+    justify-items: stretch;
+  }
+
+  .gb-menu-overlay__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    border-bottom: 1px solid #ffffff30;
+  }
+
+  .gb-menu-overlay__submenu-toggle,
   .gb-menu-overlay__explore {
-    padding-inline-start: 0.75rem;
+    display: none;
+  }
+
+  .gb-menu-overlay__mobile-toggle {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .gb-menu-overlay__mobile-toggle[aria-expanded='true'] {
+    color: #ffc548;
+  }
+
+  .gb-menu-overlay__mobile-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .gb-menu-overlay__mobile-submenu:not([hidden]) {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0.25rem 0 0.75rem;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 2px solid #ffc548;
   }
 }
 

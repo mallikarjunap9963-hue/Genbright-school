@@ -31,7 +31,7 @@ export function IndividualLearningGoalsPage({
   return (
     <div className="gb-ilg-page">
       <Header
-        activeScene="scene-03"
+        activeScene="ilg"
         onScrollTo={onBackHome}
         onOpenModal={onOpenModal}
         onOpenDiscover2={onOpenDiscover2}

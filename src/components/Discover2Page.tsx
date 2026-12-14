@@ -182,11 +182,7 @@ export function Discover2Page({
         <div className="gb-d2-hero-sticky">
           {/* Textured #829b70 Sage Green Canvas Backdrop with Original Campus Building */}
           <div className="gb-d2-canvas-bg" aria-hidden="true">
-            <img
-              src="/images/hero-campus-building-bg.jpg"
-              alt="GenBright Campus Building"
-              className="gb-d2-canvas-bg__tex"
-            />
+            <div className="gb-d2-canvas-bg__tex" />
             <div className="gb-d2-canvas-bg__tint" />
           </div>
 

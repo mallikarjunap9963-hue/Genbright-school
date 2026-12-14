@@ -86,8 +86,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+  background: var(--gb-page-hero-image) center 30% / cover no-repeat;
   display: block;
   pointer-events: none;
 }

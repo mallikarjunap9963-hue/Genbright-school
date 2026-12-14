@@ -201,7 +201,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-image: var(--gb-page-hero-image);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -2429,7 +2429,7 @@
 
   .gb-learn-hero__banner {
     min-height: auto;
-    background-image: url('/images/about-us-hero-campus.jpg');
+    background-image: var(--gb-page-hero-image);
     background-position: center 45%;
     padding: 2.75rem 0 1.35rem;
   }

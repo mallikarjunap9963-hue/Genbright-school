@@ -302,7 +302,6 @@ export function ProgramStagePage({
   const nextStage = stageIndex < stageSlugs.length - 1 ? stageSlugs[stageIndex + 1] : null
 
   const heroRef = useRef<HTMLElement | null>(null)
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null)
   const storyUpperRef = useRef<HTMLElement | null>(null)
   const practiceBannerRef = useRef<HTMLElement | null>(null)
   const storyLowerRef = useRef<HTMLElement | null>(null)
@@ -321,23 +320,6 @@ export function ProgramStagePage({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     setSpotlightPlaying(false)
-  }, [stage.id])
-
-  useEffect(() => {
-    const video = heroVideoRef.current
-    if (!video || typeof IntersectionObserver === 'undefined') return
-    const videoObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.05 }
-    )
-    videoObserver.observe(video)
-    return () => videoObserver.disconnect()
   }, [stage.id])
 
   useEffect(() => {
@@ -401,22 +383,9 @@ export function ProgramStagePage({
       />
 
       <main className="gb-program-stage-main">
-        {/* HERO WITH LOOPING VIDEO & GORDONSTOUN CURVED PIPELINE */}
+        {/* HERO WITH CURVED PIPELINE */}
         <section ref={heroRef} className="gb-gs-hero" aria-labelledby="program-stage-title">
-          <video
-            ref={heroVideoRef}
-            key={stage.id}
-            className="gb-gs-hero__bg"
-            poster={stage.imageUrl}
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-hidden="true"
-          >
-            <source src="/videos/Img%203304.mp4" type="video/mp4" />
-            <source src={heroReel.fallbackUrl} type="video/mp4" />
-          </video>
+          <div className="gb-gs-hero__bg" aria-hidden="true" />
           <div className="gb-gs-hero__scrim" aria-hidden="true" />
           <ScrollPipelineCurve variant="hero-center" containerRef={heroRef} />
 

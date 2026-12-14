@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { NAV_DESTINATIONS, NAV_ITEMS, STORY_SCENES } from '../data/storyScenes'
+import { NAV_DESTINATIONS, NAV_ITEMS } from '../data/storyScenes'
 import './HeaderMenu.css'
 
 const ABOUT_US_LINKS = [
@@ -53,6 +53,18 @@ const MENU_GROUPS = {
 
 type MenuGroup = keyof typeof MENU_GROUPS
 
+const RELATED_PAGE_GROUPS: Partial<Record<string, MenuGroup>> = {
+  '/campus': 'Life',
+  '/weekend-club': 'Life',
+  calendar: 'Life',
+  ilg: 'Learning',
+  '/little-circle': 'Community',
+  '/careers': 'Community',
+  '/contact': 'Admissions',
+  '/media': 'Media',
+  stories: 'Media',
+}
+
 const MENU_PHOTOS: Record<MenuGroup | 'Home', string> = {
   Home: 'scene-06-campus-building-hd.jpg',
   'About Us': 'scene-06-circle-assembly.jpg',
@@ -83,6 +95,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuGroup, setMenuGroup] = useState<MenuGroup>('About Us')
+  const [mobileGroup, setMobileGroup] = useState<MenuGroup | null>(null)
   const [previewHome, setPreviewHome] = useState(false)
   const menuRef = useRef<HTMLDialogElement>(null)
   const submenuRef = useRef<HTMLDivElement>(null)
@@ -103,7 +116,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
   }, [menuOpen])
 
   const currentPhoto = MENU_PHOTOS[previewHome ? 'Home' : menuGroup]
-  const currentSceneNumber = STORY_SCENES.find((scene) => scene.id === activeScene)?.number
+  const relatedPageGroup = activeScene.startsWith('event:') ? 'Media' : RELATED_PAGE_GROUPS[activeScene]
 
   const pageActions = {
     Home: () => onScrollTo('scene-01'),
@@ -114,9 +127,20 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
     Community: onOpenCommunity,
     Admissions: onOpenAdmissions,
   }
+  const renderSubmenuLinks = (group: MenuGroup) => (
+    <ul>
+      {MENU_GROUPS[group].map(({ href, label }) => (
+        <li key={label}>
+          <a href={href} aria-current={href === activeScene ? 'page' : undefined}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  )
+
   const renderMenuGroup = (group: MenuGroup, isActive: boolean) => {
     const label = group === 'Admissions' ? 'Admissions & Contact Us' : group
     const navigate = group === 'Media' ? undefined : pageActions[group]
+    const mobileSubmenuId = 'gb-mobile-menu-' + group.toLowerCase().replaceAll(' ', '-')
 
     return (
       <div
@@ -161,6 +185,22 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
         >
           <span aria-hidden="true">Links</span>
         </button>
+        <button
+          type="button"
+          className="gb-menu-overlay__mobile-toggle"
+          data-menu-group
+          aria-label={label + ' submenu'}
+          aria-controls={mobileSubmenuId}
+          aria-expanded={mobileGroup === group}
+          onClick={() => setMobileGroup((current) => current === group ? null : group)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div className="gb-menu-overlay__mobile-submenu" id={mobileSubmenuId} hidden={mobileGroup !== group}>
+          {renderSubmenuLinks(group)}
+        </div>
       </div>
     )
   }
@@ -307,8 +347,9 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
             >
               <div className="gb-menu-overlay__primary">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = activeScene === item.target || activeScene === item.label.toLowerCase()
-                    || item.scenes.some((scene) => scene === currentSceneNumber)
+                  const isActive = item.label === 'Home'
+                    ? activeScene === 'home' || activeScene.startsWith('scene-')
+                    : activeScene === item.target || activeScene === item.label.toLowerCase() || relatedPageGroup === item.label
                   if (item.label === 'About Us' || item.label === 'Program' || item.label === 'Learning' || item.label === 'Life' || item.label === 'Community' || item.label === 'Media' || item.label === 'Admissions') {
                     return renderMenuGroup(item.label, isActive)
                   }
@@ -340,13 +381,7 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
                   key={menuGroup}
                   aria-hidden={previewHome || undefined}
                 >
-                  <ul>
-                    {MENU_GROUPS[menuGroup].map(({ href, label }) => (
-                      <li key={label}>
-                        <a href={href} aria-current={href === activeScene ? 'page' : undefined}>{label}</a>
-                      </li>
-                    ))}
-                  </ul>
+                  {renderSubmenuLinks(menuGroup)}
                 </div>
               </div>
             </nav>

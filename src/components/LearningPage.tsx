@@ -459,7 +459,7 @@ export function LearningPage({
     <div className="gb-learning-page">
       {/* Navigation Header */}
       <Header
-        activeScene="scene-03"
+        activeScene="learning"
         onScrollTo={(id) => onBackHome(id)}
         onOpenModal={onOpenModal}
         onOpenDiscover2={onOpenDiscover2}

@@ -10,7 +10,7 @@
   font-family: var(--font-sans);
 }
 
-/* Discover 3: navy hero background without the campus image backdrop. */
+/* Discover 3: navy hero theme. */
 .gb-d3.gb-d2,
 .gb-d3 .gb-d2-hero-track,
 .gb-d3 .gb-d2-hero-sticky,
@@ -28,12 +28,8 @@
   border: none !important;
 }
 
-.gb-d3 .gb-d2-canvas-bg__tex {
-  display: none;
-}
-
 .gb-d3 .gb-d2-canvas-bg__tint {
-  background: #003366;
+  background: rgba(0, 51, 102, 0.65);
 }
 
 .gb-d3 .gb-d2-green-sheet {
@@ -100,8 +96,7 @@
 .gb-d2-canvas-bg__tex {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 25% 60%;
+  background: var(--gb-page-hero-image) 25% 60% / cover no-repeat;
   opacity: 0.75;
   filter: grayscale(100%) contrast(1.25) brightness(0.95);
   mix-blend-mode: multiply;

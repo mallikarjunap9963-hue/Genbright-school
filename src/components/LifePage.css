@@ -221,7 +221,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url('/images/learning-hero-campus-building.jpg');
+  background-image: var(--gb-page-hero-image);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;

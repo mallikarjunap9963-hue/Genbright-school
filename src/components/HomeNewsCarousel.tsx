@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { EVENTS_NEWS_ITEMS, getEventPreview } from '../data/eventsNews'
 import './HomeNewsCarousel.css'
 
-const featuredStory = EVENTS_NEWS_ITEMS[0]
-const slidingStories = EVENTS_NEWS_ITEMS.slice(1, 11)
+const slidingStories = EVENTS_NEWS_ITEMS.slice(0, 11)
+const AUTO_SCROLL_DELAY = 5000
 
 function ThemeArrowIcon() {
   return (
@@ -28,6 +28,8 @@ export function HomeNewsCarousel() {
   const positions = useRef([0])
   const [position, setPosition] = useState(0)
   const [positionCount, setPositionCount] = useState(1)
+  const [isHovered, setIsHovered] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
@@ -65,21 +67,30 @@ export function HomeNewsCarousel() {
     }
   }, [])
 
-  const slideBy = (direction: -1 | 1) => {
-    const track = trackRef.current
-    if (!track || positions.current.length < 2) return
-    const total = positions.current.length
-    const next = (position + direction + total) % total
-    track.scrollTo({
-      left: positions.current[next],
-      behavior: reduceMotion ? 'instant' : 'smooth',
-    })
-  }
+  useEffect(() => {
+    if (positionCount < 2 || reduceMotion || isHovered || hasFocus) return
+
+    const timer = window.setTimeout(() => {
+      const next = (position + 1) % positionCount
+      trackRef.current?.scrollTo({
+        left: positions.current[next],
+        behavior: next === 0 ? 'instant' : 'smooth',
+      })
+    }, AUTO_SCROLL_DELAY)
+
+    return () => window.clearTimeout(timer)
+  }, [position, positionCount, reduceMotion, isHovered, hasFocus])
 
   return (
     <section
       className="gb-home-news"
       aria-labelledby="gb-home-news-heading"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
+      }}
     >
       <div className="gb-container gb-home-news__container">
         <div className="gb-home-news__heading">
@@ -94,105 +105,58 @@ export function HomeNewsCarousel() {
           </div>
         </div>
 
-        <div className="gb-home-news__showcase">
-          {/* 1st Featured Card (Left Wide Card) */}
-          <a
-            href={`/media/${featuredStory.slug}`}
-            className="gb-home-news__featured"
-            aria-labelledby={`gb-home-news-${featuredStory.slug}`}
-          >
-            <div className="gb-home-news__featured-media">
-              <img
-                src={featuredStory.image.src}
-                alt={featuredStory.image.alt}
-                loading="lazy"
-                decoding="async"
+        <ul
+          id="gb-home-news-track"
+          ref={trackRef}
+          className="gb-home-news__track"
+          aria-label="Stories from GenBright"
+        >
+          {slidingStories.map(({ slug, title, description, image, category, preview }) => (
+            <li key={slug} className="gb-home-news__slide">
+              <a
+                href={`/media/${slug}`}
+                className="gb-home-news__card"
+                aria-labelledby={`gb-home-news-${slug}`}
+              >
+                <div className="gb-home-news__card-media">
+                  <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                </div>
+                <div className="gb-home-news__body">
+                  {category && <span className="gb-home-news__pill">{category}</span>}
+                  <h3 id={`gb-home-news-${slug}`}>{title}</h3>
+                  <p className={preview ? 'gb-home-news__excerpt gb-home-news__excerpt--full' : 'gb-home-news__excerpt'}>
+                    {preview ?? getEventPreview(description, 102)}
+                  </p>
+                  <span className="gb-home-news__cta" aria-hidden="true">
+                    <span className="gb-home-news__cta-label">Read More</span>
+                    <span className="gb-home-news__cta-circle">
+                      <ThemeArrowIcon />
+                    </span>
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {positionCount > 1 && (
+          <div className="gb-home-news__controls" role="group" aria-label="Story carousel navigation">
+            {Array.from({ length: positionCount }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                className="gb-home-news__dot"
+                onClick={() => trackRef.current?.scrollTo({
+                  left: positions.current[index],
+                  behavior: reduceMotion ? 'instant' : 'smooth',
+                })}
+                aria-label={`Go to carousel position ${index + 1}`}
+                aria-current={position === index ? 'true' : undefined}
+                aria-controls="gb-home-news-track"
               />
-            </div>
-            <div className="gb-home-news__featured-body">
-              {featuredStory.category && (
-                <span className="gb-home-news__pill">{featuredStory.category}</span>
-              )}
-              <h3 id={`gb-home-news-${featuredStory.slug}`}>{featuredStory.title}</h3>
-              <p className="gb-home-news__excerpt">
-                {getEventPreview(featuredStory.description, 155)}
-              </p>
-              <span className="gb-home-news__cta" aria-hidden="true">
-                <span className="gb-home-news__cta-label">Read More</span>
-                <span className="gb-home-news__cta-circle">
-                  <ThemeArrowIcon />
-                </span>
-              </span>
-            </div>
-          </a>
-
-          {/* Right Sliding Double-Card Shell */}
-          <div className="gb-home-news__slider-shell">
-            {positionCount > 1 && (
-              <button
-                type="button"
-                className="gb-home-news__arrow gb-home-news__arrow--prev"
-                onClick={() => slideBy(-1)}
-                aria-label="Previous media stories"
-                aria-controls="gb-home-news-track"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-              </button>
-            )}
-
-            <ul
-              id="gb-home-news-track"
-              ref={trackRef}
-              className="gb-home-news__track"
-              aria-label="Stories from GenBright"
-            >
-              {slidingStories.map(({ slug, title, description, image, category }) => (
-                <li key={slug} className="gb-home-news__slide">
-                  <a
-                    href={`/media/${slug}`}
-                    className="gb-home-news__card"
-                    aria-labelledby={`gb-home-news-${slug}`}
-                  >
-                    <div className="gb-home-news__card-media">
-                      <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-                    </div>
-                    <div className="gb-home-news__body">
-                      {category && <span className="gb-home-news__pill">{category}</span>}
-                      <h3 id={`gb-home-news-${slug}`}>{title}</h3>
-                      <p className="gb-home-news__excerpt">
-                        {getEventPreview(description, 102)}
-                      </p>
-                      <span className="gb-home-news__cta" aria-hidden="true">
-                        <span className="gb-home-news__cta-label">Read More</span>
-                        <span className="gb-home-news__cta-circle">
-                          <ThemeArrowIcon />
-                        </span>
-                      </span>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            {positionCount > 1 && (
-              <button
-                type="button"
-                className="gb-home-news__arrow gb-home-news__arrow--next"
-                onClick={() => slideBy(1)}
-                aria-label="Next media stories"
-                aria-controls="gb-home-news-track"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            )}
+            ))}
           </div>
-        </div>
+        )}
       </div>
     </section>
   )

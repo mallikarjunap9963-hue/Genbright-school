@@ -248,7 +248,7 @@ export function LifePage({
     <div className="gb-life-page">
       {/* Site Header */}
       <Header
-        activeScene="scene-02"
+        activeScene="life"
         onScrollTo={(id) => onBackHome(id)}
         onOpenModal={onOpenModal}
         onOpenDiscover2={onOpenDiscover2 || (() => { })}
