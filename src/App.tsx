@@ -10,6 +10,14 @@ import { BrandLoader } from './components/BrandLoader'
 import { Discover2Page } from './components/Discover2Page'
 import { LearningPage } from './components/LearningPage'
 import { IndividualLearningGoalsPage } from './components/IndividualLearningGoalsPage'
+import { LearningCentresPage } from './components/LearningCentresPage'
+import { ADayAtGenbrightPage } from './components/ADayAtGenbrightPage'
+import { GlipPage } from './components/GlipPage'
+import { PhilosophyPage } from './components/PhilosophyPage'
+import { LifeSubpage, type LifeSubpageSlug } from './components/LifeSubpage'
+import { CommunitySubpage, type CommunitySubpageSlug } from './components/CommunitySubpage'
+import { EnquiryPage } from './components/EnquiryPage'
+import { ParentQuestionsPage } from './components/ParentQuestionsPage'
 import { LifePage } from './components/LifePage'
 import { DiscoverPage } from './components/DiscoverPage'
 import { JourneyPage, STAGE_COMMUNITIES } from './components/JourneyPage'
@@ -38,6 +46,14 @@ type ActiveView =
   | 'discover3'
   | 'learning'
   | 'ilg'
+  | 'learning-centres'
+  | 'a-day-at-genbright'
+  | 'glip'
+  | 'philosophy'
+  | LifeSubpageSlug
+  | CommunitySubpageSlug
+  | 'enquiry'
+  | 'parent-questions'
   | 'life'
   | 'journey'
   | 'community'
@@ -45,6 +61,8 @@ type ActiveView =
   | 'stories'
   | 'calendar'
   | 'events'
+  | 'news'
+  | 'social-media'
   | ProgramStageView
   | `event:${string}`
   | ExplorePath
@@ -55,8 +73,22 @@ function getInitialView(): ActiveView {
   const stageSlug = pathname.match(/^\/program\/(seed|sprout|sapling|bloom|flourish)$/)?.[1]
   if (stageSlug) return `program-stage:${stageSlug as ProgramStageSlug}`
   if (pathname === '/individual-learning-goals' || pathname === '/ilg') return 'ilg'
+  if (pathname === '/learning-centres' || pathname === '/learning-centers') return 'learning-centres'
+  if (pathname === '/a-day-at-genbright' || pathname === '/a-day-in-genbright') return 'a-day-at-genbright'
+  if (pathname === '/glip' || pathname === '/genbright-learning-intelligence-programme') return 'glip'
+  if (pathname === '/philosophy' || pathname === '/whole-child-philosophy') return 'philosophy'
+  if (pathname === '/food-and-nutrition') return 'food-and-nutrition'
+  if (pathname === '/sports') return 'sports'
+  if (pathname === '/experiences-and-experiments') return 'experiences-and-experiments'
+  if (pathname === '/parents') return 'parents'
+  if (pathname === '/mentors') return 'mentors'
+  if (pathname === '/support-teams' || pathname === '/supportive-team') return 'support-teams'
+  if (pathname === '/enquiry') return 'enquiry'
+  if (pathname === '/parent-questions' || pathname === '/faqs' || pathname === '/faq') return 'parent-questions'
   if ((pathname === '/news' || pathname === '/media') && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/media'
-  if (pathname === '/events' || pathname === '/news' || pathname === '/social-media' || pathname === '/media') return 'events'
+  if (pathname === '/news' || pathname === '/events') return 'news'
+  if (pathname === '/social-media') return 'social-media'
+  if (pathname === '/media') return 'events'
   if (pathname.startsWith('/media/')) {
     const slug = pathname.slice('/media/'.length).trim()
     if (slug) return `event:${slug}`
@@ -178,6 +210,18 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       discover3: 'Our Approach',
       learning: 'Learning at GenBright',
       ilg: 'Individual Learners Goals (ILG)',
+      'learning-centres': 'Learning Centres',
+      'a-day-at-genbright': 'A Day at GenBright',
+      glip: 'GLIP — GenBright Learning Intelligence Programme',
+      philosophy: 'Philosophy — Think · Feel · Move · Pause',
+      'food-and-nutrition': 'Food and Nutrition',
+      sports: 'Sports & Physical Education',
+      'experiences-and-experiments': 'Experiences and Experiments',
+      parents: 'Parents',
+      mentors: 'Our Mentors',
+      'support-teams': 'Support Teams',
+      enquiry: 'Enquiry',
+      'parent-questions': 'GenBright World School FAQ',
       life: 'Life at GenBright',
       journey: 'Program',
       community: 'The GenBright Community',
@@ -185,6 +229,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       stories: 'Gallery & Stories',
       calendar: 'Academic Calendar',
       events: 'Media',
+      news: 'News & Events',
+      'social-media': 'Social Media',
     }
     const eventName = activeView.startsWith('event:')
       ? activeView.slice('event:'.length).split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
@@ -232,6 +278,15 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         '.gb-d2',
         '.gb-discover-page',
         '.gb-learning-page',
+        '.gb-ilg-page',
+        '.gb-lcp-page',
+        '.gb-adayp-page',
+        '.gb-glip-page',
+        '.gb-phil-page',
+        '.gb-lifesub-page',
+        '.gb-commsub-page',
+        '.gb-enqp-page',
+        '.gb-faqp-page',
         '.gb-life-page',
         '.gb-journey-page',
         '.gb-community-page',
@@ -463,6 +518,36 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     [navigateWithSection],
   )
 
+  const handleOpenLearningCentres = useCallback(
+    (sectionId?: string) => navigateWithSection('learning-centres', '/learning-centres', sectionId),
+    [navigateWithSection],
+  )
+
+  const handleOpenADayAtGenbright = useCallback(
+    (sectionId?: string) => navigateWithSection('a-day-at-genbright', '/a-day-at-genbright', sectionId),
+    [navigateWithSection],
+  )
+
+  const handleOpenGlip = useCallback(
+    (sectionId?: string) => navigateWithSection('glip', '/glip', sectionId),
+    [navigateWithSection],
+  )
+
+  const handleOpenPhilosophy = useCallback(
+    (sectionId?: string) => navigateWithSection('philosophy', '/philosophy', sectionId),
+    [navigateWithSection],
+  )
+
+  const handleOpenLifeSubpage = useCallback(
+    (slug: LifeSubpageSlug, sectionId?: string) => navigateWithSection(slug, `/${slug}`, sectionId),
+    [navigateWithSection],
+  )
+
+  const handleOpenCommunitySubpage = useCallback(
+    (slug: CommunitySubpageSlug, sectionId?: string) => navigateWithSection(slug, `/${slug}`, sectionId),
+    [navigateWithSection],
+  )
+
   const handleOpenLife = useCallback(
     (sectionId?: string) => navigateWithSection('life', '/life-at-genbright', sectionId),
     [navigateWithSection],
@@ -596,7 +681,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         const cleanHref = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/'
         const hashId = anchor.hash ? decodeURIComponent(anchor.hash.slice(1)) : undefined
 
-        if (cleanHref === '/media' || cleanHref === '/events' || cleanHref === '/news') {
+        if (cleanHref === '/media') {
           e.preventDefault()
           if (hashId === 'bright-times' || hashId === 'news-archives') {
             navigateWithSection('/media', '/media', hashId)
@@ -606,9 +691,19 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           return
         }
 
+        if (cleanHref === '/news' || cleanHref === '/events') {
+          e.preventDefault()
+          if (hashId === 'bright-times' || hashId === 'news-archives') {
+            navigateWithSection('/media', '/media', hashId)
+          } else {
+            navigateWithSection('news', '/news', hashId)
+          }
+          return
+        }
+
         if (cleanHref === '/social-media') {
           e.preventDefault()
-          handleOpenEvents('follow-hashtags')
+          navigateWithSection('social-media', '/social-media', hashId)
           return
         }
 
@@ -657,6 +752,64 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
         if (cleanHref === '/individual-learning-goals' || cleanHref === '/ilg') {
           e.preventDefault()
           handleOpenILG(hashId)
+          return
+        }
+
+        if (cleanHref === '/learning-centres' || cleanHref === '/learning-centers') {
+          e.preventDefault()
+          handleOpenLearningCentres(hashId)
+          return
+        }
+
+        if (cleanHref === '/a-day-at-genbright' || cleanHref === '/a-day-in-genbright') {
+          e.preventDefault()
+          handleOpenADayAtGenbright(hashId)
+          return
+        }
+
+        if (cleanHref === '/glip' || cleanHref === '/genbright-learning-intelligence-programme') {
+          e.preventDefault()
+          handleOpenGlip(hashId)
+          return
+        }
+
+        if (cleanHref === '/philosophy' || cleanHref === '/whole-child-philosophy') {
+          e.preventDefault()
+          handleOpenPhilosophy(hashId)
+          return
+        }
+
+        if (
+          cleanHref === '/food-and-nutrition' ||
+          cleanHref === '/sports' ||
+          cleanHref === '/experiences-and-experiments'
+        ) {
+          e.preventDefault()
+          handleOpenLifeSubpage(cleanHref.slice(1) as LifeSubpageSlug, hashId)
+          return
+        }
+
+        if (cleanHref === '/parents' || cleanHref === '/mentors') {
+          e.preventDefault()
+          handleOpenCommunitySubpage(cleanHref.slice(1) as CommunitySubpageSlug, hashId)
+          return
+        }
+
+        if (cleanHref === '/support-teams' || cleanHref === '/supportive-team') {
+          e.preventDefault()
+          handleOpenCommunitySubpage('support-teams', hashId)
+          return
+        }
+
+        if (cleanHref === '/enquiry') {
+          e.preventDefault()
+          navigateWithSection('enquiry', '/enquiry', hashId)
+          return
+        }
+
+        if (cleanHref === '/parent-questions' || cleanHref === '/faqs' || cleanHref === '/faq') {
+          e.preventDefault()
+          navigateWithSection('parent-questions', '/parent-questions', hashId)
           return
         }
 
@@ -726,6 +879,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     handleOpenAdmissions,
     handleOpenLearning,
     handleOpenILG,
+    handleOpenLearningCentres,
+    handleOpenADayAtGenbright,
     handleOpenLife,
     handleOpenJourney,
     handleOpenProgramStage,
@@ -749,10 +904,10 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'events' || activeView.startsWith('event:') ? (
+      {activeView === 'events' || activeView === 'news' || activeView === 'social-media' || activeView.startsWith('event:') ? (
         <>
           <Header
-            activeScene={activeView}
+            activeScene={activeView === 'events' ? '/media' : activeView}
             onScrollTo={handleBackHome}
             onOpenModal={handleOpenModal}
             onOpenDiscover2={handleOpenDiscover2}
@@ -765,10 +920,12 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenAdmissions={handleOpenAdmissions}
             onOpenStories={handleOpenStories}
           />
-          {activeView === 'events' ? (
+          {activeView === 'events' || activeView === 'news' || activeView === 'social-media' ? (
             <EventsNewsPage
+              sectionMode={activeView === 'news' ? 'news' : activeView === 'social-media' ? 'social-media' : 'all'}
               onSelectEvent={handleOpenEventDetail}
               onOpenStories={handleOpenStories}
+              onBackHome={handleBackHome}
             />
           ) : (
             <EventDetailPage
@@ -870,6 +1027,124 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           onOpenCommunity={handleOpenCommunity}
           onOpenAdmissions={handleOpenAdmissions}
         />
+      ) : activeView === 'learning-centres' ? (
+        <LearningCentresPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'a-day-at-genbright' ? (
+        <ADayAtGenbrightPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'glip' ? (
+        <GlipPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'philosophy' ? (
+        <PhilosophyPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'food-and-nutrition' ||
+        activeView === 'sports' ||
+        activeView === 'experiences-and-experiments' ? (
+        <LifeSubpage
+          slug={activeView}
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'parents' ||
+        activeView === 'mentors' ||
+        activeView === 'support-teams' ? (
+        <CommunitySubpage
+          slug={activeView}
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'enquiry' ? (
+        <EnquiryPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
+      ) : activeView === 'parent-questions' ? (
+        <ParentQuestionsPage
+          onBackHome={handleBackHome}
+          onOpenModal={handleOpenModal}
+          onOpenDiscover2={handleOpenDiscover2}
+          onOpenDiscover3={handleOpenDiscover3}
+          onOpenLearning={handleOpenLearning}
+          onOpenLife={handleOpenLife}
+          onOpenDiscover={handleOpenDiscover}
+          onOpenJourney={handleOpenJourney}
+          onOpenCommunity={handleOpenCommunity}
+          onOpenAdmissions={handleOpenAdmissions}
+          onOpenStories={handleOpenStories}
+        />
       ) : activeView === 'life' ? (
         <LifePage
           onBackHome={handleBackHome}
@@ -959,6 +1234,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenModal={handleOpenModal}
             onOpenLearning={handleOpenLearning}
             onOpenILG={handleOpenILG}
+            onOpenLearningCentres={handleOpenLearningCentres}
+            onOpenADayAtGenbright={handleOpenADayAtGenbright}
             onOpenStories={handleOpenStories}
             onOpenCommunity={handleOpenCommunity}
             onOpenAdmissions={handleOpenAdmissions}

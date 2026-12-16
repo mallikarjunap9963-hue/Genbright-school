@@ -148,6 +148,8 @@ interface StoryScenesListProps {
   onOpenModal: (modalId: string) => void
   onOpenLearning?: (sectionId?: string) => void
   onOpenILG?: () => void
+  onOpenLearningCentres?: () => void
+  onOpenADayAtGenbright?: () => void
   onOpenStories?: () => void
   onOpenCommunity?: (sectionId?: string) => void
   onOpenAdmissions?: () => void
@@ -349,6 +351,8 @@ export const StoryScenesList = React.memo(function StoryScenesList({
   onOpenModal,
   onOpenLearning,
   onOpenILG,
+  onOpenLearningCentres,
+  onOpenADayAtGenbright,
   onOpenStories,
   onOpenCommunity,
   onOpenAdmissions,
@@ -476,6 +480,10 @@ export const StoryScenesList = React.memo(function StoryScenesList({
       const [path, hash] = cta.homeHref.split('#')
       if (path === '/individual-learning-goals' && onOpenILG) {
         onOpenILG()
+      } else if ((path === '/learning-centres' || path === '/learning-centers') && onOpenLearningCentres) {
+        onOpenLearningCentres()
+      } else if ((path === '/a-day-at-genbright' || path === '/a-day-in-genbright') && onOpenADayAtGenbright) {
+        onOpenADayAtGenbright()
       } else if ((path === '/gallery' || path === '/stories') && onOpenStories) {
         onOpenStories()
       } else if (path === '/learning' && onOpenLearning) {

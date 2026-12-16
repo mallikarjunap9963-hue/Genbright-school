@@ -142,7 +142,7 @@ export const STORY_SCENES: StorySceneData[] = [
     imageAlt: 'Happy, confident children smiling together on a warm sunny background',
     theme: 'white',
     primaryCta: { label: 'How We Care for Your Child', actionType: 'scroll', target: 'scene-03' },
-    secondaryCta: { label: 'A Day at GenBright', actionType: 'scroll', target: 'scene-06' },
+    secondaryCta: { label: 'A Day at GenBright', actionType: 'scroll', target: 'scene-06', homeHref: '/a-day-at-genbright' },
   },
   {
     id: 'scene-03',
@@ -235,7 +235,7 @@ export const STORY_SCENES: StorySceneData[] = [
     copy: 'Our 13 Learning Centres connect art, making, ecology, AI, community, mixed-age learning, assessment, industry, higher education, sports, teacher development, emotional wellbeing and parent partnerships. The world is not divided into subjects; curiosity should not be either.',
     hasImage: false,
     theme: 'alabaster',
-    primaryCta: { label: 'Explore All 13 Learning Centres', actionType: 'scroll', target: 'learning-centres-carousel' },
+    primaryCta: { label: 'Explore All 13 Learning Centres', actionType: 'scroll', target: 'learning-centres-carousel', homeHref: '/learning-centres' },
     secondaryCta: { label: 'See Learning in Action', actionType: 'scroll', target: 'scene-03' },
   },
   {

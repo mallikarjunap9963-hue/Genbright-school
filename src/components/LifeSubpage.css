@@ -1,0 +1,82 @@
+/* ==========================================================================
+   GENBRIGHT WORLD SCHOOL — STANDALONE LIFE SUBPAGES
+   ========================================================================== */
+
+.gb-lifesub-page {
+  --lifesub-navy: #031e3c;
+  --lifesub-blue: #003469;
+  --lifesub-gold: #ffc548;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #ffffff;
+  color: var(--lifesub-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-lifesub-main {
+  width: 100%;
+}
+
+.gb-lifesub-body > section {
+  padding-top: clamp(2.75rem, 4.8vw, 4rem) !important;
+  padding-bottom: clamp(2.5rem, 4.2vw, 3.5rem) !important;
+}
+
+/* Explore More in Life Bar */
+.gb-lifesub-more {
+  padding: 0 0 clamp(3rem, 5vw, 4.25rem);
+  background: #ffffff;
+}
+
+.gb-lifesub-more__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem 1.75rem;
+  padding: clamp(1.35rem, 2.5vw, 1.9rem) clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 22px;
+  background: #f6f8fb;
+  border: 1.25px solid rgba(3, 30, 60, 0.1);
+}
+
+.gb-lifesub-more__title {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: var(--lifesub-navy);
+}
+
+.gb-lifesub-more__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gb-lifesub-more__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.25px solid rgba(3, 30, 60, 0.16);
+  color: var(--lifesub-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.gb-lifesub-more__pill:hover {
+  background: var(--lifesub-gold);
+  border-color: var(--lifesub-gold);
+  transform: translateY(-2px);
+}

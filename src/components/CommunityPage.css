@@ -1242,10 +1242,16 @@
   transform: scale(1.03);
 }
 
-.gb-comm-careers-actions {
+.gb-comm-careers-actions,
+.gb-comm-section-actions {
   display: flex;
   justify-content: center;
   margin-top: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.gb-comm-section-actions--left {
+  justify-content: flex-start;
+  margin-top: 1.5rem;
 }
 
 .gb-comm-careers-explore-btn {

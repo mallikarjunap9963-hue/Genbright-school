@@ -530,9 +530,8 @@ section[id] {
   }
 }
 
-/* Page titles for the standalone Calendar and Individual Learning Goals routes. */
-.gb-cal-main .gb-cal-holidays__header,
-.gb-ilg-page .gb-ilg-showcase__header {
+/* Page title banner for the standalone Calendar route. */
+.gb-cal-main .gb-cal-holidays__header {
   padding: clamp(1.5rem, 4vw, 3rem) 1rem;
   background: linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
     var(--gb-page-hero-image) center / cover no-repeat;

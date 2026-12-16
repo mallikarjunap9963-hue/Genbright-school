@@ -267,6 +267,10 @@ export function GlipDimensionsSection(_props: GlipDimensionsSectionProps) {
               </ul>
 
               <div className="gb-glip-actions">
+                <a href="/glip" className="gb-btn gb-btn--primary-gold">
+                  Explore GLIP
+                </a>
+
                 <button
                   type="button"
                   className="gb-glip-btn-next"

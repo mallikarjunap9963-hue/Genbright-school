@@ -86,6 +86,9 @@ export function ADayAtGenbrightSection(_props: ADayAtGenbrightSectionProps) {
             <p className="gb-aday-lead">
               A familiar rhythm helps children settle in, explore, and grow in independence across Pre-Primary, Primary, and Middle School.
             </p>
+            <a href="/a-day-at-genbright" className="gb-btn gb-btn--primary-gold">
+              A Day at GenBright
+            </a>
           </div>
 
           <div className="gb-aday-cards">

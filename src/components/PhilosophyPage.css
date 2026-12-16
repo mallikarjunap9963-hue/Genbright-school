@@ -1,0 +1,380 @@
+/* ==========================================================================
+   GENBRIGHT WORLD SCHOOL — PHILOSOPHY PAGE (THINK · FEEL · MOVE · PAUSE)
+   ========================================================================== */
+
+.gb-phil-page {
+  --phil-navy: #031e3c;
+  --phil-blue: #003469;
+  --phil-gold: #ffc548;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #ffffff;
+  color: var(--phil-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-phil-main {
+  width: 100%;
+}
+
+/* ==========================================================================
+   SECTION 1: FOUR DIMENSIONS OF LEARNING. ONE WHOLE CHILD.
+   ========================================================================== */
+.gb-phil-dimensions-section {
+  padding: clamp(2.85rem, 5vw, 4.25rem) 0 clamp(2.25rem, 4vw, 3.25rem);
+  background: #ffffff;
+}
+
+.gb-phil-dimensions-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08 !important;
+  text-transform: uppercase;
+  color: var(--phil-navy);
+}
+
+.gb-phil-highlight {
+  color: var(--phil-gold);
+}
+
+/* ==========================================================================
+   SHARED SECTION HEADER
+   ========================================================================== */
+.gb-phil-section-head {
+  max-width: 760px;
+  margin: 0 auto clamp(1.75rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.gb-phil-section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12 !important;
+  text-transform: uppercase;
+  color: var(--phil-navy);
+}
+
+.gb-phil-section-title span {
+  color: var(--phil-gold);
+}
+
+.gb-phil-section-lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.66;
+  color: #1f2937;
+}
+
+/* ==========================================================================
+   SECTION 2: LOOK WITHIN. LOOK AROUND. LOOK BEYOND.
+   ========================================================================== */
+.gb-phil-lenses-section {
+  padding: clamp(2.25rem, 4.2vw, 3.5rem) 0;
+  background: #f6f8fb;
+  border-top: 1px solid rgba(3, 30, 60, 0.07);
+  border-bottom: 1px solid rgba(3, 30, 60, 0.07);
+}
+
+.gb-phil-lenses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: stretch;
+}
+
+.gb-phil-lens-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.25px solid rgba(3, 30, 60, 0.1);
+  box-shadow: 0 10px 26px rgba(3, 30, 60, 0.05);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.gb-phil-lens-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--lens-accent, var(--phil-gold));
+}
+
+.gb-phil-lens-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lens-accent, var(--phil-gold));
+  box-shadow: 0 16px 34px rgba(3, 30, 60, 0.1);
+}
+
+.gb-phil-lens-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gb-phil-lens-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--lens-accent, var(--phil-gold));
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.gb-phil-lens-card__sub {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.gb-phil-lens-card__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  color: var(--phil-navy);
+}
+
+.gb-phil-lens-card__desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #1f2937;
+}
+
+/* ==========================================================================
+   SECTION 3: LIVING THINK · FEEL · MOVE · PAUSE (2x2 SPLIT CARDS)
+   ========================================================================== */
+.gb-phil-showcase-section {
+  padding: clamp(2.75rem, 4.8vw, 4rem) 0;
+  background: #ffffff;
+}
+
+.gb-phil-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2vw, 1.65rem);
+  align-items: stretch;
+}
+
+.gb-phil-story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.25px solid rgba(3, 30, 60, 0.12);
+  box-shadow: 0 12px 30px rgba(3, 30, 60, 0.06);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.gb-phil-story-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pillar-accent, var(--phil-gold));
+  box-shadow: 0 18px 36px rgba(3, 30, 60, 0.12);
+}
+
+.gb-phil-story-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(1.35rem, 2.2vw, 1.75rem);
+  background: linear-gradient(145deg, #ffffff 0%, var(--pillar-soft, #f8fafc) 100%);
+  min-width: 0;
+}
+
+.gb-phil-story-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.gb-phil-story-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: 8px;
+  background: var(--pillar-accent, var(--phil-gold));
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.gb-phil-story-card:nth-child(3) .gb-phil-story-card__badge {
+  color: var(--phil-navy);
+}
+
+.gb-phil-story-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(3, 30, 60, 0.08);
+}
+
+.gb-phil-story-card__kicker {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 0.25rem;
+}
+
+.gb-phil-story-card__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.1 !important;
+  color: var(--pillar-accent, var(--phil-navy));
+}
+
+.gb-phil-story-card:nth-child(3) .gb-phil-story-card__title {
+  color: #d48f00;
+}
+
+.gb-phil-story-card__lead {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--phil-navy);
+}
+
+.gb-phil-story-card__copy {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: #334155;
+}
+
+.gb-phil-story-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--pillar-soft, #f1f5f9);
+}
+
+.gb-phil-story-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-phil-story-card:hover .gb-phil-story-card__media img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SECTION 4: CLOSING BANNER
+   ========================================================================== */
+.gb-phil-closing-section {
+  padding: 0 0 clamp(3rem, 5vw, 4.25rem);
+  background: #ffffff;
+}
+
+.gb-phil-closing-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.25rem;
+  padding: clamp(1.75rem, 3.2vw, 2.65rem);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #031e3c 0%, #003469 100%);
+  color: #ffffff;
+}
+
+.gb-phil-closing-banner__copy {
+  max-width: 640px;
+}
+
+.gb-phil-closing-banner__copy h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18 !important;
+  text-transform: none !important;
+  color: #ffffff;
+}
+
+.gb-phil-closing-banner__copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gb-phil-closing-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .gb-phil-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gb-phil-lenses-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gb-phil-story-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-phil-story-card__media {
+    order: -1;
+    height: 200px;
+    min-height: 200px;
+  }
+}

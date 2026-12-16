@@ -105,7 +105,7 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/learning#four-pillars">Philosophy</a>
+                <a href="/philosophy">Philosophy</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
@@ -114,6 +114,18 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               <li>
                 <span className="gb-ref-footer__dot">•</span>
                 <a href="/individual-learning-goals">Individual Learning Goals</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/a-day-at-genbright">A Day at GenBright</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/glip">GLIP</a>
+              </li>
+              <li>
+                <span className="gb-ref-footer__dot">•</span>
+                <a href="/learning-centres">Learning Centres</a>
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>

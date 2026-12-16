@@ -1811,6 +1811,12 @@
   margin-top: 2.25rem;
 }
 
+.gb-eco-section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
 .gb-learn-ecosystem-section .gb-centres-carousel__track {
   display: grid;
   grid-auto-columns: calc((100% - 3 * 1.15rem) / 4);

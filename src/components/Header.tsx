@@ -17,37 +17,37 @@ const MENU_GROUPS = {
   'About Us': ABOUT_US_LINKS,
   Program: PROGRAM_LINKS,
   Learning: [
-    { label: 'Philosophy', href: '/learning#four-pillars' },
+    { label: 'Philosophy', href: '/philosophy' },
     { label: 'ILG', href: '/individual-learning-goals' },
-    { label: 'A Day in GenBright', href: '/learning#daily-life' },
-    { label: 'GLIP', href: '/contact' },
-    { label: 'Learning Centres', href: '/learning#learning-centres' },
+    { label: 'A Day at GenBright', href: '/a-day-at-genbright' },
+    { label: 'GLIP', href: '/glip' },
+    { label: 'Learning Centres', href: '/learning-centres' },
   ],
   Life: [
     { label: 'Campus', href: '/campus' },
-    { label: 'Academic Calendar', href: '/life#life-scene-02' },
-    { label: 'Food and Nutrition', href: '/life#life-scene-05' },
-    { label: 'Sports', href: '/life#life-sports-education' },
-    { label: 'Experiences and Experiments', href: '/life#life-experiences' },
+    { label: 'Academic Calendar', href: '/calendar' },
+    { label: 'Food and Nutrition', href: '/food-and-nutrition' },
+    { label: 'Sports', href: '/sports' },
+    { label: 'Experiences and Experiments', href: '/experiences-and-experiments' },
     { label: 'Weekend Club', href: '/weekend-club' },
   ],
   Community: [
-    { label: 'Parents', href: '/community#section-01' },
+    { label: 'Parents', href: '/parents' },
     { label: 'Little Circle', href: '/little-circle' },
-    { label: 'Mentors', href: '/community#mentors' },
-    { label: 'Support Teams', href: '/community#supportive-team' },
+    { label: 'Mentors', href: '/mentors' },
+    { label: 'Support Teams', href: '/support-teams' },
     NAV_DESTINATIONS.Careers,
   ],
   Media: [
-    { label: 'News', href: '/media' },
-    { label: 'Social Media', href: '/media#follow-hashtags' },
+    { label: 'News', href: '/news' },
+    { label: 'Social Media', href: '/social-media' },
     { label: 'Gallery', href: '/gallery' },
   ],
   Admissions: [
     { label: 'Admission Journey', href: '/admissions#admission-process' },
-    { label: 'Enquiry', href: '/contact#visit-enquiry' },
+    { label: 'Enquiry', href: '/enquiry' },
     { label: 'Visit', href: '/admissions#admission-invitation' },
-    { label: 'Parent Questions', href: '/admissions#admission-faqs' },
+    { label: 'Parent Questions', href: '/parent-questions' },
   ],
 }
 
@@ -57,11 +57,25 @@ const RELATED_PAGE_GROUPS: Partial<Record<string, MenuGroup>> = {
   '/campus': 'Life',
   '/weekend-club': 'Life',
   calendar: 'Life',
+  'food-and-nutrition': 'Life',
+  sports: 'Life',
+  'experiences-and-experiments': 'Life',
   ilg: 'Learning',
+  'learning-centres': 'Learning',
+  'a-day-at-genbright': 'Learning',
+  glip: 'Learning',
+  philosophy: 'Learning',
   '/little-circle': 'Community',
   '/careers': 'Community',
+  parents: 'Community',
+  mentors: 'Community',
+  'support-teams': 'Community',
   '/contact': 'Admissions',
+  enquiry: 'Admissions',
+  'parent-questions': 'Admissions',
   '/media': 'Media',
+  news: 'Media',
+  'social-media': 'Media',
   stories: 'Media',
 }
 
@@ -134,7 +148,25 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
           <a
             href={href}
             aria-current={
-              href === activeScene || activeScene === `program-stage:${label.toLowerCase()}`
+              href === activeScene ||
+              (href === '/learning-centres' && activeScene === 'learning-centres') ||
+              (href === '/a-day-at-genbright' && activeScene === 'a-day-at-genbright') ||
+              (href === '/glip' && activeScene === 'glip') ||
+              (href === '/philosophy' && activeScene === 'philosophy') ||
+              (href === '/calendar' && activeScene === 'calendar') ||
+              (href === '/food-and-nutrition' && activeScene === 'food-and-nutrition') ||
+              (href === '/sports' && activeScene === 'sports') ||
+              (href === '/experiences-and-experiments' && activeScene === 'experiences-and-experiments') ||
+              (href === '/parents' && activeScene === 'parents') ||
+              (href === '/mentors' && activeScene === 'mentors') ||
+              (href === '/support-teams' && activeScene === 'support-teams') ||
+              (href === '/news' && activeScene === 'news') ||
+              (href === '/social-media' && activeScene === 'social-media') ||
+              (href === '/gallery' && activeScene === 'stories') ||
+              (href === '/enquiry' && activeScene === 'enquiry') ||
+              (href === '/parent-questions' && activeScene === 'parent-questions') ||
+              (href === '/individual-learning-goals' && activeScene === 'ilg') ||
+              activeScene === `program-stage:${label.toLowerCase()}`
                 ? 'page'
                 : undefined
             }

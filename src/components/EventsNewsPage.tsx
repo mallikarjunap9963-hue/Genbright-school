@@ -8,8 +8,10 @@ import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './EventsNewsPage.css'
 
 interface EventsNewsPageProps {
+  sectionMode?: 'all' | 'news' | 'social-media'
   onSelectEvent: (slug: string) => void
   onOpenStories?: () => void
+  onBackHome?: (targetScene?: string) => void
 }
 
 const ITEMS_PER_PAGE = 8
@@ -220,7 +222,40 @@ function renderSocialPlatformIcon(platform: 'instagram' | 'facebook' | 'youtube'
   )
 }
 
-export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageProps) {
+export function EventsNewsPage({
+  sectionMode = 'all',
+  onSelectEvent,
+  onOpenStories,
+  onBackHome,
+}: EventsNewsPageProps) {
+  const showNews = sectionMode === 'all' || sectionMode === 'news'
+  const showSocial = sectionMode === 'all' || sectionMode === 'social-media'
+  const showGalleryPreview = sectionMode === 'all'
+
+  const heroMeta =
+    sectionMode === 'news'
+      ? {
+          titleBase: 'GenBright',
+          titleAccent: 'News',
+          subtitle: 'Stories, campus milestones, celebrations, and everyday learning moments from across the GenBright community.',
+          breadcrumbLabel: 'News',
+          parentItem: { label: 'Media', href: '/media' },
+        }
+      : sectionMode === 'social-media'
+        ? {
+            titleBase: 'Social',
+            titleAccent: 'Media',
+            subtitle: 'Everyday moments of curiosity, creativity, and community life across our campus.',
+            breadcrumbLabel: 'Social Media',
+            parentItem: { label: 'Media', href: '/media' },
+          }
+        : {
+            titleBase: 'GenBright',
+            titleAccent: 'Media',
+            subtitle: 'Stay updated with the latest happenings, celebrations and milestones at GenBright.',
+            breadcrumbLabel: 'Media',
+            parentItem: undefined,
+          }
   const [currentPage, setCurrentPage] = useState(1)
   const [hashtagIndex, setHashtagIndex] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -364,220 +399,257 @@ export function EventsNewsPage({ onSelectEvent, onOpenStories }: EventsNewsPageP
         <div className="gb-container gb-en-hero__inner">
           <span className="gb-en-hero__kicker">GENBRIGHT WORLD SCHOOL</span>
           <h1 id="gb-en-hero-title" className="gb-en-hero__title">
-            <span>GenBright</span>{' '}
-            <span className="gb-en-hero__title-accent">Media</span>
+            <span>{heroMeta.titleBase}</span>{' '}
+            <span className="gb-en-hero__title-accent">{heroMeta.titleAccent}</span>
           </h1>
-          <p className="gb-en-hero__subtitle">
-            Stay updated with the latest happenings, celebrations and milestones at GenBright.
-          </p>
+          <p className="gb-en-hero__subtitle">{heroMeta.subtitle}</p>
         </div>
-        <HeroBreadcrumb currentLabel="Media" />
+        <HeroBreadcrumb
+          currentLabel={heroMeta.breadcrumbLabel}
+          parentItem={heroMeta.parentItem}
+          onBackHome={onBackHome}
+        />
       </section>
 
       {/* Editorial Media Cards Grid + Pagination */}
-      <section className="gb-en-grid-section" id="events-grid-top" aria-labelledby="gb-en-news-title">
-        <div className="gb-container">
-          <div className="gb-en-grid-header">
-            <h2 id="gb-en-news-title" className="gb-en-grid-header__title">
-              <span>LATEST</span>{' '}
-              <span className="gb-en-grid-header__accent">NEWS</span>
-            </h2>
-            <p className="gb-en-grid-header__subtitle">
-              Stories, campus milestones, celebrations, and everyday learning moments from across the GenBright community.
-            </p>
+      {showNews && (
+        <section className="gb-en-grid-section" id="events-grid-top" aria-labelledby="gb-en-news-title">
+          <div className="gb-container">
+            <div className="gb-en-grid-header">
+              <h2 id="gb-en-news-title" className="gb-en-grid-header__title">
+                <span>LATEST</span>{' '}
+                <span className="gb-en-grid-header__accent">NEWS</span>
+              </h2>
+              <p className="gb-en-grid-header__subtitle">
+                Stories, campus milestones, celebrations, and everyday learning moments from across the GenBright community.
+              </p>
+            </div>
+
+            <div className="gb-en-grid">
+              {paginatedEvents.map((event) => renderEventCard(event))}
+            </div>
+
+            {totalPages > 1 && (
+              <nav className="gb-en-pagination" aria-label="Events pagination">
+                <button
+                  type="button"
+                  className="gb-en-page-btn gb-en-page-btn--nav"
+                  disabled={safePage <= 1}
+                  onClick={() => handlePageChange(safePage - 1)}
+                >
+                  Previous
+                </button>
+
+                <div className="gb-en-page-numbers">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      className={`gb-en-page-btn${pageNum === safePage ? ' is-current' : ''}`}
+                      aria-current={pageNum === safePage ? 'page' : undefined}
+                      onClick={() => handlePageChange(pageNum)}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="gb-en-page-btn gb-en-page-btn--nav"
+                  disabled={safePage >= totalPages}
+                  onClick={() => handlePageChange(safePage + 1)}
+                >
+                  Next
+                </button>
+              </nav>
+            )}
           </div>
-
-          <div className="gb-en-grid">
-            {paginatedEvents.map((event) => renderEventCard(event))}
-          </div>
-
-          {totalPages > 1 && (
-            <nav className="gb-en-pagination" aria-label="Events pagination">
-              <button
-                type="button"
-                className="gb-en-page-btn gb-en-page-btn--nav"
-                disabled={safePage <= 1}
-                onClick={() => handlePageChange(safePage - 1)}
-              >
-                Previous
-              </button>
-
-              <div className="gb-en-page-numbers">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
-                  <button
-                    key={pageNum}
-                    type="button"
-                    className={`gb-en-page-btn${pageNum === safePage ? ' is-current' : ''}`}
-                    aria-current={pageNum === safePage ? 'page' : undefined}
-                    onClick={() => handlePageChange(pageNum)}
-                  >
-                    {pageNum}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="gb-en-page-btn gb-en-page-btn--nav"
-                disabled={safePage >= totalPages}
-                onClick={() => handlePageChange(safePage + 1)}
-              >
-                Next
-              </button>
-            </nav>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Follow Our Hashtags – Framed Editorial Carousel Strip */}
-      <section id="follow-hashtags" className="gb-en-hashtags-sec" aria-labelledby="gb-en-hashtags-heading">
-        <div className="gb-container gb-en-hashtags-header">
-          <span className="gb-en-hashtags-kicker">SOCIAL COMMUNITY</span>
-          <h2 id="gb-en-hashtags-heading" className="gb-en-hashtags-title">
-            <span>Follow</span>{' '}
-            <span className="gb-en-hashtags-title__accent">Our Hashtags</span>
-          </h2>
-          <p className="gb-en-hashtags-subtitle">
-            Everyday moments of curiosity, creativity, and community life across our campus.
-          </p>
-          <div className="gb-en-hashtags-icons" aria-label="GenBright social platforms">
-            {SOCIAL_PLATFORMS.map((channel) => (
-              <a
-                key={`hashtag-${channel.id}`}
-                href={channel.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={channel.cta}
-                className={`gb-en-hashtags-icon gb-en-hashtags-icon--${channel.id}`}
-              >
-                {renderSocialPlatformIcon(channel.id, 24)}
-              </a>
-            ))}
+      {showSocial && (
+        <section id="follow-hashtags" className="gb-en-hashtags-sec" aria-labelledby="gb-en-hashtags-heading">
+          <div className="gb-container gb-en-hashtags-header">
+            <span className="gb-en-hashtags-kicker">SOCIAL COMMUNITY</span>
+            <h2 id="gb-en-hashtags-heading" className="gb-en-hashtags-title">
+              <span>Follow</span>{' '}
+              <span className="gb-en-hashtags-title__accent">Our Hashtags</span>
+            </h2>
+            <p className="gb-en-hashtags-subtitle">
+              Everyday moments of curiosity, creativity, and community life across our campus.
+            </p>
+            <div className="gb-en-hashtags-icons" aria-label="GenBright social platforms">
+              {SOCIAL_PLATFORMS.map((channel) => (
+                <a
+                  key={`hashtag-${channel.id}`}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={channel.cta}
+                  className={`gb-en-hashtags-icon gb-en-hashtags-icon--${channel.id}`}
+                >
+                  {renderSocialPlatformIcon(channel.id, 24)}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="gb-en-hashtags-viewport">
-          <div
-            className="gb-en-hashtags-track"
-            style={{
-              transform: `translate3d(-${(safeHashtagOffset * 100) / visibleSlides}%, 0, 0)`,
-            }}
-          >
-            {HASHTAG_ITEMS.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                className="gb-en-hashtag-tile"
-                onClick={() => setLightboxIndex(idx)}
-                aria-label={`View post: ${item.title} (${item.hashtag})`}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-en-hashtag-tile__img"
-                />
-                <div className="gb-en-hashtag-tile__overlay">
-                  <span className="gb-en-hashtag-tile__platform" aria-hidden="true">
-                    {renderSocialPlatformIcon(item.platform)}
-                  </span>
-                  <div className="gb-en-hashtag-tile__center">
-                    <span className="gb-en-hashtag-tile__caption">{item.title}</span>
-                    <span className="gb-en-hashtag-tile__tag">{item.hashtag}</span>
+          <div className="gb-en-hashtags-viewport">
+            <div
+              className="gb-en-hashtags-track"
+              style={{
+                transform: `translate3d(-${(safeHashtagOffset * 100) / visibleSlides}%, 0, 0)`,
+              }}
+            >
+              {HASHTAG_ITEMS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="gb-en-hashtag-tile"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`View post: ${item.title} (${item.hashtag})`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="gb-en-hashtag-tile__img"
+                  />
+                  <div className="gb-en-hashtag-tile__overlay">
+                    <span className="gb-en-hashtag-tile__platform" aria-hidden="true">
+                      {renderSocialPlatformIcon(item.platform)}
+                    </span>
+                    <div className="gb-en-hashtag-tile__center">
+                      <span className="gb-en-hashtag-tile__caption">{item.title}</span>
+                      <span className="gb-en-hashtag-tile__tag">{item.hashtag}</span>
+                    </div>
+                    <span className="gb-en-hashtag-tile__date">{item.dateLabel}</span>
                   </div>
-                  <span className="gb-en-hashtag-tile__date">{item.dateLabel}</span>
-                </div>
-              </button>
-            ))}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="gb-container gb-en-hashtags-controls">
-          <button
-            type="button"
-            className="gb-en-hashtags-arrow"
-            onClick={handleHashtagPrev}
-            aria-label="Previous social posts"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className="gb-en-hashtags-arrow"
-            onClick={handleHashtagNext}
-            aria-label="Next social posts"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </button>
-        </div>
-      </section>
+          <div className="gb-container gb-en-hashtags-controls">
+            <button
+              type="button"
+              className="gb-en-hashtags-arrow"
+              onClick={handleHashtagPrev}
+              aria-label="Previous social posts"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="gb-en-hashtags-arrow"
+              onClick={handleHashtagNext}
+              aria-label="Next social posts"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Media Gallery Preview Section (Navigates to Gallery Page) */}
-      <section id="media-gallery" className="gb-en-gallery-sec" aria-labelledby="gb-en-gallery-title">
-        <div className="gb-container">
-          <div className="gb-en-gallery-header">
-            <span className="gb-en-gallery-kicker">GALLERY</span>
-            <h2 id="gb-en-gallery-title" className="gb-en-gallery-title">
-              GENBRIGHT <span className="gb-en-gallery-title__accent">GALLERY</span>
-            </h2>
-            <p className="gb-en-gallery-subtitle">
-              Real photographs of curiosity, celebrations, creativity, and everyday discovery across our campus.
-            </p>
-          </div>
+      {showGalleryPreview && (
+        <section id="media-gallery" className="gb-en-gallery-sec" aria-labelledby="gb-en-gallery-title">
+          <div className="gb-container">
+            <div className="gb-en-gallery-header">
+              <span className="gb-en-gallery-kicker">GALLERY</span>
+              <h2 id="gb-en-gallery-title" className="gb-en-gallery-title">
+                GENBRIGHT <span className="gb-en-gallery-title__accent">GALLERY</span>
+              </h2>
+              <p className="gb-en-gallery-subtitle">
+                Real photographs of curiosity, celebrations, creativity, and everyday discovery across our campus.
+              </p>
+            </div>
 
-          <div className="gb-en-gallery-grid">
-            {MEDIA_GALLERY_PREVIEWS.map((photo) => (
-              <a
-                key={photo.id}
-                href="/gallery"
-                className="gb-en-gallery-card"
-                onClick={handleGalleryNavigation}
-                aria-label={`View ${photo.album} photos in Gallery`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="gb-en-gallery-card__img"
-                />
-                <span className="gb-en-gallery-card__badge">{photo.album}</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="gb-en-gallery-footer">
-            <a
-              href="/gallery"
-              className="gb-en-gallery-viewmore-btn"
-              onClick={handleGalleryNavigation}
-            >
-              <span>View More</span>
-              <span className="gb-en-gallery-viewmore-icon" aria-hidden="true">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+            <div className="gb-en-gallery-grid">
+              {MEDIA_GALLERY_PREVIEWS.map((photo) => (
+                <a
+                  key={photo.id}
+                  href="/gallery"
+                  className="gb-en-gallery-card"
+                  onClick={handleGalleryNavigation}
+                  aria-label={`View ${photo.album} photos in Gallery`}
                 >
-                  <path d="M7 17 17 7 M7 7h10v10" />
-                </svg>
-              </span>
-            </a>
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="gb-en-gallery-card__img"
+                  />
+                  <span className="gb-en-gallery-card__badge">{photo.album}</span>
+                </a>
+              ))}
+            </div>
+
+            <div className="gb-en-gallery-footer">
+              <a
+                href="/gallery"
+                className="gb-en-gallery-viewmore-btn"
+                onClick={handleGalleryNavigation}
+              >
+                <span>View More</span>
+                <span className="gb-en-gallery-viewmore-icon" aria-hidden="true">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17 17 7 M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* Cross-Navigation for Dedicated Media Pages */}
+      {sectionMode !== 'all' && (
+        <section className="gb-en-more-sec" aria-label="Explore more Media">
+          <div className="gb-container">
+            <div className="gb-en-more-card">
+              <h2 className="gb-en-more-card__title">Explore GenBright Media</h2>
+              <nav className="gb-en-more-card__nav" aria-label="Media pages">
+                {sectionMode !== 'news' && (
+                  <a href="/news" className="gb-en-more-card__pill">
+                    News
+                  </a>
+                )}
+                {sectionMode !== 'social-media' && (
+                  <a href="/social-media" className="gb-en-more-card__pill">
+                    Social Media
+                  </a>
+                )}
+                <a href="/gallery" className="gb-en-more-card__pill">
+                  Gallery
+                </a>
+                <a href="/media" className="gb-en-more-card__pill">
+                  All Media
+                </a>
+              </nav>
+            </div>
+          </div>
+        </section>
+      )}
 
       {activeHashtagItem && lightboxIndex !== null && (
         <div
