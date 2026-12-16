@@ -530,9 +530,8 @@ section[id] {
   }
 }
 
-/* Page title banner for the standalone Calendar route. */
+/* Clean transparent header for the standalone Calendar route (hero banner sits above). */
 .gb-cal-main .gb-cal-holidays__header {
-  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
-  background: linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
-    var(--gb-page-hero-image) center / cover no-repeat;
+  padding: 0;
+  background: transparent;
 }

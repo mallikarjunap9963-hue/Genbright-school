@@ -8,7 +8,6 @@ import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './EventsNewsPage.css'
 
 interface EventsNewsPageProps {
-  sectionMode?: 'all' | 'news' | 'social-media'
   onSelectEvent: (slug: string) => void
   onOpenStories?: () => void
   onBackHome?: (targetScene?: string) => void
@@ -223,39 +222,21 @@ function renderSocialPlatformIcon(platform: 'instagram' | 'facebook' | 'youtube'
 }
 
 export function EventsNewsPage({
-  sectionMode = 'all',
   onSelectEvent,
   onOpenStories,
   onBackHome,
 }: EventsNewsPageProps) {
-  const showNews = sectionMode === 'all' || sectionMode === 'news'
-  const showSocial = sectionMode === 'all' || sectionMode === 'social-media'
-  const showGalleryPreview = sectionMode === 'all'
+  const showNews = true
+  const showSocial = true
+  const showGalleryPreview = true
 
-  const heroMeta =
-    sectionMode === 'news'
-      ? {
-          titleBase: 'GenBright',
-          titleAccent: 'News',
-          subtitle: 'Stories, campus milestones, celebrations, and everyday learning moments from across the GenBright community.',
-          breadcrumbLabel: 'News',
-          parentItem: { label: 'Media', href: '/media' },
-        }
-      : sectionMode === 'social-media'
-        ? {
-            titleBase: 'Social',
-            titleAccent: 'Media',
-            subtitle: 'Everyday moments of curiosity, creativity, and community life across our campus.',
-            breadcrumbLabel: 'Social Media',
-            parentItem: { label: 'Media', href: '/media' },
-          }
-        : {
-            titleBase: 'GenBright',
-            titleAccent: 'Media',
-            subtitle: 'Stay updated with the latest happenings, celebrations and milestones at GenBright.',
-            breadcrumbLabel: 'Media',
-            parentItem: undefined,
-          }
+  const heroMeta = {
+    titleBase: 'GenBright',
+    titleAccent: 'Media',
+    subtitle: 'Stay updated with the latest happenings, celebrations and milestones at GenBright.',
+    breadcrumbLabel: 'Media',
+    parentItem: undefined,
+  }
   const [currentPage, setCurrentPage] = useState(1)
   const [hashtagIndex, setHashtagIndex] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -617,35 +598,6 @@ export function EventsNewsPage({
                   </svg>
                 </span>
               </a>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Cross-Navigation for Dedicated Media Pages */}
-      {sectionMode !== 'all' && (
-        <section className="gb-en-more-sec" aria-label="Explore more Media">
-          <div className="gb-container">
-            <div className="gb-en-more-card">
-              <h2 className="gb-en-more-card__title">Explore GenBright Media</h2>
-              <nav className="gb-en-more-card__nav" aria-label="Media pages">
-                {sectionMode !== 'news' && (
-                  <a href="/news" className="gb-en-more-card__pill">
-                    News
-                  </a>
-                )}
-                {sectionMode !== 'social-media' && (
-                  <a href="/social-media" className="gb-en-more-card__pill">
-                    Social Media
-                  </a>
-                )}
-                <a href="/gallery" className="gb-en-more-card__pill">
-                  Gallery
-                </a>
-                <a href="/media" className="gb-en-more-card__pill">
-                  All Media
-                </a>
-              </nav>
             </div>
           </div>
         </section>

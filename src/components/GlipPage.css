@@ -20,15 +20,31 @@
   width: 100%;
 }
 
+.gb-glipp-title-black {
+  color: #000000;
+}
+
+.gb-glipp-title-yellow {
+  color: #ffc548;
+}
+
+.gb-glipp-closing-card--warm .gb-glipp-title-yellow {
+  color: #e5a00d;
+}
+
 .gb-glipp-section-heading {
   margin: 0 0 0.9rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(1.9rem, 3vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  color: #000000;
+}
+
+.gb-glipp-pathways__content .gb-glipp-section-heading {
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem) !important;
 }
 
 /* Shared Flanking Divider Heading */
@@ -43,20 +59,22 @@
 .gb-glipp-divider-heading::after {
   content: '';
   flex: 1;
+  min-width: 2rem;
   height: 1.5px;
   background: rgba(3, 30, 60, 0.14);
 }
 
 .gb-glipp-divider-heading h2 {
   margin: 0;
+  max-width: 82%;
   text-align: center;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -65,10 +83,7 @@
 .gb-glipp-hero {
   position: relative;
   padding: clamp(2.5rem, 4.5vw, 3.75rem) 0 clamp(2.75rem, 4.5vw, 3.75rem);
-  background:
-    radial-gradient(circle at 8% 15%, rgba(255, 197, 72, 0.16), transparent 42%),
-    radial-gradient(circle at 92% 20%, rgba(167, 230, 200, 0.34), transparent 45%),
-    linear-gradient(125deg, #fffaf0 0%, #ffffff 48%, #edf8f2 100%);
+  background: #ffffff;
   overflow: hidden;
 }
 
@@ -79,46 +94,15 @@
   align-items: center;
 }
 
-.gb-glipp-hero__badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.gb-glipp-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.28rem 1rem;
-  border-radius: 999px;
-  background: var(--glipp-gold);
-  color: var(--glipp-navy);
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.gb-glipp-eyebrow {
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--glipp-teal);
-}
-
 .gb-glipp-hero__title {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.08 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.3rem, 4vw, 3.35rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  color: #000000;
 }
 
 .gb-glipp-hero__lead {
@@ -128,14 +112,14 @@
   font-weight: 600;
   font-style: italic;
   line-height: 1.5;
-  color: var(--glipp-teal);
+  color: #000000;
 }
 
 .gb-glipp-hero__paragraphs {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  margin-bottom: 1.55rem;
+  margin-bottom: 0;
 }
 
 .gb-glipp-hero__paragraphs p {
@@ -145,31 +129,11 @@
   color: #1f2937;
 }
 
-.gb-glipp-hero__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1.55rem;
-  border-radius: 999px;
-  background: var(--glipp-gold);
-  color: var(--glipp-navy);
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.94rem;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(229, 160, 13, 0.28);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.gb-glipp-hero__cta:hover {
-  transform: translateY(-2px);
-  background: #f4b72e;
-}
-
 /* Branching Learning-Path Visual */
 .gb-glipp-hero__visual {
   position: relative;
-  min-height: 410px;
+  min-height: 450px;
+  padding-top: 62px;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -181,13 +145,13 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
 }
 
 .gb-glipp-hero__photo-wrap {
   position: relative;
   z-index: 2;
-  width: min(76%, 390px);
+  width: min(74%, 380px);
   aspect-ratio: 4 / 4.25;
   border-radius: 32px;
   overflow: hidden;
@@ -205,63 +169,67 @@
 
 .gb-glipp-node {
   position: absolute;
-  z-index: 3;
-  width: 50px;
-  height: 50px;
+  z-index: 4;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid rgba(3, 30, 60, 0.12);
+  border: 2.5px solid #ffc548;
   box-shadow: 0 10px 24px rgba(3, 30, 60, 0.12);
 }
 
 .gb-glipp-node svg {
-  width: 24px;
-  height: 24px;
+  width: 38px;
+  height: 38px;
 }
 
 .gb-glipp-node--collab {
-  top: 12%;
-  left: 16%;
-  color: #003469;
-  border-color: rgba(0, 52, 105, 0.26);
+  top: 20%;
+  left: 15%;
+  border-color: #f4a261;
 }
 
 .gb-glipp-node--book {
-  top: 2%;
-  left: 43%;
-  color: #00b273;
-  border-color: rgba(0, 178, 115, 0.35);
+  top: 1.5%;
+  left: 44%;
+  border-color: #ffc548;
 }
 
 .gb-glipp-node--lab {
-  top: 4%;
-  right: 20%;
-  color: #358da2;
-  border-color: rgba(53, 141, 162, 0.35);
+  top: 5%;
+  left: 69%;
+  border-color: #5b8fa8;
 }
 
 .gb-glipp-node--rocket {
-  top: 14%;
-  right: 2%;
-  color: #ea5930;
-  border-color: rgba(234, 89, 48, 0.35);
+  top: 0%;
+  right: 0.5%;
+  width: 62px;
+  height: 62px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.gb-glipp-node--rocket svg {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 6px 12px rgba(3, 30, 60, 0.15));
 }
 
 .gb-glipp-node--sport {
   top: 46%;
-  left: 6%;
-  color: #031e3c;
-  border-color: rgba(3, 30, 60, 0.28);
+  left: 3%;
+  border-color: #264653;
 }
 
 .gb-glipp-node--trophy {
-  bottom: 12%;
-  left: 14%;
-  color: #e5a00d;
-  border-color: rgba(229, 160, 13, 0.45);
+  bottom: 8%;
+  left: 11%;
+  border-color: #ffc548;
 }
 
 /* ==========================================================================
@@ -329,8 +297,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(255, 197, 72, 0.25);
-  color: #b47800;
+  background: #ffc548;
+  color: #000000;
   font-size: 0.76rem;
   font-weight: 800;
   display: inline-flex;
@@ -344,8 +312,8 @@
   display: flex;
   align-items: center;
   padding: clamp(1.5rem, 2.5vw, 2.2rem);
-  background: linear-gradient(160deg, #f3faf7 0%, #eaf4f8 100%);
-  border-left: 1px solid rgba(3, 30, 60, 0.08);
+  background: #003de5;
+  border-left: none;
 }
 
 .gb-glipp-understand__aside p {
@@ -354,7 +322,7 @@
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   font-weight: 600;
   line-height: 1.6;
-  color: var(--glipp-navy);
+  color: #ffffff;
 }
 
 /* ==========================================================================
@@ -367,22 +335,33 @@
 
 .gb-glipp-dimensions__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.05rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2.75rem 1.35rem;
+  padding-top: 28px;
   align-items: stretch;
 }
 
 .gb-glipp-dim-card {
-  --dim-bg: #fff8eb;
   --dim-accent: #e5a00d;
   --dim-num-text: #031e3c;
+  grid-column: span 2;
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.1rem 1.35rem;
+  padding: 2.35rem 1.35rem 1.6rem;
   border-radius: 20px;
-  background: var(--dim-bg);
-  border: 1.25px solid rgba(3, 30, 60, 0.08);
+  background: #ffffff;
+  border: 1.5px solid var(--dim-accent);
+  box-shadow: 0 10px 26px rgba(3, 30, 60, 0.05);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.gb-glipp-dim-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.gb-glipp-dim-card:nth-child(5) {
+  grid-column: 4 / span 2;
 }
 
 .gb-glipp-dim-card:hover {
@@ -392,31 +371,26 @@
 }
 
 .gb-glipp-dim-card--assessments {
-  --dim-bg: #fff7ea;
   --dim-accent: #ffc548;
   --dim-num-text: #031e3c;
 }
 
 .gb-glipp-dim-card--adaptive {
-  --dim-bg: #eefaf6;
   --dim-accent: #00b273;
   --dim-num-text: #ffffff;
 }
 
 .gb-glipp-dim-card--ilg {
-  --dim-bg: #f1f4ff;
   --dim-accent: #358da2;
   --dim-num-text: #ffffff;
 }
 
 .gb-glipp-dim-card--experiential {
-  --dim-bg: #eef7f0;
   --dim-accent: #1d6f6a;
   --dim-num-text: #ffffff;
 }
 
 .gb-glipp-dim-card--mentorship {
-  --dim-bg: #fff4ef;
   --dim-accent: #ea5930;
   --dim-num-text: #ffffff;
 }
@@ -424,8 +398,8 @@
 .gb-glipp-dim-card__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.9rem;
+  justify-content: flex-start;
+  margin-bottom: 0.75rem;
 }
 
 .gb-glipp-dim-card__num {
@@ -442,30 +416,36 @@
 }
 
 .gb-glipp-dim-card__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #ffffff;
-  color: var(--glipp-navy);
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--dim-accent);
+  color: var(--dim-num-text);
+  border: 4px solid #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(3, 30, 60, 0.06);
+  box-shadow: 0 8px 20px rgba(3, 30, 60, 0.14);
 }
 
 .gb-glipp-dim-card__icon svg {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
 }
 
 .gb-glipp-dim-card__title {
   margin: 0 0 0.5rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 1.04rem;
-  font-weight: 800;
-  line-height: 1.25 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.14 !important;
+  text-transform: uppercase !important;
+  color: #000000;
 }
 
 .gb-glipp-dim-card__lead {
@@ -487,7 +467,7 @@
    ========================================================================== */
 .gb-glipp-myspace {
   padding: clamp(2.75rem, 5vw, 4rem) 0;
-  background: linear-gradient(180deg, #f5faf8 0%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .gb-glipp-myspace__grid {
@@ -502,8 +482,8 @@
   align-items: center;
   padding: 0.34rem 0.95rem;
   border-radius: 999px;
-  background: var(--glipp-navy);
-  color: #ffffff;
+  background: #ffc548;
+  color: #000000;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.74rem;
   font-weight: 700;
@@ -514,13 +494,13 @@
 
 .gb-glipp-myspace__title {
   margin: 0 0 0.4rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.3rem, 4vw, 3.35rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
   line-height: 1.1 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  text-transform: uppercase !important;
+  color: #000000;
 }
 
 .gb-glipp-myspace__tagline {
@@ -528,7 +508,7 @@
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: clamp(1.02rem, 1.35vw, 1.18rem);
   font-weight: 700;
-  color: var(--glipp-teal);
+  color: #000000;
 }
 
 .gb-glipp-myspace__paragraphs {
@@ -830,15 +810,25 @@
    5. EVERYTHING ABOUT MY LEARNING. IN ONE SPACE.
    ========================================================================== */
 .gb-glipp-one-space {
-  padding: clamp(2rem, 4vw, 3.25rem) 0;
-  background: #ffffff;
+  padding: clamp(2.75rem, 4.8vw, 4rem) 0;
+  background: #711ac5;
+  color: #ffffff;
+}
+
+.gb-glipp-one-space .gb-glipp-divider-heading::before,
+.gb-glipp-one-space .gb-glipp-divider-heading::after {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.gb-glipp-one-space .gb-glipp-title-black {
+  color: #ffffff;
 }
 
 .gb-glipp-one-space__box {
-  padding: clamp(1.85rem, 3.5vw, 2.75rem);
-  border-radius: 28px;
-  background: linear-gradient(155deg, #fdf6e8 0%, #f9f3e7 100%);
-  border: 1px solid rgba(229, 160, 13, 0.22);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
 }
 
 .gb-glipp-one-space__grid {
@@ -854,66 +844,80 @@
 }
 
 .gb-glipp-feature__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--glipp-blue);
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #2563eb;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 14px rgba(3, 30, 60, 0.07);
+  box-shadow: 0 8px 18px rgba(3, 30, 60, 0.2);
 }
 
 .gb-glipp-feature__icon svg {
-  width: 21px;
-  height: 21px;
+  width: 23px;
+  height: 23px;
+}
+
+.gb-glipp-feature--learning .gb-glipp-feature__icon {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--assessments .gb-glipp-feature__icon {
-  color: #00b273;
+  background: #00b273;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--goals .gb-glipp-feature__icon {
-  color: #ea5930;
+  background: #ea5930;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--progress .gb-glipp-feature__icon {
-  color: #358da2;
+  background: #0ea5e9;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--interests .gb-glipp-feature__icon {
-  color: #e5a00d;
+  background: #ffc548;
+  color: #031e3c;
 }
 
 .gb-glipp-feature--portfolio .gb-glipp-feature__icon {
-  color: #7c3aed;
+  background: #14b8a6;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--reflections .gb-glipp-feature__icon {
-  color: #e11d48;
+  background: #e11d48;
+  color: #ffffff;
 }
 
 .gb-glipp-feature--achievements .gb-glipp-feature__icon {
-  color: #d97706;
+  background: #f59e0b;
+  color: #031e3c;
 }
 
 .gb-glipp-feature__title {
   margin: 0 0 0.25rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.25 !important;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: 1.04rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.14 !important;
+  text-transform: uppercase !important;
+  color: #ffffff;
 }
 
 .gb-glipp-feature__desc {
   margin: 0;
   font-size: 0.83rem;
   line-height: 1.52;
-  color: #334155;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* ==========================================================================
@@ -988,11 +992,13 @@
 .gb-glipp-pillars-card__title {
   margin: 0 0 1.25rem;
   text-align: center;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
-  font-weight: 800;
-  text-transform: none !important;
-  color: var(--glipp-navy);
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.14 !important;
+  text-transform: uppercase !important;
+  color: #000000;
 }
 
 .gb-glipp-pillars-card__grid {
@@ -1080,8 +1086,8 @@
 
 .gb-glipp-closing__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
   align-items: stretch;
 }
 
@@ -1094,11 +1100,12 @@
 
 .gb-glipp-closing-card h3 {
   margin: 0 0 1rem;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(1.25rem, 1.7vw, 1.48rem);
-  font-weight: 800;
-  line-height: 1.24 !important;
-  text-transform: none !important;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(1.4rem, 2vw, 1.8rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.14 !important;
+  text-transform: uppercase !important;
 }
 
 .gb-glipp-closing-card p {
@@ -1116,6 +1123,10 @@
   color: #ffffff;
 }
 
+.gb-glipp-closing-card--dark .gb-glipp-title-black {
+  color: #ffffff;
+}
+
 .gb-glipp-closing-card--dark p {
   color: rgba(255, 255, 255, 0.9);
 }
@@ -1128,9 +1139,11 @@
   color: #ffffff;
 }
 
-.gb-glipp-closing-card__art svg {
-  width: 170px;
+.gb-glipp-closing-card__img {
+  width: min(100%, 280px);
   height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
 }
 
 .gb-glipp-closing-card--warm {
@@ -1157,36 +1170,10 @@
   margin-top: auto;
 }
 
-.gb-glipp-closing-card--light {
-  background: linear-gradient(155deg, #f3faf6 0%, #ffffff 100%);
-  border: 1.25px solid rgba(3, 30, 60, 0.1);
-  color: var(--glipp-navy);
-}
-
-.gb-glipp-closing-card--light p {
-  color: #1f2937;
-}
-
-.gb-glipp-navy-pill {
-  margin-top: auto;
-  padding: 0.7rem 1.05rem;
-  border-radius: 999px;
-  background: var(--glipp-navy);
-  color: #ffffff;
-  text-align: center;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1120px) {
-  .gb-glipp-dimensions__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .gb-glipp-one-space__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1206,7 +1193,7 @@
 
   .gb-glipp-understand__aside {
     border-left: none;
-    border-top: 1px solid rgba(3, 30, 60, 0.08);
+    border-top: none;
   }
 
   .gb-glipp-hero__visual {
@@ -1222,6 +1209,12 @@
 @media (max-width: 720px) {
   .gb-glipp-dimensions__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gb-glipp-dim-card,
+  .gb-glipp-dim-card:nth-child(4),
+  .gb-glipp-dim-card:nth-child(5) {
+    grid-column: auto;
   }
 
   .gb-glipp-pathways__left {
@@ -1254,12 +1247,17 @@
   }
 
   .gb-glipp-node {
-    width: 40px;
-    height: 40px;
+    width: 46px;
+    height: 46px;
   }
 
   .gb-glipp-node svg {
-    width: 19px;
-    height: 19px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .gb-glipp-node--rocket svg {
+    width: 42px;
+    height: 42px;
   }
 }

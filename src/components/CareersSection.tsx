@@ -265,22 +265,6 @@ export function CareersSection({
   return (
     <div className="gb-car-wrap">
       {/* ===================================================================
-          CAREERS OVERVIEW BANNER
-          =================================================================== */}
-      <section id="careers-openings" className="gb-car-openings" aria-labelledby="gb-car-openings-title">
-        <div className="gb-container">
-          <div className="gb-car-banner">
-            <div className="gb-car-intro">
-              <span className="gb-car-kicker">Careers at GenBright</span>
-              <h2 id="gb-car-openings-title">Find your place <em>at GenBright.</em></h2>
-              <p>Explore opportunities in teaching, school leadership and campus operations.</p>
-            </div>
-            <img src="/images/scene-13-educator-mentorship-hd.jpg" alt="" loading="lazy" />
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
           SECTION 1: ACADEMIC ROLES
           =================================================================== */}
       <section id="careers-academic-roles" className="gb-car-roles-section" aria-labelledby="gb-car-academic-title">

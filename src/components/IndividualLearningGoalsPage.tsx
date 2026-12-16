@@ -381,8 +381,17 @@ export function IndividualLearningGoalsPage({
         </section>
 
         {/* SECTION 1: THREE ILG GOAL CARDS */}
-        <section className="gb-ilgp-tracks-section" id="ilg-goals" aria-label="Individual Learners Goals">
+        <section className="gb-ilgp-tracks-section" id="ilg-goals" aria-labelledby="gb-ilgp-tracks-heading">
           <div className="gb-container">
+            <header className="gb-ilgp-tracks-header">
+              <h2 id="gb-ilgp-tracks-heading" className="gb-ilgp-steps-heading gb-ilgp-tracks-heading">
+                Three ways learners <span>grow with ILG</span>
+              </h2>
+              <p className="gb-ilgp-tracks-intro">
+                Each Individual Learners Goal gives children room to strengthen key skills, practise confident collaboration, and explore genuine curiosity one step at a time.
+              </p>
+            </header>
+
             <div className="gb-ilgp-tracks-grid">
               {ILG_TRACKS.map((track, index) => (
                 <article

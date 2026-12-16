@@ -97,6 +97,11 @@ export function IlgShowcaseSection({
           <p className="gb-ilg-showcase__intro">
             Individual Learners Goals (ILG) help learners at GenBright choose something that matters to them and work towards it one step at a time. Each goal gives learners a clear next step and a way to see how far they’ve come.
           </p>
+          <div className="gb-ilg-showcase__actions">
+            <a href="/individual-learning-goals" className="gb-btn gb-btn--primary-gold">
+              Explore ILG
+            </a>
+          </div>
         </header>
 
         <div className="gb-ilg-fade-grid">

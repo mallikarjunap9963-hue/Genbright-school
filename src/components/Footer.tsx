@@ -160,10 +160,6 @@ export const Footer = React.memo(function Footer({ onScrollTo, onOpenModal, show
               </li>
               <li>
                 <span className="gb-ref-footer__dot">•</span>
-                <a href="/little-circle">Little Circle &amp; Partnerships</a>
-              </li>
-              <li>
-                <span className="gb-ref-footer__dot">•</span>
                 <a href="/careers">Careers &amp; Growth</a>
               </li>
             </ul>

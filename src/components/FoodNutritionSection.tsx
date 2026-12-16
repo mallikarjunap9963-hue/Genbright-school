@@ -21,6 +21,12 @@ export function FoodNutritionSection({ id = 'life-scene-05' }: FoodNutritionSect
             <p className="gb-scene05-editorial-lead">
               Did my child eat well today? It is a simple question that can stay with you all afternoon.
             </p>
+
+            <div className="gb-scene05-actions">
+              <a href="/food-and-nutrition" className="gb-btn gb-btn--primary-gold">
+                Explore Food and Nutrition
+              </a>
+            </div>
           </div>
 
           <article className="gb-scene05-card">

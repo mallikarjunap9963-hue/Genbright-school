@@ -30,8 +30,21 @@
 }
 
 #daily-life {
-  background-color: #FFFFFF !important;
-  background: #FFFFFF !important;
+  background-color: #771bc8 !important;
+  background: #771bc8 !important;
+  color: #ffffff;
+}
+
+#daily-life .gb-learn-section__title {
+  color: #ffffff;
+}
+
+#daily-life .gb-learn-highlight {
+  color: #ffc548;
+}
+
+#daily-life .gb-daily-prose {
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .gb-learn-section--alabaster {
@@ -1010,7 +1023,13 @@
 }
 
 #four-pillars .gb-scene04-top__text .gb-scene04-lead {
-  margin-bottom: 1.25rem !important;
+  margin-bottom: 1.1rem !important;
+}
+
+#four-pillars .gb-scene04-actions {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.6rem;
 }
 
 #four-pillars .gb-scene04-photo-frame {
@@ -2877,6 +2896,10 @@
 .gb-learning-page .gb-aday-section,
 .gb-learning-page .gb-glip-section {
   padding-block: clamp(0.45rem, 0.75vw, 0.7rem);
+}
+
+.gb-learning-page #daily-life {
+  padding-block: clamp(2.75rem, 4.5vw, 3.85rem);
 }
 
 .gb-learning-page #four-pillars {

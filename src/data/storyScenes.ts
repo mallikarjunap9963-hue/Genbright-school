@@ -102,7 +102,6 @@ export const EXPLORE_NAV_ITEMS = [
   { label: 'Campus & Experiences', href: '/campus' },
   { label: 'Weekend Club', href: '/weekend-club' },
   { label: 'Media', href: '/media' },
-  { label: 'Little Circle & Partnerships', href: '/little-circle' },
   { label: 'Careers & Growth', href: '/careers' },
   { label: 'Contact & Campus Visits', href: '/contact' },
 ] as const

@@ -77,12 +77,16 @@ const SPORTS_FEATURES = [
   },
 ] as const
 
+interface SportsEducationSectionProps {
+  showExploreButton?: boolean
+}
+
 /**
  * Sports & Physical Education showcase rendered with a 2x2 sports image grid
  * and centered GenBright crest badge on the left, paired with existing Sports
  * copy, facilities, and benefits on the right.
  */
-export function SportsEducationSection() {
+export function SportsEducationSection({ showExploreButton = false }: SportsEducationSectionProps) {
   return (
     <section
       id="life-sports-education"
@@ -138,6 +142,14 @@ export function SportsEducationSection() {
                 </div>
               ))}
             </div>
+
+            {showExploreButton && (
+              <div className="gb-sports-edu__actions">
+                <a href="/sports" className="gb-btn gb-btn--primary-gold">
+                  Explore Sports
+                </a>
+              </div>
+            )}
           </div>
         </div>
 

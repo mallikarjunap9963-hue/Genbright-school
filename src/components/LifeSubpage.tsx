@@ -2,9 +2,9 @@ import { useEffect, type ReactNode } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { HeroBreadcrumb } from './HeroBreadcrumb'
-import { FoodNutritionSection } from './FoodNutritionSection'
-import { SportsEducationSection } from './SportsEducationSection'
-import { ExperiencesSection } from './ExperiencesSection'
+import { FoodNutritionPageSection } from './FoodNutritionPageSection'
+import { SportsPageSection } from './SportsPageSection'
+import { ExperiencesPageSection } from './ExperiencesPageSection'
 import './LifeSubpage.css'
 
 export type LifeSubpageSlug =
@@ -28,7 +28,7 @@ const LIFE_SUBPAGE_CONFIG: Record<LifeSubpageSlug, LifeSubpageConfig> = {
     titleAccent: 'and Independence',
     lead: 'Mealtimes offer opportunities for routines, conversation, self-care, and growing independence.',
     breadcrumbLabel: 'Food and Nutrition',
-    renderContent: () => <FoodNutritionSection id="food-and-nutrition" />,
+    renderContent: () => <FoodNutritionPageSection />,
   },
   sports: {
     kicker: 'LIFE AT GENBRIGHT · SPORTS & PHYSICAL EDUCATION',
@@ -36,7 +36,7 @@ const LIFE_SUBPAGE_CONFIG: Record<LifeSubpageSlug, LifeSubpageConfig> = {
     titleAccent: 'Grow.',
     lead: 'We believe in the power of sports to build confidence, promote teamwork, and create healthy habits for life.',
     breadcrumbLabel: 'Sports',
-    renderContent: () => <SportsEducationSection />,
+    renderContent: () => <SportsPageSection />,
   },
   'experiences-and-experiments': {
     kicker: 'LIFE AT GENBRIGHT · HANDS-ON DISCOVERY',
@@ -44,18 +44,9 @@ const LIFE_SUBPAGE_CONFIG: Record<LifeSubpageSlug, LifeSubpageConfig> = {
     titleAccent: 'Experiments',
     lead: 'From asking why to trying it ourselves, children turn ideas into experiences — and experiences into understanding.',
     breadcrumbLabel: 'Experiences and Experiments',
-    renderContent: () => <ExperiencesSection />,
+    renderContent: () => <ExperiencesPageSection />,
   },
 }
-
-const LIFE_DIRECTORY_LINKS = [
-  { label: 'Campus', href: '/campus' },
-  { label: 'Academic Calendar', href: '/calendar' },
-  { label: 'Food and Nutrition', href: '/food-and-nutrition' },
-  { label: 'Sports', href: '/sports' },
-  { label: 'Experiences and Experiments', href: '/experiences-and-experiments' },
-  { label: 'Weekend Club', href: '/weekend-club' },
-] as const
 
 interface LifeSubpageProps {
   slug: LifeSubpageSlug
@@ -150,22 +141,6 @@ export function LifeSubpage({
         <div className="gb-lifesub-body">
           {config.renderContent()}
         </div>
-
-        {/* EXPLORE MORE IN LIFE */}
-        <section className="gb-lifesub-more" aria-label="More in Life at GenBright">
-          <div className="gb-container">
-            <div className="gb-lifesub-more__card">
-              <h2 className="gb-lifesub-more__title">Explore Life at GenBright</h2>
-              <nav className="gb-lifesub-more__nav" aria-label="Life at GenBright pages">
-                {LIFE_DIRECTORY_LINKS.filter((item) => item.href !== `/${slug}`).map((item) => (
-                  <a key={item.href} href={item.href} className="gb-lifesub-more__pill">
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer

@@ -59,6 +59,14 @@
   color: var(--exp-ink);
 }
 
+.gb-exp__actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 .gb-exp__hero-media {
   position: relative;
   border-radius: 110px 26px 26px 26px;

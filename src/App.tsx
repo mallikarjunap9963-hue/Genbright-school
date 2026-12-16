@@ -61,8 +61,6 @@ type ActiveView =
   | 'stories'
   | 'calendar'
   | 'events'
-  | 'news'
-  | 'social-media'
   | ProgramStageView
   | `event:${string}`
   | ExplorePath
@@ -80,14 +78,11 @@ function getInitialView(): ActiveView {
   if (pathname === '/food-and-nutrition') return 'food-and-nutrition'
   if (pathname === '/sports') return 'sports'
   if (pathname === '/experiences-and-experiments') return 'experiences-and-experiments'
-  if (pathname === '/parents') return 'parents'
   if (pathname === '/mentors') return 'mentors'
   if (pathname === '/support-teams' || pathname === '/supportive-team') return 'support-teams'
   if (pathname === '/enquiry') return 'enquiry'
   if (pathname === '/parent-questions' || pathname === '/faqs' || pathname === '/faq') return 'parent-questions'
-  if ((pathname === '/news' || pathname === '/media') && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/media'
-  if (pathname === '/news' || pathname === '/events') return 'news'
-  if (pathname === '/social-media') return 'social-media'
+  if (pathname === '/media' && ['#bright-times', '#news-archives'].includes(window.location.hash)) return '/media'
   if (pathname === '/media') return 'events'
   if (pathname.startsWith('/media/')) {
     const slug = pathname.slice('/media/'.length).trim()
@@ -217,7 +212,6 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       'food-and-nutrition': 'Food and Nutrition',
       sports: 'Sports & Physical Education',
       'experiences-and-experiments': 'Experiences and Experiments',
-      parents: 'Parents',
       mentors: 'Our Mentors',
       'support-teams': 'Support Teams',
       enquiry: 'Enquiry',
@@ -229,8 +223,6 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
       stories: 'Gallery & Stories',
       calendar: 'Academic Calendar',
       events: 'Media',
-      news: 'News & Events',
-      'social-media': 'Social Media',
     }
     const eventName = activeView.startsWith('event:')
       ? activeView.slice('event:'.length).split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
@@ -691,19 +683,13 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           return
         }
 
-        if (cleanHref === '/news' || cleanHref === '/events') {
+        if (cleanHref === '/events') {
           e.preventDefault()
           if (hashId === 'bright-times' || hashId === 'news-archives') {
             navigateWithSection('/media', '/media', hashId)
           } else {
-            navigateWithSection('news', '/news', hashId)
+            handleOpenEvents(hashId)
           }
-          return
-        }
-
-        if (cleanHref === '/social-media') {
-          e.preventDefault()
-          navigateWithSection('social-media', '/social-media', hashId)
           return
         }
 
@@ -789,9 +775,9 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           return
         }
 
-        if (cleanHref === '/parents' || cleanHref === '/mentors') {
+        if (cleanHref === '/mentors') {
           e.preventDefault()
-          handleOpenCommunitySubpage(cleanHref.slice(1) as CommunitySubpageSlug, hashId)
+          handleOpenCommunitySubpage('mentors', hashId)
           return
         }
 
@@ -904,7 +890,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
     <div className="gb-app">
       {showLoader && <BrandLoader onComplete={handleLoaderComplete} />}
 
-      {activeView === 'events' || activeView === 'news' || activeView === 'social-media' || activeView.startsWith('event:') ? (
+      {activeView === 'events' || activeView.startsWith('event:') ? (
         <>
           <Header
             activeScene={activeView === 'events' ? '/media' : activeView}
@@ -920,9 +906,8 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
             onOpenAdmissions={handleOpenAdmissions}
             onOpenStories={handleOpenStories}
           />
-          {activeView === 'events' || activeView === 'news' || activeView === 'social-media' ? (
+          {activeView === 'events' ? (
             <EventsNewsPage
-              sectionMode={activeView === 'news' ? 'news' : activeView === 'social-media' ? 'social-media' : 'all'}
               onSelectEvent={handleOpenEventDetail}
               onOpenStories={handleOpenStories}
               onBackHome={handleBackHome}
@@ -1100,8 +1085,7 @@ export function App({ showWelcome }: { showWelcome: boolean }) {
           onOpenAdmissions={handleOpenAdmissions}
           onOpenStories={handleOpenStories}
         />
-      ) : activeView === 'parents' ||
-        activeView === 'mentors' ||
+      ) : activeView === 'mentors' ||
         activeView === 'support-teams' ? (
         <CommunitySubpage
           slug={activeView}

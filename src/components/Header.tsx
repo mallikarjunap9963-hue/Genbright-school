@@ -32,15 +32,14 @@ const MENU_GROUPS = {
     { label: 'Weekend Club', href: '/weekend-club' },
   ],
   Community: [
-    { label: 'Parents', href: '/parents' },
-    { label: 'Little Circle', href: '/little-circle' },
+    { label: 'Parents', href: '/community#section-01' },
     { label: 'Mentors', href: '/mentors' },
     { label: 'Support Teams', href: '/support-teams' },
     NAV_DESTINATIONS.Careers,
   ],
   Media: [
-    { label: 'News', href: '/news' },
-    { label: 'Social Media', href: '/social-media' },
+    { label: 'News', href: '/media#events-grid-top' },
+    { label: 'Social Media', href: '/media#follow-hashtags' },
     { label: 'Gallery', href: '/gallery' },
   ],
   Admissions: [
@@ -65,17 +64,13 @@ const RELATED_PAGE_GROUPS: Partial<Record<string, MenuGroup>> = {
   'a-day-at-genbright': 'Learning',
   glip: 'Learning',
   philosophy: 'Learning',
-  '/little-circle': 'Community',
   '/careers': 'Community',
-  parents: 'Community',
   mentors: 'Community',
   'support-teams': 'Community',
   '/contact': 'Admissions',
   enquiry: 'Admissions',
   'parent-questions': 'Admissions',
   '/media': 'Media',
-  news: 'Media',
-  'social-media': 'Media',
   stories: 'Media',
 }
 
@@ -157,11 +152,8 @@ export function Header({ activeScene, onScrollTo, onOpenModal, onOpenLearning, o
               (href === '/food-and-nutrition' && activeScene === 'food-and-nutrition') ||
               (href === '/sports' && activeScene === 'sports') ||
               (href === '/experiences-and-experiments' && activeScene === 'experiences-and-experiments') ||
-              (href === '/parents' && activeScene === 'parents') ||
               (href === '/mentors' && activeScene === 'mentors') ||
               (href === '/support-teams' && activeScene === 'support-teams') ||
-              (href === '/news' && activeScene === 'news') ||
-              (href === '/social-media' && activeScene === 'social-media') ||
               (href === '/gallery' && activeScene === 'stories') ||
               (href === '/enquiry' && activeScene === 'enquiry') ||
               (href === '/parent-questions' && activeScene === 'parent-questions') ||

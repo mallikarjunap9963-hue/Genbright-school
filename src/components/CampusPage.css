@@ -1,0 +1,446 @@
+/* ==========================================================================
+   GENBRIGHT WORLD SCHOOL — CAMPUS PAGE
+   1. Hero (Full-screen image)
+   2. Seven acres (Editorial split)
+   3. Learning everywhere (Asymmetrical gallery)
+   ========================================================================== */
+
+.gb-cmps-page {
+  --cmps-navy: #031e3c;
+  --cmps-black: #000000;
+  --cmps-gold: #ffc548;
+  --cmps-ink: #1f2937;
+  width: 100%;
+  overflow-x: clip;
+  background: #ffffff;
+  color: var(--cmps-navy);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.gb-cmps-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--cmps-gold);
+  color: var(--cmps-black);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.gb-cmps-heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.08 !important;
+  text-transform: uppercase !important;
+}
+
+.gb-cmps-heading__black {
+  color: #000000;
+}
+
+.gb-cmps-heading__yellow {
+  color: #ffc548;
+}
+
+.gb-cmps-section-header {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.gb-cmps-section-sub {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--cmps-ink);
+}
+
+/* ==========================================================================
+   1. HERO — FULL-SCREEN IMAGE
+   ========================================================================== */
+.gb-cmps-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(580px, calc(100vh - 76px), 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 7rem) 0 clamp(4.5rem, 7vw, 5.75rem);
+}
+
+.gb-cmps-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: 0;
+}
+
+.gb-cmps-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 30, 60, 0.56) 0%,
+    rgba(3, 30, 60, 0.48) 45%,
+    rgba(3, 30, 60, 0.78) 100%
+  );
+  z-index: 1;
+}
+
+.gb-cmps-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.gb-cmps-hero__content {
+  max-width: 880px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gb-cmps-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.gb-cmps-hero__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.5rem, 5vw, 4.35rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.gb-cmps-hero__title-white {
+  color: #ffffff;
+}
+
+.gb-cmps-hero__title-gold {
+  display: block;
+  color: #ffc548;
+}
+
+.gb-cmps-hero__lead {
+  margin: 0 0 1.85rem;
+  max-width: 680px;
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.gb-cmps-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.gb-cmps-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.7rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(3, 30, 60, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gb-cmps-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.gb-cmps-hero__breadcrumb {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   2. SEVEN ACRES — EDITORIAL SPLIT
+   ========================================================================== */
+.gb-cmps-editorial {
+  padding: clamp(3.5rem, 6vw, 5.25rem) 0;
+  background: #ffffff;
+}
+
+.gb-cmps-editorial__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.gb-cmps-editorial__lead {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.12rem, 1.45vw, 1.28rem);
+  font-weight: 700;
+  color: #000000;
+}
+
+.gb-cmps-editorial__copy p:not(.gb-cmps-editorial__lead) {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--cmps-ink);
+}
+
+.gb-cmps-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid rgba(3, 30, 60, 0.12);
+}
+
+.gb-cmps-stat dt {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 0.25rem;
+}
+
+.gb-cmps-stat dd {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.gb-cmps-editorial__visual {
+  position: relative;
+  padding-bottom: 2.5rem;
+  padding-left: 1.75rem;
+}
+
+.gb-cmps-editorial__main-frame {
+  margin: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.25;
+  box-shadow: 0 22px 48px rgba(3, 30, 60, 0.14);
+}
+
+.gb-cmps-editorial__main-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-cmps-editorial__inset-frame {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(52%, 260px);
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 18px 36px rgba(3, 30, 60, 0.18);
+}
+
+.gb-cmps-editorial__inset-frame img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-cmps-editorial__inset-frame figcaption {
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cmps-navy);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   3. LEARNING EVERYWHERE — ASYMMETRICAL GALLERY
+   ========================================================================== */
+.gb-cmps-gallery {
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+  background: #f8fafc;
+}
+
+.gb-cmps-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(215px, auto);
+  gap: 1.15rem;
+}
+
+.gb-cmps-tile {
+  position: relative;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0d233d;
+}
+
+.gb-cmps-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-cmps-tile:hover img {
+  transform: scale(1.04);
+}
+
+.gb-cmps-tile--tall {
+  grid-column: span 5;
+  grid-row: span 2;
+  min-height: 455px;
+}
+
+.gb-cmps-tile--wide {
+  grid-column: span 7;
+  min-height: 235px;
+}
+
+.gb-cmps-tile--mid {
+  grid-column: span 4;
+  min-height: 215px;
+}
+
+.gb-cmps-tile--compact {
+  grid-column: span 3;
+  min-height: 215px;
+}
+
+.gb-cmps-tile__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.25rem 1.25rem 1.1rem;
+  background: linear-gradient(180deg, rgba(3, 30, 60, 0) 0%, rgba(3, 30, 60, 0.82) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gb-cmps-tile__tag {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffc548;
+}
+
+.gb-cmps-tile__caption {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .gb-cmps-editorial__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-cmps-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gb-cmps-tile--tall,
+  .gb-cmps-tile--wide {
+    grid-column: span 2;
+    grid-row: auto;
+    min-height: 280px;
+  }
+
+  .gb-cmps-tile--mid,
+  .gb-cmps-tile--compact {
+    grid-column: span 1;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gb-cmps-hero {
+    min-height: 540px;
+  }
+
+  .gb-cmps-stats {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .gb-cmps-editorial__visual {
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+
+  .gb-cmps-editorial__inset-frame {
+    position: static;
+    width: 100%;
+    margin-top: 1rem;
+    border: 1px solid rgba(3, 30, 60, 0.12);
+  }
+
+  .gb-cmps-gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-cmps-tile--tall,
+  .gb-cmps-tile--wide,
+  .gb-cmps-tile--mid,
+  .gb-cmps-tile--compact {
+    grid-column: span 1;
+    min-height: 220px;
+  }
+}

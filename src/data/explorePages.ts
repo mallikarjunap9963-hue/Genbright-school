@@ -84,19 +84,6 @@ export const EXPLORE_PAGES: Record<ExplorePath, ExplorePageContent> = {
     primary: { label: 'See the latest stories', href: '#latest-news' },
     secondary: { label: 'Bright Times', href: '#bright-times' },
   },
-  '/little-circle': {
-    title: 'A community',
-    accent: 'that learns together.',
-    intro: 'Your child’s learning does not begin or end at the school gate. GenBright Little Circle connects preschool leaders, early childhood educators and families through shared experiences, professional engagement and thoughtful transitions.',
-    photo: { src: 'scene-08-centre-mixed-age-hd.jpg', alt: 'Children and an educator gathered around low tables in an early learning classroom' },
-    primary: { label: 'Join Little Circle', href: schoolEmail('Join GenBright Little Circle') },
-    secondary: { label: 'Explore partnerships', href: '#partnerships' },
-    sectionTitle: 'Partnerships beyond school',
-    topics: [
-      { title: 'Community partnerships', copy: 'We welcome conversations with artists, scientists, farmers, entrepreneurs, higher education institutions, NGOs and industry partners.', photo: { src: 'scene-12-community-partners-hd.jpg', alt: 'GenBright educators and students collaborating outdoors on campus' }, link: { label: 'Propose a partnership', href: schoolEmail('GenBright partnership proposal') } },
-      { title: 'Volunteer', copy: 'Share a skill or perspective that helps children connect what they learn to the world around them.', photo: { src: 'scene-13-educator-guidance-hd.jpg', alt: 'An adult and student working together on a hands-on activity outdoors' }, link: { label: 'Ask about volunteering', href: schoolEmail('Volunteering with GenBright') } },
-    ],
-  },
   '/careers': {
     title: 'Grow while helping',
     accent: 'children grow.',

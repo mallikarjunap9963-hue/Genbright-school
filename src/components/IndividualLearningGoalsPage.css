@@ -30,6 +30,23 @@
   background: #ffffff;
 }
 
+.gb-ilgp-tracks-header {
+  max-width: 760px;
+  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
+  text-align: center;
+}
+
+.gb-ilgp-tracks-heading {
+  margin-bottom: 0.75rem;
+}
+
+.gb-ilgp-tracks-intro {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+  line-height: 1.68;
+  color: #334155;
+}
+
 .gb-ilgp-tracks-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

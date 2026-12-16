@@ -65,10 +65,29 @@ export function ParentQuestionsPage({
       .filter((cat) => cat.items.length > 0)
   }, [selectedCategory, normalizedQuery])
 
+  const totalAllQuestions = PARENT_FAQ_CATEGORIES.reduce(
+    (sum, cat) => sum + cat.items.length,
+    0,
+  )
+
   const totalVisibleQuestions = filteredCategories.reduce(
     (sum, cat) => sum + cat.items.length,
     0,
   )
+
+  const renderTwoToneTitle = (title: string) => {
+    const words = title.trim().split(/\s+/)
+    if (words.length <= 1) {
+      return <span className="gb-faqp-title-black">{title}</span>
+    }
+    const splitIndex = Math.ceil(words.length / 2)
+    return (
+      <>
+        <span className="gb-faqp-title-black">{words.slice(0, splitIndex).join(' ')} </span>
+        <span className="gb-faqp-title-yellow">{words.slice(splitIndex).join(' ')}</span>
+      </>
+    )
+  }
 
   return (
     <div className="gb-faqp-page">
@@ -120,91 +139,140 @@ export function ParentQuestionsPage({
           </div>
         </section>
 
-        {/* FILTER & SEARCH CONTROLS + CATEGORIZED FAQ ACCORDION */}
+        {/* TWO-COLUMN SIDEBAR DIRECTORY + THEME FAQ ACCORDION */}
         <section className="gb-faqp-section" aria-label="Parent Questions">
           <div className="gb-container">
-            <div className="gb-faqp-controls">
-              <div className="gb-faqp-search-wrap">
-                <label htmlFor="gb-faqp-search" className="gb-faqp-sr-only">
-                  Search parent questions
-                </label>
-                <svg
-                  className="gb-faqp-search-icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-                <input
-                  id="gb-faqp-search"
-                  type="search"
-                  className="gb-faqp-search-input"
-                  placeholder="Search questions (e.g. hours, transport, Cambridge, ILG, admissions...)"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
+            <div className="gb-faqp-layout">
+              <aside className="gb-faqp-sidebar" aria-label="Filter parent questions">
+                <div className="gb-faqp-sidebar__card">
+                  <div className="gb-faqp-sidebar__head">
+                    <span className="gb-faqp-sidebar__eyebrow">FAQ Directory</span>
+                    <h2 className="gb-faqp-sidebar__heading">
+                      <span className="gb-faqp-title-black">Browse </span>
+                      <span className="gb-faqp-title-yellow">Topics</span>
+                    </h2>
+                    <p className="gb-faqp-sidebar__count">
+                      Showing <strong>{totalVisibleQuestions}</strong> of {totalAllQuestions} questions
+                    </p>
+                  </div>
 
-              <div className="gb-faqp-tabs" role="tablist" aria-label="FAQ categories">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === 'all'}
-                  className={`gb-faqp-tab${selectedCategory === 'all' ? ' is-active' : ''}`}
-                  onClick={() => setSelectedCategory('all')}
-                >
-                  All Questions
-                </button>
-                {PARENT_FAQ_CATEGORIES.map((category) => (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedCategory === category.id}
-                    className={`gb-faqp-tab${selectedCategory === category.id ? ' is-active' : ''}`}
-                    onClick={() => setSelectedCategory(category.id)}
-                  >
-                    {category.title}
-                  </button>
-                ))}
-              </div>
-            </div>
+                  <div className="gb-faqp-search-wrap">
+                    <label htmlFor="gb-faqp-search" className="gb-faqp-sr-only">
+                      Search parent questions
+                    </label>
+                    <svg
+                      className="gb-faqp-search-icon"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                      id="gb-faqp-search"
+                      type="search"
+                      className="gb-faqp-search-input"
+                      placeholder="Search hours, Cambridge, ILG..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                  </div>
 
-            {filteredCategories.length === 0 ? (
-              <div className="gb-faqp-empty">
-                <p>No matching questions found for “{searchQuery}”.</p>
-                <button
-                  type="button"
-                  className="gb-faqp-reset-btn"
-                  onClick={() => {
-                    setSearchQuery('')
-                    setSelectedCategory('all')
-                  }}
-                >
-                  Show All Questions
-                </button>
-              </div>
-            ) : (
-              <div className="gb-faqp-categories">
-                {filteredCategories.map((category, catIdx) => (
-                  <div key={category.id} className="gb-faqp-group" id={category.id}>
-                    <div className="gb-faqp-group__header">
-                      <span className="gb-faqp-group__num">0{catIdx + 1}</span>
-                      <h2 className="gb-faqp-group__title">{category.title}</h2>
-                      <span className="gb-faqp-group__count">
-                        {category.items.length} {category.items.length === 1 ? 'question' : 'questions'}
-                      </span>
-                    </div>
+                  <div className="gb-faqp-tabs" role="tablist" aria-label="FAQ categories">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedCategory === 'all'}
+                      className={`gb-faqp-tab${selectedCategory === 'all' ? ' is-active' : ''}`}
+                      onClick={() => setSelectedCategory('all')}
+                    >
+                      <span className="gb-faqp-tab__num">All</span>
+                      <span className="gb-faqp-tab__label">All Questions</span>
+                      <span className="gb-faqp-tab__count">{totalAllQuestions}</span>
+                    </button>
+                    {PARENT_FAQ_CATEGORIES.map((category, idx) => (
+                      <button
+                        key={category.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selectedCategory === category.id}
+                        className={`gb-faqp-tab${selectedCategory === category.id ? ' is-active' : ''}`}
+                        onClick={() => setSelectedCategory(category.id)}
+                      >
+                        <span className="gb-faqp-tab__num">0{idx + 1}</span>
+                        <span className="gb-faqp-tab__label">{category.title}</span>
+                        <span className="gb-faqp-tab__count">{category.items.length}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-                    <div className="gb-faqp-list">
+                <div className="gb-faqp-help-card">
+                  <span className="gb-faqp-help-card__eyebrow">Admissions Support</span>
+                  <h3 className="gb-faqp-help-card__title">
+                    Still have <span>questions?</span>
+                  </h3>
+                  <p className="gb-faqp-help-card__copy">
+                    Reach our admissions office or arrange a visit to our Mokila campus.
+                  </p>
+                  <ul className="gb-faqp-help-card__list">
+                    <li>
+                      <a href="tel:+919884335050">+91 988 433 5050</a>
+                    </li>
+                    <li>
+                      <a href="mailto:admissions@genbright.in">admissions@genbright.in</a>
+                    </li>
+                    <li>5-159, Donthanpalle, Mokila, Hyderabad 501203</li>
+                  </ul>
+                  <a href="/enquiry" className="gb-btn gb-btn--primary-gold gb-faqp-help-card__cta">
+                    Enquire Now
+                  </a>
+                </div>
+              </aside>
+
+              <div className="gb-faqp-content">
+                {filteredCategories.length === 0 ? (
+                  <div className="gb-faqp-empty">
+                    <p>No matching questions found for “{searchQuery}”.</p>
+                    <button
+                      type="button"
+                      className="gb-faqp-reset-btn"
+                      onClick={() => {
+                        setSearchQuery('')
+                        setSelectedCategory('all')
+                      }}
+                    >
+                      Show All Questions
+                    </button>
+                  </div>
+                ) : (
+                  <div className="gb-faqp-categories">
+                    {filteredCategories.map((category) => {
+                      const realIndex = PARENT_FAQ_CATEGORIES.findIndex(
+                        (cat) => cat.id === category.id,
+                      )
+                      const categoryNumber = String(realIndex + 1).padStart(2, '0')
+                      return (
+                        <div key={category.id} className="gb-faqp-group" id={category.id}>
+                          <div className="gb-faqp-group__header">
+                            <span className="gb-faqp-group__num">{categoryNumber}</span>
+                            <h2 className="gb-faqp-group__title">
+                              {renderTwoToneTitle(category.title)}
+                            </h2>
+                            <span className="gb-faqp-group__count">
+                              {category.items.length}{' '}
+                              {category.items.length === 1 ? 'question' : 'questions'}
+                            </span>
+                          </div>
+
+                          <div className="gb-faqp-list">
                       {category.items.map((item, itemIdx) => {
                         const key = `${category.id}:${itemIdx}`
                         const isOpen = openKey === key || Boolean(normalizedQuery)
@@ -219,6 +287,9 @@ export function ParentQuestionsPage({
                               aria-expanded={isOpen}
                               onClick={() => setOpenKey(isOpen ? null : key)}
                             >
+                              <span className="gb-faqp-card__num" aria-hidden="true">
+                                {String(itemIdx + 1).padStart(2, '0')}
+                              </span>
                               <span className="gb-faqp-card__q">{item.question}</span>
                               <span className="gb-faqp-card__toggle" aria-hidden="true">
                                 <svg
@@ -269,32 +340,16 @@ export function ParentQuestionsPage({
                       })}
                     </div>
                   </div>
-                ))}
+                      )
+                    })}
               </div>
             )}
 
-            <p className="gb-faqp-summary">
-              Showing {totalVisibleQuestions} parent {totalVisibleQuestions === 1 ? 'question' : 'questions'}.
-            </p>
-          </div>
-        </section>
-
-        {/* EXPLORE ADMISSIONS BAR */}
-        <section className="gb-admsub-more" aria-label="More in Admissions">
-          <div className="gb-container">
-            <div className="gb-admsub-more__card">
-              <h2 className="gb-admsub-more__title">Explore Admissions</h2>
-              <nav className="gb-admsub-more__nav" aria-label="Admissions pages">
-                <a href="/admissions#admission-process" className="gb-admsub-more__pill">
-                  Admission Journey
-                </a>
-                <a href="/enquiry" className="gb-admsub-more__pill">
-                  Enquiry
-                </a>
-                <a href="/admissions#admission-invitation" className="gb-admsub-more__pill">
-                  Visit
-                </a>
-              </nav>
+                <p className="gb-faqp-summary">
+                  Showing {totalVisibleQuestions} parent{' '}
+                  {totalVisibleQuestions === 1 ? 'question' : 'questions'}.
+                </p>
+              </div>
             </div>
           </div>
         </section>

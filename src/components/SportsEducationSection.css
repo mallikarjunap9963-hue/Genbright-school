@@ -215,6 +215,14 @@
   color: var(--sports-navy);
 }
 
+.gb-sports-edu__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 @media (max-width: 960px) {
   .gb-sports-edu__layout {
     grid-template-columns: 1fr;

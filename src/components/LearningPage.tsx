@@ -248,6 +248,12 @@ export function LearningPage({
                   <p className="gb-lead-copy gb-scene04-lead">
                     These are not four disconnected programmes. They are complementary dimensions of the everyday learning experience.
                   </p>
+
+                  <div className="gb-scene04-actions">
+                    <a href="/philosophy" className="gb-btn gb-btn--primary-gold">
+                      Explore Philosophy
+                    </a>
+                  </div>
                 </div>
 
                 <div className="gb-scene04-top__visual">

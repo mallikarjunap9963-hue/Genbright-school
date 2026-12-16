@@ -122,24 +122,58 @@
 }
 
 .gb-adayp-stage-section--primary .gb-adayp-block-card__icon {
-  background: transparent;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   border: none;
+  background: var(--primary-icon-bg, #ffc548);
+  color: var(--primary-icon-color, #031e3c);
+  box-shadow: 0 6px 14px rgba(3, 30, 60, 0.12);
 }
 
-/* Middle School Activity Cards: 1 Side Shaded Website-Theme Text + 1 Side Image */
+.gb-adayp-stage-section--primary .gb-adayp-block-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(1) {
+  --primary-icon-bg: #ffc548;
+  --primary-icon-color: #031e3c;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(2) {
+  --primary-icon-bg: #ea5930;
+  --primary-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(3) {
+  --primary-icon-bg: #00b273;
+  --primary-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(4) {
+  --primary-icon-bg: #358da2;
+  --primary-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(5) {
+  --primary-icon-bg: #771bc8;
+  --primary-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-block-card:nth-child(6) {
+  --primary-icon-bg: #003469;
+  --primary-icon-color: #ffffff;
+}
+
+/* Middle School Activity Cards: 1 Side Clean White Text (Black & Yellow Accents) + 1 Side Image */
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split {
-  --ms-accent: #ea5930;
-  --ms-title: #ea5930;
-  --ms-num-text: #ffffff;
-  --ms-shade: #fff4f0;
-  --ms-glow: rgba(234, 89, 48, 0.16);
-  --ms-bar: linear-gradient(90deg, #003469 0%, #ea5930 100%);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   align-items: stretch;
   padding: 0;
   background: #ffffff;
-  border: 1.5px solid rgba(0, 52, 105, 0.22);
+  border: 1.25px solid rgba(3, 30, 60, 0.14);
   box-shadow: 0 12px 28px rgba(3, 30, 60, 0.08) !important;
   overflow: hidden;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
@@ -149,48 +183,14 @@
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
 }
 
-.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(2) {
-  --ms-accent: #00b273;
-  --ms-title: #00b273;
-  --ms-shade: #effaf5;
-  --ms-glow: rgba(0, 178, 115, 0.16);
-  --ms-bar: linear-gradient(90deg, #003469 0%, #00b273 100%);
-}
-
-.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(3) {
-  --ms-accent: #ffc548;
-  --ms-title: #d48f00;
-  --ms-num-text: #031e3c;
-  --ms-shade: #fff9eb;
-  --ms-glow: rgba(255, 197, 72, 0.26);
-  --ms-bar: linear-gradient(90deg, #003469 0%, #ffc548 100%);
-}
-
-.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(4) {
-  --ms-accent: #358da2;
-  --ms-title: #358da2;
-  --ms-shade: #eff8fa;
-  --ms-glow: rgba(53, 141, 162, 0.18);
-  --ms-bar: linear-gradient(90deg, #003469 0%, #358da2 100%);
-}
-
-.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(5) {
-  --ms-accent: #003469;
-  --ms-title: #003469;
-  --ms-shade: #eef4fb;
-  --ms-glow: rgba(0, 52, 105, 0.14);
-  --ms-bar: linear-gradient(90deg, #031e3c 0%, #003469 65%, #ffc548 100%);
-}
-
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:hover {
   transform: translateY(-4px);
-  border-color: var(--ms-accent);
+  border-color: rgba(3, 30, 60, 0.14);
   box-shadow: 0 18px 36px rgba(3, 30, 60, 0.14) !important;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split .gb-adayp-block-card__top-bar {
-  z-index: 3;
-  background: var(--ms-bar);
+  display: none;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card__body {
@@ -200,10 +200,7 @@
   justify-content: flex-start;
   min-width: 0;
   padding: 1.5rem 1.2rem 1.45rem 1.3rem;
-  background:
-    radial-gradient(circle at 88% 12%, var(--ms-glow), transparent 58%),
-    linear-gradient(145deg, #ffffff 0%, var(--ms-shade) 100%);
-  transition: background 0.28s ease;
+  background: #ffffff;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(2) .gb-adayp-block-card__body {
@@ -215,19 +212,54 @@
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split .gb-adayp-block-card__num {
-  background: var(--ms-accent);
-  border-color: var(--ms-accent);
-  color: var(--ms-num-text);
+  background: var(--adayp-gold);
+  border-color: var(--adayp-gold);
+  color: #000000;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split .gb-adayp-block-card__icon {
-  color: var(--ms-title);
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--ms-icon-bg, #ffc548);
+  color: var(--ms-icon-color, #031e3c);
+  box-shadow: 0 6px 14px rgba(3, 30, 60, 0.12);
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split .gb-adayp-block-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(1) {
+  --ms-icon-bg: #ffc548;
+  --ms-icon-color: #031e3c;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(2) {
+  --ms-icon-bg: #ea5930;
+  --ms-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(3) {
+  --ms-icon-bg: #00b273;
+  --ms-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(4) {
+  --ms-icon-bg: #358da2;
+  --ms-icon-color: #ffffff;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-block-card--split:nth-child(5) {
+  --ms-icon-bg: #771bc8;
+  --ms-icon-color: #ffffff;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split .gb-adayp-block-card__title {
   margin-bottom: 0.5rem;
   font-size: 1.05rem;
-  color: var(--ms-title);
+  color: #000000;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card--split.gb-adayp-block-card--wide .gb-adayp-block-card__title {
@@ -251,7 +283,7 @@
   height: 100%;
   min-height: 220px;
   overflow: hidden;
-  background: var(--ms-shade);
+  background: #f4f6f9;
 }
 
 .gb-adayp-stage-section--middle-school .gb-adayp-block-card__media::after {
@@ -323,8 +355,30 @@
   color: var(--adayp-navy);
 }
 
+.gb-adayp-stage-section--primary .gb-adayp-stage-intro__num {
+  background: var(--adayp-gold);
+  color: #000000;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-stage-intro__title {
+  color: #000000;
+}
+
+.gb-adayp-stage-section--primary .gb-adayp-stage-intro__title::after {
+  background: var(--adayp-gold);
+}
+
 .gb-adayp-stage-section--middle-school .gb-adayp-stage-intro__num {
-  color: var(--adayp-gold);
+  background: var(--adayp-gold);
+  color: #000000;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-stage-intro__title {
+  color: #000000;
+}
+
+.gb-adayp-stage-section--middle-school .gb-adayp-stage-intro__title::after {
+  background: var(--adayp-gold);
 }
 
 .gb-adayp-stage-intro__title {
@@ -416,12 +470,49 @@
 .gb-adayp-pp-card__icon {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  width: fit-content;
-  height: auto;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   flex-shrink: 0;
-  background: transparent;
-  color: var(--adayp-navy);
+  background: var(--pp-icon-bg, #ffc548);
+  color: var(--pp-icon-color, #031e3c);
+  box-shadow: 0 6px 14px rgba(3, 30, 60, 0.1);
+}
+
+.gb-adayp-pp-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.gb-adayp-pp-card:nth-child(1) {
+  --pp-icon-bg: #ffc548;
+  --pp-icon-color: #031e3c;
+}
+
+.gb-adayp-pp-card:nth-child(2) {
+  --pp-icon-bg: #ea5930;
+  --pp-icon-color: #ffffff;
+}
+
+.gb-adayp-pp-card:nth-child(3) {
+  --pp-icon-bg: #00b273;
+  --pp-icon-color: #ffffff;
+}
+
+.gb-adayp-pp-card:nth-child(4) {
+  --pp-icon-bg: #358da2;
+  --pp-icon-color: #ffffff;
+}
+
+.gb-adayp-pp-card:nth-child(5) {
+  --pp-icon-bg: #771bc8;
+  --pp-icon-color: #ffffff;
+}
+
+.gb-adayp-pp-card:nth-child(6) {
+  --pp-icon-bg: #003469;
+  --pp-icon-color: #ffffff;
 }
 
 .gb-adayp-pp-card__title {

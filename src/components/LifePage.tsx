@@ -46,7 +46,7 @@ const LIFE_SCENES: SceneItem[] = [
       'Across our Farm Eco-Habitat, Makers Space, learning studios, sports courts and shaded reading pavilions, children have room to question, build, get muddy and discover how ideas connect to life.',
       'Every space is thoughtfully designed for safety, belonging and joy — giving every learner room to think, feel, move and pause throughout the school day.',
     ],
-    imageUrl: '/images/learning-hero-campus-building.jpg',
+    imageUrl: '/images/gbws-campus-building.jpg',
     imageAlt: 'GenBright World School seven-acre campus building in Mokila, Hyderabad',
     badgeTheme: 'honey',
     timeOfDay: 'Seven-Acre Campus · Mokila, Hyderabad',
@@ -317,13 +317,19 @@ export function LifePage({
                 <p className="gb-scene01-paragraph">
                   Every space is thoughtfully designed for safety, belonging and joy — giving every learner room to think, feel, move and pause throughout the school day.
                 </p>
+
+                <div className="gb-scene01-actions">
+                  <a href="/campus" className="gb-btn gb-btn--primary-gold">
+                    Explore Campus
+                  </a>
+                </div>
               </div>
 
               {/* Right Column: School Campus Building Photo */}
               <div className="gb-scene01-visual-cluster gb-scene01-visual-cluster--single">
                 <div className="gb-scene01-single-img-box">
                   <img
-                    src="/images/learning-hero-campus-building.jpg"
+                    src="/images/gbws-campus-building.jpg"
                     alt="GenBright World School seven-acre campus building in Mokila, Hyderabad"
                     className="gb-scene01-single-img"
                     loading="lazy"
@@ -800,12 +806,12 @@ export function LifePage({
           })}
         </div>
 
-        <SportsEducationSection />
+        <SportsEducationSection showExploreButton />
 
         {/* ===================================================================
             SECTION: EXPERIENCES & EXPERIMENTS
             =================================================================== */}
-        <ExperiencesSection />
+        <ExperiencesSection showExploreButton />
 
         {/* ===================================================================
             SECTION: WEEKEND CLUB OVERVIEW

@@ -66,11 +66,15 @@ const EXPERIENCE_CARDS = [
   },
 ] as const
 
+interface ExperiencesSectionProps {
+  showExploreButton?: boolean
+}
+
 /**
  * Experiences & Experiments showcase section styled in GenBright's navy,
  * royal blue, honey-gold palette and display/sans font system.
  */
-export function ExperiencesSection() {
+export function ExperiencesSection({ showExploreButton = false }: ExperiencesSectionProps) {
   return (
     <section
       id="life-experiences"
@@ -90,6 +94,14 @@ export function ExperiencesSection() {
             <p className="gb-exp__lead">
               From asking why to trying it ourselves, children turn ideas into experiences — and experiences into understanding.
             </p>
+
+            {showExploreButton && (
+              <div className="gb-exp__actions">
+                <a href="/experiences-and-experiments" className="gb-btn gb-btn--primary-gold">
+                  Explore Experiences
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="gb-exp__hero-media">

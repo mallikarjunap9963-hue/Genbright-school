@@ -7,70 +7,6 @@
   color: var(--car-navy);
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
 }
-
-.gb-car-openings {
-  padding: clamp(2.25rem, 3.8vw, 3.25rem) 0;
-  border-top: 0;
-  background: #ffffff;
-}
-
-.gb-car-banner {
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-.gb-car-intro {
-  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0;
-}
-.gb-car-kicker {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 0.45rem;
-  color: var(--car-navy);
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-#gb-car-openings-title {
-  margin: 0 0 0.85rem;
-  color: var(--car-navy) !important;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-transform: uppercase !important;
-}
-#gb-car-openings-title em {
-  display: block;
-  font-family: var(--font-display, 'Outfit', sans-serif);
-  font-style: normal;
-  font-weight: 800;
-  color: var(--car-gold);
-  text-transform: uppercase !important;
-}
-.gb-car-banner p {
-  margin: 0;
-  max-width: 44ch;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  color: #000000;
-  line-height: 1.65;
-}
-.gb-car-banner img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.7;
-  object-fit: cover;
-  object-position: center 42%;
-  border-radius: clamp(3rem, 7vw, 8rem) 14px 14px 14px;
-}
 .gb-car-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: clamp(2rem, 5vw, 4rem) 0 2rem; }
 .gb-car-toolbar h3 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.65rem); text-transform: none; letter-spacing: -.04em; }
 
@@ -305,8 +241,6 @@
 .gb-car-group__title { text-transform: none; }
 .gb-car-role-card__footer { padding-top: 1rem; }
 @media (max-width: 640px) {
-  .gb-car-banner { grid-template-columns: 1fr; }
-  .gb-car-banner img { aspect-ratio: 2; border-top-left-radius: 3rem; }
   .gb-car-tabs { justify-content: flex-start; }
 }
 

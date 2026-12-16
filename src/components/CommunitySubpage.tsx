@@ -4,15 +4,13 @@ import { Footer } from './Footer'
 import { HeroBreadcrumb } from './HeroBreadcrumb'
 import {
   CommunityMemberModal,
-  MentorsSection,
-  ParentCircleSection,
-  ParentsPartnershipSection,
   SupportiveTeamSection,
   type MentorMember,
 } from './CommunitySections'
+import { MentorsPageSection } from './MentorsPageSection'
 import './CommunitySubpage.css'
 
-export type CommunitySubpageSlug = 'parents' | 'mentors' | 'support-teams'
+export type CommunitySubpageSlug = 'mentors' | 'support-teams'
 
 interface CommunitySubpageConfig {
   kicker: string
@@ -24,19 +22,6 @@ interface CommunitySubpageConfig {
 }
 
 const COMMUNITY_SUBPAGE_CONFIG: Record<CommunitySubpageSlug, CommunitySubpageConfig> = {
-  parents: {
-    kicker: 'The GenBright Community · Parents',
-    titleBase: 'PARENTS ARE',
-    titleAccent: 'PARTNERS',
-    lead: 'Building meaningful relationships between families and educators through shared understanding and discovery.',
-    breadcrumbLabel: 'Parents',
-    renderBody: () => (
-      <>
-        <ParentsPartnershipSection id="section-01" />
-        <ParentCircleSection id="parent-circle" />
-      </>
-    ),
-  },
   mentors: {
     kicker: 'Mentorship & Guidance',
     titleBase: 'OUR',
@@ -44,7 +29,7 @@ const COMMUNITY_SUBPAGE_CONFIG: Record<CommunitySubpageSlug, CommunitySubpageCon
     lead: 'Educators and mentors who nurture curiosity, guide whole-child growth, and understand every learner.',
     breadcrumbLabel: 'Mentors',
     renderBody: (onSelectMember) => (
-      <MentorsSection id="mentors" onSelectMember={onSelectMember} />
+      <MentorsPageSection id="mentors" onSelectMember={onSelectMember} />
     ),
   },
   'support-teams': {
@@ -58,14 +43,6 @@ const COMMUNITY_SUBPAGE_CONFIG: Record<CommunitySubpageSlug, CommunitySubpageCon
     ),
   },
 }
-
-const COMMUNITY_DIRECTORY_LINKS = [
-  { label: 'Parents', href: '/parents' },
-  { label: 'Little Circle', href: '/little-circle' },
-  { label: 'Mentors', href: '/mentors' },
-  { label: 'Support Teams', href: '/support-teams' },
-  { label: 'Careers', href: '/careers' },
-] as const
 
 interface CommunitySubpageProps {
   slug: CommunitySubpageSlug
@@ -83,7 +60,7 @@ interface CommunitySubpageProps {
 }
 
 /**
- * Dedicated page shell for Community subpages (/parents, /mentors, /support-teams),
+ * Dedicated page shell for Community subpages (/mentors, /support-teams),
  * preserving the existing Community hero and section designs.
  */
 export function CommunitySubpage({
@@ -171,21 +148,6 @@ export function CommunitySubpage({
         <div className="gb-commsub-body">
           {config.renderBody(setSelectedMember)}
         </div>
-
-        <section className="gb-commsub-more" aria-label="More in The GenBright Community">
-          <div className="gb-container">
-            <div className="gb-commsub-more__card">
-              <h2 className="gb-commsub-more__title">Explore The GenBright Community</h2>
-              <nav className="gb-commsub-more__nav" aria-label="Community pages">
-                {COMMUNITY_DIRECTORY_LINKS.filter((item) => item.href !== `/${slug}`).map((item) => (
-                  <a key={item.href} href={item.href} className="gb-commsub-more__pill">
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </div>
-        </section>
       </main>
 
       <CommunityMemberModal

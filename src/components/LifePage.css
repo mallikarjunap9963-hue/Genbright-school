@@ -626,6 +626,14 @@
   margin-bottom: 0;
 }
 
+.gb-scene01-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 .gb-scene01-lead-paragraph {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(1rem, 1.12vw, 1.1rem);
@@ -1212,9 +1220,9 @@
    ========================================================================== */
 .gb-life-page .gb-scene05-editorial-section,
 .gb-scene05-editorial-section {
-  background-color: #FFFFFF !important;
-  color: #031e3c;
-  padding: clamp(1.35rem, 2.1vw, 1.85rem) 0 !important;
+  background-color: #00aa68 !important;
+  color: #ffffff;
+  padding: clamp(2.25rem, 3.5vw, 3.25rem) 0 !important;
   margin: 0 !important;
   position: relative;
   overflow: hidden;
@@ -1294,7 +1302,7 @@
 }
 
 .gb-scene05-title-dark {
-  color: #031e3c;
+  color: #ffffff;
   display: inline;
 }
 
@@ -1307,8 +1315,16 @@
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.96rem, 1.08vw, 1.05rem);
   line-height: 1.65;
-  color: #000000;
+  color: rgba(255, 255, 255, 0.94);
   margin: 0;
+}
+
+.gb-scene05-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 /* Horizontal Bento Split Cards matching reference design */

@@ -1,0 +1,241 @@
+/* ==========================================================================
+   GENBRIGHT WORLD SCHOOL — STANDALONE MENTORS PAGE SECTION
+   Three mentor spotlight cards: left copy + numbered focus list, right
+   portrait framed by a soft warm-gold circular halo.
+   ========================================================================== */
+
+.gb-mentorp-section {
+  padding: clamp(3rem, 5.2vw, 4.75rem) 0 clamp(3.5rem, 6vw, 5rem);
+  background: #ffffff;
+}
+
+.gb-mentorp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3.8vw, 3rem);
+}
+
+.gb-mentorp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem) 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.gb-mentorp-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.gb-mentorp-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  background: #ffc548;
+  color: #000000;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 0.95rem;
+}
+
+.gb-mentorp-heading {
+  margin: 0;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase !important;
+}
+
+.gb-mentorp-title-black {
+  color: #000000;
+}
+
+.gb-mentorp-title-yellow {
+  color: #ffc548;
+}
+
+.gb-mentorp-rule {
+  width: 100%;
+  max-width: 440px;
+  height: 1.5px;
+  background: rgba(3, 30, 60, 0.14);
+  margin: 1.15rem 0 1.2rem;
+}
+
+.gb-mentorp-desc {
+  margin: 0 0 1.4rem;
+  max-width: 540px;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.08vw, 1.03rem);
+  line-height: 1.68;
+  color: #1f2937;
+}
+
+.gb-mentorp-focus {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.gb-mentorp-focus-label {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000000;
+  padding-bottom: 0.28rem;
+  border-bottom: 2px solid #ffc548;
+}
+
+/* ── Numbered Vertical Key Responsibilities List (01, 02, 03) ───────────── */
+.gb-mentorp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gb-mentorp-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0;
+  border: 0;
+  text-align: left;
+}
+
+.gb-mentorp-item:last-child {
+  padding-bottom: 0;
+}
+
+.gb-mentorp-item__num {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #e5a00d;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gb-mentorp-item__name {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.gb-mentorp-actions {
+  margin-top: 0.2rem;
+}
+
+/* ── Right Column: Soft Golden-Circle Backdrop + Mentor Portrait ────────── */
+.gb-mentorp-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gb-mentorp-stage {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gb-mentorp-portrait-btn {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.gb-mentorp-portrait-btn:hover {
+  transform: translateY(-4px);
+}
+
+.gb-mentorp-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gb-mentorp-portrait-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(3, 30, 60, 0.88);
+  color: #ffc548;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.gb-mentorp-portrait-btn:hover .gb-mentorp-portrait-cta,
+.gb-mentorp-portrait-btn:focus-visible .gb-mentorp-portrait-cta {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .gb-mentorp-card {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .gb-mentorp-right {
+    order: -1;
+  }
+
+  .gb-mentorp-stage {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gb-mentorp-card {
+    padding: 1.5rem 1.2rem;
+    border-radius: 22px;
+  }
+}

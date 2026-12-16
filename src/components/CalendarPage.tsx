@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { HeroBreadcrumb } from './HeroBreadcrumb'
 import { AcademicCalendarSection } from './AcademicCalendarSection'
 import './CalendarPage.css'
 
@@ -30,6 +32,12 @@ export function CalendarPage({
   onOpenAdmissions,
   onOpenStories,
 }: CalendarPageProps) {
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [])
+
   return (
     <div className="gb-calendar-page">
       <Header
@@ -48,16 +56,39 @@ export function CalendarPage({
       />
 
       <main className="gb-cal-main">
-        <nav className="gb-cal-container gb-cal-breadcrumb" aria-label="Breadcrumb">
-          <a href="/" onClick={(event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-            event.preventDefault()
-            onBackHome()
-          }}>Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Calendar</span>
-        </nav>
-        <AcademicCalendarSection headingLevel="h1" id="academic-calendar-2026-27" />
+        {/* HERO SECTION */}
+        <section className="gb-learn-hero gb-cal-hero-banner" aria-labelledby="gb-cal-hero-title">
+          <div className="gb-learn-hero__banner">
+            <div className="gb-container gb-learn-hero__container">
+              <div className="gb-learn-hero__content">
+                <div className="gb-learn-hero__kicker-pill-wrap">
+                  <span className="gb-learn-hero__kicker-line" aria-hidden="true" />
+                  <span className="gb-learn-hero__kicker-pill">ACADEMIC YEAR 2026–27</span>
+                  <span className="gb-learn-hero__kicker-line" aria-hidden="true" />
+                </div>
+
+                <h1 id="gb-cal-hero-title" className="gb-learn-hero__title">
+                  <span className="gb-learn-hero__title-line1">Academic</span>
+                  <span className="gb-learn-hero__title-accent">Calendar</span>
+                </h1>
+
+                <div className="gb-learn-hero__lead-wrap">
+                  <p className="gb-learn-hero__lead">
+                    Key term dates, school events, celebrations, and holiday schedules across the academic year.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <HeroBreadcrumb
+              currentLabel="Academic Calendar"
+              parentItem={{ label: 'Life', href: '/life' }}
+              onBackHome={onBackHome}
+            />
+          </div>
+        </section>
+
+        <AcademicCalendarSection headingLevel="h2" id="academic-calendar-2026-27" />
       </main>
 
       <Footer

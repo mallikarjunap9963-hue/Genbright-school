@@ -47,6 +47,14 @@
   line-height: 1.72;
 }
 
+.gb-ilg-showcase__actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
 /* 2-COLUMN LARGE FADE CARDS MATCHING REFERENCE DESIGN */
 .gb-ilg-fade-grid {
   display: grid;

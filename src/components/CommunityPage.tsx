@@ -200,18 +200,10 @@ export function CommunityPage({
         </section>
 
         {/* SECTION 01: PARENTS ARE PARTNERS, NOT SPECTATORS */}
-        <ParentsPartnershipSection
-          id="section-01"
-          ctaHref="/parents"
-          ctaLabel="Explore Parents"
-        />
+        <ParentsPartnershipSection id="section-01" />
 
         {/* SECTION 02: THE PARENT CIRCLE */}
-        <ParentCircleSection
-          id="section-02"
-          ctaHref="/parents#parent-circle"
-          ctaLabel="Explore Parent Circle"
-        />
+        <ParentCircleSection id="section-02" />
 
         {/* SECTION 03: MENTORS */}
         <MentorsSection

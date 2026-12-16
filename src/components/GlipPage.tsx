@@ -329,6 +329,30 @@ function PillarIcon({ id }: { id: PillarId }) {
   }
 }
 
+function renderTwoToneTitle(title: string) {
+  const periodIdx = title.indexOf('. ')
+  if (periodIdx !== -1 && periodIdx + 2 < title.length) {
+    return (
+      <>
+        <span className="gb-glipp-title-black">{title.slice(0, periodIdx + 1)}</span>{' '}
+        <span className="gb-glipp-title-yellow">{title.slice(periodIdx + 2)}</span>
+      </>
+    )
+  }
+
+  const words = title.trim().split(/\s+/)
+  if (words.length <= 1) {
+    return <span className="gb-glipp-title-black">{title}</span>
+  }
+  const splitIdx = Math.ceil(words.length / 2)
+  return (
+    <>
+      <span className="gb-glipp-title-black">{words.slice(0, splitIdx).join(' ')}</span>{' '}
+      <span className="gb-glipp-title-yellow">{words.slice(splitIdx).join(' ')}</span>
+    </>
+  )
+}
+
 interface GlipPageProps {
   onBackHome: (targetScene?: string) => void
   onOpenModal: (modalId: string) => void
@@ -417,13 +441,8 @@ export function GlipPage({
           <div className="gb-container">
             <div className="gb-glipp-hero__grid">
               <div className="gb-glipp-hero__copy">
-                <div className="gb-glipp-hero__badges">
-                  <span className="gb-glipp-pill">GLIP</span>
-                  <span className="gb-glipp-eyebrow">01 / OUR APPROACH</span>
-                </div>
-
                 <h2 id="gb-glipp-overview-title" className="gb-glipp-hero__title">
-                  GenBright Learning Intelligence Programme
+                  {renderTwoToneTitle('GenBright Learning Intelligence Programme')}
                 </h2>
 
                 <p className="gb-glipp-hero__lead">
@@ -446,77 +465,145 @@ export function GlipPage({
                     opportunities for them to move forward with confidence.
                   </p>
                 </div>
-
-                <a href="#glip-five-dimensions" className="gb-glipp-hero__cta">
-                  Discover GLIP <span aria-hidden="true">→</span>
-                </a>
               </div>
 
               {/* Branching Learning-Path Visual */}
               <div className="gb-glipp-hero__visual">
-                <svg className="gb-glipp-hero__branch-svg" viewBox="0 0 520 430" fill="none" aria-hidden="true">
+                <svg className="gb-glipp-hero__branch-svg" viewBox="0 0 540 460" fill="none" aria-hidden="true">
+                  {/* Primary hand-drawn looping dashed path */}
                   <path
-                    d="M65 255 C120 120, 210 60, 325 48"
-                    stroke="#2b7a78"
-                    strokeWidth="2"
+                    d="M95 395 C42 335, 36 270, 52 222 C66 178, 92 142, 118 118 C156 84, 198 62, 268 38 C326 18, 360 72, 405 58 C446 46, 476 34, 502 28"
+                    stroke="#264653"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
                     strokeDasharray="6 6"
                   />
+                  {/* Secondary woven dashed wave across the top arc */}
                   <path
-                    d="M80 185 C140 90, 225 40, 390 48"
-                    stroke="#e5a00d"
-                    strokeWidth="2"
-                    strokeDasharray="6 6"
-                  />
-                  <path
-                    d="M65 255 C95 315, 145 355, 220 370"
-                    stroke="#2b7a78"
-                    strokeWidth="2"
-                    strokeDasharray="6 6"
-                  />
-                  <path
-                    d="M395 48 C435 55, 465 78, 485 110"
-                    stroke="#ea5930"
-                    strokeWidth="2"
-                    strokeDasharray="6 6"
+                    d="M112 128 C162 152, 208 110, 268 78 C322 50, 355 24, 405 56 C446 82, 476 74, 500 54"
+                    stroke="#358da2"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeDasharray="5 6"
+                    opacity="0.82"
                   />
                 </svg>
 
+                {/* Collaboration / Hands-on Circle */}
                 <span className="gb-glipp-node gb-glipp-node--collab" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="8" r="3" />
-                    <path d="M7 18c0-2.5 2.2-4 5-4s5 1.5 5 4" />
-                    <circle cx="12" cy="12" r="10" />
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M9 27c2.5-5.5 19.5-5.5 22 0" fill="#a7f3d0" />
+                    <circle cx="20" cy="13.5" r="4.2" fill="#fde68a" stroke="#0d2b45" strokeWidth="2.2" />
+                    <circle cx="11.5" cy="18.5" r="3" fill="#ffffff" stroke="#0d2b45" strokeWidth="2" />
+                    <circle cx="28.5" cy="18.5" r="3" fill="#ffffff" stroke="#0d2b45" strokeWidth="2" />
+                    <path d="M13 26.5c0-3.6 3.1-5.8 7-5.8s7 2.2 7 5.8" fill="#ffffff" stroke="#0d2b45" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M8 29h24" stroke="#0d2b45" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M12 29l2 4h12l2-4" fill="#34d399" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
                   </svg>
                 </span>
+
+                {/* Open Book Circle */}
                 <span className="gb-glipp-node gb-glipp-node--book" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z" />
-                    <path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z" />
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="6.5" y="10" width="27" height="20" rx="2.5" fill="#ffc548" stroke="#0d2b45" strokeWidth="2.2" />
+                    <path d="M8.5 11.5h8.5c1.7 0 3 1.3 3 3v14c0-1.1-1-2-2.2-2H8.5v-15Z" fill="#ffffff" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M31.5 11.5H23c-1.7 0-3 1.3-3 3v14c0-1.1 1-2 2.2-2h9.3v-15Z" fill="#fffbeb" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M11.5 16h5M11.5 19.5h5M11.5 23h4M23.5 16h5M23.5 19.5h5M23.5 23h4" stroke="#0d2b45" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 </span>
+
+                {/* Science Flask Circle */}
                 <span className="gb-glipp-node gb-glipp-node--lab" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M10 2v6.5L5 17a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8.5V2" />
-                    <path d="M8.5 2h7" />
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M16 7.5h8" stroke="#0d2b45" strokeWidth="2.4" strokeLinecap="round" />
+                    <path
+                      d="M17 8v7.5l-7.2 12.2a2.6 2.6 0 0 0 2.25 3.9h15.9a2.6 2.6 0 0 0 2.25-3.9L23 15.5V8"
+                      fill="#ffffff"
+                      stroke="#0d2b45"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M12.2 23.5h15.6l2.4 4.1a1.9 1.9 0 0 1-1.65 2.85H11.45a1.9 1.9 0 0 1-1.65-2.85l2.4-4.1Z"
+                      fill="#0ea5e9"
+                      stroke="#0d2b45"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="17.5" cy="26.8" r="1.3" fill="#bae6fd" />
+                    <circle cx="22.5" cy="25.5" r="1" fill="#bae6fd" />
+                    <circle cx="20" cy="20.2" r="1.2" fill="#38bdf8" />
                   </svg>
                 </span>
+
+                {/* Colourful Flying Rocket (Free-floating on top-right curve) */}
                 <span className="gb-glipp-node gb-glipp-node--rocket" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" />
-                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" />
+                  <svg viewBox="0 0 48 48" fill="none">
+                    {/* Exhaust flame */}
+                    <path
+                      d="M15.5 32.5c-4.5 1.2-7.5 4.2-8.5 8.5 4.3-1 7.3-4 8.5-8.5Z"
+                      fill="#ffc548"
+                      stroke="#0d2b45"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M14.5 33.5c-2.5.8-4.2 2.4-4.8 4.8 2.4-.6 4-2.3 4.8-4.8Z"
+                      fill="#f97316"
+                    />
+                    {/* Side fins */}
+                    <path d="M18 22l-6.5 1.5 4.2 5.8" fill="#64748b" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M26 30l-1.5 6.5-5.8-4.2" fill="#64748b" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
+                    {/* Rocket body */}
+                    <path
+                      d="M17.5 30.5c-1.8-4.2.5-11 6.5-17 4.5-4.5 10.5-6.8 16.5-6 0 6-2.3 12-6.8 16.5-6 6-12.8 8.3-16.2 6.5Z"
+                      fill="#e76f51"
+                      stroke="#0d2b45"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    {/* Nose & stripe */}
+                    <path d="M29.5 10.2c3.5-2.1 7.2-3.1 11-2.7-.4 3.8-1.4 7.5-3.5 11-2.5-3.2-4.3-5.8-7.5-8.3Z" fill="#f4a261" stroke="#0d2b45" strokeWidth="2" strokeLinejoin="round" />
+                    {/* Porthole window */}
+                    <circle cx="27.5" cy="20.5" r="3.8" fill="#93c5fd" stroke="#0d2b45" strokeWidth="2.1" />
                   </svg>
                 </span>
+
+                {/* Soccer / Sports Ball Circle */}
                 <span className="gb-glipp-node gb-glipp-node--sport" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="9.5" />
-                    <polygon points="12 7 16 10 14.5 15 9.5 15 8 10" />
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="12.5" fill="#ffffff" stroke="#0d2b45" strokeWidth="2.2" />
+                    <polygon points="20,14.2 25.4,18.2 23.3,24.6 16.7,24.6 14.6,18.2" fill="#0d2b45" />
+                    <path d="M20 14.2V7.8M25.4 18.2l6.1-2M23.3 24.6l3.8 5.2M16.7 24.6l-3.8 5.2M14.6 18.2l-6.1-2" stroke="#0d2b45" strokeWidth="1.8" strokeLinecap="round" />
+                    <path d="M16.5 8.2L20 10l3.5-1.8M31.5 14l-1.2 3 2.1 2.2M8.5 14l1.2 3-2.1 2.2" stroke="#0d2b45" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
+
+                {/* Golden Trophy Circle */}
                 <span className="gb-glipp-node gb-glipp-node--trophy" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 4h12v5a6 6 0 0 1-12 0V4Z" />
-                    <path d="M12 15v5" />
-                    <path d="M8 20h8" />
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path
+                      d="M12.5 11.5H8.8a2.2 2.2 0 0 0-2.2 2.2c0 3.3 2.1 5.6 5.9 6.1"
+                      stroke="#0d2b45"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M27.5 11.5h3.7a2.2 2.2 0 0 1 2.2 2.2c0 3.3-2.1 5.6-5.9 6.1"
+                      stroke="#0d2b45"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M12.5 9.5h15v7.5a7.5 7.5 0 0 1-15 0V9.5Z"
+                      fill="#ffc548"
+                      stroke="#0d2b45"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M20 24.5v5.2" stroke="#0d2b45" strokeWidth="2.4" strokeLinecap="round" />
+                    <rect x="14" y="29.5" width="12" height="3.2" rx="1.2" fill="#e5a00d" stroke="#0d2b45" strokeWidth="2" />
+                    <path d="M16.5 13.5v4.5" stroke="#fffbeb" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 </span>
 
@@ -541,8 +628,8 @@ export function GlipPage({
               <div className="gb-glipp-understand__media">
                 <img
                   className="gb-glipp-understand__img"
-                  src="/images/educator-discovery-mentor.jpg"
-                  alt="Mentor guiding a student with thoughtful observation"
+                  src="/images/scene-13-educator-guidance-hd.jpg"
+                  alt="GenBright mentor guiding a student with thoughtful observation"
                   loading="lazy"
                   decoding="async"
                 />
@@ -550,7 +637,7 @@ export function GlipPage({
 
               <div className="gb-glipp-understand__body">
                 <h2 id="gb-glipp-understand-title" className="gb-glipp-section-heading">
-                  Intelligence that understands the learner
+                  {renderTwoToneTitle('Intelligence that understands the learner')}
                 </h2>
                 <p className="gb-glipp-understand__intro">
                   GLIP is designed to look beyond marks and grades to understand:
@@ -582,7 +669,7 @@ export function GlipPage({
         <section id="glip-five-dimensions" className="gb-glipp-dimensions" aria-labelledby="gb-glipp-dimensions-title">
           <div className="gb-container">
             <div className="gb-glipp-divider-heading">
-              <h2 id="gb-glipp-dimensions-title">The five dimensions of GLIP</h2>
+              <h2 id="gb-glipp-dimensions-title">{renderTwoToneTitle('The five dimensions of GLIP')}</h2>
             </div>
 
             <div className="gb-glipp-dimensions__grid" role="list">
@@ -615,7 +702,7 @@ export function GlipPage({
               <div className="gb-glipp-myspace__copy">
                 <span className="gb-glipp-stage-pill">02 / STUDENT EXPERIENCE</span>
                 <h2 id="gb-glipp-myspace-title" className="gb-glipp-myspace__title">
-                  GenBright MySpace
+                  {renderTwoToneTitle('GenBright MySpace')}
                 </h2>
                 <p className="gb-glipp-myspace__tagline">My Learning. My Pace. My Potential.</p>
 
@@ -731,7 +818,9 @@ export function GlipPage({
           <div className="gb-container">
             <div className="gb-glipp-one-space__box">
               <div className="gb-glipp-divider-heading">
-                <h2 id="gb-glipp-one-space-title">Everything about my learning. In one space.</h2>
+                <h2 id="gb-glipp-one-space-title">
+                  {renderTwoToneTitle('Everything about my learning. In one space.')}
+                </h2>
               </div>
 
               <div className="gb-glipp-one-space__grid" role="list">
@@ -767,7 +856,7 @@ export function GlipPage({
 
                 <div className="gb-glipp-pathways__content">
                   <h2 id="gb-glipp-pathways-title" className="gb-glipp-section-heading">
-                    One learner. Multiple learning pathways.
+                    {renderTwoToneTitle('One learner. Multiple learning pathways.')}
                   </h2>
                   <p>
                     A child may be exploring advanced mathematics, strengthening foundational language skills,
@@ -781,7 +870,9 @@ export function GlipPage({
               </div>
 
               <div className="gb-glipp-pillars-card">
-                <h3 className="gb-glipp-pillars-card__title">Learning through four pillars</h3>
+                <h3 className="gb-glipp-pillars-card__title">
+                  {renderTwoToneTitle('Learning through four pillars')}
+                </h3>
 
                 <div className="gb-glipp-pillars-card__grid">
                   {FOUR_PILLARS.map((pillar) => (
@@ -810,7 +901,7 @@ export function GlipPage({
             <div className="gb-glipp-closing__grid">
               {/* Column 1: Connected learning. Limitless possibilities. */}
               <article className="gb-glipp-closing-card gb-glipp-closing-card--dark">
-                <h3>Connected learning. Limitless possibilities.</h3>
+                <h3>{renderTwoToneTitle('Connected learning. Limitless possibilities.')}</h3>
                 <p>
                   GenBright MySpace is being developed to bring together intelligent assessment tools, adaptive
                   learning resources, digital portfolios, Cambridge learning outcomes and mentor observations
@@ -822,20 +913,19 @@ export function GlipPage({
                 </p>
 
                 <div className="gb-glipp-closing-card__art" aria-hidden="true">
-                  <svg viewBox="0 0 180 110" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="90" cy="48" r="34" opacity="0.9" />
-                    <ellipse cx="90" cy="48" rx="15" ry="34" opacity="0.65" />
-                    <path d="M56 48h68" opacity="0.65" />
-                    <path d="M62 32h56" opacity="0.5" />
-                    <path d="M62 64h56" opacity="0.5" />
-                    <path d="M36 92c18-8 36-8 54 0 18-8 36-8 54 0l-8 12c-16-6-32-6-46 0-14-6-30-6-46 0l-8-12Z" fill="rgba(255,255,255,0.12)" />
-                  </svg>
+                  <img
+                    className="gb-glipp-closing-card__img"
+                    src="/images/glip-globe-open-book-cutout.png"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </article>
 
               {/* Column 2: Education without unnecessary ceilings. */}
               <article className="gb-glipp-closing-card gb-glipp-closing-card--warm">
-                <h3>Education without unnecessary ceilings.</h3>
+                <h3>{renderTwoToneTitle('Education without unnecessary ceilings.')}</h3>
                 <div className="gb-glipp-closing-card__lines">
                   {CEILINGS_LINES.map((line) => (
                     <p key={line}>{line}</p>
@@ -844,27 +934,6 @@ export function GlipPage({
                 <div className="gb-glipp-gold-note gb-glipp-gold-note--wide">
                   At GenBright, we don’t personalise the child to fit education. We personalise education to fit
                   the child.
-                </div>
-              </article>
-
-              {/* Column 3: Personalised by intelligence. Inspired by individuality. */}
-              <article className="gb-glipp-closing-card gb-glipp-closing-card--light">
-                <h3>Personalised by intelligence. Inspired by individuality.</h3>
-                <p>
-                  Through the GenBright Learning Intelligence Programme (GLIP) and GenBright MySpace, we are
-                  reimagining how children learn.
-                </p>
-                <p>
-                  Combining intelligent assessments, adaptive learning, individual learning goals, real-world
-                  experiences and human mentorship, we aim to create pathways that recognise every child’s
-                  unique abilities, interests and aspirations.
-                </p>
-                <p>
-                  Because education should not be about keeping pace with everyone else. It should be about
-                  discovering how far you can go.
-                </p>
-                <div className="gb-glipp-navy-pill">
-                  One child. One unique journey. Infinite possibilities.
                 </div>
               </article>
             </div>
