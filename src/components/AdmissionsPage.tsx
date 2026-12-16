@@ -420,6 +420,12 @@ export function AdmissionsPage({
                 )
               })}
             </div>
+
+            <div className="gb-adm-faqs-actions">
+              <a href="/parent-questions" className="gb-btn">
+                <span>Explore More</span>
+              </a>
+            </div>
           </div>
         </section>
 

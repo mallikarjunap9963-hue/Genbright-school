@@ -135,6 +135,12 @@ export function VisitEnquirySection({
           <SchoolForm route={{ kind: 'campus-visit' }} showHeading={false} />
         </div>
         </div>
+
+        <div className="gb-visit-enquiry__actions">
+          <a href="/enquiry" className="gb-btn">
+            <span>Explore Enquiry</span>
+          </a>
+        </div>
       </div>
     </section>
   )

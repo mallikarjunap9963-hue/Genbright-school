@@ -1461,6 +1461,12 @@
   gap: 0.9rem;
 }
 
+.gb-adm-faqs-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.75rem, 3vw, 2.35rem);
+}
+
 .gb-adm-faq-card {
   --faq-inline-padding: clamp(0.75rem, 2vw, 1.35rem);
   --faq-icon-size: 44px;
