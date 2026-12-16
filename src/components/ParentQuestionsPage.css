@@ -70,14 +70,14 @@
 }
 
 .gb-faqp-sidebar__card {
-  background: #f8fafc;
-  border: 1.25px solid rgba(3, 30, 60, 0.1);
+  background: #ffffff;
+  border: 1.25px solid rgba(0, 0, 0, 0.1);
   border-radius: 22px;
   padding: 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  box-shadow: 0 12px 30px rgba(3, 30, 60, 0.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
 }
 
 .gb-faqp-sidebar__head {
@@ -114,11 +114,11 @@
 .gb-faqp-sidebar__count {
   margin: 0;
   font-size: 0.84rem;
-  color: #475569;
+  color: #404040;
 }
 
 .gb-faqp-sidebar__count strong {
-  color: var(--faqp-navy);
+  color: #000000;
 }
 
 .gb-faqp-search-wrap {
@@ -131,7 +131,7 @@
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--faqp-navy);
+  color: #000000;
   opacity: 0.55;
   pointer-events: none;
 }
@@ -141,9 +141,9 @@
   min-height: 46px;
   padding: 0.65rem 1rem 0.65rem 2.65rem;
   border-radius: 14px;
-  border: 1.5px solid rgba(3, 30, 60, 0.14);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
   background: #ffffff;
-  color: var(--faqp-navy);
+  color: #000000;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.9rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -168,9 +168,9 @@
   gap: 0.65rem;
   padding: 0.6rem 0.72rem;
   border-radius: 14px;
-  border: 1.25px solid rgba(0, 52, 105, 0.12);
+  border: 1.25px solid rgba(0, 0, 0, 0.1);
   background: #ffffff;
-  color: var(--faqp-blue);
+  color: #000000;
   font-family: var(--font-display, 'Outfit', sans-serif);
   font-size: 0.85rem;
   font-weight: 700;
@@ -182,7 +182,7 @@
 }
 
 .gb-faqp-tab:hover {
-  border-color: var(--faqp-blue);
+  border-color: var(--faqp-gold);
   transform: translateX(2px);
 }
 
@@ -190,15 +190,16 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(0, 52, 105, 0.08);
-  color: var(--faqp-blue);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #000000;
   font-size: 0.72rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .gb-faqp-tab__label {
@@ -209,28 +210,31 @@
 .gb-faqp-tab__count {
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
-  background: rgba(3, 30, 60, 0.06);
-  color: #475569;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #000000;
   font-size: 0.72rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .gb-faqp-tab.is-active {
-  background: var(--faqp-blue);
-  border-color: var(--faqp-blue);
-  color: #ffffff;
-  box-shadow: 0 8px 18px rgba(0, 52, 105, 0.18);
+  background: #ffffff;
+  border: 2px solid var(--faqp-gold);
+  color: #000000;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
 }
 
 .gb-faqp-tab.is-active .gb-faqp-tab__num {
   background: var(--faqp-gold);
+  border-color: var(--faqp-gold);
   color: #000000;
 }
 
 .gb-faqp-tab.is-active .gb-faqp-tab__count {
-  background: rgba(255, 197, 72, 0.2);
-  color: var(--faqp-gold);
+  background: var(--faqp-gold);
+  border-color: var(--faqp-gold);
+  color: #000000;
 }
 
 /* ── Admissions Support Card ────────────────────────────────────────────── */
@@ -353,10 +357,11 @@
   margin-left: auto;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  background: rgba(0, 52, 105, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--faqp-blue);
+  color: #000000;
 }
 
 .gb-faqp-list {

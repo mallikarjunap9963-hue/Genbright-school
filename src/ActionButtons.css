@@ -26,7 +26,8 @@
       .gb-lc-partner-card__link,
       .gb-careers-pill-btn,
       .gb-stories-explore__action,
-      .gb-chat-widget__action
+      .gb-chat-widget__action,
+      .gb-school-form__button:not(.gb-school-form__button--secondary)
     ) {
       --gb-action-fill: #ffc548;
       --gb-action-hover-fill: #fff;

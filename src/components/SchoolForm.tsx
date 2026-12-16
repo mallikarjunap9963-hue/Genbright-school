@@ -370,7 +370,7 @@ export function SchoolForm({
             }
             goToStep(step + 1)
           }}>Continue</button>
-        ) : <button type="submit" className="gb-school-form__button" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : isApplication ? 'Submit Application' : isVisit ? 'Schedule Campus Visit →' : 'Send Enquiry'}</button>}
+        ) : <button type="submit" className="gb-school-form__button" disabled={status === 'sending'}><span>{status === 'sending' ? 'Sending…' : isApplication ? 'Submit Application' : isVisit ? 'Schedule Campus Visit' : 'Send Enquiry'}</span></button>}
       </div>
     </form>
   )
