@@ -120,7 +120,9 @@ function SlideDesignTwo() {
           <div className="gb-hc-d2__form-card">
             <div className="gb-hc-form-header">
               <div>
-                <h2 className="gb-hc-d2__heading">Contact admissions</h2>
+                <h2 className="gb-hc-d2__heading">
+                  Contact <span className="gb-hc-d2__heading-accent">admissions</span>
+                </h2>
                 <p>All fields are required.</p>
               </div>
               <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none">

@@ -305,7 +305,7 @@ export function ExplorePage({ path, onOpenModal }: { path: ExplorePath; onOpenMo
   const [selectedCareerTrack, setSelectedCareerTrack] = useState<CareerTrack>('Academic')
 
   if (path === '/campus') {
-    return <CampusPage onOpenModal={onOpenModal} />
+    return <CampusPage />
   }
 
   return (

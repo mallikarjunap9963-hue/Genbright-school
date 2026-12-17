@@ -98,7 +98,7 @@
 }
 
 .gb-en-hero__title > span {
-  display: block;
+  display: inline;
 }
 
 .gb-en-hero__title-accent {

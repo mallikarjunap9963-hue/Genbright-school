@@ -11,6 +11,8 @@ import './CalendarPage.css'
 interface AcademicCalendarSectionProps {
   headingLevel?: 'h1' | 'h2'
   id?: string
+  exploreHref?: string
+  exploreLabel?: string
 }
 
 /**
@@ -20,6 +22,8 @@ interface AcademicCalendarSectionProps {
 export function AcademicCalendarSection({
   headingLevel = 'h2',
   id = 'academic-calendar-2026-27',
+  exploreHref,
+  exploreLabel = 'Explore More',
 }: AcademicCalendarSectionProps) {
   const HeadingTag = headingLevel
   const [activeMonthIndex, setActiveMonthIndex] = useState(0)
@@ -267,7 +271,7 @@ export function AcademicCalendarSection({
             </div>
           </div>
 
-          {/* Month Quote & PDF Download */}
+          {/* Month Quote */}
           <div className="gb-cal-card__footer">
             <div className="gb-cal-card__quote-wrap">
               <p className="gb-cal-card__quote">“{activeMonth.quote}”</p>
@@ -275,30 +279,13 @@ export function AcademicCalendarSection({
           </div>
         </div>
 
-        <div className="gb-cal-download-wrap">
-          <a
-            href="/GenBright-Academic-Calendar-2026-27.pdf"
-            download="GenBright-Academic-Calendar-2026-27.pdf"
-            className="gb-cal-btn gb-cal-btn--primary gb-cal-download-btn"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Download Full Academic Calendar (PDF)</span>
-          </a>
-        </div>
+        {exploreHref && (
+          <div className="gb-cal-download-wrap">
+            <a href={exploreHref} className="gb-btn">
+              <span>{exploreLabel}</span>
+            </a>
+          </div>
+        )}
       </div>
     </section>
   )

@@ -113,9 +113,7 @@ export function ParentQuestionsPage({
             <div className="gb-container gb-learn-hero__container">
               <div className="gb-learn-hero__content">
                 <div className="gb-learn-hero__kicker-pill-wrap">
-                  <span className="gb-learn-hero__kicker-line" aria-hidden="true" />
                   <span className="gb-learn-hero__kicker-pill">ADMISSIONS · PARENT QUESTIONS</span>
-                  <span className="gb-learn-hero__kicker-line" aria-hidden="true" />
                 </div>
 
                 <h1 id="gb-faqp-hero-title" className="gb-learn-hero__title">

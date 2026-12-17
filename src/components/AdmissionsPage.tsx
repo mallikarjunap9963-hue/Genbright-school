@@ -461,6 +461,11 @@ export function AdmissionsPage({
                   <p className="gb-adm-invitation-text">
                     An open door. You do not need to have made your decision before visiting us. You may still be exploring, comparing possibilities or wondering what your child needs next. We would love to hear about your child, show you our learning environment and help you understand what GenBright can offer.
                   </p>
+                  <div className="gb-adm-brand-statement">
+                    <strong>GENBRIGHT WORLD SCHOOL</strong> — WHERE A{' '}
+                    <span className="gb-adm-brand-statement__mint">BEAUTIFUL JOURNEY</span> OF{' '}
+                    <span className="gb-adm-brand-statement__sky">LEARNING BEGINS.</span>
+                  </div>
                   <div className="gb-adm-invitation-actions">
                     <button
                       type="button"
@@ -475,11 +480,6 @@ export function AdmissionsPage({
                         </svg>
                       </span>
                     </button>
-                  </div>
-                  <div className="gb-adm-brand-statement">
-                    <strong>GENBRIGHT WORLD SCHOOL</strong> — WHERE A{' '}
-                    <span className="gb-adm-brand-statement__mint">BEAUTIFUL JOURNEY</span> OF{' '}
-                    <span className="gb-adm-brand-statement__sky">LEARNING BEGINS.</span>
                   </div>
                 </div>
               </div>

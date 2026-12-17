@@ -1702,7 +1702,8 @@
 .gb-adm-invitation-actions {
   display: flex;
   justify-content: center;
-  margin-bottom: 1.75rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0;
 }
 
 .gb-adm-brand-statement {

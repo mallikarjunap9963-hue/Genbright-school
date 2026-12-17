@@ -4,7 +4,7 @@ import './HeaderMenu.css'
 
 const ABOUT_US_LINKS = [
   { label: 'Our Story', href: '/about-us#our-story' },
-  { label: 'Our Founders', href: '/#scene-07' },
+  { label: 'Our Founders', href: '/about-us#our-founders' },
   { label: 'Our Advisors', href: '/about-us#our-advisors' },
 ]
 

@@ -344,7 +344,12 @@ export function LifePage({
         {/* ===================================================================
             SCENE 02: ACADEMIC CALENDAR & SCHOOL HOLIDAYS (2026-27)
             =================================================================== */}
-        <AcademicCalendarSection headingLevel="h2" id="life-scene-02" />
+        <AcademicCalendarSection
+          headingLevel="h2"
+          id="life-scene-02"
+          exploreHref="/calendar"
+          exploreLabel="Explore More"
+        />
 
         {/* ===================================================================
             SCENE 05: MEALTIMES (BENTO EDITORIAL CARDS USING EXISTING CONTENT)

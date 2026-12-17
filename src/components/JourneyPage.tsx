@@ -472,14 +472,14 @@ export function JourneyPage({
         {/* ===================================================================
             HERO SECTION: MATCHING LEARNING PAGE HERO DESIGN & COLOR THEME
             =================================================================== */}
-        <section className="gb-journey-hero" aria-label="Your Child's Journey Hero">
+        <section className="gb-journey-hero" aria-label="GenBright Program Hero">
           <div className="gb-journey-hero__banner">
             <div className="gb-container gb-journey-hero__container">
               <div className="gb-journey-hero__content">
                 {/* Kicker Pill */}
                 <div className="gb-journey-hero__kicker-pill-wrap">
                   <span className="gb-journey-hero__kicker-pill">
-                    YOUR CHILD’S JOURNEY
+                    GENBRIGHT PROGRAM
                   </span>
                 </div>
 

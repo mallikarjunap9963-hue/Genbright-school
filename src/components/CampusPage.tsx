@@ -2,10 +2,6 @@ import { useEffect } from 'react'
 import { HeroBreadcrumb } from './HeroBreadcrumb'
 import './CampusPage.css'
 
-interface CampusPageProps {
-  onOpenModal: (id: string) => void
-}
-
 const CAMPUS_GALLERY_ITEMS = [
   {
     id: 'pavilion',
@@ -41,7 +37,7 @@ const CAMPUS_GALLERY_ITEMS = [
   },
 ] as const
 
-export function CampusPage({ onOpenModal }: CampusPageProps) {
+export function CampusPage() {
   useEffect(() => {
     if (!window.location.hash) {
       window.scrollTo({ top: 0, behavior: 'auto' })
@@ -50,51 +46,34 @@ export function CampusPage({ onOpenModal }: CampusPageProps) {
 
   return (
     <main className="gb-cmps-page">
-      {/* 1. HERO — FULL-SCREEN IMAGE */}
-      <section className="gb-cmps-hero" aria-labelledby="gb-cmps-hero-title">
-        <img
-          src="/images/scene-10-campus-field-hd.jpg"
-          alt="Students playing on the green field in front of GenBright World School in Mokila"
-          className="gb-cmps-hero__bg"
-          loading="eager"
-          decoding="async"
-        />
-        <div className="gb-cmps-hero__scrim" aria-hidden="true" />
+      {/* 1. UNIFIED SITE HERO BANNER */}
+      <section className="gb-learn-hero gb-cmps-hero-banner" aria-labelledby="gb-cmps-hero-title">
+        <div className="gb-learn-hero__banner">
+          <div className="gb-container gb-learn-hero__container">
+            <div className="gb-learn-hero__content">
+              <div className="gb-learn-hero__kicker-pill-wrap">
+                <span className="gb-learn-hero__kicker-pill">CAMPUS · MOKILA, HYDERABAD</span>
+              </div>
 
-        <div className="gb-container gb-cmps-hero__inner">
-          <div className="gb-cmps-hero__content">
-            <span className="gb-cmps-hero__pill">CAMPUS · MOKILA, HYDERABAD</span>
+              <h1 id="gb-cmps-hero-title" className="gb-learn-hero__title">
+                <span className="gb-learn-hero__title-line1">Seven acres.</span>
+                <span className="gb-learn-hero__title-accent">Endless possibilities to discover.</span>
+              </h1>
 
-            <h1 id="gb-cmps-hero-title" className="gb-cmps-hero__title">
-              <span className="gb-cmps-hero__title-white">Seven acres.</span>{' '}
-              <span className="gb-cmps-hero__title-gold">Endless possibilities to discover.</span>
-            </h1>
-
-            <p className="gb-cmps-hero__lead">
-              At GenBright World School in Mokila, Hyderabad, our seven-acre campus brings together academic studios,
-              nature, creativity, movement and real-world learning.
-            </p>
-
-            <div className="gb-cmps-hero__actions">
-              <a href="#seven-acres" className="gb-btn gb-btn--primary-gold">
-                Explore Our Campus
-              </a>
-              <button
-                type="button"
-                className="gb-cmps-btn-glass"
-                onClick={() => onOpenModal('campus-visit')}
-              >
-                Book a Campus Visit
-              </button>
+              <div className="gb-learn-hero__lead-wrap">
+                <p className="gb-learn-hero__lead">
+                  At GenBright World School in Mokila, Hyderabad, our seven-acre campus brings together academic studios,
+                  nature, creativity, movement and real-world learning.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <HeroBreadcrumb
-          currentLabel="Campus"
-          parentItem={{ label: 'Life', href: '/life' }}
-          className="gb-cmps-hero__breadcrumb"
-        />
+          <HeroBreadcrumb
+            currentLabel="Campus"
+            parentItem={{ label: 'Life', href: '/life' }}
+          />
+        </div>
       </section>
 
       {/* 2. SEVEN ACRES — EDITORIAL SPLIT */}

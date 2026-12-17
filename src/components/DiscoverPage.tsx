@@ -148,7 +148,9 @@ export function DiscoverPage({
   }, [selectedFounder])
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
   }, [])
 
   // Section entrance observer matching site-wide editorial animation
